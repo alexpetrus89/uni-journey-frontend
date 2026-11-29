@@ -1,0 +1,20 @@
+import { Routes } from '@angular/router';
+
+export const ADMIN_ROUTES: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'admin-home' },
+  {
+    path: 'admin-home',
+    loadComponent: () => import('./pages/admin-home/admin-home.page').then(m => m.AdminHomePage),
+    title: 'Admin home',
+  },
+  {
+    path: 'users/new',
+    loadComponent: () => import('./pages/user-new/admin-user-new.page').then(m => m.AdminUserNewPage),
+    title: 'New staff account',
+  },
+  {
+    path: 'users/:kind',
+    loadComponent: () => import('./pages/user-list/admin-user-list.page').then(m => m.AdminUserListPage),
+    title: 'Accounts',
+  },
+];

@@ -4,27 +4,32 @@ import { Observable } from 'rxjs';
 
 import { ExaminationOutcome } from '../models/examination-outcome.model';
 
+/** Student-facing outcome endpoints (ExaminationOutcomeController). */
 @Injectable({ providedIn: 'root' })
 export class ExaminationOutcomeService {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = '/api/v1/examination-outcome';
 
+  /** Graded outcomes still waiting for the student's decision. */
   getStudentOutcomes(): Observable<ExaminationOutcome[]> {
-    return this.http.get<ExaminationOutcome[]>(`${this.baseUrl}/read/all`);
+    return this.http.get<ExaminationOutcome[]>(this.baseUrl);
   }
 
   getOutcomeById(id: number): Observable<ExaminationOutcome> {
-    return this.http.get<ExaminationOutcome>(`${this.baseUrl}/read/outcome`, {
-      params: { id },
-    });
+    return this.http.get<ExaminationOutcome>(`${this.baseUrl}/${id}`);
   }
 
   /**
-   * Removes the outcome. Used both to confirm an insufficient/absent/failed
-   * result and to refuse a passing grade — in both cases the outcome simply
-   * stops existing and the appeal is no longer pending for the student.
+   * Closes the outcome without registering it in the booklet: refusing a
+   * passing grade, or acknowledging an insufficient/absent result.
+   * The backend keeps it in the history (never deleted).
    */
-  deleteOutcome(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.baseUrl}/delete/${id}`);
+  resolveOutcome(id: number, message?: string): Observable<ExaminationOutcome> {
+    return this.http.post<ExaminationOutcome>(`${this.baseUrl}/${id}/resolve`, { message: message ?? null });
+  }
+
+  /** @deprecated kept for existing callers: the outcome is resolved, not deleted. */
+  deleteOutcome(id: number, message?: string): Observable<ExaminationOutcome> {
+    return this.resolveOutcome(id, message);
   }
 }

@@ -1,0 +1,59 @@
+/** Kinds of account an administrator manages; each maps to a REST collection. */
+export type UserKind = 'students' | 'professors' | 'admins';
+
+export const USER_KINDS: readonly { kind: UserKind; label: string; icon: string }[] = [
+  { kind: 'students', label: 'Students', icon: 'fa-user-graduate' },
+  { kind: 'professors', label: 'Professors', icon: 'fa-chalkboard-user' },
+  { kind: 'admins', label: 'Administrators', icon: 'fa-user-shield' },
+];
+
+export interface PageResult<T> {
+  readonly content: readonly T[];
+  readonly totalElements: number;
+}
+
+/** Fields shared by StudentResponse, ProfessorResponse and AdminResponse. */
+export interface ManagedUser {
+  readonly id: string;
+  readonly username: string;
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly age: number | null;
+  readonly phone: string | null;
+  readonly city: string | null;
+  readonly country: string | null;
+  // per-kind identifiers
+  readonly register?: string;
+  readonly professorCode?: string;
+  readonly adminCode?: string;
+  readonly degreeCourse?: { readonly name?: string } | null;
+}
+
+export function userCode(u: ManagedUser): string {
+  return u.register ?? u.professorCode ?? u.adminCode ?? '—';
+}
+
+/** Body of POST /professors and POST /admins (backend RegistrationRequest). */
+export interface StaffRegistrationRequest {
+  username: string;
+  password: string;
+  confirm: string;
+  firstName: string;
+  lastName: string;
+  dob: string;
+  taxCode: string;
+  street: string;
+  city: string;
+  country: string;
+  zip: string;
+  phone: string;
+  role: 'PROFESSOR' | 'ADMIN';
+}
+
+export interface RegistrationResponse {
+  readonly id: string;
+  readonly username: string;
+  readonly role: string;
+  readonly message: string;
+  readonly referenceCode: string;
+}

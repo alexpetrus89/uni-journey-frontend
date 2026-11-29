@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
   {
@@ -111,6 +112,34 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/examinations/examinations.routes')
         .then(m => m.EXAMINATIONS_ROUTES),
-  }
+  },
+/**
+ * Alias used by the student pages' links (/user_student/examinations/...).
+ */
+  {
+    path: 'user_student/examinations',
+    loadChildren: () =>
+      import('./features/examinations/examinations.routes')
+        .then(m => m.EXAMINATIONS_ROUTES),
+  },
+/**
+ * Professor area (backend redirects ROLE_PROFESSOR to /user_professor/professor-home).
+ */
+  {
+    path: 'user_professor',
+    canActivate: [roleGuard('ROLE_PROFESSOR')],
+    loadChildren: () =>
+      import('./features/professor/professor.routes')
+        .then(m => m.PROFESSOR_ROUTES)
+  },
+/**
+ * Admin area (backend redirects ROLE_ADMIN to /user_admin/admin-home).
+ */
+  {
+    path: 'user_admin',
+    canActivate: [roleGuard('ROLE_ADMIN')],
+    loadChildren: () =>
+      import('./features/admin/admin.routes')
+        .then(m => m.ADMIN_ROUTES)
+  },
 ];
-

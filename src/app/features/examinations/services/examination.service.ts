@@ -2,9 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { CreateExaminationRequest } from '../models/create-examination-request.model';
 import { Examination } from '../models/examination.model';
 
+/** Student booklet endpoints (ExaminationController). */
 @Injectable({ providedIn: 'root' })
 export class ExaminationService {
   private readonly http = inject(HttpClient);
@@ -12,11 +12,11 @@ export class ExaminationService {
 
   /** Student's booklet — completed examinations. */
   getBooklet(): Observable<Examination[]> {
-    return this.http.get<Examination[]>(`${this.baseUrl}/read/student/register/ajax`);
+    return this.http.get<Examination[]>(`${this.baseUrl}/booklet`);
   }
 
-  /** Accepts a passing grade: registers the examination in the booklet. */
-  acceptGrade(request: CreateExaminationRequest): Observable<Examination> {
-    return this.http.post<Examination>(`${this.baseUrl}/create`, request);
+  /** Accepts a passing grade: the backend builds the booklet entry from the outcome. */
+  acceptGrade(outcomeId: number): Observable<Examination> {
+    return this.http.post<Examination>(`${this.baseUrl}/from-outcome/${outcomeId}`, {});
   }
 }

@@ -32,6 +32,15 @@ export const API = {
   course: {
     readPublic: `${BASE}/course/read/public`,
   },
+  teaching: {
+    courses: `${BASE}/teaching/courses`,
+    appeals: `${BASE}/teaching/appeals`,
+  },
+  admin: {
+    students:   `${BASE}/students`,
+    professors: `${BASE}/professors`,
+    admins:     `${BASE}/admins`,
+  },
   study_plan: {
     study_plan: `${BASE}/study-plan`,
     courses: `${BASE}/study-plan/courses`,

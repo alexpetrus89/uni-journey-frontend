@@ -1,0 +1,110 @@
+<main class="container">
+
+  <section class="page-header">
+    <h1>Exam appeals</h1>
+    <p class="subtitle">Schedule appeals for your courses and record the results</p>
+  </section>
+
+  <!-- New appeal -->
+  <section class="panel">
+    <h2><i class="fa-solid fa-plus"></i> New appeal</h2>
+    @if (courses().length === 0) {
+      <p class="muted">You have no assigned course: ask an administrator to assign one.</p>
+    } @else {
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="create()">
+        <div class="field">
+          <label for="courseId">Course</label>
+          <select id="courseId" formControlName="courseId">
+            <option value="" disabled>Select a course</option>
+            @for (c of courses(); track c.id) {
+              <option [value]="c.id">{{ c.name }} — {{ c.degreeCourseName }}</option>
+            }
+          </select>
+          @if (form.controls.courseId.touched && form.controls.courseId.invalid) {
+            <span class="error">Choose a course.</span>
+          }
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date" formControlName="date" [min]="minDate" />
+          @if (form.controls.date.touched && form.controls.date.invalid) {
+            <span class="error">Choose a future date.</span>
+          }
+        </div>
+        <div class="field wide">
+          <label for="description">Description (room, mode, notes)</label>
+          <input id="description" type="text" formControlName="description" maxlength="255" placeholder="e.g. Room A1, written exam" />
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : 'Schedule appeal' }}
+          </button>
+        </div>
+      </form>
+    }
+  </section>
+
+  <!-- Appeals list -->
+  <section class="panel">
+    <div class="toolbar">
+      <h2>Your appeals</h2>
+      <div class="tabs">
+        <button type="button" [class.active]="view() === 'upcoming'" (click)="view.set('upcoming')">Upcoming</button>
+        <button type="button" [class.active]="view() === 'grade'" (click)="view.set('grade')">To grade</button>
+        <button type="button" [class.active]="view() === 'all'" (click)="view.set('all')">All</button>
+      </div>
+    </div>
+
+    @if (error()) { <div class="error-banner">{{ error() }}</div> }
+
+    @if (loading()) {
+      <p class="empty-hint">Loading…</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Course</th><th>Degree course</th><th>Booked</th><th>Description</th><th></th></tr>
+          </thead>
+          <tbody>
+            @for (a of visible(); track a.id) {
+              <tr>
+                <td>{{ a.date }}</td>
+                <td>{{ a.course }}</td>
+                <td class="muted">{{ a.degreeCourse }}</td>
+                <td>
+                  <button class="btn small ghost" type="button" (click)="toggle(a)" [disabled]="a.students.length === 0">
+                    {{ a.students.length }} <i class="fa-solid fa-users"></i>
+                  </button>
+                </td>
+                <td class="muted">{{ a.description }}</td>
+                <td class="actions">
+                  @if (isPast(a)) {
+                    <a class="btn small" [routerLink]="['/user_professor/appeals', a.id]">Results</a>
+                  }
+                  @if (a.students.length === 0) {
+                    <button class="btn small danger" type="button" (click)="remove(a)">Delete</button>
+                  }
+                </td>
+              </tr>
+              @if (expanded() === a.id) {
+                <tr>
+                  <td colspan="6">
+                    @for (s of a.students; track s.register) {
+                      <span class="pill">{{ s.register }} · {{ s.firstName }} {{ s.lastName }}</span>&nbsp;
+                    }
+                  </td>
+                </tr>
+              }
+            } @empty {
+              <tr><td colspan="6" class="empty-hint">No appeals in this view.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+
+  <div class="form-actions">
+    <a routerLink="/user_professor/professor-home" class="home-link">🏠 Back to menu</a>
+  </div>
+</main>

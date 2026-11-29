@@ -2,7 +2,8 @@
   <div class="card">
     @if (loading()) {
       <p class="status-text">Loading…</p>
-    } @else if (outcome(); as outcome) {
+    } @else {
+    @if (outcome(); as outcome) {
       <h1 class="title">📋 Outcome</h1>
 
       <div class="appeal">
@@ -61,6 +62,7 @@
       }
     } @else {
       <p class="status-text">Outcome not found.</p>
+    }
     }
   </div>
 </section>

@@ -258,7 +258,7 @@ export class RegistrationPage implements OnInit {
       firstName: rawValue.firstName.trim(),
       lastName: rawValue.lastName.trim(),
       dob: rawValue.dob,
-      fiscalCode: rawValue.fiscalCode.trim().toUpperCase(),
+      taxCode: rawValue.fiscalCode.trim().toUpperCase(),
       street: rawValue.street.trim(),
       city: rawValue.city.trim(),
       country: rawValue.country,
@@ -272,6 +272,7 @@ export class RegistrationPage implements OnInit {
         role,
         degreeCourseId: null,
         degreeCourseName: rawValue.degreeCourseName.trim() || null,
+        degreeCourse: rawValue.degreeCourseName.trim() || null,
         ordering: rawValue.ordering.trim()
       };
     }
@@ -288,7 +289,7 @@ export class RegistrationPage implements OnInit {
     this.resetForm();
 
     setTimeout(() => {
-      this.router.navigateByUrl('/login');
+      void this.router.navigateByUrl('/login');
     }, 3000);
   }
 

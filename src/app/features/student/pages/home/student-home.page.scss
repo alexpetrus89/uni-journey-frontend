@@ -108,8 +108,11 @@
   width: 260px;
   text-align: center;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.4s, box-shadow 0.4s;
-  animation: fadeInUp 0.5s ease both;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s, box-shadow 0.4s;
+    animation: fadeInUp 0.5s ease both;
+  }
 }
 
 .card:hover {
@@ -141,7 +144,10 @@
 .card a:hover .arrow {
   display: inline-block;
   transform: translateX(5px);
-  transition: transform 0.3s;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.3s;
+  }
 }
 
 
@@ -198,7 +204,10 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  animation: fadeInUp 0.3s ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeInUp 0.3s ease;
+  }
 }
 
 .notification-item p {
@@ -216,7 +225,10 @@
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.25s, transform 0.2s;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background 0.25s, transform 0.2s;
+  }
 }
 
 .btn-accept:hover {
@@ -254,7 +266,10 @@
   text-decoration: none;
   padding: 12px 24px;
   border-radius: 10px;
-  transition: background 0.3s, transform 0.3s;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background 0.3s, transform 0.3s;
+  }
 }
 
 .home-link:hover {
@@ -306,7 +321,10 @@
 
 .social-links a {
   font-size: 1.2rem;
-  transition: transform 0.3s;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.3s;
+  }
 }
 
 .social-links a:hover { transform: translateY(-3px); }
@@ -335,7 +353,10 @@
   border-radius: 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   font-weight: 600;
-  animation: fadeInUp 0.4s ease, fadeOut 0.4s ease 2.9s forwards;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fadeInUp 0.4s ease, fadeOut 0.4s ease 2.9s forwards;
+  }
 }
 
 
@@ -355,4 +376,15 @@
   .card-grid { flex-direction: column; align-items: center; }
   .card { width: 100%; max-width: 360px; }
   .footer-grid { flex-direction: column; gap: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host *,
+  :host *::before,
+  :host *::after {
+    animation: none;
+    transition: none;
+    transform: none;
+    scroll-behavior: auto;
+  }
 }

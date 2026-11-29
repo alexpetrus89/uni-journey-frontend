@@ -1,0 +1,71 @@
+<main class="container">
+
+  <section class="page-header">
+    <h1>{{ label() }}</h1>
+    <p class="subtitle">{{ total() }} accounts</p>
+  </section>
+
+  <section class="panel">
+    <div class="toolbar">
+      <div class="tabs">
+        @for (k of kinds; track k.kind) {
+          <a [routerLink]="['/user_admin/users', k.kind]" [class.active]="k.kind === kind()">
+            <i class="fa-solid" [class]="k.icon"></i> {{ k.label }}
+          </a>
+        }
+      </div>
+      <div class="actions">
+        <input class="inline-input" style="width: 220px" type="search" placeholder="Filter this page…"
+               [value]="filter()" (input)="filter.set($any($event.target).value)" />
+        @if (kind() !== 'students') {
+          <a class="btn" routerLink="/user_admin/users/new" [queryParams]="{ role: kind() === 'admins' ? 'ADMIN' : 'PROFESSOR' }">
+            <i class="fa-solid fa-user-plus"></i> New
+          </a>
+        }
+      </div>
+    </div>
+
+    @if (error()) { <div class="error-banner">{{ error() }}</div> }
+
+    @if (loading()) {
+      <p class="empty-hint">Loading…</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th><th>Name</th><th>Username</th>
+              @if (kind() === 'students') { <th>Degree course</th> }
+              <th>City</th><th>Age</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (u of visible(); track u.id) {
+              <tr>
+                <td><span class="pill">{{ code(u) }}</span></td>
+                <td>{{ u.firstName }} {{ u.lastName }}</td>
+                <td class="muted">{{ u.username }}</td>
+                @if (kind() === 'students') { <td>{{ u.degreeCourse?.name ?? '—' }}</td> }
+                <td>{{ u.city }}</td>
+                <td>{{ u.age }}</td>
+                <td><button class="btn small danger" type="button" (click)="remove(u)">Delete</button></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="7" class="empty-hint">No accounts found.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <button class="btn small ghost" type="button" [disabled]="page() === 0" (click)="goTo(page() - 1)">← Prev</button>
+        <span class="muted">Page {{ page() + 1 }} / {{ lastPage() + 1 }}</span>
+        <button class="btn small ghost" type="button" [disabled]="page() >= lastPage()" (click)="goTo(page() + 1)">Next →</button>
+      </div>
+    }
+  </section>
+
+  <div class="form-actions">
+    <a routerLink="/user_admin/admin-home" class="home-link">🏠 Back to menu</a>
+  </div>
+</main>

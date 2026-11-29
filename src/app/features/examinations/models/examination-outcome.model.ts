@@ -7,6 +7,9 @@ export interface ExaminationOutcome {
   readonly present: boolean;
   readonly grade: number;
   readonly withHonors: boolean;
+  /** true once the student has accepted, refused or acknowledged it. */
+  readonly accepted?: boolean;
+  readonly message?: string | null;
 }
 
 export type OutcomeResult = 'ABSENT' | 'FAILED' | 'INSUFFICIENT' | 'PASSED';

@@ -1,0 +1,66 @@
+<main class="container">
+
+  <section class="page-header">
+    <h1>{{ greeting }}, <span class="username-highlight">{{ username() }}</span> 👋</h1>
+    <p class="subtitle">Manage your courses, exam appeals and results</p>
+  </section>
+
+  <section class="card-grid">
+
+    <a class="card link-card" routerLink="/user_professor/appeals">
+      <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+      <h3>Exam appeals</h3>
+      <p><span class="stat">{{ upcoming().length }}</span> upcoming</p>
+      <p>Schedule new appeals and see who booked →</p>
+    </a>
+
+    <a class="card link-card" routerLink="/user_professor/appeals" [queryParams]="{ view: 'grade' }">
+      <div class="card-icon">
+        <i class="fa-solid fa-pen-to-square"></i>
+        @if (toGrade().length > 0) { <span class="badge">{{ toGrade().length }}</span> }
+      </div>
+      <h3>Record results</h3>
+      <p>{{ toGrade().length }} appeal(s) with booked students to grade →</p>
+    </a>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-book"></i></div>
+      <h3>My courses</h3>
+      @if (courses().length === 0) {
+        <p>No course assigned yet.</p>
+      } @else {
+        <ul class="muted">
+          @for (c of courses(); track c.id) {
+            <li>{{ c.name }} <small>({{ c.cfu }} CFU · year {{ c.yearOfStudy }})</small></li>
+          }
+        </ul>
+      }
+    </article>
+
+    <article class="card">
+      <div class="card-icon">
+        <i class="fa-solid fa-bell"></i>
+        @if (notifications().length > 0) { <span class="badge">{{ notifications().length }}</span> }
+      </div>
+      <h3>Notifications</h3>
+      @for (n of notifications(); track n.id) {
+        <p>{{ n.message }}
+          <button class="btn small ghost" type="button" (click)="markAsRead(n)"><i class="fa-solid fa-check"></i></button>
+        </p>
+      } @empty {
+        <p>No new notifications</p>
+      }
+    </article>
+
+    <article class="card">
+      <div class="card-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+      <h3>Logout</h3>
+      <p><button class="btn ghost" type="button" (click)="logout()">Log out safely →</button></p>
+    </article>
+
+  </section>
+
+  <div class="form-actions">
+    <a routerLink="/" class="home-link"><i class="fa-solid fa-house"></i> Back to Home</a>
+  </div>
+</main>

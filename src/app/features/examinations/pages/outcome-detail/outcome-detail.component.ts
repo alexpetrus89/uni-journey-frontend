@@ -2,9 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 
-import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { CreateExaminationRequest } from '../../models/create-examination-request.model';
 import { ExaminationOutcome, resolveOutcomeResult } from '../../models/examination-outcome.model';
 import { ExaminationService } from '../../services/examination.service';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
@@ -60,21 +59,11 @@ export class OutcomeDetailComponent {
       return;
     }
 
-    const request: CreateExaminationRequest = {
-      register: outcome.register,
-      courseName: outcome.appeal.course,
-      degreeCourseName: outcome.appeal.degreeCourse,
-      courseCfu: outcome.appeal.courseCfu,
-      grade: outcome.grade,
-      withHonors: outcome.withHonors,
-      date: outcome.appeal.date,
-    };
-
     this.submitting.set(true);
-    this.examinationService.acceptGrade(request).subscribe({
+    this.examinationService.acceptGrade(outcome.id).subscribe({
       next: () => {
         this.toastService.success(`Grade for "${outcome.appeal.course}" registered.`);
-        this.router.navigate(['/user_student/examinations/booklet']);
+        this.router.navigate(['/examinations/booklet']);
       },
       error: () => {
         this.submitting.set(false);
@@ -92,24 +81,24 @@ export class OutcomeDetailComponent {
   }
 
   protected confirmRefusal(): void {
-    this.deleteOutcome('Grade refused.');
+    this.resolveOutcome('Refused by the student', 'Grade refused.');
   }
 
   protected confirmResult(): void {
-    this.deleteOutcome('Outcome confirmed.');
+    this.resolveOutcome('Acknowledged by the student', 'Outcome confirmed.');
   }
 
-  private deleteOutcome(successMessage: string): void {
+  private resolveOutcome(message: string, successMessage: string): void {
     const outcome = this.outcome();
     if (!outcome || this.submitting()) {
       return;
     }
 
     this.submitting.set(true);
-    this.outcomeService.deleteOutcome(outcome.id).subscribe({
+    this.outcomeService.resolveOutcome(outcome.id, message).subscribe({
       next: () => {
         this.toastService.success(successMessage);
-        this.router.navigate(['/user_student/examinations/outcomes']);
+        this.router.navigate(['/examinations/outcomes']);
       },
       error: () => {
         this.submitting.set(false);
