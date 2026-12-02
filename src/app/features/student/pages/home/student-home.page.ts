@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth.service';
@@ -11,6 +11,7 @@ import { NotificationService } from '../../../user/services/notification.service
     selector: 'app-student-home',
     templateUrl: './student-home.page.html',
     styleUrls: ['./student-home.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class StudentHomePage implements OnInit, OnDestroy {

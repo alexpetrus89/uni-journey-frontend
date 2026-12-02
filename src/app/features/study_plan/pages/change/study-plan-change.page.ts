@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -14,6 +14,7 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
     selector: 'app-study-plan-change',
     templateUrl: './study-plan-change.page.html',
     styleUrls: ['./study-plan-change.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, RouterModule]
 })
 export class StudyPlanChangePage implements OnInit {

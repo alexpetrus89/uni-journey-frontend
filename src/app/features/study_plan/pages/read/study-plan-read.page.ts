@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed } from '@angular/core';
+import { Component, OnInit, signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { StudyPlanService } from '../../services/study-plan.service';
@@ -10,6 +10,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
     selector: 'app-study-plan-read',
     templateUrl: './study-plan-read.page.html',
     styleUrls: ['./study-plan-read.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
 export class StudyPlanReadPage implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
@@ -11,6 +11,7 @@ import { AdminUsersService } from '../../services/admin-users.service';
     selector: 'app-admin-user-new',
     templateUrl: './admin-user-new.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule, ReactiveFormsModule]
 })
 export class AdminUserNewPage implements OnInit {

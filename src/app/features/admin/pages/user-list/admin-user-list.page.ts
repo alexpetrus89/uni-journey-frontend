@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
@@ -13,6 +13,7 @@ const PAGE_SIZE = 20;
     selector: 'app-admin-user-list',
     templateUrl: './admin-user-list.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class AdminUserListPage implements OnInit {

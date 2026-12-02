@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
@@ -11,6 +11,7 @@ import { AdminUsersService } from '../../services/admin-users.service';
     selector: 'app-admin-home',
     templateUrl: './admin-home.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class AdminHomePage implements OnInit {

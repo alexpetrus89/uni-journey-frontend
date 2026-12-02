@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { commonPasswords } from './common-passwords';
 
@@ -6,6 +6,7 @@ import { commonPasswords } from './common-passwords';
     selector: 'app-password-rules',
     templateUrl: './password-rules.component.html',
     styleUrls: ['./password-rules.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ReactiveFormsModule]
 })
 export class PasswordRulesComponent implements OnInit {

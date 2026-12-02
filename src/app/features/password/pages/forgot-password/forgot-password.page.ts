@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
@@ -9,6 +9,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
     selector: 'app-forgot-password',
     templateUrl: './forgot-password.page.html',
     styleUrls: ['./forgot-password.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, RouterModule]
 })
 export class ForgotPasswordPage {

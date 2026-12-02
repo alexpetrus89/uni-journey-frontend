@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../../../core/services/theme/theme.service';
@@ -7,6 +7,7 @@ import { ThemeService } from '../../../../core/services/theme/theme.service';
     selector: 'app-study-plan-success',
     templateUrl: './study-plan-success.page.html',
     styleUrls: ['./study-plan-success.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class StudyPlanSuccessPage implements OnInit, OnDestroy {

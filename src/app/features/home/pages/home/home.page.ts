@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ElementRef, ViewChildren, QueryList, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from '../../../../core/services/auth/auth.service';
 
 import { RouterModule } from '@angular/router';
@@ -8,6 +8,7 @@ import { API } from '../../../../core/config/api-endpoints';
     selector: 'app-home',
     templateUrl: './home.page.html',
     styleUrls: ['./home.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class HomePage implements OnInit, AfterViewInit {

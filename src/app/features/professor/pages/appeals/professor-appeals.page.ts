@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
@@ -20,6 +20,7 @@ const FILTER_BY_VIEW: Record<View, AppealFilter> = {
     selector: 'app-professor-appeals',
     templateUrl: './professor-appeals.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule, ReactiveFormsModule]
 })
 export class ProfessorAppealsPage implements OnInit {

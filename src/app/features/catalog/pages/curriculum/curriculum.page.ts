@@ -1,5 +1,5 @@
 // features/catalog/pages/curriculum/curriculum.page.ts
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { CurriculumService } from '../../services/curriculum.service';
@@ -9,6 +9,7 @@ import { CourseCatalogItem } from '../../models/course-catalog.model';
     selector: 'app-curriculum',
     templateUrl: './curriculum.page.html',
     styleUrls: ['./curriculum.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
 export class CurriculumPage implements OnInit {

@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit, signal } from "@angular/core";
+import { Component, OnInit, signal, ChangeDetectionStrategy } from "@angular/core";
 import { RouterModule } from "@angular/router";
 import { StudyPlanDto } from "../../study_plan/models/study-plan.model";
 import { StudyPlanService } from "../../study_plan/services/study-plan.service";
@@ -9,6 +9,7 @@ import { StudyPlanService } from "../../study_plan/services/study-plan.service";
     selector: 'app-courses-read',
     templateUrl: './courses-read.page.html',
     styleUrls: ['./courses-read.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [CommonModule, RouterModule]
 })
 export class CoursesReadPage implements OnInit {

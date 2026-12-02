@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
@@ -21,6 +21,7 @@ interface Draft {
     selector: 'app-appeal-results',
     templateUrl: './appeal-results.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule, FormsModule]
 })
 export class AppealResultsPage implements OnInit {

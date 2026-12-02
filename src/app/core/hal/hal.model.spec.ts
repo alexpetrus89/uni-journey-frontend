@@ -9,8 +9,8 @@ describe('hal.model', () => {
   };
 
   it('detects links and strips the origin', () => {
-    expect(hasLink(appeal, 'book')).toBeTrue();
-    expect(hasLink(appeal, 'cancel-booking')).toBeFalse();
+    expect(hasLink(appeal, 'book')).toBe(true);
+    expect(hasLink(appeal, 'cancel-booking')).toBe(false);
     expect(linkPath(appeal, 'book')).toBe('/api/v1/examination-appeal/1/booking');
     expect(linkPath(appeal, 'cancel-booking')).toBeUndefined();
   });

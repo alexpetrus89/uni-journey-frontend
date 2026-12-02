@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -9,6 +9,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
     selector: 'app-reset-password',
     templateUrl: './reset-password.page.html',
     styleUrls: ['./reset-password.page.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule, RouterModule]
 })
 export class ResetPasswordPage implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
@@ -12,6 +12,7 @@ import { TeachingService } from '../../services/teaching.service';
     selector: 'app-professor-home',
     templateUrl: './professor-home.page.html',
     styleUrls: ['../../../../shared/styles/management.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [RouterModule]
 })
 export class ProfessorHomePage implements OnInit, OnDestroy {
