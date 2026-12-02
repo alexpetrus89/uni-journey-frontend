@@ -1,0 +1,83 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+@if (session.isAuthenticated()) {
+  <div class="frame" [class.menu-open]="menuOpen()">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <app-brand [link]="session.home()" />
+      <nav>
+        @for (section of nav(); track $index) {
+          @if (section.title; as title) { <p class="section">{{ title }}</p> }
+          <ul>
+            @for (item of section.items; track item.link) {
+              <li>
+                <a [routerLink]="item.link" [queryParams]="item.queryParams" routerLinkActive="is-active"
+                   [routerLinkActiveOptions]="{ exact: !!item.exact }" ariaCurrentWhenActive="page">
+                  <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </nav>
+      <div class="account">
+        <p class="who"><span class="name">{{ session.user()?.username }}</span><span class="role">{{ roleLabel() }}</span></p>
+        <button class="btn btn--ghost btn--sm" type="button" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn--ghost btn--icon menu-toggle" type="button" aria-controls="sidebar"
+                [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i><span class="visually-hidden">Menu</span>
+        </button>
+        <span class="spacer"></span>
+        <app-notifications-menu />
+        <button class="btn btn--ghost btn--icon" type="button" (click)="theme.toggle()"
+                [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+          <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() !== 'dark'" aria-hidden="true"></i>
+        </button>
+      </header>
+      <ng-container *ngTemplateOutlet="errorBanner" />
+      <main id="main" tabindex="-1"><router-outlet /></main>
+    </div>
+    <button class="scrim" type="button" aria-label="Close menu" tabindex="-1" (click)="menuOpen.set(false)"></button>
+  </div>
+} @else {
+  <div class="public">
+    <header class="public-bar">
+      <app-brand />
+      <nav aria-label="Main navigation">
+        <a routerLink="/catalog" routerLinkActive="is-active">Degree courses</a>
+        <a routerLink="/login" routerLinkActive="is-active">Sign in</a>
+        <a class="btn btn--primary btn--sm" routerLink="/registration">Create account</a>
+        <button class="btn btn--ghost btn--icon" type="button" (click)="theme.toggle()"
+                [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+          <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() !== 'dark'" aria-hidden="true"></i>
+        </button>
+      </nav>
+    </header>
+    <ng-container *ngTemplateOutlet="errorBanner" />
+    <main id="main" tabindex="-1"><router-outlet /></main>
+    <footer class="public-footer">
+      <span>Uni Journey</span>
+      <a href="mailto:info@universityapp.com">info&#64;universityapp.com</a>
+    </footer>
+  </div>
+}
+
+<ng-template #errorBanner>
+  @if (errors.currentError(); as error) {
+    <div class="global-error alert alert--danger" role="alert">
+      <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+      <span>{{ error }}</span>
+      <button class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Dismiss" (click)="errors.clear()">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+  }
+</ng-template>
+
+<app-toast-container />

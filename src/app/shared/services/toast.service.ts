@@ -8,7 +8,7 @@ export interface Toast {
   readonly type: ToastType;
 }
 
-const DEFAULT_DURATION_MS = 2800;
+const DEFAULT_DURATION_MS = 4000;
 
 @Injectable({ providedIn: 'root' })
 export class ToastService {
@@ -23,6 +23,10 @@ export class ToastService {
 
   success(message: string): void {
     this.show(message, 'success');
+  }
+
+  info(message: string): void {
+    this.show(message, 'info');
   }
 
   error(message: string): void {

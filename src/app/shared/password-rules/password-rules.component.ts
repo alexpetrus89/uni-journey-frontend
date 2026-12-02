@@ -1,58 +1,29 @@
-import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { commonPasswords } from './common-passwords';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
+/** Same rules as the backend password policy (length, cases, digit, special character). */
+const RULES = [
+  { label: 'At least 8 characters', test: (v: string) => v.length >= 8 },
+  { label: 'An uppercase letter', test: (v: string) => /[A-Z]/.test(v) },
+  { label: 'A lowercase letter', test: (v: string) => /[a-z]/.test(v) },
+  { label: 'A number', test: (v: string) => /\d/.test(v) },
+  { label: 'A special character: ! @ # $ % ^ & * ( )', test: (v: string) => /[!@#$%^&*()]/.test(v) },
+] as const;
+
+/** Live checklist under a new-password field. */
 @Component({
-    selector: 'app-password-rules',
-    templateUrl: './password-rules.component.html',
-    styleUrls: ['./password-rules.component.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [ReactiveFormsModule]
+  selector: 'app-password-rules',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './password-rules.component.html',
+  styleUrl: './password-rules.component.scss',
 })
-export class PasswordRulesComponent implements OnInit {
+export class PasswordRulesComponent {
+  readonly value = input('');
 
-  @Input() passwordControl!: FormControl;
+  protected readonly rules = computed(() => {
+    const value = this.value() ?? '';
+    return RULES.map((rule) => ({ label: rule.label, ok: rule.test(value) }));
+  });
 
-  rules = {
-    length: false,
-    uppercase: false,
-    lowercase: false,
-    number: false,
-    special: false
-  };
-
-  // Opzionale: lista di password comuni
-  private readonly commonPasswords = commonPasswords;
-
-  ngOnInit(): void {
-    if (!this.passwordControl) return;
-
-    // Ascolta gli input del FormControl
-    this.passwordControl.valueChanges.subscribe(val => this.validatePassword(val));
-  }
-
-  private validatePassword(val: string): void {
-    if (!val) {
-      Object.keys(this.rules).forEach(key => (this.rules[key as keyof typeof this.rules] = false));
-      return;
-    }
-
-    this.rules.length = val.length >= 8;
-    this.rules.uppercase = /[A-Z]/.test(val);
-    this.rules.lowercase = /[a-z]/.test(val);
-    this.rules.number = /\d/.test(val);
-    this.rules.special = /[!@#$%^&*()]/.test(val);
-
-    // Messaggio per password troppo comune
-    if (this.commonPasswords.has(val.toLowerCase())) {
-      this.rules.length = true; // evidenzia comunque in verde per distinguere
-    }
-  }
-
-  // Funzione di supporto per template
-  isValid(rule: keyof typeof this.rules): boolean {
-    return this.rules[rule];
-  }
-
-
+  /** True when every rule passes (parents use it to enable submit). */
+  readonly valid = computed(() => this.rules().every((rule) => rule.ok));
 }
