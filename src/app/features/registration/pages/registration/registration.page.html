@@ -15,8 +15,8 @@
     <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
 
       <label for="username">Username</label>
-      <input type="text" id="username" formControlName="username" name="username" autocomplete="username"
-        required placeholder="Enter your username">
+      <input type="email" id="username" formControlName="username" name="username" autocomplete="username"
+        required placeholder="name@example.com">
       <small *ngIf="getFieldError('username') as error" class="field-error">{{ error }}</small>
 
       <label for="password">Password</label>
@@ -47,13 +47,12 @@
       <select id="role" formControlName="role" title="Select your role">
         <option value="STUDENT">Student</option>
         <option value="PROFESSOR">Professor</option>
-        <option value="ADMIN">Admin</option>
       </select>
-      <small class="field-hint">Available roles stay aligned with the current backend security configuration.</small>
+      <small class="field-hint">Administrator accounts are created by an existing administrator.</small>
 
-      <label for="fiscalCode">Fiscal Code</label>
-      <input formControlName="fiscalCode" placeholder="Your fiscal code">
-      <small *ngIf="getFieldError('fiscalCode') as error" class="field-error">{{ error }}</small>
+      <label for="taxCode">Tax Code</label>
+      <input id="taxCode" formControlName="taxCode" placeholder="Your tax code">
+      <small *ngIf="getFieldError('taxCode') as error" class="field-error">{{ error }}</small>
 
       <label for="street">Street</label>
       <input formControlName="street" placeholder="Your street">
@@ -82,8 +81,8 @@
         <h3>Student information</h3>
 
         <ng-container *ngIf="degreeCourses.length > 0; else manualDegreeCourseInput">
-          <label for="degreeCourseName">Degree course</label>
-          <select id="degreeCourseName" formControlName="degreeCourseName">
+          <label for="degreeCourse">Degree course</label>
+          <select id="degreeCourse" formControlName="degreeCourse">
             <option value="">Select your degree course</option>
             <option *ngFor="let course of degreeCourses" [value]="course.name">
               {{ course.name }} - {{ course.graduationClass }}
@@ -92,16 +91,25 @@
         </ng-container>
 
         <ng-template #manualDegreeCourseInput>
-          <label for="degreeCourseName">Degree course</label>
-          <input id="manualDegreeCourseName" formControlName="degreeCourseName" placeholder="Enter your degree course name">
+          <label for="degreeCourse">Degree course</label>
+          <input id="degreeCourse" formControlName="degreeCourse" placeholder="Enter your degree course name">
         </ng-template>
 
-        <small *ngIf="getFieldError('degreeCourseName') as error" class="field-error">{{ error }}</small>
+        <small *ngIf="getFieldError('degreeCourse') as error" class="field-error">{{ error }}</small>
 
         <label for="ordering">Study plan ordering</label>
         <input id="ordering" formControlName="ordering" placeholder="ORD270">
         <small class="field-hint">This value is required for student registration.</small>
         <small *ngIf="getFieldError('ordering') as error" class="field-error">{{ error }}</small>
+      </section>
+
+      <section *ngIf="isProfessorRole" class="student-panel">
+        <h3>Professor information</h3>
+
+        <label for="invitationCode">Invitation code</label>
+        <input id="invitationCode" formControlName="invitationCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+        <small class="field-hint">Ask an administrator for a code. It works once, for the email you use as username.</small>
+        <small *ngIf="getFieldError('invitationCode') as error" class="field-error">{{ error }}</small>
       </section>
 
       <div class="form-actions">

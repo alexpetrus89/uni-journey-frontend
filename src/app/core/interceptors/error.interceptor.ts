@@ -1,62 +1,117 @@
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-import { ApiError } from '../models/error/api-error.model';
+import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
 import { ErrorService } from '../services/error/error.service';
+
+/** Chiamate che gestiscono da sole il 401: niente redirect al login. */
+const SILENT_401_URLS = ['/auth/me', '/auth/login'];
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const errorService = inject(ErrorService);
+  const router = inject(Router);
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
+      const apiError = toApiError(err, req);
 
-      // Costruisce ApiError dal body Spring oppure fallback
-      const apiError: ApiError = isApiError(err.error)
-        ? err.error
-        : {
-            status: err.status,
-            error: 'Unknown error',
-            message: err.message ?? 'Unexpected error occurred',
-            path: req.url,
-            timestamp: new Date().toISOString()
-          };
-
-      // Gestione centralizzata per status comuni
-      switch (apiError.status) {
-        case 0:
+      switch (apiError.code) {
+        case 'NETWORK_ERROR':
           errorService.set('Cannot reach the server. Check your connection.');
           break;
-        case 401:
-          // Non reindirizzare se è la chiamata di /me (check autenticazione silenzioso)
-          if (!req.url.includes('/auth/me')) {
-            globalThis.location.href = '/login';
+
+        // Solo la sessione mancante o scaduta porta al login: le credenziali errate
+        // restano sulla pagina di login, che mostra il proprio messaggio.
+        case 'AUTHENTICATION_REQUIRED':
+          if (!SILENT_401_URLS.some(url => req.url.includes(url)) && !router.url.startsWith('/login')) {
+            router.navigateByUrl('/login');
           }
           break;
-        case 403:
+
+        case 'CSRF_TOKEN_INVALID':
+          errorService.set('Your session has expired. Please reload the page and try again.');
+          break;
+
+        case 'ACCESS_DENIED':
           errorService.set('You do not have permission to perform this action.');
           break;
-        case 429:
+
+        case 'TOO_MANY_REQUESTS':
           errorService.set('Too many requests. Please wait and try again.');
           break;
-        case 503:
-          errorService.set('Service temporarily unavailable. Please try again later.');
-          break;
+
+        default:
+          if (apiError.status >= 500) {
+            errorService.set(withReference(apiError.message, apiError.traceId));
+          }
       }
 
-      // Propaga sempre l'errore al componente per gestione locale
+      // Propaga sempre l'errore al componente per la gestione locale
       return throwError(() => apiError);
     })
   );
 };
 
-function isApiError(body: unknown): body is ApiError {
-  return (
-    typeof body === 'object' &&
-    body !== null &&
-    'status' in body &&
-    'message' in body &&
-    'path' in body &&
-    'timestamp' in body
-  );
+function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError {
+  if (err.status === 0) {
+    return {
+      status: 0,
+      code: 'NETWORK_ERROR',
+      title: 'Network error',
+      message: 'Cannot reach the server.',
+      path: req.url
+    };
+  }
 
+  if (isProblemDetail(err.error)) {
+    const problem = err.error;
+    return {
+      status: problem.status,
+      code: problem.code ?? codeFromStatus(problem.status),
+      title: problem.title ?? err.statusText,
+      message: problem.detail ?? problem.title ?? 'Unexpected error occurred',
+      path: problem.instance ?? req.url,
+      traceId: problem.traceId ?? err.headers.get('X-Request-Id') ?? undefined,
+      timestamp: problem.timestamp,
+      errors: problem.errors
+    };
+  }
+
+  // Corpo non RFC 9457 (es. proxy o server non raggiungibile dietro un gateway)
+  return {
+    status: err.status,
+    code: codeFromStatus(err.status),
+    title: err.statusText || 'Error',
+    message: 'Unexpected error occurred',
+    path: req.url,
+    traceId: err.headers.get('X-Request-Id') ?? undefined
+  };
+}
+
+function isProblemDetail(body: unknown): body is ProblemDetail {
+  return typeof body === 'object'
+    && body !== null
+    && typeof (body as ProblemDetail).status === 'number'
+    && ('title' in body || 'detail' in body || 'code' in body);
+}
+
+function codeFromStatus(status: number): ErrorCode {
+  switch (status) {
+    case 400: return 'MALFORMED_REQUEST';
+    case 401: return 'AUTHENTICATION_REQUIRED';
+    case 403: return 'ACCESS_DENIED';
+    case 404: return 'RESOURCE_NOT_FOUND';
+    case 409: return 'STATE_CONFLICT';
+    case 422: return 'BUSINESS_RULE_VIOLATION';
+    case 429: return 'TOO_MANY_REQUESTS';
+    case 502: return 'UPSTREAM_ERROR';
+    case 503: return 'SERVICE_UNAVAILABLE';
+    default:  return status >= 500 ? 'INTERNAL_ERROR' : 'UNKNOWN_ERROR';
+  }
+}
+
+/** Il riferimento permette di ritrovare la richiesta nei log del backend. */
+function withReference(message: string, traceId?: string): string {
+  return traceId ? `${message} (ref: ${traceId.substring(0, 8)})` : message;
 }

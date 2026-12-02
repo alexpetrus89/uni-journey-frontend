@@ -133,10 +133,9 @@ export class StudyPlanChangePage implements OnInit {
         this.isSubmitting.set(false);
         switch (err?.status) {
           case 400:
-            this.errorMessage.set(err.message ?? 'Invalid swap request.');
-            break;
           case 409:
-            this.errorMessage.set('Course already present in your study plan.');
+          case 422: // es. MANDATORY_COURSE
+            this.errorMessage.set(err.message ?? 'Invalid swap request.');
             break;
           default:
             this.errorMessage.set('Something went wrong. Please try again.');

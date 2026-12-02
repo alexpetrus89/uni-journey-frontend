@@ -7,7 +7,6 @@ export interface BaseRegistrationRequest {
   firstName: string;
   lastName: string;
   dob: string;
-  /** Backend field name (RegistrationRequest.taxCode). */
   taxCode: string;
   street: string;
   city: string;
@@ -19,22 +18,20 @@ export interface BaseRegistrationRequest {
 
 export interface StudentRegistrationRequest extends BaseRegistrationRequest {
   role: 'STUDENT';
-  degreeCourseId: string | null;
-  degreeCourseName: string | null;
-  /** Backend field name (RegistrationRequest.degreeCourse). */
   degreeCourse: string | null;
   ordering: string;
 }
 
+/** Il professore si registra solo con il codice monouso ricevuto da un admin. */
 export interface ProfessorRegistrationRequest extends BaseRegistrationRequest {
   role: 'PROFESSOR';
+  invitationCode: string;
 }
 
-export interface AdminRegistrationRequest extends BaseRegistrationRequest {
-  role: 'ADMIN';
-}
-
+/**
+ * Gli admin non si registrano dal form pubblico: li crea un altro admin
+ * (POST /api/v1/admins). Il backend rifiuta role = ADMIN con 403.
+ */
 export type RegistrationRequest =
   | StudentRegistrationRequest
-  | ProfessorRegistrationRequest
-  | AdminRegistrationRequest;
+  | ProfessorRegistrationRequest;

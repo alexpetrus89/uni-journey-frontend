@@ -47,15 +47,18 @@ export class LoginPage implements OnInit {
 
         error: (err: ApiError) => {
           this.isLoading = false;
-          switch (err?.status) {
-            case 401:
+          switch (err?.code) {
+            case 'INVALID_CREDENTIALS':
               this.errorMessage = 'Invalid username or password.';
               break;
-            case 403:
-              this.errorMessage = err.message ?? 'Account disabled or locked.';
-              break;
-            case 429:
+            case 'TOO_MANY_REQUESTS':
               this.errorMessage = 'Too many login attempts. Please wait and try again.';
+              break;
+            case 'CSRF_TOKEN_INVALID':
+              this.errorMessage = 'Your session has expired. Please reload the page.';
+              break;
+            case 'SERVICE_UNAVAILABLE':
+              this.errorMessage = 'Service temporarily unavailable. Please try again later.';
               break;
             default:
               this.errorMessage = 'Unexpected error during login. Please try again.';

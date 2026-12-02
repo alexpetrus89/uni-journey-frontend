@@ -5,18 +5,6 @@
     "changeOrigin": true,
     "logLevel": "debug"
   },
-  "/csrf": {
-    "target": "http://localhost:8081",
-    "secure": false,
-    "changeOrigin": true
-  },
-  "/login": {
-    "target": "http://localhost:8081",
-    "secure": false,
-    "changeOrigin": true,
-    "logLevel": "debug",
-    "withCredentials": true
-  },
   "/oauth2": {
     "target": "http://localhost:8081",
     "secure": false,
@@ -24,17 +12,10 @@
     "logLevel": "debug",
     "withCredentials": true
   },
-  "/logout": {
+  "/login/oauth2": {
     "target": "http://localhost:8081",
     "secure": false,
-    "changeOrigin": true,
-    "logLevel": "debug"
-  },
-  "/registration": {
-    "target": "http://localhost:8081",
-    "secure": false,
-    "changeOrigin": true,
-    "logLevel": "debug"
+    "changeOrigin": true
   },
   "/api/v1/ws": {
     "target": "http://localhost:8081",

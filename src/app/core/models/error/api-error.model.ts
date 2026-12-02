@@ -1,8 +1,44 @@
+/**
+ * Codici d'errore stabili restituiti dal backend (enum ErrorCode in
+ * common/domain/exception). Decidere sempre in base al codice, mai sul testo.
+ * NETWORK_ERROR e UNKNOWN_ERROR sono prodotti solo dal frontend.
+ */
+export type ErrorCode =
+  | 'VALIDATION_FAILED' | 'MALFORMED_REQUEST' | 'DOMAIN_VALIDATION' | 'INVALID_REQUEST'
+  | 'BUSINESS_RULE_VIOLATION' | 'MANDATORY_COURSE'
+  | 'AUTHENTICATION_REQUIRED' | 'INVALID_CREDENTIALS'
+  | 'ACCOUNT_LOCKED' | 'ACCESS_DENIED' | 'CSRF_TOKEN_INVALID'
+  | 'RESOURCE_NOT_FOUND'
+  | 'USERNAME_TAKEN' | 'TAX_CODE_TAKEN' | 'PASSWORD_REUSED' | 'STATE_CONFLICT'
+  | 'METHOD_NOT_ALLOWED' | 'NOT_ACCEPTABLE' | 'UNSUPPORTED_MEDIA_TYPE' | 'PAYLOAD_TOO_LARGE' | 'REQUEST_REJECTED'
+  | 'TOO_MANY_REQUESTS'
+  | 'UPSTREAM_ERROR' | 'SERVICE_UNAVAILABLE' | 'INTERNAL_ERROR' | 'CORRUPTED_STATE'
+  | 'NETWORK_ERROR' | 'UNKNOWN_ERROR';
+
+/** Corpo RFC 9457 (application/problem+json) inviato dal backend. */
+export interface ProblemDetail {
+  type?: string;
+  title?: string;
+  status: number;
+  detail?: string;
+  instance?: string;
+  code?: ErrorCode;
+  traceId?: string;
+  timestamp?: string;
+  errors?: Record<string, string>;
+}
+
+/**
+ * Errore normalizzato che i componenti ricevono dall'errorInterceptor.
+ * `message` e' il `detail` del ProblemDetail, gia' pensato per essere mostrato all'utente.
+ */
 export interface ApiError {
   status: number;
-  error: string;
+  code: ErrorCode;
+  title: string;
   message: string;
-  path: string;
-  timestamp: string;
+  path?: string;
+  traceId?: string;
+  timestamp?: string;
   errors?: Record<string, string>;
 }

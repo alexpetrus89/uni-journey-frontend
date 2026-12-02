@@ -112,20 +112,26 @@ export class RegistrationPage implements OnInit {
       firstName: '',
       lastName: '',
       dob: '',
-      fiscalCode: '',
+      taxCode: '',
       street: '',
       city: '',
       country: browserRegion ?? '',
       zip: '',
       phone: '',
       role: 'STUDENT',
-      degreeCourseName: '',
-      ordering: RegistrationPage.DEFAULT_ORDERING
+      degreeCourse: '',
+      ordering: RegistrationPage.DEFAULT_ORDERING,
+      invitationCode: ''
     });
 
     this.registrationForm.markAsPristine();
     this.registrationForm.markAsUntouched();
     this.serverErrors = {};
+  }
+
+
+  get isProfessorRole(): boolean {
+    return this.registrationForm.get('role')?.value === 'PROFESSOR';
   }
 
 
@@ -147,6 +153,7 @@ export class RegistrationPage implements OnInit {
     if (control.hasError('required')) return 'This field is required.';
     if (control.hasError('minlength')) return `Minimum length is ${control.getError('minlength').requiredLength}.`;
     if (control.hasError('maxlength')) return `Maximum length is ${control.getError('maxlength').requiredLength}.`;
+    if (control.hasError('email')) return 'Username must be a valid email address.';
     if (control.hasError('pattern')) return this.patternMessage(controlName);
 
     return 'Invalid value.';
@@ -163,21 +170,23 @@ export class RegistrationPage implements OnInit {
   /* =============== PRIVATE =============== */
   private buildForm(): void {
     this.registrationForm = this.fb.group({
-      username: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(30)]],
+      username: ['', [Validators.required, Validators.email, Validators.minLength(4), Validators.maxLength(50)]],
       password: ['', Validators.required],
       confirm: ['', Validators.required],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       dob: ['', Validators.required],
-      fiscalCode: ['', [Validators.required, Validators.minLength(16), Validators.maxLength(16)]],
+      taxCode: ['', [Validators.required, Validators.minLength(16), Validators.maxLength(16)]],
       street: ['', Validators.required],
       city: ['', Validators.required],
       country: ['', Validators.required],
       zip: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
-      phone: ['', [Validators.required, Validators.pattern(/^\+?\d{9,15}$/)]],
+      // stessa regola di PhoneNumber.REGEX nel backend
+      phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
       role: ['STUDENT', Validators.required],
-      degreeCourseName: [''],
-      ordering: [RegistrationPage.DEFAULT_ORDERING]
+      degreeCourse: [''],
+      ordering: [RegistrationPage.DEFAULT_ORDERING],
+      invitationCode: ['']
     });
   }
 
@@ -189,7 +198,7 @@ export class RegistrationPage implements OnInit {
         takeUntilDestroyed(this.destroyRef)
       )
       .subscribe(role => {
-        const degreeCourseControl = this.registrationForm.get('degreeCourseName');
+        const degreeCourseControl = this.registrationForm.get('degreeCourse');
         const orderingControl = this.registrationForm.get('ordering');
         const isStudent = role === 'STUDENT';
 
@@ -203,6 +212,14 @@ export class RegistrationPage implements OnInit {
 
         degreeCourseControl?.updateValueAndValidity({ emitEvent: false });
         orderingControl?.updateValueAndValidity({ emitEvent: false });
+
+        const invitationControl = this.registrationForm.get('invitationCode');
+        const isProfessor = role === 'PROFESSOR';
+        invitationControl?.setValidators(isProfessor ? [Validators.required, Validators.maxLength(32)] : []);
+        if (!isProfessor) {
+          invitationControl?.setValue('', { emitEvent: false });
+        }
+        invitationControl?.updateValueAndValidity({ emitEvent: false });
       });
   }
 
@@ -258,7 +275,7 @@ export class RegistrationPage implements OnInit {
       firstName: rawValue.firstName.trim(),
       lastName: rawValue.lastName.trim(),
       dob: rawValue.dob,
-      taxCode: rawValue.fiscalCode.trim().toUpperCase(),
+      taxCode: rawValue.taxCode.trim().toUpperCase(),
       street: rawValue.street.trim(),
       city: rawValue.city.trim(),
       country: rawValue.country,
@@ -270,14 +287,16 @@ export class RegistrationPage implements OnInit {
       return {
         ...common,
         role,
-        degreeCourseId: null,
-        degreeCourseName: rawValue.degreeCourseName.trim() || null,
-        degreeCourse: rawValue.degreeCourseName.trim() || null,
+        degreeCourse: rawValue.degreeCourse.trim() || null,
         ordering: rawValue.ordering.trim()
       };
     }
 
-    return { ...common, role };
+    return {
+      ...common,
+      role: 'PROFESSOR',
+      invitationCode: rawValue.invitationCode.trim().toUpperCase()
+    };
   }
 
 
@@ -304,9 +323,10 @@ export class RegistrationPage implements OnInit {
         break;
       case 409:
         this.errorMessage = err.message ?? 'An account with this data already exists.';
+        this.serverErrors = err.errors ?? {};
         break;
-      case 422:
-        this.errorMessage = err.message ?? 'Invalid registration data.';
+      case 404:
+        this.errorMessage = err.message ?? 'The selected degree course does not exist.';
         break;
       case 503:
         this.errorMessage = 'Service temporarily unavailable. Please try again later.';
@@ -346,7 +366,7 @@ export class RegistrationPage implements OnInit {
       case 'zip':
         return 'ZIP code must contain exactly 5 digits.';
       case 'phone':
-        return 'Phone number must contain 9 to 15 digits and may start with +.';
+        return 'Phone number must contain 7 to 15 digits, optionally starting with +.';
       default:
         return 'Invalid value.';
     }

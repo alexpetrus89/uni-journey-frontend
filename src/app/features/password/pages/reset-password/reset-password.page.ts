@@ -77,11 +77,13 @@ export class ResetPasswordPage implements OnInit {
       },
       error: (err: ApiError) => {
         this.isLoading = false;
-        switch (err?.status) {
-          case 400:
-            this.errorMessage = 'Invalid or expired reset link. Please request a new one.';
+        switch (err?.code) {
+          // token non valido/scaduto o password che non rispetta le regole: il messaggio del backend e' specifico
+          case 'DOMAIN_VALIDATION':
+          case 'VALIDATION_FAILED':
+            this.errorMessage = err.message ?? 'Invalid or expired reset link. Please request a new one.';
             break;
-          case 409:
+          case 'PASSWORD_REUSED':
             this.errorMessage = 'This password was already used. Choose a different one.';
             break;
           default:
