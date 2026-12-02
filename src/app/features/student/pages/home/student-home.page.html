@@ -1,11 +1,11 @@
 <!-- ======================================================
-    HEADER
-    ====================================================== -->
+HEADER
+====================================================== -->
 
 
 <!-- ======================================================
-    MAIN
-    ====================================================== -->
+MAIN
+====================================================== -->
 <main class="container">
 
   <!-- Hero -->
@@ -42,25 +42,30 @@
     <article class="card accent-card notify">
       <div class="card-icon">
         <i class="fa-solid fa-bell"></i>
-        <span class="badge" *ngIf="notifications().length > 0">
-          {{ notifications().length }}
-        </span>
+        @if (notifications().length > 0) {
+          <span class="badge">
+            {{ notifications().length }}
+          </span>
+        }
       </div>
       <h3>Notifications</h3>
 
       <div class="notification-container">
-        <p class="empty-hint" *ngIf="notifications().length === 0">
-          No new notifications
-        </p>
-        <div
-          class="notification-item"
-          *ngFor="let n of notifications()"
-        >
-          <p>{{ n.message }}</p>
-          <button class="btn-accept" type="button" (click)="markAsRead(n)">
-            <i class="fa-solid fa-check"></i> Accept
-          </button>
-        </div>
+        @if (notifications().length === 0) {
+          <p class="empty-hint">
+            No new notifications
+          </p>
+        }
+        @for (n of notifications(); track n) {
+          <div
+            class="notification-item"
+            >
+            <p>{{ n.message }}</p>
+            <button class="btn-accept" type="button" (click)="markAsRead(n)">
+              <i class="fa-solid fa-check"></i> Accept
+            </button>
+          </div>
+        }
       </div>
     </article>
 
@@ -88,8 +93,8 @@
 
 
 <!-- ======================================================
-    FOOTER
-    ====================================================== -->
+FOOTER
+====================================================== -->
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-grid">
@@ -121,8 +126,10 @@
 
 
 <!-- ======================================================
-    TOAST
-    ====================================================== -->
-<div class="toast-container" *ngIf="toastMessage()">
-  <div class="toast">{{ toastMessage() }}</div>
-</div>
+TOAST
+====================================================== -->
+@if (toastMessage()) {
+  <div class="toast-container">
+    <div class="toast">{{ toastMessage() }}</div>
+  </div>
+}

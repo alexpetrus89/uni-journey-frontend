@@ -4,44 +4,62 @@
 
     <p class="subtitle">Create your account and start your Uni Journey.</p>
 
-    <div *ngIf="errorMessage" class="alert-error">{{ errorMessage }}</div>
-    <div *ngIf="successMessage" class="alert-success">
-      <div>{{ successMessage }}</div>
-      <div *ngIf="successReferenceCode && successReferenceLabel">
-        <strong>{{ successReferenceLabel }}:</strong> {{ successReferenceCode }}
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+    @if (successMessage) {
+      <div class="alert-success">
+        <div>{{ successMessage }}</div>
+        @if (successReferenceCode && successReferenceLabel) {
+          <div>
+            <strong>{{ successReferenceLabel }}:</strong> {{ successReferenceCode }}
+          </div>
+        }
       </div>
-    </div>
+    }
 
     <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
 
       <label for="username">Username</label>
       <input type="email" id="username" formControlName="username" name="username" autocomplete="username"
         required placeholder="name@example.com">
-      <small *ngIf="getFieldError('username') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('username'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="password">Password</label>
       <input type="password" id="password" formControlName="password" name="password" autocomplete="new-password"
         required placeholder="Enter your password">
-      <small *ngIf="getFieldError('password') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('password'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <app-password-rules [passwordControl]="passwordControl"></app-password-rules>
 
       <label for="confirm">Confirm Password</label>
       <input type="password" id="confirm" formControlName="confirm" name="confirm" autocomplete="new-password"
         required placeholder="Confirm your password">
-      <small *ngIf="getFieldError('confirm') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('confirm'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="firstName">First name</label>
       <input formControlName="firstName" placeholder="John">
-      <small *ngIf="getFieldError('firstName') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('firstName'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="lastName">Last name</label>
       <input formControlName="lastName" placeholder="Doe">
-      <small *ngIf="getFieldError('lastName') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('lastName'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="dob">Date of Birth</label>
       <input type="date" id="dob" formControlName="dob" title="Date of Birth">
-      <small *ngIf="getFieldError('dob') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('dob'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="role">Role</label>
       <select id="role" formControlName="role" title="Select your role">
@@ -52,65 +70,85 @@
 
       <label for="taxCode">Tax Code</label>
       <input id="taxCode" formControlName="taxCode" placeholder="Your tax code">
-      <small *ngIf="getFieldError('taxCode') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('taxCode'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="street">Street</label>
       <input formControlName="street" placeholder="Your street">
-      <small *ngIf="getFieldError('street') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('street'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="city">City</label>
       <input formControlName="city" placeholder="Your city">
-      <small *ngIf="getFieldError('city') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('city'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="country">Country</label>
       <select id="country" formControlName="country" required>
         <option value="">Select your country</option>
-        <option *ngFor="let c of countries" [value]="c.code">{{ c.name }}</option>
+        @for (c of countries; track c) {
+          <option [value]="c.code">{{ c.name }}</option>
+        }
       </select>
-      <small *ngIf="getFieldError('country') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('country'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="zip">ZIP</label>
       <input formControlName="zip" placeholder="Your ZIP code">
-      <small *ngIf="getFieldError('zip') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('zip'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
       <label for="phone">Phone</label>
       <input formControlName="phone" placeholder="+393331234567">
-      <small *ngIf="getFieldError('phone') as error" class="field-error">{{ error }}</small>
+      @if (getFieldError('phone'); as error) {
+        <small class="field-error">{{ error }}</small>
+      }
 
-      <section *ngIf="isStudentRole" class="student-panel">
-        <h3>Student information</h3>
+      @if (isStudentRole) {
+        <section class="student-panel">
+          <h3>Student information</h3>
+          @if (degreeCourses.length > 0) {
+            <label for="degreeCourse">Degree course</label>
+            <select id="degreeCourse" formControlName="degreeCourse">
+              <option value="">Select your degree course</option>
+              @for (course of degreeCourses; track course) {
+                <option [value]="course.name">
+                  {{ course.name }} - {{ course.graduationClass }}
+                </option>
+              }
+            </select>
+          } @else {
+            <label for="degreeCourse">Degree course</label>
+            <input id="degreeCourse" formControlName="degreeCourse" placeholder="Enter your degree course name">
+          }
+          @if (getFieldError('degreeCourse'); as error) {
+            <small class="field-error">{{ error }}</small>
+          }
+          <label for="ordering">Study plan ordering</label>
+          <input id="ordering" formControlName="ordering" placeholder="ORD270">
+          <small class="field-hint">This value is required for student registration.</small>
+          @if (getFieldError('ordering'); as error) {
+            <small class="field-error">{{ error }}</small>
+          }
+        </section>
+      }
 
-        <ng-container *ngIf="degreeCourses.length > 0; else manualDegreeCourseInput">
-          <label for="degreeCourse">Degree course</label>
-          <select id="degreeCourse" formControlName="degreeCourse">
-            <option value="">Select your degree course</option>
-            <option *ngFor="let course of degreeCourses" [value]="course.name">
-              {{ course.name }} - {{ course.graduationClass }}
-            </option>
-          </select>
-        </ng-container>
-
-        <ng-template #manualDegreeCourseInput>
-          <label for="degreeCourse">Degree course</label>
-          <input id="degreeCourse" formControlName="degreeCourse" placeholder="Enter your degree course name">
-        </ng-template>
-
-        <small *ngIf="getFieldError('degreeCourse') as error" class="field-error">{{ error }}</small>
-
-        <label for="ordering">Study plan ordering</label>
-        <input id="ordering" formControlName="ordering" placeholder="ORD270">
-        <small class="field-hint">This value is required for student registration.</small>
-        <small *ngIf="getFieldError('ordering') as error" class="field-error">{{ error }}</small>
-      </section>
-
-      <section *ngIf="isProfessorRole" class="student-panel">
-        <h3>Professor information</h3>
-
-        <label for="invitationCode">Invitation code</label>
-        <input id="invitationCode" formControlName="invitationCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
-        <small class="field-hint">Ask an administrator for a code. It works once, for the email you use as username.</small>
-        <small *ngIf="getFieldError('invitationCode') as error" class="field-error">{{ error }}</small>
-      </section>
+      @if (isProfessorRole) {
+        <section class="student-panel">
+          <h3>Professor information</h3>
+          <label for="invitationCode">Invitation code</label>
+          <input id="invitationCode" formControlName="invitationCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
+          <small class="field-hint">Ask an administrator for a code. It works once, for the email you use as username.</small>
+          @if (getFieldError('invitationCode'); as error) {
+            <small class="field-error">{{ error }}</small>
+          }
+        </section>
+      }
 
       <div class="form-actions">
         <button type="submit" class="btn primary-btn" [disabled]="isSubmitting">Register</button>

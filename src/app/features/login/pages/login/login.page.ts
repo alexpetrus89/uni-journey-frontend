@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth.service';
@@ -10,7 +10,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
     selector: 'app-login',
     templateUrl: './login.page.html',
     styleUrls: ['./login.page.scss'],
-    imports: [CommonModule, FormsModule, RouterModule]
+    imports: [FormsModule, RouterModule]
 })
 export class LoginPage implements OnInit {
 

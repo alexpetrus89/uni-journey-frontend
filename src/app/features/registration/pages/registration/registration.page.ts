@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -21,11 +21,10 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
     templateUrl: './registration.page.html',
     styleUrls: ['./registration.page.scss'],
     imports: [
-        CommonModule,
-        ReactiveFormsModule,
-        RouterModule,
-        PasswordRulesComponent
-    ]
+    ReactiveFormsModule,
+    RouterModule,
+    PasswordRulesComponent
+]
 })
 export class RegistrationPage implements OnInit {
 

@@ -1,6 +1,6 @@
 import { Component, OnInit, AfterViewInit, ElementRef, ViewChildren, QueryList } from '@angular/core';
 import { AuthService } from '../../../../core/services/auth/auth.service';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { API } from '../../../../core/config/api-endpoints';
 
@@ -8,7 +8,7 @@ import { API } from '../../../../core/config/api-endpoints';
     selector: 'app-home',
     templateUrl: './home.page.html',
     styleUrls: ['./home.page.scss'],
-    imports: [CommonModule, RouterModule]
+    imports: [RouterModule]
 })
 export class HomePage implements OnInit, AfterViewInit {
 

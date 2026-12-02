@@ -5,22 +5,24 @@
     <h1 class="title"><i class="fa-solid fa-book-open"></i> Study Plan</h1>
 
     <!-- Loading -->
-    <div *ngIf="isLoading()" class="loading-hint">
-      <i class="fa-solid fa-spinner fa-spin"></i> Loading your study plan...
-    </div>
+    @if (isLoading()) {
+      <div class="loading-hint">
+        <i class="fa-solid fa-spinner fa-spin"></i> Loading your study plan...
+      </div>
+    }
 
     <!-- Error -->
-    <div *ngIf="errorMessage()" class="alert error">
-      <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage() }}
-    </div>
+    @if (errorMessage()) {
+      <div class="alert error">
+        <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage() }}
+      </div>
+    }
 
     <!-- Content -->
-    <ng-container *ngIf="studyPlan() as plan">
-
+    @if (studyPlan(); as plan) {
       <p class="ordering">
         <strong>Ordering:</strong> {{ plan.ordering }}
       </p>
-
       <!-- Tabella corsi -->
       <div class="table-container">
         <table class="styled-table">
@@ -34,21 +36,25 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let course of plan.courses">
-              <td>{{ course.yearOfStudy }}°</td>
-              <td>{{ course.degreeCourse }}</td>
-              <td>{{ course.name }}
-                <span class="badge-core" *ngIf="course.mandatoryCourse" title="Mandatory course">
-                <i class="fa-solid fa-lock"></i>
-                </span>
-              </td>
-              <td>
-                <span class="badge-type" [ngClass]="course.type.toLowerCase()">
-                  {{ course.type }}
-                </span>
-              </td>
-              <td><strong>{{ course.cfu }}</strong></td>
-            </tr>
+            @for (course of plan.courses; track course) {
+              <tr>
+                <td>{{ course.yearOfStudy }}°</td>
+                <td>{{ course.degreeCourse }}</td>
+                <td>{{ course.name }}
+                  @if (course.mandatoryCourse) {
+                    <span class="badge-core" title="Mandatory course">
+                      <i class="fa-solid fa-lock"></i>
+                    </span>
+                  }
+                </td>
+                <td>
+                  <span class="badge-type" [ngClass]="course.type.toLowerCase()">
+                    {{ course.type }}
+                  </span>
+                </td>
+                <td><strong>{{ course.cfu }}</strong></td>
+              </tr>
+            }
           </tbody>
           <tfoot>
             <tr class="total-row">
@@ -58,7 +64,6 @@
           </tfoot>
         </table>
       </div>
-
       <!-- Actions -->
       <div class="actions">
         <a routerLink="/study_plan/change" class="btn btn-primary">
@@ -68,8 +73,7 @@
           <i class="fa-solid fa-house"></i> Back to Home
         </a>
       </div>
-
-    </ng-container>
+    }
 
   </section>
 </main>

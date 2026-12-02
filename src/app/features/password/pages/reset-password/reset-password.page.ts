@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { PasswordService } from '../../../../core/services/password/password.service';
@@ -9,7 +9,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
     selector: 'app-reset-password',
     templateUrl: './reset-password.page.html',
     styleUrls: ['./reset-password.page.scss'],
-    imports: [CommonModule, FormsModule, RouterModule]
+    imports: [FormsModule, RouterModule]
 })
 export class ResetPasswordPage implements OnInit {
 

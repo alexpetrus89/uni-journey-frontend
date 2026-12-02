@@ -1,4 +1,4 @@
-import { CommonModule } from "@angular/common";
+
 import { Component, OnInit } from "@angular/core";
 import { DegreeCourse } from "../../../degree_course/models/degree-course.model";
 import { RouterModule } from "@angular/router";
@@ -9,7 +9,7 @@ import { CatalogService } from "../../services/catalog.service";
     selector: 'app-catalog',
     templateUrl: './catalog.page.html',
     styleUrls: ['./catalog.page.scss'],
-    imports: [CommonModule, RouterModule]
+    imports: [RouterModule]
 })
 export class CatalogPage implements OnInit {
 

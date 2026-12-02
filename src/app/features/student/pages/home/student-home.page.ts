@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { ThemeService } from '../../../../core/services/theme/theme.service';
@@ -11,7 +11,7 @@ import { NotificationService } from '../../../user/services/notification.service
     selector: 'app-student-home',
     templateUrl: './student-home.page.html',
     styleUrls: ['./student-home.page.scss'],
-    imports: [CommonModule, RouterModule]
+    imports: [RouterModule]
 })
 export class StudentHomePage implements OnInit, OnDestroy {
 

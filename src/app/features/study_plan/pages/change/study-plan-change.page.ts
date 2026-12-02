@@ -1,5 +1,5 @@
 import { Component, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StudyPlanService } from '../../services/study-plan.service';
@@ -14,7 +14,7 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
     selector: 'app-study-plan-change',
     templateUrl: './study-plan-change.page.html',
     styleUrls: ['./study-plan-change.page.scss'],
-    imports: [CommonModule, FormsModule, RouterModule]
+    imports: [FormsModule, RouterModule]
 })
 export class StudyPlanChangePage implements OnInit {
 

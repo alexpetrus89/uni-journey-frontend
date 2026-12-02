@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../../../core/services/theme/theme.service';
 
@@ -7,7 +7,7 @@ import { ThemeService } from '../../../../core/services/theme/theme.service';
     selector: 'app-study-plan-success',
     templateUrl: './study-plan-success.page.html',
     styleUrls: ['./study-plan-success.page.scss'],
-    imports: [CommonModule, RouterModule]
+    imports: [RouterModule]
 })
 export class StudyPlanSuccessPage implements OnInit, OnDestroy {
 
