@@ -8,7 +8,3 @@ export interface RegistrationResponse {
   referenceCode: string | null;
 }
 
-export interface RegistrationErrorResponse {
-  message: string;
-  errors?: Record<string, string>;
-}

@@ -1,23 +1,11 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { map } from 'rxjs';
-import { AuthService } from '../../core/services/auth/auth.service';
 
-export const authGuard: CanActivateFn = (_route, state) => {
-  const authService = inject(AuthService);
+import { SessionStore } from '../session/session.store';
+
+/** Any authenticated user; otherwise /login, remembering where the user was going. */
+export const authGuard: CanActivateFn = async (_route, state) => {
   const router = inject(Router);
-
-  return authService.isAuthenticated().pipe(
-    map(isAuthenticated =>
-      isAuthenticated
-        ? true
-        : router.createUrlTree(['/login'], {
-            queryParams: { returnUrl: state.url }
-          })
-    )
-  );
+  const user = await inject(SessionStore).load();
+  return user ? true : router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
 };
-
-
-
-

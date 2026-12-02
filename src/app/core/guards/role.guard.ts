@@ -1,24 +1,19 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, UrlTree } from '@angular/router';
-import { map, Observable } from 'rxjs';
-import { AuthService } from '../services/auth/auth.service';
+import { CanActivateFn, Router } from '@angular/router';
 
-export type AppRole = 'ROLE_ADMIN' | 'ROLE_PROFESSOR' | 'ROLE_STUDENT';
+import { AppRole } from '../session/session.model';
+import { SessionStore } from '../session/session.store';
 
 /**
- * Allows navigation only when the authenticated user has one of the given roles.
- * Not authenticated → /login; authenticated with another role → /home.
- * The backend still enforces authorization: this guard only avoids showing
- * pages whose API calls would fail with 403.
+ * Only users with one of the roles. Not authenticated → /login; another role → its own home.
+ * The backend still enforces authorization: this guard only avoids pages that would get 403s.
  */
 export function roleGuard(...roles: AppRole[]): CanActivateFn {
-  return (): Observable<boolean | UrlTree> => {
+  return async (_route, state) => {
     const router = inject(Router);
-    return inject(AuthService).getUserProfile().pipe(
-      map(profile => {
-        if (!profile) return router.parseUrl('/login');
-        return roles.includes(profile.role as AppRole) ? true : router.parseUrl('/home');
-      })
-    );
+    const session = inject(SessionStore);
+    const user = await session.load();
+    if (!user) return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+    return roles.includes(user.role) ? true : router.parseUrl(session.home());
   };
 }

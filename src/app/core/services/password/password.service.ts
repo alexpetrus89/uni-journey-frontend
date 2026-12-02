@@ -1,42 +1,21 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import { API } from '../../config/api-endpoints';
 
-@Injectable({
-  providedIn: 'root'
-})
+/** Forgotten-password flow (JSON bodies: the new password never travels in the URL). */
+@Injectable({ providedIn: 'root' })
 export class PasswordService {
+  private readonly http = inject(HttpClient);
 
-  private readonly FORGOT_URL = API.password.forgot;
-  private readonly RESET_URL = API.password.reset;
-
-  constructor(private readonly http: HttpClient) {}
-
-  /**
-   * POST /api/v1/password/request?email=...
-   * Invia la mail di reset password.
-   */
+  /** POST /password/forgot — sends the reset e-mail, if the account exists. */
   requestReset(email: string): Observable<void> {
-    const params = new HttpParams().set('email', email);
-    return this.http.post<void>(this.FORGOT_URL, null, {
-      params,
-      withCredentials: true
-    });
+    return this.http.post<void>(API.password.forgot, { email });
   }
 
-  /**
-   * POST /api/v1/password/reset?token=...&password=...
-   * Imposta la nuova password.
-   */
+  /** POST /password/reset — sets the new password with the token from the e-mail. */
   resetPassword(token: string, password: string): Observable<void> {
-    const params = new HttpParams()
-      .set('token', token)
-      .set('password', password);
-    return this.http.post<void>(this.RESET_URL, null, {
-      params,
-      withCredentials: true
-    });
+    return this.http.post<void>(API.password.reset, { token, password });
   }
-
 }
