@@ -48,7 +48,7 @@
                 @if (kind() === 'students') { <td>{{ u.degreeCourse?.name ?? '—' }}</td> }
                 <td>{{ u.city }}</td>
                 <td>{{ u.age }}</td>
-                <td><button class="btn small danger" type="button" (click)="remove(u)">Delete</button></td>
+                <td>@if (canDelete(u)) { <button class="btn small danger" type="button" (click)="remove(u)">Delete</button> }</td>
               </tr>
             } @empty {
               <tr><td colspan="7" class="empty-hint">No accounts found.</td></tr>

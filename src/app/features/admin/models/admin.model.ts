@@ -1,3 +1,5 @@
+import { HalResource } from '../../../core/hal/hal.model';
+
 /** Kinds of account an administrator manages; each maps to a REST collection. */
 export type UserKind = 'students' | 'professors' | 'admins';
 
@@ -12,8 +14,8 @@ export interface PageResult<T> {
   readonly totalElements: number;
 }
 
-/** Fields shared by StudentResponse, ProfessorResponse and AdminResponse. */
-export interface ManagedUser {
+/** Fields shared by StudentView, ProfessorView and AdminView (HAL: links `self`, `delete`). */
+export interface ManagedUser extends HalResource {
   readonly id: string;
   readonly username: string;
   readonly firstName: string;

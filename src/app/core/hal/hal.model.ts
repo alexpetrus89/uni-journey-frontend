@@ -46,6 +46,9 @@ export const Rels = {
   ACCEPT: 'accept',                 // POST
   RESOLVE: 'resolve',               // POST
   BOOKLET: 'booklet',               // GET
+  REPLACE: 'replace',               // GET (swap candidates)
+  SWAP: 'swap',                     // PUT
+  CREATE_APPEAL: 'create-appeal',   // POST
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

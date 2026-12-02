@@ -20,7 +20,9 @@ export class TeachingService {
   private readonly hal = inject(HalClient);
 
   getCourses(): Observable<TeachingCourse[]> {
-    return this.http.get<TeachingCourse[]>(API.teaching.courses);
+    return this.http
+      .get<HalCollection<TeachingCourse>>(API.teaching.courses)
+      .pipe(map((c) => [...embedded(c, 'courses')]));
   }
 
   /** One page of the professor's appeals, filtered by the backend. */
@@ -41,8 +43,9 @@ export class TeachingService {
     return this.http.get<ProfessorAppeal>(`${API.teaching.appeals}/${id}`);
   }
 
-  createAppeal(request: CreateAppealRequest): Observable<ProfessorAppeal> {
-    return this.http.post<ProfessorAppeal>(API.teaching.appeals, request);
+  /** Follows the course's `create-appeal` link. */
+  createAppeal(course: TeachingCourse, request: CreateAppealRequest): Observable<ProfessorAppeal> {
+    return this.hal.follow<ProfessorAppeal>(course, Rels.CREATE_APPEAL, 'POST', request);
   }
 
   /** Follows the appeal's `delete` link (present only when nobody is booked). */

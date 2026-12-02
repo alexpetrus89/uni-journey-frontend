@@ -1,8 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { API } from '../../../core/config/api-endpoints';
+import { HalClient } from '../../../core/hal/hal-client.service';
+import { HalCollection, Rels, toPage } from '../../../core/hal/hal.model';
 import {
   ManagedUser,
   PageResult,
@@ -14,14 +16,19 @@ import {
 @Injectable({ providedIn: 'root' })
 export class AdminUsersService {
   private readonly http = inject(HttpClient);
+  private readonly hal = inject(HalClient);
 
   list(kind: UserKind, page: number, size: number): Observable<PageResult<ManagedUser>> {
     const params = new HttpParams().set('page', page).set('size', size);
-    return this.http.get<PageResult<ManagedUser>>(API.admin[kind], { params });
+    return this.http.get<HalCollection<ManagedUser>>(API.admin[kind], { params }).pipe(
+      map((c) => toPage(c, kind)), // the embedded relation is named like the collection
+      map((p) => ({ content: p.items, totalElements: p.page.totalElements })),
+    );
   }
 
-  delete(kind: UserKind, id: string): Observable<void> {
-    return this.http.delete<void>(`${API.admin[kind]}/${id}`);
+  /** Follows the user's `delete` link. */
+  delete(user: ManagedUser): Observable<void> {
+    return this.hal.follow<void>(user, Rels.DELETE, 'DELETE');
   }
 
   registerStaff(request: StaffRegistrationRequest): Observable<RegistrationResponse> {

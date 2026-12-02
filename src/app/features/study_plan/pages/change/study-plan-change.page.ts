@@ -4,7 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StudyPlanService } from '../../services/study-plan.service';
 import { ThemeService } from '../../../../core/services/theme/theme.service';
-import { CourseDto, StudyPlanDto } from '../../models/study-plan.model';
+import { StudyPlanCourse, StudyPlanDto } from '../../models/study-plan.model';
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { DegreeCourse } from '../../../degree_course/models/degree-course.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CatalogService } from '../../../catalog/services/catalog.service';
@@ -21,7 +22,7 @@ export class StudyPlanChangePage implements OnInit {
   // ── State ──────────────────────────────────────────
   studyPlan = signal<StudyPlanDto | null>(null);
   degreeCourses = signal<DegreeCourse[]>([]);
-  availableCourses = signal<CourseDto[]>([]);
+  availableCourses = signal<StudyPlanCourse[]>([]);
 
   isLoading = signal(true);
   isSubmitting = signal(false);
@@ -57,15 +58,40 @@ export class StudyPlanChangePage implements OnInit {
   }
 
 
+  /* ================= HATEOAS =============== */
+  /** The backend sends `replace` only for courses that can leave the plan (not mandatory). */
+  canReplace(course: StudyPlanCourse): boolean {
+    return hasLink(course, Rels.REPLACE);
+  }
+
+  /** ...and `swap` only for candidates that can take its place (same CFU). */
+  canSwapIn(course: StudyPlanCourse): boolean {
+    return hasLink(course, Rels.SWAP);
+  }
+
+  private get courseToRemove(): StudyPlanCourse | undefined {
+    return this.studyPlan()?.courses.find(c => c.name === this.selectedCourseToRemove);
+  }
+
+  private get courseToAdd(): StudyPlanCourse | undefined {
+    return this.availableCourses().find(c => c.name === this.selectedCourseToAdd);
+  }
+
+
   /* ================= EVENTS =============== */
+  onCourseToRemoveChange(): void {
+    this.onDegreeCourseChange();
+  }
+
   onDegreeCourseChange(): void {
-    if (!this.selectedDegreeCourse) {
+    const toReplace = this.courseToRemove;
+    if (!this.selectedDegreeCourse || !toReplace) {
       this.availableCourses.set([]);
       this.selectedCourseToAdd = '';
       return;
     }
 
-    this.studyPlanService.getAvailableCourses(this.selectedDegreeCourse).subscribe({
+    this.studyPlanService.getCandidates(toReplace, this.selectedDegreeCourse).subscribe({
       next: courses => {
         this.availableCourses.set(courses);
         this.selectedCourseToAdd = '';
@@ -75,8 +101,14 @@ export class StudyPlanChangePage implements OnInit {
   }
 
   onSubmit(): void {
-    if (!this.selectedCourseToAdd || !this.selectedCourseToRemove || !this.selectedDegreeCourse) {
+    const toRemove = this.courseToRemove;
+    const toAdd = this.courseToAdd;
+    if (!toRemove || !toAdd || !this.selectedDegreeCourse) {
       this.errorMessage.set('Please fill in all fields.');
+      return;
+    }
+    if (!this.canSwapIn(toAdd)) {
+      this.errorMessage.set('This course cannot replace the selected one (different CFU).');
       return;
     }
 
@@ -84,11 +116,11 @@ export class StudyPlanChangePage implements OnInit {
     this.successMessage.set(null);
     this.isSubmitting.set(true);
 
-    this.studyPlanService.swapCourse({
-      courseToAdd: this.selectedCourseToAdd,
-      degreeCourseOfNewCourse: this.selectedDegreeCourse,
-      courseToRemove: this.selectedCourseToRemove,
-      degreeCourseOfOldCourse: this.degreeCourseOfSelectedCourse
+    this.studyPlanService.swapCourse(toAdd, {
+      courseToAdd: toAdd.name,
+      degreeCourseOfCourseToAdd: this.selectedDegreeCourse,
+      courseToRemove: toRemove.name,
+      degreeCourseOfCourseToRemove: toRemove.degreeCourse
     }).subscribe({
       next: updatedPlan => {
         this.studyPlan.set(updatedPlan);
@@ -146,10 +178,5 @@ export class StudyPlanChangePage implements OnInit {
   }
 
 
-  get degreeCourseOfSelectedCourse(): string {
-    if (!this.selectedCourseToRemove || !this.studyPlan()) return '';
-    const course = this.studyPlan()!.courses.find(c => c.name === this.selectedCourseToRemove);
-    return course?.degreeCourse ?? '';
-  }
 
 }

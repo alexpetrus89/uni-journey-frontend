@@ -97,8 +97,13 @@ export class ProfessorAppealsPage implements OnInit {
       return;
     }
     const { courseId, date, description } = this.form.getRawValue();
+    const course = this.courses().find(c => c.id === courseId);
+    if (!course || !hasLink(course, Rels.CREATE_APPEAL)) {
+      this.toast.error('You cannot schedule appeals for this course.');
+      return;
+    }
     this.saving.set(true);
-    this.teaching.createAppeal({ courseId, date, description: description.trim() || null }).subscribe({
+    this.teaching.createAppeal(course, { courseId, date, description: description.trim() || null }).subscribe({
       next: created => {
         this.saving.set(false);
         this.form.reset({ courseId, date: '', description: '' });

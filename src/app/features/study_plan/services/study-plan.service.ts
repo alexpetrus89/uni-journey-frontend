@@ -1,40 +1,40 @@
-import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { CourseDto, StudyPlanDto, SwapCourseRequest } from '../models/study-plan.model';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, map, throwError } from 'rxjs';
+
 import { API } from '../../../core/config/api-endpoints';
+import { HalClient } from '../../../core/hal/hal-client.service';
+import { embedded, HalCollection, linkPath, Rels } from '../../../core/hal/hal.model';
+import { StudyPlanCourse, StudyPlanDto, SwapCourseRequest } from '../models/study-plan.model';
 
 @Injectable({ providedIn: 'root' })
 export class StudyPlanService {
+  private readonly http = inject(HttpClient);
+  private readonly hal = inject(HalClient);
 
-  constructor(private readonly http: HttpClient) {}
-
-  /**
-   * GET /api/v1/study-plan
-   * Piano dello studente autenticato.
-   */
+  /** GET /api/v1/study-plan — the authenticated student's plan (HAL). */
   getStudyPlan(): Observable<StudyPlanDto> {
-    return this.http.get<StudyPlanDto>(API.study_plan.study_plan, { withCredentials: true });
+    return this.http.get<StudyPlanDto>(API.study_plan.study_plan);
   }
 
   /**
-   * GET /api/v1/study-plan/courses?degreeCourse=X
-   * Corsi disponibili per il cambio, esclusi quelli già nel piano.
+   * Follows the `replace` link of a plan course, browsing the candidates of `degreeCourse`
+   * (the link points to the course's own degree course; only that parameter is changed).
    */
-  getAvailableCourses(degreeCourse: string): Observable<CourseDto[]> {
-    const params = new HttpParams().set('degreeCourse', degreeCourse);
-    return this.http.get<CourseDto[]>(API.study_plan.courses, {
-      params,
-      withCredentials: true
-    });
+  getCandidates(toReplace: StudyPlanCourse, degreeCourse: string): Observable<StudyPlanCourse[]> {
+    const path = linkPath(toReplace, Rels.REPLACE);
+    if (!path) {
+      return throwError(() => new Error(`"${toReplace.name}" cannot be replaced.`));
+    }
+    const url = new URL(path, globalThis.location.origin);
+    url.searchParams.set('degreeCourse', degreeCourse);
+    return this.http
+      .get<HalCollection<StudyPlanCourse>>(url.pathname + url.search)
+      .pipe(map((c) => [...embedded(c, 'courses')]));
   }
 
-  /**
-   * PUT /api/v1/study-plan/swap
-   * Sostituisce un corso nel piano.
-   */
-  swapCourse(request: SwapCourseRequest): Observable<StudyPlanDto> {
-    return this.http.put<StudyPlanDto>(API.study_plan.swap, request, { withCredentials: true});
+  /** Follows the candidate's `swap` link (present only if it can replace the chosen course). */
+  swapCourse(candidate: StudyPlanCourse, request: SwapCourseRequest): Observable<StudyPlanDto> {
+    return this.hal.follow<StudyPlanDto>(candidate, Rels.SWAP, 'PUT', request);
   }
-
 }

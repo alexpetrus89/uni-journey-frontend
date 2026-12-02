@@ -3,8 +3,8 @@ import { AppealStudent, ExaminationAppeal } from '../../examinations/models/exam
 
 export type { AppealStudent };
 
-/** Course taught by the authenticated professor (GET /teaching/courses). */
-export interface TeachingCourse {
+/** Course taught by the authenticated professor (GET /teaching/courses); link `create-appeal`. */
+export interface TeachingCourse extends HalResource {
   readonly id: string;
   readonly name: string;
   readonly cfu: number;

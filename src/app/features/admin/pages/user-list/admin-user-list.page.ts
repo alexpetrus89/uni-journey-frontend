@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ManagedUser, USER_KINDS, UserKind, userCode } from '../../models/admin.model';
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 
 const PAGE_SIZE = 20;
@@ -55,9 +56,14 @@ export class AdminUserListPage implements OnInit {
     this.load();
   }
 
+  /** Delete is offered only when the backend sends the `delete` link. */
+  canDelete(u: ManagedUser): boolean {
+    return hasLink(u, Rels.DELETE);
+  }
+
   remove(u: ManagedUser): void {
     if (!confirm(`Delete ${u.firstName} ${u.lastName} (${u.username})? This cannot be undone.`)) return;
-    this.users.delete(this.kind(), u.id).subscribe({
+    this.users.delete(u).subscribe({
       next: () => {
         this.toast.success('Account deleted.');
         this.load();
