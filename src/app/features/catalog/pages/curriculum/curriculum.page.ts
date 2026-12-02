@@ -6,11 +6,10 @@ import { CurriculumService } from '../../services/curriculum.service';
 import { CourseCatalogItem } from '../../models/course-catalog.model';
 
 @Component({
-  selector: 'app-curriculum',
-  standalone: true,
-  templateUrl: './curriculum.page.html',
-  styleUrls: ['./curriculum.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-curriculum',
+    templateUrl: './curriculum.page.html',
+    styleUrls: ['./curriculum.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class CurriculumPage implements OnInit {
 

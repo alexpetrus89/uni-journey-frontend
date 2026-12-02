@@ -14,10 +14,9 @@ import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/header/header.component';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  templateUrl: './app.component.html',
-  imports: [RouterOutlet, HeaderComponent]
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    imports: [RouterOutlet, HeaderComponent]
 })
 export class AppComponent {
   title = 'uni-journey-frontend-app';

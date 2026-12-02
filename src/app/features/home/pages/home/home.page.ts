@@ -5,11 +5,10 @@ import { RouterModule } from '@angular/router';
 import { API } from '../../../../core/config/api-endpoints';
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  templateUrl: './home.page.html',
-  styleUrls: ['./home.page.scss'],
-  imports: [CommonModule, RouterModule],
+    selector: 'app-home',
+    templateUrl: './home.page.html',
+    styleUrls: ['./home.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class HomePage implements OnInit, AfterViewInit {
 

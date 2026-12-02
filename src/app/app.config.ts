@@ -1,4 +1,4 @@
-import { APP_INITIALIZER, ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection, inject, provideAppInitializer } from '@angular/core';
 import { HttpClient, provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -34,11 +34,9 @@ export const appConfig: ApplicationConfig = {
       })
     ),
     provideRouter(routes),
-    {
-      provide: APP_INITIALIZER,
-      useFactory: primeCsrfToken,
-      deps: [HttpClient],
-      multi: true
-    }
+    provideAppInitializer(() => {
+        const initializerFn = (primeCsrfToken)(inject(HttpClient));
+        return initializerFn();
+      })
   ]
 };

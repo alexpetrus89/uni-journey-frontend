@@ -18,11 +18,10 @@ interface Draft {
 }
 
 @Component({
-  selector: 'app-appeal-results',
-  standalone: true,
-  templateUrl: './appeal-results.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule, FormsModule],
+    selector: 'app-appeal-results',
+    templateUrl: './appeal-results.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule, FormsModule]
 })
 export class AppealResultsPage implements OnInit {
   private readonly teaching = inject(TeachingService);

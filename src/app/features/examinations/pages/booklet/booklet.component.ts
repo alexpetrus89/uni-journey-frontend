@@ -6,12 +6,11 @@ import { computeBookletSummary, Examination } from '../../models/examination.mod
 import { ExaminationService } from '../../services/examination.service';
 
 @Component({
-  selector: 'app-booklet',
-  standalone: true,
-  imports: [BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './booklet.component.html',
-  styleUrl: './booklet.component.scss',
+    selector: 'app-booklet',
+    imports: [BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './booklet.component.html',
+    styleUrl: './booklet.component.scss'
 })
 export class BookletComponent {
   private readonly examinationService = inject(ExaminationService);

@@ -7,11 +7,10 @@ import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  templateUrl: './login.page.html',
-  styleUrls: ['./login.page.scss'],
-  imports: [CommonModule, FormsModule, RouterModule]
+    selector: 'app-login',
+    templateUrl: './login.page.html',
+    styleUrls: ['./login.page.scss'],
+    imports: [CommonModule, FormsModule, RouterModule]
 })
 export class LoginPage implements OnInit {
 

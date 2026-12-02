@@ -8,11 +8,10 @@ import { NotificationService } from '../../../user/services/notification.service
 
 
 @Component({
-  selector: 'app-student-home',
-  standalone: true,
-  templateUrl: './student-home.page.html',
-  styleUrls: ['./student-home.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-student-home',
+    templateUrl: './student-home.page.html',
+    styleUrls: ['./student-home.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class StudentHomePage implements OnInit, OnDestroy {
 

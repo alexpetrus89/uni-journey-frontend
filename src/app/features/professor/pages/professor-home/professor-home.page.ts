@@ -9,11 +9,10 @@ import { TeachingCourse } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 
 @Component({
-  selector: 'app-professor-home',
-  standalone: true,
-  templateUrl: './professor-home.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule],
+    selector: 'app-professor-home',
+    templateUrl: './professor-home.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule]
 })
 export class ProfessorHomePage implements OnInit, OnDestroy {
   private readonly authService = inject(AuthService);

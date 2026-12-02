@@ -11,12 +11,11 @@ interface MenuCard {
 }
 
 @Component({
-  selector: 'app-examination-menu',
-  standalone: true,
-  imports: [RouterLink, BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './examination-menu.component.html',
-  styleUrl: './examination-menu.component.scss',
+    selector: 'app-examination-menu',
+    imports: [RouterLink, BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './examination-menu.component.html',
+    styleUrl: './examination-menu.component.scss'
 })
 export class ExaminationMenuComponent {
   protected readonly cards: readonly MenuCard[] = [

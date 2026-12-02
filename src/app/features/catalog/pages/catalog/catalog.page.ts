@@ -6,11 +6,10 @@ import { ThemeService } from "../../../../core/services/theme/theme.service";
 import { CatalogService } from "../../services/catalog.service";
 
 @Component({
-  standalone: true,
-  selector: 'app-catalog',
-  templateUrl: './catalog.page.html',
-  styleUrls: ['./catalog.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-catalog',
+    templateUrl: './catalog.page.html',
+    styleUrls: ['./catalog.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class CatalogPage implements OnInit {
 

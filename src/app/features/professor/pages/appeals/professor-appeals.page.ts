@@ -17,11 +17,10 @@ const FILTER_BY_VIEW: Record<View, AppealFilter> = {
 };
 
 @Component({
-  selector: 'app-professor-appeals',
-  standalone: true,
-  templateUrl: './professor-appeals.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule, ReactiveFormsModule],
+    selector: 'app-professor-appeals',
+    templateUrl: './professor-appeals.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule, ReactiveFormsModule]
 })
 export class ProfessorAppealsPage implements OnInit {
   private readonly teaching = inject(TeachingService);

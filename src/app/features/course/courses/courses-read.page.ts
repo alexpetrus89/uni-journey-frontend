@@ -6,11 +6,10 @@ import { StudyPlanService } from "../../study_plan/services/study-plan.service";
 
 
 @Component({
-  selector: 'app-courses-read',
-  standalone: true,
-  templateUrl: './courses-read.page.html',
-  styleUrls: ['./courses-read.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-courses-read',
+    templateUrl: './courses-read.page.html',
+    styleUrls: ['./courses-read.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class CoursesReadPage implements OnInit {
 

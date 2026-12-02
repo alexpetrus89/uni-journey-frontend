@@ -8,12 +8,11 @@ import { BackLinkComponent } from '../../../../shared/back-link/back-link.compon
 import { ToastService } from '../../../../shared/services/toast.service';
 
 @Component({
-  selector: 'app-appeals-available',
-  standalone: true,
-  imports: [BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './appeals-available.component.html',
-  styleUrl: './appeals-available.component.scss',
+    selector: 'app-appeals-available',
+    imports: [BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './appeals-available.component.html',
+    styleUrl: './appeals-available.component.scss'
 })
 export class AppealsAvailableComponent {
   private readonly appealService = inject(ExaminationAppealService);

@@ -4,11 +4,10 @@ import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../../../../core/services/theme/theme.service';
 
 @Component({
-  selector: 'app-study-plan-success',
-  standalone: true,
-  templateUrl: './study-plan-success.page.html',
-  styleUrls: ['./study-plan-success.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-study-plan-success',
+    templateUrl: './study-plan-success.page.html',
+    styleUrls: ['./study-plan-success.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class StudyPlanSuccessPage implements OnInit, OnDestroy {
 

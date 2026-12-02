@@ -6,11 +6,10 @@ import { PasswordService } from '../../../../core/services/password/password.ser
 import { ApiError } from '../../../../core/models/error/api-error.model';
 
 @Component({
-  selector: 'app-reset-password',
-  standalone: true,
-  templateUrl: './reset-password.page.html',
-  styleUrls: ['./reset-password.page.scss'],
-  imports: [CommonModule, FormsModule, RouterModule]
+    selector: 'app-reset-password',
+    templateUrl: './reset-password.page.html',
+    styleUrls: ['./reset-password.page.scss'],
+    imports: [CommonModule, FormsModule, RouterModule]
 })
 export class ResetPasswordPage implements OnInit {
 

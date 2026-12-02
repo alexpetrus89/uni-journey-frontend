@@ -7,12 +7,11 @@ import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 
 @Component({
-  selector: 'app-appeals-booked',
-  standalone: true,
-  imports: [BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './appeals-booked.component.html',
-  styleUrl: './appeals-booked.component.scss',
+    selector: 'app-appeals-booked',
+    imports: [BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './appeals-booked.component.html',
+    styleUrl: './appeals-booked.component.scss'
 })
 export class AppealsBookedComponent {
   private readonly appealService = inject(ExaminationAppealService);

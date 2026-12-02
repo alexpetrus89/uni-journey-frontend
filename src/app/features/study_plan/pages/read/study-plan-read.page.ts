@@ -7,11 +7,10 @@ import { StudyPlanDto } from '../../models/study-plan.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 
 @Component({
-  selector: 'app-study-plan-read',
-  standalone: true,
-  templateUrl: './study-plan-read.page.html',
-  styleUrls: ['./study-plan-read.page.scss'],
-  imports: [CommonModule, RouterModule]
+    selector: 'app-study-plan-read',
+    templateUrl: './study-plan-read.page.html',
+    styleUrls: ['./study-plan-read.page.scss'],
+    imports: [CommonModule, RouterModule]
 })
 export class StudyPlanReadPage implements OnInit {
 

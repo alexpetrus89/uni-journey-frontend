@@ -3,11 +3,10 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { commonPasswords } from './common-passwords';
 
 @Component({
-  selector: 'app-password-rules',
-  standalone: true,
-  templateUrl: './password-rules.component.html',
-  styleUrls: ['./password-rules.component.scss'],
-  imports: [ReactiveFormsModule]
+    selector: 'app-password-rules',
+    templateUrl: './password-rules.component.html',
+    styleUrls: ['./password-rules.component.scss'],
+    imports: [ReactiveFormsModule]
 })
 export class PasswordRulesComponent implements OnInit {
 

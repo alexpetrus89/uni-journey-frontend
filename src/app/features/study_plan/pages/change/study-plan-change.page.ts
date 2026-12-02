@@ -11,11 +11,10 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 
 @Component({
-  selector: 'app-study-plan-change',
-  standalone: true,
-  templateUrl: './study-plan-change.page.html',
-  styleUrls: ['./study-plan-change.page.scss'],
-  imports: [CommonModule, FormsModule, RouterModule]
+    selector: 'app-study-plan-change',
+    templateUrl: './study-plan-change.page.html',
+    styleUrls: ['./study-plan-change.page.scss'],
+    imports: [CommonModule, FormsModule, RouterModule]
 })
 export class StudyPlanChangePage implements OnInit {
 

@@ -10,12 +10,11 @@ import { ExaminationService } from '../../services/examination.service';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
 
 @Component({
-  selector: 'app-outcome-detail',
-  standalone: true,
-  imports: [BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './outcome-detail.component.html',
-  styleUrl: './outcome-detail.component.scss',
+    selector: 'app-outcome-detail',
+    imports: [BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './outcome-detail.component.html',
+    styleUrl: './outcome-detail.component.scss'
 })
 export class OutcomeDetailComponent {
   private readonly route = inject(ActivatedRoute);

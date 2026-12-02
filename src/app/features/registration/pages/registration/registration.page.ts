@@ -17,16 +17,15 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
 
 
 @Component({
-  selector: 'app-registration',
-  standalone: true,
-  templateUrl: './registration.page.html',
-  styleUrls: ['./registration.page.scss'],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    RouterModule,
-    PasswordRulesComponent
-  ]
+    selector: 'app-registration',
+    templateUrl: './registration.page.html',
+    styleUrls: ['./registration.page.scss'],
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        RouterModule,
+        PasswordRulesComponent
+    ]
 })
 export class RegistrationPage implements OnInit {
 

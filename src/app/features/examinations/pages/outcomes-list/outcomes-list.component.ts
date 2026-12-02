@@ -7,12 +7,11 @@ import { ExaminationOutcome } from '../../models/examination-outcome.model';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
 
 @Component({
-  selector: 'app-outcomes-list',
-  standalone: true,
-  imports: [RouterLink, BackLinkComponent],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './outcomes-list.component.html',
-  styleUrl: './outcomes-list.component.scss',
+    selector: 'app-outcomes-list',
+    imports: [RouterLink, BackLinkComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: './outcomes-list.component.html',
+    styleUrl: './outcomes-list.component.scss'
 })
 export class OutcomesListComponent {
   private readonly outcomeService = inject(ExaminationOutcomeService);

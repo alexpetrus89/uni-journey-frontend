@@ -8,11 +8,10 @@ import { StaffRegistrationRequest } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 
 @Component({
-  selector: 'app-admin-user-new',
-  standalone: true,
-  templateUrl: './admin-user-new.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule, ReactiveFormsModule],
+    selector: 'app-admin-user-new',
+    templateUrl: './admin-user-new.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule, ReactiveFormsModule]
 })
 export class AdminUserNewPage implements OnInit {
   private readonly users = inject(AdminUsersService);

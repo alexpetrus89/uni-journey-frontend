@@ -6,11 +6,10 @@ import { PasswordService } from '../../../../core/services/password/password.ser
 import { ApiError } from '../../../../core/models/error/api-error.model';
 
 @Component({
-  selector: 'app-forgot-password',
-  standalone: true,
-  templateUrl: './forgot-password.page.html',
-  styleUrls: ['./forgot-password.page.scss'],
-  imports: [CommonModule, FormsModule, RouterModule]
+    selector: 'app-forgot-password',
+    templateUrl: './forgot-password.page.html',
+    styleUrls: ['./forgot-password.page.scss'],
+    imports: [CommonModule, FormsModule, RouterModule]
 })
 export class ForgotPasswordPage {
 

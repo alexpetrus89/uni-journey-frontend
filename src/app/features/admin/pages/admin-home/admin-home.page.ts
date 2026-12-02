@@ -8,11 +8,10 @@ import { USER_KINDS, UserKind } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 
 @Component({
-  selector: 'app-admin-home',
-  standalone: true,
-  templateUrl: './admin-home.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule],
+    selector: 'app-admin-home',
+    templateUrl: './admin-home.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule]
 })
 export class AdminHomePage implements OnInit {
   private readonly authService = inject(AuthService);

@@ -10,11 +10,10 @@ import { AdminUsersService } from '../../services/admin-users.service';
 const PAGE_SIZE = 20;
 
 @Component({
-  selector: 'app-admin-user-list',
-  standalone: true,
-  templateUrl: './admin-user-list.page.html',
-  styleUrls: ['../../../../shared/styles/management.scss'],
-  imports: [RouterModule],
+    selector: 'app-admin-user-list',
+    templateUrl: './admin-user-list.page.html',
+    styleUrls: ['../../../../shared/styles/management.scss'],
+    imports: [RouterModule]
 })
 export class AdminUserListPage implements OnInit {
   private readonly users = inject(AdminUsersService);
