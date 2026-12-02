@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
-import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';

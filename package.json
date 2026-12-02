@@ -12,8 +12,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint",
-    "generate:api": "java -jar openapi-generator-cli.jar generate -i http://localhost:8081/v3/api-docs -g typescript-angular -o src/app/core/api --additional-properties=ngVersion=17,supportsES6=true"
+    "lint": "ng lint"
   },
   "dependencies": {
     "@angular/animations": "^18.0.0",
@@ -33,7 +32,6 @@
     "@angular-devkit/build-angular": "^18.0.3",
     "@angular/cli": "^18.0.3",
     "@angular/compiler-cli": "^18.0.0",
-    "@openapitools/openapi-generator-cli": "^2.35.0",
     "@types/jasmine": "~5.1.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
+import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { computeBookletSummary, Examination } from '../../models/examination.model';
 import { ExaminationService } from '../../services/examination.service';
