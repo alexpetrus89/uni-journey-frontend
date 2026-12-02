@@ -1,99 +1,94 @@
-<main class="container">
-
-  <section class="page-header">
-    <h1>New staff account</h1>
-    <p class="subtitle">Register a professor or an administrator</p>
-  </section>
+<div class="page page--narrow">
+  <ui-page-header title="New staff account" description="Create the account of a professor or of another administrator."
+                  back="/user_admin/admin-home" backLabel="Overview" />
 
   <section class="panel">
-    @if (generalError()) { <div class="error-banner">{{ generalError() }}</div> }
-
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()">
-
-      <div class="field wide">
-        <label>Role</label>
-        <div class="tabs">
-          <button type="button" [class.active]="form.controls.role.value === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
-            <i class="fa-solid fa-chalkboard-user"></i> Professor
+    @if (error(); as error) {
+      <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+    }
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
+      <div class="field field--wide">
+        <span class="field__label" id="role-label">Role</span>
+        <div class="segmented" role="group" aria-labelledby="role-label">
+          <button type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Professor
           </button>
-          <button type="button" [class.active]="form.controls.role.value === 'ADMIN'" (click)="form.controls.role.setValue('ADMIN')">
-            <i class="fa-solid fa-user-shield"></i> Administrator
+          <button type="button" [attr.aria-pressed]="role() === 'ADMIN'" (click)="form.controls.role.setValue('ADMIN')">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Administrator
           </button>
         </div>
       </div>
 
-      <div class="field">
-        <label for="username">Username (e-mail)</label>
+      <div class="field field--wide">
+        <label for="username">E-mail (used to sign in)</label>
         <input id="username" type="email" formControlName="username" autocomplete="off" />
-        @if (invalid('username')) { <span class="error">Enter a valid e-mail.</span> }
-        @if (serverErrors()['username']) { <span class="error">{{ serverErrors()['username'] }}</span> }
+        @if (invalid('username'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
-        <label for="password">Password</label>
-        <input id="password" type="password" formControlName="password" autocomplete="new-password" />
-        @if (invalid('password')) { <span class="error">8–30 characters.</span> }
-        @if (serverErrors()['password']) { <span class="error">{{ serverErrors()['password'] }}</span> }
+        <label for="password">Temporary password</label>
+        <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="password-rules" />
+        <app-password-rules #rules id="password-rules" [value]="password()" />
+        @if (invalid('password'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
-        <label for="confirm">Confirm password</label>
+        <label for="confirm">Repeat the password</label>
         <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" />
-        @if (serverErrors()['confirm']) { <span class="error">{{ serverErrors()['confirm'] }}</span> }
+        @if (mismatch()) { <span class="field__error">The two passwords are different.</span> }
       </div>
 
       <div class="field">
         <label for="firstName">First name</label>
         <input id="firstName" formControlName="firstName" />
-        @if (invalid('firstName')) { <span class="error">Required.</span> }
+        @if (invalid('firstName'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="lastName">Last name</label>
         <input id="lastName" formControlName="lastName" />
-        @if (invalid('lastName')) { <span class="error">Required.</span> }
+        @if (invalid('lastName'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="dob">Date of birth</label>
         <input id="dob" type="date" formControlName="dob" />
-        @if (invalid('dob')) { <span class="error">Required.</span> }
-        @if (serverErrors()['dob']) { <span class="error">{{ serverErrors()['dob'] }}</span> }
+        @if (invalid('dob'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="taxCode">Tax code</label>
-        <input id="taxCode" formControlName="taxCode" maxlength="16" style="text-transform: uppercase" />
-        @if (invalid('taxCode')) { <span class="error">16 letters or digits.</span> }
-        @if (serverErrors()['taxCode']) { <span class="error">{{ serverErrors()['taxCode'] }}</span> }
+        <input id="taxCode" formControlName="taxCode" maxlength="16" class="code" />
+        @if (invalid('taxCode'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="phone">Phone</label>
         <input id="phone" type="tel" formControlName="phone" />
-        @if (invalid('phone')) { <span class="error">Invalid phone number.</span> }
+        @if (invalid('phone'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
 
-      <div class="field wide">
-        <label for="street">Street</label>
+      <div class="field field--wide">
+        <label for="street">Street address</label>
         <input id="street" formControlName="street" />
-        @if (invalid('street')) { <span class="error">Required.</span> }
+        @if (invalid('street'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="city">City</label>
         <input id="city" formControlName="city" />
-        @if (invalid('city')) { <span class="error">Required.</span> }
+        @if (invalid('city'); as e) { <span class="field__error">{{ e }}</span> }
+      </div>
+      <div class="field">
+        <label for="zip">Postcode</label>
+        <input id="zip" formControlName="zip" inputmode="numeric" maxlength="5" />
+        @if (invalid('zip'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
       <div class="field">
         <label for="country">Country</label>
-        <input id="country" formControlName="country" placeholder="e.g. Italy" />
-        @if (invalid('country')) { <span class="error">Required.</span> }
-        @if (serverErrors()['country']) { <span class="error">{{ serverErrors()['country'] }}</span> }
-      </div>
-      <div class="field">
-        <label for="zip">ZIP</label>
-        <input id="zip" formControlName="zip" maxlength="5" />
-        @if (invalid('zip')) { <span class="error">5 digits.</span> }
+        <select id="country" formControlName="country">
+          <option value="">Choose a country</option>
+          @for (c of countries; track c.code) { <option [value]="c.code">{{ c.name }}</option> }
+        </select>
+        @if (invalid('country'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
 
-      <div class="actions field wide">
-        <button class="btn" type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Create account' }}</button>
-        <a class="btn ghost" routerLink="/user_admin/admin-home">Cancel</a>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Creating…' : 'Create account' }}</button>
       </div>
     </form>
   </section>
-</main>
+</div>

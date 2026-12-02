@@ -1,39 +1,32 @@
-import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { forkJoin, of } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { catchError, forkJoin, map, of } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
+import { SessionStore } from '../../../../core/session/session.store';
+import { greeting } from '../../../../shared/greeting';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { USER_KINDS, UserKind } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
+import { InviteProfessorComponent } from '../invite-professor/invite-professor.component';
 
 @Component({
-    selector: 'app-admin-home',
-    templateUrl: './admin-home.page.html',
-    styleUrls: ['../../../../shared/styles/management.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+  selector: 'app-admin-home',
+  imports: [RouterLink, PageHeaderComponent, InviteProfessorComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './admin-home.page.html',
 })
-export class AdminHomePage implements OnInit {
-  private readonly authService = inject(AuthService);
+export class AdminHomePage {
   private readonly users = inject(AdminUsersService);
+  protected readonly session = inject(SessionStore);
+  protected readonly greeting = greeting();
+  protected readonly kinds = USER_KINDS;
 
-  readonly kinds = USER_KINDS;
-  readonly username = signal('Administrator');
-  readonly totals = signal<Partial<Record<UserKind, number>>>({});
-
-  ngOnInit(): void {
-    this.authService.getUserProfile().subscribe(p => p?.username && this.username.set(p.username));
-    const count = (kind: UserKind) =>
-      this.users.list(kind, 0, 1).pipe(map(p => p.totalElements), catchError(() => of(undefined)));
-    forkJoin({ students: count('students'), professors: count('professors'), admins: count('admins') })
-      .subscribe(t => this.totals.set(t as Partial<Record<UserKind, number>>));
-  }
-
-  logout(): void {
-    this.authService.logout().subscribe({
-      next: () => (globalThis.location.href = '/home'),
-      error: () => (globalThis.location.href = '/home'),
-    });
-  }
+  /** Only the totals of the first page of each list are needed. */
+  protected readonly totals = rxResource({
+    stream: () => {
+      const count = (kind: UserKind) => this.users.list(kind, 0, 1).pipe(map((p) => p.totalElements), catchError(() => of(null)));
+      return forkJoin({ students: count('students'), professors: count('professors'), admins: count('admins') });
+    },
+  });
 }

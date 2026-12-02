@@ -1,45 +1,41 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { PasswordService } from '../../../../core/services/password/password.service';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { PasswordService } from '../../../../core/services/password/password.service';
 
 @Component({
-    selector: 'app-forgot-password',
-    templateUrl: './forgot-password.page.html',
-    styleUrls: ['./forgot-password.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, RouterModule]
+  selector: 'app-forgot-password',
+  imports: [ReactiveFormsModule, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './forgot-password.page.html',
+  styleUrl: '../../../auth-shared/auth-card.scss',
 })
 export class ForgotPasswordPage {
+  private readonly passwords = inject(PasswordService);
 
-  email = '';
-  isLoading = false;
-  errorMessage: string | null = null;
-  successMessage: string | null = null;
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    email: ['', [Validators.required, Validators.email]],
+  });
+  protected readonly submitting = signal(false);
+  protected readonly sent = signal(false);
+  protected readonly error = signal<string | null>(null);
 
-  constructor(private readonly passwordService: PasswordService) {}
-
-  requestReset(): void {
-    this.errorMessage = null;
-    this.successMessage = null;
-    this.isLoading = true;
-
-    this.passwordService.requestReset(this.email).subscribe({
-      next: () => {
-        this.isLoading = false;
-        // Generic message: non rivela se l'email esiste o meno (security best practice)
-        this.successMessage = 'If an account exists for this email, a reset link has been sent.';
-        this.email = '';
-      },
+  protected submit(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.error.set(null);
+    this.submitting.set(true);
+    this.passwords.requestReset(this.form.getRawValue().email).subscribe({
+      // same answer whether or not the account exists
+      next: () => this.sent.set(true),
       error: (err: ApiError) => {
-        this.isLoading = false;
-        // L'interceptor gestisce già 401/403/503
-        // Qui solo messaggi contestuali per questo endpoint
-        this.errorMessage = err?.message ?? 'Something went wrong. Please try again.';
-      }
+        this.submitting.set(false);
+        this.error.set(err?.message ?? 'The e-mail could not be sent. Try again.');
+      },
     });
   }
-
 }

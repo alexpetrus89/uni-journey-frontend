@@ -1,119 +1,93 @@
-<main class="container">
+<div class="page">
+  <ui-page-header title="Exam appeals" description="Schedule exam sessions for your courses, see who booked and record the results." />
 
-  <section class="page-header">
-    <h1>Exam appeals</h1>
-    <p class="subtitle">Schedule appeals for your courses and record the results</p>
-  </section>
-
-  <!-- New appeal -->
-  <section class="panel">
-    <h2><i class="fa-solid fa-plus"></i> New appeal</h2>
+  <section class="panel" id="new-appeal" aria-labelledby="new-title">
+    <header><h2 id="new-title">Schedule an exam</h2></header>
     @if (courses().length === 0) {
-      <p class="muted">You have no assigned course: ask an administrator to assign one.</p>
+      <p class="muted">No course is assigned to you yet. Ask an administrator.</p>
     } @else {
-      <form class="form-grid" [formGroup]="form" (ngSubmit)="create()">
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="create()" novalidate>
         <div class="field">
           <label for="courseId">Course</label>
           <select id="courseId" formControlName="courseId">
-            <option value="" disabled>Select a course</option>
-            @for (c of courses(); track c.id) {
-              <option [value]="c.id">{{ c.name }} — {{ c.degreeCourseName }}</option>
-            }
+            <option value="" disabled>Choose a course</option>
+            @for (c of courses(); track c.id) { <option [value]="c.id">{{ c.name }} ({{ c.degreeCourseName }})</option> }
           </select>
-          @if (form.controls.courseId.touched && form.controls.courseId.invalid) {
-            <span class="error">Choose a course.</span>
-          }
+          @if (form.controls.courseId.touched && form.controls.courseId.invalid) { <span class="field__error">Choose a course.</span> }
         </div>
         <div class="field">
           <label for="date">Date</label>
           <input id="date" type="date" formControlName="date" [min]="minDate" />
-          @if (form.controls.date.touched && form.controls.date.invalid) {
-            <span class="error">Choose a future date.</span>
-          }
+          @if (form.controls.date.touched && form.controls.date.invalid) { <span class="field__error">Choose a date from tomorrow on.</span> }
         </div>
-        <div class="field wide">
-          <label for="description">Description (room, mode, notes)</label>
-          <input id="description" type="text" formControlName="description" maxlength="255" placeholder="e.g. Room A1, written exam" />
+        <div class="field field--wide">
+          <label for="description">Details for students</label>
+          <input id="description" formControlName="description" maxlength="255" placeholder="Room, written or oral, what to bring" />
         </div>
-        <div class="actions">
-          <button class="btn" type="submit" [disabled]="saving()">
-            {{ saving() ? 'Saving…' : 'Schedule appeal' }}
-          </button>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Scheduling…' : 'Schedule exam' }}</button>
         </div>
       </form>
     }
   </section>
 
-  <!-- Appeals list -->
-  <section class="panel">
-    <div class="toolbar">
-      <h2>Your appeals</h2>
-      <div class="tabs">
-        <button type="button" [class.active]="view() === 'upcoming'" (click)="setView('upcoming')">Upcoming</button>
-        <button type="button" [class.active]="view() === 'grade'" (click)="setView('grade')">To grade</button>
-        <button type="button" [class.active]="view() === 'all'" (click)="setView('all')">All</button>
+  <section class="panel panel--flush" aria-labelledby="list-title">
+    <header class="spread">
+      <h2 id="list-title">Your sessions</h2>
+      <div class="segmented" role="group" aria-label="Show">
+        <button type="button" [attr.aria-pressed]="view() === 'upcoming'" (click)="setView('upcoming')">Upcoming</button>
+        <button type="button" [attr.aria-pressed]="view() === 'grade'" (click)="setView('grade')">To grade</button>
+        <button type="button" [attr.aria-pressed]="view() === 'all'" (click)="setView('all')">All</button>
       </div>
-    </div>
+    </header>
 
-    @if (error()) { <div class="error-banner">{{ error() }}</div> }
-
-    @if (loading()) {
-      <p class="empty-hint">Loading…</p>
+    @if (page.isLoading() && !page.value()) {
+      <div class="pad"><ui-loading [rows]="4" /></div>
+    } @else if (page.error()) {
+      <ui-empty-state icon="fa-plug-circle-exclamation" title="Your sessions couldn't be loaded" text="Reload the page in a moment." />
+    } @else if (appeals().length === 0) {
+      <ui-empty-state icon="fa-calendar" title="No session in this view" />
     } @else {
       <div class="table-wrap">
-        <table>
+        <table class="table">
           <thead>
-            <tr><th>Date</th><th>Course</th><th>Degree course</th><th>Booked</th><th>Description</th><th></th></tr>
+            <tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Booked</th><th scope="col">Details</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
           </thead>
           <tbody>
             @for (a of appeals(); track a.id) {
               <tr>
-                <td>{{ a.date }}</td>
-                <td>{{ a.course }}</td>
-                <td class="muted">{{ a.degreeCourse }}</td>
+                <td class="nowrap">{{ a.date }}</td>
+                <td><strong>{{ a.course }}</strong><br /><span class="muted">{{ a.degreeCourse }}</span></td>
                 <td>
-                  <button class="btn small ghost" type="button" (click)="toggle(a)" [disabled]="a.students.length === 0">
-                    {{ a.students.length }} <i class="fa-solid fa-users"></i>
+                  <button class="btn btn--ghost btn--sm" type="button" [disabled]="a.students.length === 0"
+                          [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a)">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i> {{ a.students.length }}
                   </button>
                 </td>
                 <td class="muted">{{ a.description }}</td>
                 <td class="actions">
-                  @if (canGrade(a)) {
-                    <a class="btn small" [routerLink]="['/user_professor/appeals', a.id]">Results</a>
-                  }
-                  @if (canDelete(a)) {
-                    <button class="btn small danger" type="button" (click)="remove(a)">Delete</button>
-                  }
+                  @if (canGrade(a)) { <a class="btn btn--primary btn--sm" [routerLink]="['/user_professor/appeals', a.id]">Record results</a> }
+                  @if (canDelete(a)) { <button class="btn btn--danger btn--sm" type="button" (click)="remove(a)">Delete</button> }
                 </td>
               </tr>
               @if (expanded() === a.id) {
-                <tr>
-                  <td colspan="6">
-                    @for (s of a.students; track s.register) {
-                      <span class="pill">{{ s.register }} · {{ s.firstName }} {{ s.lastName }}</span>&nbsp;
-                    }
+                <tr class="students">
+                  <td colspan="5">
+                    <ul class="cluster">
+                      @for (s of a.students; track s.register) {
+                        <li class="badge"><span class="code">{{ s.register }}</span> {{ s.firstName }} {{ s.lastName }}</li>
+                      }
+                    </ul>
                   </td>
                 </tr>
               }
-            } @empty {
-              <tr><td colspan="6" class="empty-hint">No appeals in this view.</td></tr>
             }
           </tbody>
         </table>
       </div>
-      @if (page(); as p) {
-        @if (p.page.totalPages > 1) {
-          <div class="toolbar">
-            <button class="btn small ghost" type="button" [disabled]="!hasPage(rels.PREV)" (click)="goTo(rels.PREV)">← Previous</button>
-            <span class="muted">Page {{ p.page.number + 1 }} of {{ p.page.totalPages }} · {{ p.page.totalElements }} appeals</span>
-            <button class="btn small ghost" type="button" [disabled]="!hasPage(rels.NEXT)" (click)="goTo(rels.NEXT)">Next →</button>
-          </div>
-        }
+      @if (page.value(); as p) {
+        <div class="pad"><ui-pager [page]="p.page" [links]="p.links" (navigate)="goTo($event)" /></div>
       }
     }
   </section>
-
-  <div class="form-actions">
-    <a routerLink="/user_professor/professor-home" class="home-link">🏠 Back to menu</a>
-  </div>
-</main>
+</div>

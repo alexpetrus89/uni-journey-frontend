@@ -1,96 +1,36 @@
-import { Component, OnInit, AfterViewInit, ElementRef, ViewChildren, QueryList, ChangeDetectionStrategy } from '@angular/core';
-import { AuthService } from '../../../../core/services/auth/auth.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { RouterModule } from '@angular/router';
-import { API } from '../../../../core/config/api-endpoints';
+import { SessionStore } from '../../../../core/session/session.store';
 
+interface SampleEntry {
+  readonly course: string;
+  readonly cfu: number;
+  readonly grade: string;
+  readonly honours?: boolean;
+  readonly date: string;
+}
+
+/** Public landing page. The visual is a page of the booklet: the thing students care about most. */
 @Component({
-    selector: 'app-home',
-    templateUrl: './home.page.html',
-    styleUrls: ['./home.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+  selector: 'app-home',
+  imports: [RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './home.page.html',
+  styleUrl: './home.page.scss',
 })
-export class HomePage implements OnInit, AfterViewInit {
+export class HomePage {
+  protected readonly session = inject(SessionStore);
 
-  /* ================== VIEW ================== */
-  @ViewChildren('card') cards!: QueryList<ElementRef<HTMLElement>>;
+  protected readonly sample: readonly SampleEntry[] = [
+    { course: 'Mathematical analysis I', cfu: 12, grade: '27', date: '14 Feb' },
+    { course: 'Programming fundamentals', cfu: 9, grade: '30', honours: true, date: '21 Feb' },
+    { course: 'Linear algebra', cfu: 6, grade: '25', date: '18 Jun' },
+    { course: 'Computer architecture', cfu: 9, grade: '28', date: '2 Jul' },
+  ];
 
-  /* ================== STATE ================= */
-  userName: string = 'User';
-  darkMode: boolean = false;
-  currentYear: number = new Date().getFullYear();
-
-  constructor(private readonly authService: AuthService) {}
-
-
-  /* ================= LIFECYCLE =============== */
-  ngOnInit(): void {
-    this.loadUserProfile();
-  }
-
-  ngAfterViewInit(): void {
-    this.initCardAnimations();
-  }
-
-  goToProfile(): void {
-    globalThis.location.href = API.auth.profile;
-  }
-
-
-  /* ================== UI ==================== */
-  showToast(message: string, duration = 2200): void {
-    const container =
-      document.getElementById('toast-container') ??
-      this.createToastContainer();
-
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.textContent = message;
-
-    container.appendChild(toast);
-
-    setTimeout(() => {
-      toast.classList.add('fade-out');
-      setTimeout(() => toast.remove(), 400);
-    }, duration);
-  }
-
-
-  /* ================ PRIVATE ================= */
-  private initCardAnimations(): void {
-    const observer = new IntersectionObserver(
-      entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      }),
-      { threshold: 0.3 }
-    );
-
-    this.cards.forEach(card => observer.observe(card.nativeElement));
-  }
-
-  private loadUserProfile(): void {
-    this.authService
-      .getUserProfile()
-      .subscribe(profile => {
-        if (profile) {
-          this.userName = profile.name;
-        } else {
-          this.userName = '';
-        }
-      });
-  }
-
-
-  private createToastContainer(): HTMLElement {
-    const container = document.createElement('div');
-    container.id = 'toast-container';
-    document.body.appendChild(container);
-    return container;
-  }
-
-
+  /** CFU-weighted, one decimal: the same rule the real booklet uses. */
+  protected readonly sampleAverage = (
+    this.sample.reduce((sum, e) => sum + Number(e.grade) * e.cfu, 0) / this.sample.reduce((sum, e) => sum + e.cfu, 0)
+  ).toFixed(1);
 }

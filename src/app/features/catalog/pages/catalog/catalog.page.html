@@ -1,24 +1,27 @@
+<div class="page">
+  <ui-page-header title="Degree courses" description="Every degree course of the university, with its full curriculum.">
+    <label class="visually-hidden" for="search">Search degree courses</label>
+    <input id="search" class="input" type="search" placeholder="Search by name or class" [value]="query()" (input)="query.set($any($event.target).value)" />
+  </ui-page-header>
 
-<main class="container fade-in">
-  <h2 class="page-title">
-    Consult the degree course catalog and available study plans
-  </h2>
-
-  <div class="catalog-grid">
-    @for (course of degreeCourses; track course) {
-      <div class="degree-card">
-        <h3>{{ course.name }}</h3>
-        <p><strong>Graduation class:</strong> {{ course.graduationClass }}</p>
-        <p><strong>Duration:</strong> {{ course.duration }} years</p>
-        <button class="btn view-btn" [routerLink]="['/catalog/curriculum', course.name]">
-          <i class="fas fa-eye"></i> View study plan
-        </button>
-      </div>
-    }
-  </div>
-
-</main>
-
-<a routerLink="/" class="btn secondary-btn home-link">
-  <i class="fas fa-home"></i> Back to home
-</a>
+  @if (courses.isLoading()) {
+    <ui-loading [rows]="6" />
+  } @else if (courses.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="The catalog couldn't be loaded" text="Check your connection and reload the page." />
+  } @else {
+    <ol class="catalog">
+      @for (course of visible(); track course.name) {
+        <li>
+          <a [routerLink]="['/catalog/curriculum', course.name]">
+            <span class="name">{{ course.name }}</span>
+            <span class="meta muted">Class {{ course.graduationClass }}</span>
+            <span class="meta muted">{{ course.duration }} {{ course.duration === 1 ? 'year' : 'years' }}</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      } @empty {
+        <li><ui-empty-state title="No degree course matches" [text]="'Nothing found for “' + query() + '”.'" /></li>
+      }
+    </ol>
+  }
+</div>

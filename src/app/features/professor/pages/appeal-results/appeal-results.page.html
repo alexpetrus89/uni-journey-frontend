@@ -1,80 +1,64 @@
-<main class="container">
+<div class="page">
+  <ui-page-header title="Record results" back="/user_professor/appeals" backLabel="Exam appeals"
+                  [description]="appeal() ? appeal()!.course + ' · ' + appeal()!.degreeCourse + ' · ' + appeal()!.date : null" />
 
-  <section class="page-header">
-    <h1>Appeal report</h1>
-    @if (appeal(); as a) {
-      <p class="subtitle">{{ a.course }} · {{ a.degreeCourse }} · {{ a.date }}</p>
-    }
-  </section>
-
-  <section class="panel">
-    <div class="toolbar">
-      <h2>Booked students</h2>
-      <span class="muted">{{ gradedCount() }} / {{ rows().length }} graded</span>
-    </div>
-
-    @if (error()) { <div class="error-banner">{{ error() }}</div> }
-
-    @if (loading()) {
-      <p class="empty-hint">Loading…</p>
-    } @else {
+  @if (report.isLoading()) {
+    <ui-loading [rows]="6" />
+  } @else if (report.error()) {
+    <ui-empty-state icon="fa-lock" title="Results can't be recorded for this session"
+                    text="Results open on the exam day, for sessions with booked students." />
+  } @else {
+    <section class="panel panel--flush">
+      <header class="spread">
+        <h2>Booked students</h2>
+        <span class="muted">{{ gradedCount() }} of {{ rows().length }} graded</span>
+      </header>
       <div class="table-wrap">
-        <table>
+        <table class="table">
           <thead>
-            <tr><th>Register</th><th>Student</th><th>Present</th><th>Grade</th><th>Honors</th><th>Status</th><th></th></tr>
+            <tr>
+              <th scope="col">Student</th><th scope="col">Present</th><th scope="col">Grade</th><th scope="col">Cum laude</th>
+              <th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
           </thead>
           <tbody>
             @for (r of rows(); track r.register) {
+              @let d = draft(r.register);
+              @let editable = canRecord(r);
               <tr>
-                <td>{{ r.register }}</td>
-                <td>{{ r.firstName }} {{ r.lastName }}</td>
+                <td><strong>{{ r.firstName }} {{ r.lastName }}</strong><br /><span class="code muted">{{ r.register }}</span></td>
                 <td>
-                  <input type="checkbox" [disabled]="!canRecord(r)"
-                         [ngModel]="draft(r.register).present"
-                         (ngModelChange)="onPresentChange(r.register, $event)" />
+                  <label class="check"><input type="checkbox" [checked]="d.present" [disabled]="!editable"
+                         (change)="setPresent(r.register, $any($event.target).checked)" /><span class="visually-hidden">Present</span></label>
                 </td>
                 <td>
-                  <input class="inline-input" type="number" min="0" [max]="maxGrade"
-                         [disabled]="!canRecord(r) || !draft(r.register).present"
-                         [ngModel]="draft(r.register).grade"
-                         (ngModelChange)="onGradeChange(r.register, $event)" />
+                  <input class="input grade" type="number" min="0" [max]="maxGrade" placeholder="–" [value]="r.graded || d.grade ? d.grade : ''"
+                         [disabled]="!editable || !d.present" [attr.aria-label]="'Grade for ' + r.register"
+                         (change)="setGrade(r.register, $any($event.target).value)" />
                 </td>
                 <td>
-                  <input type="checkbox"
-                         [disabled]="!canRecord(r) || draft(r.register).grade !== maxGrade"
-                         [ngModel]="draft(r.register).withHonors"
-                         (ngModelChange)="onHonorsChange(r.register, $event)" />
+                  <label class="check"><input type="checkbox" [checked]="d.withHonors" [disabled]="!editable || d.grade !== maxGrade"
+                         (change)="setHonours(r.register, $any($event.target).checked)" /><span class="visually-hidden">Cum laude</span></label>
                 </td>
                 <td>
-                  @if (r.resolved) {
-                    <span class="pill ok" [title]="r.message ?? ''">Closed by student</span>
-                  } @else if (r.graded) {
-                    <span class="pill wait">{{ resultLabel(r) }}</span>
-                  } @else {
-                    <span class="pill">Not graded</span>
-                  }
+                  @let s = status(r);
+                  <span class="badge {{ s.tone }}" [title]="r.message ?? ''">{{ s.label }}</span>
                 </td>
-                <td>
-                  @if (canRecord(r)) {
-                    <button class="btn small" type="button"
-                            [disabled]="saving() === r.register || !isDirty(r)"
-                            (click)="save(r)">
-                      {{ saving() === r.register ? 'Saving…' : (r.graded ? 'Update' : 'Save') }}
+                <td class="actions">
+                  @if (editable) {
+                    <button class="btn btn--primary btn--sm" type="button" [disabled]="savingRegister() === r.register || !isDirty(r)" (click)="save(r)">
+                      {{ savingRegister() === r.register ? 'Saving…' : (r.graded ? 'Update' : 'Save') }}
                     </button>
                   }
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="7" class="empty-hint">No student booked this appeal.</td></tr>
+              <tr><td colspan="6" class="muted">Nobody booked this session.</td></tr>
             }
           </tbody>
         </table>
       </div>
-      <p class="muted">The student is notified when a result is saved. Once the student accepts or refuses it, the result can no longer be changed.</p>
-    }
-  </section>
-
-  <div class="form-actions">
-    <a routerLink="/user_professor/appeals" class="home-link">← Back to appeals</a>
-  </div>
-</main>
+    </section>
+    <p class="muted">The pass mark is {{ passMark }}. Students are notified when you save a result; once they accept or refuse it, it can't be changed.</p>
+  }
+</div>

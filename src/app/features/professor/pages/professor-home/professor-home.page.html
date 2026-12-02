@@ -1,66 +1,58 @@
-<main class="container">
-
-  <section class="page-header">
-    <h1>{{ greeting }}, <span class="username-highlight">{{ username() }}</span> 👋</h1>
-    <p class="subtitle">Manage your courses, exam appeals and results</p>
-  </section>
-
-  <section class="card-grid">
-
-    <a class="card link-card" routerLink="/user_professor/appeals">
-      <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
-      <h3>Exam appeals</h3>
-      <p><span class="stat">{{ upcomingCount() }}</span> upcoming</p>
-      <p>Schedule new appeals and see who booked →</p>
+<div class="page">
+  <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null">
+    <a class="btn btn--primary" routerLink="/user_professor/appeals" fragment="new-appeal">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> Schedule an exam
     </a>
+  </ui-page-header>
 
-    <a class="card link-card" routerLink="/user_professor/appeals" [queryParams]="{ view: 'grade' }">
-      <div class="card-icon">
-        <i class="fa-solid fa-pen-to-square"></i>
-        @if (toGradeCount() > 0) { <span class="badge">{{ toGradeCount() }}</span> }
-      </div>
-      <h3>Record results</h3>
-      <p>{{ toGradeCount() }} appeal(s) with booked students to grade →</p>
+  <div class="figures">
+    <a class="figure" routerLink="/user_professor/appeals">
+      <span class="figure__value">{{ upcoming.value()?.page?.totalElements ?? '–' }}</span>
+      <span class="figure__label">Upcoming exam sessions</span>
     </a>
-
-    <article class="card">
-      <div class="card-icon"><i class="fa-solid fa-book"></i></div>
-      <h3>My courses</h3>
-      @if (courses().length === 0) {
-        <p>No course assigned yet.</p>
-      } @else {
-        <ul class="muted">
-          @for (c of courses(); track c.id) {
-            <li>{{ c.name }} <small>({{ c.cfu }} CFU · year {{ c.yearOfStudy }})</small></li>
-          }
-        </ul>
-      }
-    </article>
-
-    <article class="card">
-      <div class="card-icon">
-        <i class="fa-solid fa-bell"></i>
-        @if (notifications().length > 0) { <span class="badge">{{ notifications().length }}</span> }
-      </div>
-      <h3>Notifications</h3>
-      @for (n of notifications(); track n.id) {
-        <p>{{ n.message }}
-          <button class="btn small ghost" type="button" (click)="markAsRead(n)"><i class="fa-solid fa-check"></i></button>
-        </p>
-      } @empty {
-        <p>No new notifications</p>
-      }
-    </article>
-
-    <article class="card">
-      <div class="card-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <h3>Logout</h3>
-      <p><button class="btn ghost" type="button" (click)="logout()">Log out safely →</button></p>
-    </article>
-
-  </section>
-
-  <div class="form-actions">
-    <a routerLink="/" class="home-link"><i class="fa-solid fa-house"></i> Back to Home</a>
+    <a class="figure figure--seal" routerLink="/user_professor/appeals" [queryParams]="{ view: 'grade' }">
+      <span class="figure__value">{{ toGrade.value() ?? '–' }}</span>
+      <span class="figure__label">Sessions with results to record</span>
+    </a>
+    <div class="figure">
+      <span class="figure__value">{{ courses.value()?.length ?? '–' }}</span>
+      <span class="figure__label">Courses you teach</span>
+    </div>
   </div>
-</main>
+
+  <section class="panel">
+    <header class="spread"><h2>Next exam sessions</h2><a routerLink="/user_professor/appeals">All sessions</a></header>
+    @if (upcoming.isLoading()) {
+      <ui-loading [rows]="3" />
+    } @else {
+      <ul class="list">
+        @for (appeal of upcomingItems(); track appeal.id) {
+          <li>
+            <span><strong>{{ appeal.course }}</strong> <span class="muted">· {{ appeal.students.length }} booked</span></span>
+            <span class="muted nowrap">{{ appeal.date }}</span>
+          </li>
+        } @empty {
+          <li class="muted">Nothing scheduled. Schedule an exam to let students book it.</li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="panel">
+    <header><h2>Your courses</h2></header>
+    @if (courses.isLoading()) {
+      <ui-loading [rows]="3" />
+    } @else {
+      <ul class="list">
+        @for (course of courses.value() ?? []; track course.id) {
+          <li>
+            <span><strong>{{ course.name }}</strong> <span class="muted">· {{ course.degreeCourseName }}</span></span>
+            <span class="muted nowrap">Year {{ course.yearOfStudy }} · {{ course.cfu }} CFU</span>
+          </li>
+        } @empty {
+          <li class="muted">No course is assigned to you yet. Ask an administrator.</li>
+        }
+      </ul>
+    }
+  </section>
+</div>

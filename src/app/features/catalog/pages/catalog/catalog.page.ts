@@ -1,42 +1,27 @@
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
-import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
-import { DegreeCourse } from "../../../degree_course/models/degree-course.model";
-import { RouterModule } from "@angular/router";
-import { ThemeService } from "../../../../core/services/theme/theme.service";
-import { CatalogService } from "../../services/catalog.service";
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { CatalogService } from '../../services/catalog.service';
 
 @Component({
-    selector: 'app-catalog',
-    templateUrl: './catalog.page.html',
-    styleUrls: ['./catalog.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+  selector: 'app-catalog',
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './catalog.page.html',
+  styleUrl: './catalog.page.scss',
 })
-export class CatalogPage implements OnInit {
+export class CatalogPage {
+  private readonly catalog = inject(CatalogService);
 
-  degreeCourses: DegreeCourse[] = [];
-
-  constructor(
-    private readonly service: CatalogService,
-    private readonly themeService: ThemeService
-  ) {}
-
-  ngOnInit(): void {
-    this.loadCourses();
-  }
-
-  loadCourses(): void {
-    this.service.getCatalog().subscribe({
-      next: (courses: DegreeCourse[]) => this.degreeCourses = courses
-    });
-  }
-
-  get darkMode(): boolean {
-    return this.themeService.isDarkMode();
-  }
-
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
-  }
-
+  protected readonly courses = rxResource({ stream: () => this.catalog.getCatalog() });
+  protected readonly query = signal('');
+  protected readonly visible = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const all = [...(this.courses.value() ?? [])].sort((a, b) => a.name.localeCompare(b.name));
+    return q ? all.filter((c) => `${c.name} ${c.graduationClass}`.toLowerCase().includes(q)) : all;
+  });
 }

@@ -1,119 +1,116 @@
-import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { map, switchMap } from 'rxjs';
 
-import { switchMap } from 'rxjs';
-
-import { ApiError } from '../../../../core/models/error/api-error.model';
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
+import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE, ProfessorAppeal } from '../../models/teaching.model';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 
 /** Editable copy of a report row. */
 interface Draft {
-  present: boolean;
-  grade: number;
-  withHonors: boolean;
+  readonly present: boolean;
+  readonly grade: number;
+  readonly withHonors: boolean;
 }
 
+/** Results of one exam session. A row can be edited while the backend sends its `record` link. */
 @Component({
-    selector: 'app-appeal-results',
-    templateUrl: './appeal-results.page.html',
-    styleUrls: ['../../../../shared/styles/management.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule, FormsModule]
+  selector: 'app-appeal-results',
+  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './appeal-results.page.html',
+  styleUrl: './appeal-results.page.scss',
 })
-export class AppealResultsPage implements OnInit {
+export class AppealResultsPage {
   private readonly teaching = inject(TeachingService);
   private readonly toast = inject(ToastService);
-  private readonly route = inject(ActivatedRoute);
 
-  readonly maxGrade = MAX_GRADE;
-  readonly appealId = Number(this.route.snapshot.paramMap.get('id'));
-  readonly appeal = signal<ProfessorAppeal | null>(null);
-  readonly rows = signal<AppealOutcome[]>([]);
-  readonly drafts = signal<Record<string, Draft>>({});
-  readonly saving = signal<string | null>(null);
-  readonly error = signal<string | null>(null);
-  readonly loading = signal(true);
+  /** Route parameter. */
+  readonly id = input.required<string>();
 
-  readonly gradedCount = computed(() => this.rows().filter(r => r.graded).length);
+  protected readonly maxGrade = MAX_GRADE;
+  protected readonly passMark = MIN_PASSING_GRADE;
 
-  ngOnInit(): void {
-    // the appeal's `outcomes` link leads to the report: no URL built here
-    this.teaching.getAppeal(this.appealId).pipe(
-      switchMap(appeal => {
-        this.appeal.set(appeal);
-        return this.teaching.getOutcomes(appeal);
-      }),
-    ).subscribe({
-      next: rows => {
-        this.rows.set([...rows]);
-        this.drafts.set(Object.fromEntries(rows.map(r => [r.register, toDraft(r)])));
-        this.loading.set(false);
-      },
-      error: (err: ApiError) => {
-        this.error.set(err?.message ?? 'Could not load the appeal report.');
-        this.loading.set(false);
-      },
+  /** The appeal's `outcomes` link leads to the report: no URL is built here. */
+  protected readonly report = rxResource({
+    params: () => Number(this.id()),
+    stream: ({ params }) =>
+      this.teaching.getAppeal(params).pipe(
+        switchMap((appeal) => this.teaching.getOutcomes(appeal).pipe(map((rows) => ({ appeal, rows: [...rows] })))),
+      ),
+  });
+  protected readonly appeal = computed(() => this.report.value()?.appeal ?? null);
+  protected readonly rows = signal<AppealOutcome[]>([]);
+  protected readonly drafts = signal<Record<string, Draft>>({});
+  protected readonly savingRegister = signal<string | null>(null);
+  protected readonly gradedCount = computed(() => this.rows().filter((r) => r.graded).length);
+
+  constructor() {
+    effect(() => {
+      const rows = this.report.value()?.rows ?? [];
+      this.rows.set(rows);
+      this.drafts.set(Object.fromEntries(rows.map((r) => [r.register, toDraft(r)])));
     });
   }
 
-  /** A row can be edited while the backend offers its `record` link. */
-  canRecord(row: AppealOutcome): boolean {
+  protected canRecord(row: AppealOutcome): boolean {
     return hasLink(row, Rels.RECORD);
   }
 
-  draft(register: string): Draft {
+  protected draft(register: string): Draft {
     return this.drafts()[register];
   }
 
-  onPresentChange(register: string, present: boolean): void {
+  protected setPresent(register: string, present: boolean): void {
     this.patch(register, present ? { present } : { present, grade: 0, withHonors: false });
   }
 
-  onGradeChange(register: string, grade: number): void {
-    const g = Math.max(0, Math.min(MAX_GRADE, Math.round(Number(grade) || 0)));
-    this.patch(register, g < MAX_GRADE ? { grade: g, withHonors: false } : { grade: g });
+  protected setGrade(register: string, raw: string): void {
+    const grade = Math.max(0, Math.min(MAX_GRADE, Math.round(Number(raw) || 0)));
+    this.patch(register, grade < MAX_GRADE ? { grade, withHonors: false } : { grade });
   }
 
-  onHonorsChange(register: string, withHonors: boolean): void {
+  protected setHonours(register: string, withHonors: boolean): void {
     this.patch(register, { withHonors });
   }
 
-  isDirty(row: AppealOutcome): boolean {
+  protected isDirty(row: AppealOutcome): boolean {
     const d = this.draft(row.register);
     return !row.graded || d.present !== row.present || d.grade !== row.grade || d.withHonors !== row.withHonors;
   }
 
-  resultLabel(row: AppealOutcome): string {
-    if (!row.graded) return 'Not graded';
-    if (!row.present) return 'Absent';
-    if (row.grade < MIN_PASSING_GRADE) return 'Insufficient';
-    return row.withHonors ? '30 cum laude' : `${row.grade}/30`;
+  protected status(row: AppealOutcome): { label: string; tone: string } {
+    if (row.resolved) return { label: 'Closed by the student', tone: 'badge--primary' };
+    if (!row.graded) return { label: 'To grade', tone: 'badge--warning' };
+    if (!row.present) return { label: 'Absent', tone: '' };
+    if (row.grade < MIN_PASSING_GRADE) return { label: 'Not passed', tone: 'badge--danger' };
+    return { label: row.withHonors ? '30 cum laude' : `${row.grade} / 30`, tone: 'badge--success' };
   }
 
-  save(row: AppealOutcome): void {
+  protected save(row: AppealOutcome): void {
     if (!this.canRecord(row)) return;
-    const d = this.draft(row.register);
-    this.saving.set(row.register);
-    this.teaching.recordOutcome(row, d).subscribe({
-      next: saved => {
-        this.saving.set(null);
-        this.rows.update(list => list.map(r => (r.register === saved.register ? saved : r)));
+    this.savingRegister.set(row.register);
+    this.teaching.recordOutcome(row, this.draft(row.register)).subscribe({
+      next: (saved) => {
+        this.savingRegister.set(null);
+        this.rows.update((list) => list.map((r) => (r.register === saved.register ? saved : r)));
         this.patch(saved.register, toDraft(saved));
-        this.toast.success(`Result saved for ${saved.register}.`);
+        this.toast.success(`Saved for ${saved.firstName ?? ''} ${saved.lastName ?? saved.register}. The student has been notified.`);
       },
       error: (err: ApiError) => {
-        this.saving.set(null);
-        this.toast.error(err?.message ?? 'Could not save the result.');
+        this.savingRegister.set(null);
+        this.toast.error(err?.message ?? 'The result could not be saved.');
       },
     });
   }
 
   private patch(register: string, change: Partial<Draft>): void {
-    this.drafts.update(all => ({ ...all, [register]: { ...all[register], ...change } }));
+    this.drafts.update((all) => ({ ...all, [register]: { ...all[register], ...change } }));
   }
 }
 

@@ -1,0 +1,51 @@
+<div class="page">
+  <ui-page-header title="Study plan"
+                  [description]="plan.value() ? 'Regulation ' + plan.value()!.ordering + ' · ' + totalCfu() + ' CFU in total' : null" />
+
+  @if (plan.isLoading()) {
+    <ui-loading [rows]="8" />
+  } @else if (plan.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your study plan couldn't be loaded" text="Reload the page; if it keeps failing, contact the student office." />
+  } @else {
+    <p class="muted">Mandatory courses are fixed. You can replace an elective course with another one worth the same CFU, from any degree course.</p>
+
+    @for (year of years(); track year.year) {
+      <section class="panel panel--flush" [attr.aria-labelledby]="'year-' + year.year">
+        <header class="spread">
+          <h2 [id]="'year-' + year.year">Year {{ year.year }}</h2>
+          <span class="muted">{{ year.cfu }} CFU</span>
+        </header>
+        <div class="table-wrap">
+          <table class="table table--fixed">
+            <thead>
+              <tr><th scope="col">Course</th><th scope="col" class="col-type hide-sm">Type</th><th scope="col" class="num col-cfu">CFU</th><th scope="col" class="col-actions"><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              @for (course of year.courses; track course.name) {
+                <tr>
+                  <td>
+                    <span class="course">{{ course.name }}</span>
+                    @if (course.degreeCourse) { <span class="muted from">{{ course.degreeCourse }}</span> }
+                    <span class="muted from show-sm">{{ course.mandatoryCourse ? 'Mandatory' : (course.type | courseType) }}</span>
+                  </td>
+                  <td class="hide-sm">
+                    @if (course.mandatoryCourse) { <span class="badge">Mandatory</span> }
+                    @else { <span class="badge badge--primary">{{ course.type | courseType }}</span> }
+                  </td>
+                  <td class="num">{{ course.cfu }}</td>
+                  <td class="actions">
+                    @if (canReplace(course)) {
+                      <button class="btn btn--sm" type="button" (click)="replace(course)" [attr.aria-label]="'Replace ' + course.name">
+                        <i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+  }
+</div>

@@ -1,376 +1,156 @@
-
-import { Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { startWith } from 'rxjs';
 
-
-import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
-import { DegreeCourse } from '../../../degree_course/models/degree-course.model';
-import { RegistrationService } from '../../services/registration.service';
-import { CountriesService, Country } from '../../../../shared/countries/countries.service';
-import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
+import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
-import { RegistrationRequest, RoleType } from '../../../../core/models/registration/registration-request.model';
+import { RegistrationRequest } from '../../../../core/models/registration/registration-request.model';
+import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
+import { CountriesService } from '../../../../shared/countries/countries.service';
+import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
+import { RegistrationService } from '../../services/registration.service';
 
+const DEFAULT_ORDERING = 'ORD270';
+
+/** Messages for the client-side checks; the backend's field errors are shown as they come. */
+const PATTERN_MESSAGES: Record<string, string> = {
+  zip: 'The postcode has 5 digits.',
+  phone: 'Use 7 to 15 digits, optionally starting with +.',
+};
 
 @Component({
-    selector: 'app-registration',
-    templateUrl: './registration.page.html',
-    styleUrls: ['./registration.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [
-    ReactiveFormsModule,
-    RouterModule,
-    PasswordRulesComponent
-]
+  selector: 'app-registration',
+  imports: [ReactiveFormsModule, RouterLink, PasswordRulesComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './registration.page.html',
+  styleUrl: '../../../auth-shared/auth-card.scss',
 })
-export class RegistrationPage implements OnInit {
+export class RegistrationPage {
+  private readonly registration = inject(RegistrationService);
+  private readonly router = inject(Router);
+  private readonly countriesService = inject(CountriesService);
 
-  private static readonly DEFAULT_ORDERING = 'ORD270';
-  private readonly destroyRef = inject(DestroyRef);
+  protected readonly providers = API.auth;
+  protected readonly countries = this.countriesService.getCountries();
+  protected readonly degreeCourses = toSignal(inject(CatalogService).getCatalog(), { initialValue: [] });
+  protected readonly sortedDegreeCourses = computed(() => [...this.degreeCourses()].sort((a, b) => a.name.localeCompare(b.name)));
 
-  registrationForm!: FormGroup;
-  countries: Country[] = [];
-  degreeCourses: DegreeCourse[] = [];
-  errorMessage: string | null = null;
-  successMessage: string | null = null;
-  successReferenceCode: string | null = null;
-  successReferenceLabel: string | null = null;
-  serverErrors: Record<string, string> = {};
-  isSubmitting = false;
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    role: this.roleControl(),
+    username: ['', [Validators.required, Validators.email, Validators.maxLength(50)]],
+    password: ['', Validators.required],
+    confirm: ['', Validators.required],
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    dob: ['', Validators.required],
+    taxCode: ['', [Validators.required, Validators.minLength(16), Validators.maxLength(16)]],
+    street: ['', Validators.required],
+    city: ['', Validators.required],
+    country: [this.countriesService.getBrowserRegion() ?? '', Validators.required],
+    zip: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
+    // same rule as PhoneNumber.REGEX in the backend
+    phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
+    degreeCourse: [''],
+    ordering: [DEFAULT_ORDERING],
+    invitationCode: [''],
+  });
 
-  constructor(
-    private readonly fb: FormBuilder,
-    private readonly registrationService: RegistrationService,
-    private readonly countriesService: CountriesService,
-    private readonly catalogService: CatalogService,
-    private readonly router: Router
-  ) {}
+  private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
+  protected readonly role = computed(() => this.value().role);
+  protected readonly password = computed(() => this.value().password ?? '');
+  protected readonly mismatch = computed(() => !!this.value().confirm && this.value().confirm !== this.value().password);
 
+  protected readonly submitting = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly serverErrors = signal<Record<string, string>>({});
+  protected readonly created = signal<RegistrationResponse | null>(null);
 
-  /* ================= LIFECYCLE =============== */
-  ngOnInit(): void {
-    this.buildForm();
-    this.setupRoleSpecificValidation();
-    this.setupFeedbackReset();
-    this.loadCsrfToken();
-    this.loadDegreeCourses();
-
-    this.countries = this.countriesService.getCountries();
-
-    const browserRegion = this.countriesService.getBrowserRegion();
-    if (browserRegion) {
-      const exists = this.countries.some(c => c.code === browserRegion);
-      if (exists) this.registrationForm.get('country')?.setValue(browserRegion);
-    }
-  }
-
-
-  /* =============== REGISTRATION ============== */
-  onSubmit(): void {
-    this.clearFeedback();
-
-    if (this.registrationForm.invalid) {
-      this.registrationForm.markAllAsTouched();
-      this.errorMessage = 'Please review the registration data and try again.';
-      return;
-    }
-
-    const request = this.buildRequest();
-    this.isSubmitting = true;
-
-    this.registrationService.register(request)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: response => this.handleSuccess(response),
-        error: (err: ApiError) => this.handleError(err)
-      });
-  }
-
-
-  registrationWithGoogle(): void {
-    globalThis.location.href = this.registrationService.getOAuth2AuthorizationUrl('google');
-  }
-
-
-  registrationWithGithub(): void {
-    globalThis.location.href = this.registrationService.getOAuth2AuthorizationUrl('github');
-  }
-
-
-  resetForm(): void {
-    const browserRegion = this.countriesService.getBrowserRegion();
-
-    this.registrationForm.reset({
-      username: '',
-      password: '',
-      confirm: '',
-      firstName: '',
-      lastName: '',
-      dob: '',
-      taxCode: '',
-      street: '',
-      city: '',
-      country: browserRegion ?? '',
-      zip: '',
-      phone: '',
-      role: 'STUDENT',
-      degreeCourse: '',
-      ordering: RegistrationPage.DEFAULT_ORDERING,
-      invitationCode: ''
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    const role = this.form.controls.role;
+    role.valueChanges.pipe(startWith(role.value), takeUntilDestroyed(destroyRef)).subscribe((value) => {
+      const student = value === 'STUDENT';
+      const professor = value === 'PROFESSOR';
+      setRequired(this.form.controls.degreeCourse, student);
+      setRequired(this.form.controls.ordering, student);
+      this.form.controls.invitationCode.setValidators(professor ? [Validators.required, Validators.maxLength(32)] : []);
+      this.form.controls.invitationCode.updateValueAndValidity({ emitEvent: false });
     });
-
-    this.registrationForm.markAsPristine();
-    this.registrationForm.markAsUntouched();
-    this.serverErrors = {};
+    // a server error belongs to the value that caused it
+    this.form.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.serverErrors.set({}));
   }
 
-
-  get isProfessorRole(): boolean {
-    return this.registrationForm.get('role')?.value === 'PROFESSOR';
-  }
-
-
-  get isStudentRole(): boolean {
-    return this.registrationForm.get('role')?.value === 'STUDENT';
-  }
-
-
-  getFieldError(controlName: string): string | null {
-    if (this.serverErrors[controlName]) {
-      return this.serverErrors[controlName];
+  protected fieldError(name: keyof typeof this.form.controls): string | null {
+    const server = this.serverErrors()[name];
+    if (server) return server;
+    const control = this.form.controls[name];
+    if (!control.invalid || !control.touched) return null;
+    if (control.hasError('required')) return 'Required.';
+    if (control.hasError('email')) return 'Enter a valid e-mail address.';
+    if (control.hasError('minlength') || control.hasError('maxlength')) {
+      return name === 'taxCode' ? 'The tax code has 16 characters.' : 'Too long.';
     }
-
-    const control = this.registrationForm.get(controlName);
-    if (!control || !control.invalid || (!control.touched && !control.dirty)) {
-      return null;
-    }
-
-    if (control.hasError('required')) return 'This field is required.';
-    if (control.hasError('minlength')) return `Minimum length is ${control.getError('minlength').requiredLength}.`;
-    if (control.hasError('maxlength')) return `Maximum length is ${control.getError('maxlength').requiredLength}.`;
-    if (control.hasError('email')) return 'Username must be a valid email address.';
-    if (control.hasError('pattern')) return this.patternMessage(controlName);
-
+    if (control.hasError('pattern')) return PATTERN_MESSAGES[name] ?? 'Invalid value.';
     return 'Invalid value.';
   }
 
-
-  get passwordControl(): FormControl {
-    const control = this.registrationForm.get('password');
-    if (!control) throw new Error('Password control not found');
-    return control as FormControl;
-  }
-
-
-  /* =============== PRIVATE =============== */
-  private buildForm(): void {
-    this.registrationForm = this.fb.group({
-      username: ['', [Validators.required, Validators.email, Validators.minLength(4), Validators.maxLength(50)]],
-      password: ['', Validators.required],
-      confirm: ['', Validators.required],
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      dob: ['', Validators.required],
-      taxCode: ['', [Validators.required, Validators.minLength(16), Validators.maxLength(16)]],
-      street: ['', Validators.required],
-      city: ['', Validators.required],
-      country: ['', Validators.required],
-      zip: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
-      // stessa regola di PhoneNumber.REGEX nel backend
-      phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
-      role: ['STUDENT', Validators.required],
-      degreeCourse: [''],
-      ordering: [RegistrationPage.DEFAULT_ORDERING],
-      invitationCode: ['']
+  protected submit(rulesOk: boolean): void {
+    if (this.form.invalid || !rulesOk || this.mismatch()) {
+      this.form.markAllAsTouched();
+      this.error.set('Some fields need your attention.');
+      return;
+    }
+    this.error.set(null);
+    this.submitting.set(true);
+    this.registration.register(this.toRequest()).subscribe({
+      next: (created) => {
+        this.submitting.set(false);
+        this.created.set(created);
+      },
+      error: (err: ApiError) => {
+        this.submitting.set(false);
+        this.serverErrors.set(err?.errors ?? {});
+        this.error.set(
+          err?.status === 503 ? 'Registration is temporarily unavailable. Try again later.' : (err?.message ?? 'Registration failed. Try again.'),
+        );
+      },
     });
   }
 
-
-  private setupRoleSpecificValidation(): void {
-    this.registrationForm.get('role')?.valueChanges
-      .pipe(
-        startWith(this.registrationForm.get('role')?.value as RoleType),
-        takeUntilDestroyed(this.destroyRef)
-      )
-      .subscribe(role => {
-        const degreeCourseControl = this.registrationForm.get('degreeCourse');
-        const orderingControl = this.registrationForm.get('ordering');
-        const isStudent = role === 'STUDENT';
-
-        degreeCourseControl?.setValidators(isStudent ? [Validators.required] : []);
-        orderingControl?.setValidators(isStudent ? [Validators.required] : []);
-
-        if (!isStudent) {
-          degreeCourseControl?.setValue('', { emitEvent: false });
-          orderingControl?.setValue(RegistrationPage.DEFAULT_ORDERING, { emitEvent: false });
-        }
-
-        degreeCourseControl?.updateValueAndValidity({ emitEvent: false });
-        orderingControl?.updateValueAndValidity({ emitEvent: false });
-
-        const invitationControl = this.registrationForm.get('invitationCode');
-        const isProfessor = role === 'PROFESSOR';
-        invitationControl?.setValidators(isProfessor ? [Validators.required, Validators.maxLength(32)] : []);
-        if (!isProfessor) {
-          invitationControl?.setValue('', { emitEvent: false });
-        }
-        invitationControl?.updateValueAndValidity({ emitEvent: false });
-      });
+  protected goToSignIn(): void {
+    void this.router.navigateByUrl('/login');
   }
 
-
-  private setupFeedbackReset(): void {
-    this.registrationForm.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.errorMessage = null;
-        this.successMessage = null;
-        this.successReferenceCode = null;
-        this.successReferenceLabel = null;
-        this.serverErrors = {};
-      });
-  }
-
-
-  private loadCsrfToken(): void {
-    this.registrationService.initializeCsrf()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        error: () => {
-          this.errorMessage = 'Unable to initialize registration security token.';
-        }
-      });
-  }
-
-
-  private loadDegreeCourses(): void {
-    this.catalogService.getCatalog()
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: courses => {
-          this.degreeCourses = [...courses].sort((left, right) =>
-            left.name.localeCompare(right.name)
-          );
-        },
-        error: () => {
-          this.degreeCourses = [];
-        }
-      });
-  }
-
-
-  private buildRequest(): RegistrationRequest {
-    const rawValue = this.registrationForm.getRawValue();
-    const role = rawValue.role as RoleType;
-
+  private toRequest(): RegistrationRequest {
+    const v = this.form.getRawValue();
     const common = {
-      username: rawValue.username.trim(),
-      password: rawValue.password,
-      confirm: rawValue.confirm,
-      firstName: rawValue.firstName.trim(),
-      lastName: rawValue.lastName.trim(),
-      dob: rawValue.dob,
-      taxCode: rawValue.taxCode.trim().toUpperCase(),
-      street: rawValue.street.trim(),
-      city: rawValue.city.trim(),
-      country: rawValue.country,
-      zip: rawValue.zip.trim(),
-      phone: rawValue.phone.trim()
+      username: v.username.trim(),
+      password: v.password,
+      confirm: v.confirm,
+      firstName: v.firstName.trim(),
+      lastName: v.lastName.trim(),
+      dob: v.dob,
+      taxCode: v.taxCode.trim().toUpperCase(),
+      street: v.street.trim(),
+      city: v.city.trim(),
+      country: v.country,
+      zip: v.zip.trim(),
+      phone: v.phone.trim(),
     };
-
-    if (role === 'STUDENT') {
-      return {
-        ...common,
-        role,
-        degreeCourse: rawValue.degreeCourse.trim() || null,
-        ordering: rawValue.ordering.trim()
-      };
-    }
-
-    return {
-      ...common,
-      role: 'PROFESSOR',
-      invitationCode: rawValue.invitationCode.trim().toUpperCase()
-    };
+    return v.role === 'STUDENT'
+      ? { ...common, role: 'STUDENT', degreeCourse: v.degreeCourse.trim() || null, ordering: v.ordering.trim() }
+      : { ...common, role: 'PROFESSOR', invitationCode: v.invitationCode.trim().toUpperCase() };
   }
 
-
-  private handleSuccess(response: RegistrationResponse): void {
-    this.successMessage = response.message;
-    this.successReferenceCode = response.referenceCode;
-    this.successReferenceLabel = this.referenceLabel(response.role);
-    this.isSubmitting = false;
-    this.resetForm();
-
-    setTimeout(() => {
-      void this.router.navigateByUrl('/login');
-    }, 3000);
+  private roleControl() {
+    return inject(NonNullableFormBuilder).control<'STUDENT' | 'PROFESSOR'>('STUDENT');
   }
-
-
-  private handleError(err: ApiError): void {
-    this.isSubmitting = false;
-
-    switch (err?.status) {
-      case 400:
-        this.errorMessage = err.message ?? 'Please review the registration data.';
-        this.serverErrors = err.errors ?? {};   // ← diretto, no parseFieldErrors
-        break;
-      case 409:
-        this.errorMessage = err.message ?? 'An account with this data already exists.';
-        this.serverErrors = err.errors ?? {};
-        break;
-      case 404:
-        this.errorMessage = err.message ?? 'The selected degree course does not exist.';
-        break;
-      case 503:
-        this.errorMessage = 'Service temporarily unavailable. Please try again later.';
-        break;
-      default:
-        this.errorMessage = 'Registration failed. Please try again.';
-    }
-  }
-
-
-
-  private clearFeedback(): void {
-    this.errorMessage = null;
-    this.successMessage = null;
-    this.successReferenceCode = null;
-    this.successReferenceLabel = null;
-    this.serverErrors = {};
-  }
-
-
-  private referenceLabel(role: RoleType): string | null {
-    switch (role) {
-      case 'STUDENT':
-        return 'Student register';
-      case 'PROFESSOR':
-        return 'Professor code';
-      case 'ADMIN':
-        return 'Admin code';
-      default:
-        return null;
-    }
-  }
-
-
-  private patternMessage(controlName: string): string {
-    switch (controlName) {
-      case 'zip':
-        return 'ZIP code must contain exactly 5 digits.';
-      case 'phone':
-        return 'Phone number must contain 7 to 15 digits, optionally starting with +.';
-      default:
-        return 'Invalid value.';
-    }
-  }
-
-
 }
 
+function setRequired(control: AbstractControl, required: boolean): void {
+  control.setValidators(required ? [Validators.required] : []);
+  control.updateValueAndValidity({ emitEvent: false });
+}

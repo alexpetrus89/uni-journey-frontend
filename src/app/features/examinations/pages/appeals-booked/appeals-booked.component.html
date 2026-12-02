@@ -1,50 +1,41 @@
-<header class="page-header">
-  <h1>📅 Appeals booked</h1>
-  <p class="subtitle">Browse and delete your booked examination appeals</p>
-</header>
+<div class="page">
+  <ui-page-header title="My bookings" description="Exams you're booked for. You can cancel a booking until the exam day." />
 
-@if (loading()) {
-  <p class="status-text">Loading…</p>
-} @else if (appeals().length === 0) {
-  <p class="status-text">You have no booked appeals.</p>
-} @else {
-  <section class="table-card">
-    <table>
-      <thead>
-        <tr>
-          <th>Degree Course</th>
-          <th>Course</th>
-          <th>Description</th>
-          <th>Date</th>
-          <th>Delete Reservation</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (appeal of appeals(); track appeal.id) {
-          <tr>
-            <td>{{ appeal.degreeCourse }}</td>
-            <td>{{ appeal.course }}</td>
-            <td>{{ appeal.description }}</td>
-            <td>{{ appeal.date }}</td>
-            <td>
-              @if (canCancel(appeal)) {
-                <button
-                  type="button"
-                  class="delete-button"
-                  [disabled]="deletingId() === appeal.id"
-                  (click)="cancelBooking(appeal)"
-                >
-                  {{ deletingId() === appeal.id ? 'Deleting…' : 'Delete' }}
-                </button>
-              } @else {
-                <span class="status-text">No longer cancellable</span>
-              }
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </section>
-}
-
-<app-back-link routerLink="/user_student/examinations" label="Back to menu" />
+  @if (appeals.isLoading()) {
+    <ui-loading [rows]="4" />
+  } @else if (appeals.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your bookings couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (sorted().length === 0) {
+    <ui-empty-state icon="fa-calendar-check" title="You haven't booked any exam">
+      <a class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+    </ui-empty-state>
+  } @else {
+    <section class="panel panel--flush">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Details</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            @for (appeal of sorted(); track appeal.id) {
+              <tr>
+                <td class="nowrap">{{ appeal.date }}</td>
+                <td><strong>{{ appeal.course }}</strong><br /><span class="muted">{{ appeal.degreeCourse }}</span></td>
+                <td class="muted">{{ appeal.description }}</td>
+                <td class="actions">
+                  @if (canCancel(appeal)) {
+                    <button class="btn btn--danger btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="cancel(appeal)">
+                      {{ busyId() === appeal.id ? 'Cancelling…' : 'Cancel booking' }}
+                    </button>
+                  } @else {
+                    <span class="badge">Exam day reached</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

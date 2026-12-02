@@ -1,63 +1,57 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
-import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
-import { ToastService } from '../../../../shared/services/toast.service';
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
+import { ApiError } from '../../../../core/models/error/api-error.model';
+import { ToastService } from '../../../../shared/services/toast.service';
+import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 
+/** The student's bookings; each can be cancelled until the exam day (link `cancel-booking`). */
 @Component({
-    selector: 'app-appeals-booked',
-    imports: [BackLinkComponent],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './appeals-booked.component.html',
-    styleUrl: './appeals-booked.component.scss'
+  selector: 'app-appeals-booked',
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './appeals-booked.component.html',
 })
 export class AppealsBookedComponent {
-  private readonly appealService = inject(ExaminationAppealService);
-  private readonly toastService = inject(ToastService);
+  private readonly service = inject(ExaminationAppealService);
+  private readonly toast = inject(ToastService);
+  private readonly confirm = inject(ConfirmService);
 
-  protected readonly appeals = signal<readonly ExaminationAppeal[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly deletingId = signal<number | null>(null);
+  protected readonly appeals = rxResource({ stream: () => this.service.getBookedAppeals() });
+  protected readonly sorted = computed(() => [...(this.appeals.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)));
+  protected readonly busyId = signal<number | null>(null);
 
-  /** The backend sends a `cancel-booking` link only up to the appeal day. */
   protected canCancel(appeal: ExaminationAppeal): boolean {
     return hasLink(appeal, Rels.CANCEL_BOOKING);
   }
 
-  constructor() {
-    this.loadAppeals();
-  }
-
-  protected cancelBooking(appeal: ExaminationAppeal): void {
-    if (this.deletingId() !== null || !this.canCancel(appeal)) {
-      return;
-    }
-
-    this.deletingId.set(appeal.id);
-    this.appealService.cancelBooking(appeal).subscribe({
-      next: () => {
-        this.appeals.update((list) => list.filter((a) => a.id !== appeal.id));
-        this.deletingId.set(null);
-        this.toastService.success(`Reservation for "${appeal.course}" removed.`);
-      },
-      error: () => {
-        this.deletingId.set(null);
-        this.toastService.error('Could not remove the reservation.');
-      },
+  protected async cancel(appeal: ExaminationAppeal): Promise<void> {
+    if (this.busyId() !== null || !this.canCancel(appeal)) return;
+    const ok = await this.confirm.confirm({
+      title: 'Cancel this booking?',
+      message: `You will no longer be on the list for ${appeal.course} on ${appeal.date}. You can book again while bookings are open.`,
+      confirmLabel: 'Cancel booking',
+      cancelLabel: 'Keep it',
+      danger: true,
     });
-  }
-
-  private loadAppeals(): void {
-    this.appealService.getBookedAppeals().subscribe({
-      next: (data) => {
-        this.appeals.set(data);
-        this.loading.set(false);
+    if (!ok) return;
+    this.busyId.set(appeal.id);
+    this.service.cancelBooking(appeal).subscribe({
+      next: () => {
+        this.busyId.set(null);
+        this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
+        this.toast.success(`Booking cancelled: ${appeal.course}.`);
       },
-      error: () => {
-        this.loading.set(false);
-        this.toastService.error('Could not load your booked appeals.');
+      error: (err: ApiError) => {
+        this.busyId.set(null);
+        this.toast.error(err?.message ?? 'The booking could not be cancelled. Try again.');
       },
     });
   }

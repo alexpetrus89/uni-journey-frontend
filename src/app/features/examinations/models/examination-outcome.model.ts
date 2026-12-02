@@ -29,3 +29,10 @@ export function resolveOutcomeResult(outcome: ExaminationOutcome): OutcomeResult
   if (outcome.grade < 18) return 'INSUFFICIENT';
   return 'PASSED';
 }
+
+export const RESULT_LABEL: Readonly<Record<OutcomeResult, string>> = {
+  ABSENT: 'Absent',
+  FAILED: 'Failed',
+  INSUFFICIENT: 'Not passed',
+  PASSED: 'Passed',
+};

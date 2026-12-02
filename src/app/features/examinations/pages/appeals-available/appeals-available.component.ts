@@ -1,64 +1,46 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
+import { ApiError } from '../../../../core/models/error/api-error.model';
+import { ToastService } from '../../../../shared/services/toast.service';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
-import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
-import { ToastService } from '../../../../shared/services/toast.service';
 
+/** Exam sessions of the courses in the student's plan; "Book" appears while the backend allows it. */
 @Component({
-    selector: 'app-appeals-available',
-    imports: [BackLinkComponent],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    templateUrl: './appeals-available.component.html',
-    styleUrl: './appeals-available.component.scss'
+  selector: 'app-appeals-available',
+  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './appeals-available.component.html',
 })
 export class AppealsAvailableComponent {
-  private readonly appealService = inject(ExaminationAppealService);
-  private readonly toastService = inject(ToastService);
+  private readonly service = inject(ExaminationAppealService);
+  private readonly toast = inject(ToastService);
 
-  protected readonly appeals = signal<readonly ExaminationAppeal[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly bookingId = signal<number | null>(null);
+  protected readonly appeals = rxResource({ stream: () => this.service.getAvailableAppeals() });
+  protected readonly sorted = computed(() => [...(this.appeals.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)));
+  protected readonly busyId = signal<number | null>(null);
 
-  /** The backend sends a `book` link only while booking is allowed. */
   protected canBook(appeal: ExaminationAppeal): boolean {
     return hasLink(appeal, Rels.BOOK);
   }
 
-  constructor() {
-    this.loadAppeals();
-  }
-
   protected book(appeal: ExaminationAppeal): void {
-    if (this.bookingId() !== null || !this.canBook(appeal)) {
-      return;
-    }
-
-    this.bookingId.set(appeal.id);
-    this.appealService.bookAppeal(appeal).subscribe({
+    if (this.busyId() !== null || !this.canBook(appeal)) return;
+    this.busyId.set(appeal.id);
+    this.service.bookAppeal(appeal).subscribe({
       next: () => {
-        this.appeals.update((list) => list.filter((a) => a.id !== appeal.id));
-        this.bookingId.set(null);
-        this.toastService.success(`Booked "${appeal.course}" appeal.`);
+        this.busyId.set(null);
+        this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
+        this.toast.success(`Booked: ${appeal.course}, ${appeal.date}.`);
       },
-      error: () => {
-        this.bookingId.set(null);
-        this.toastService.error('Could not book this appeal.');
-      },
-    });
-  }
-
-  private loadAppeals(): void {
-    this.appealService.getAvailableAppeals().subscribe({
-      next: (data) => {
-        this.appeals.set(data);
-        this.loading.set(false);
-      },
-      error: () => {
-        this.loading.set(false);
-        this.toastService.error('Could not load available appeals.');
+      error: (err: ApiError) => {
+        this.busyId.set(null);
+        this.toast.error(err?.message ?? 'The booking failed. Try again.');
       },
     });
   }

@@ -1,13 +1,14 @@
 import { Routes } from '@angular/router';
-import { CatalogPage } from './pages/catalog/catalog.page';
-import { CurriculumPage } from './pages/curriculum/curriculum.page';
 
 export const CATALOG_ROUTES: Routes = [
   {
     path: '',
-    component: CatalogPage
+    title: 'Degree courses',
+    loadComponent: () => import('./pages/catalog/catalog.page').then((m) => m.CatalogPage),
   },
-  { path: 'curriculum/:degreeCourseName',
-    component: CurriculumPage
-  }
+  {
+    path: 'curriculum/:degreeCourseName',
+    title: 'Curriculum',
+    loadComponent: () => import('./pages/curriculum/curriculum.page').then((m) => m.CurriculumPage),
+  },
 ];

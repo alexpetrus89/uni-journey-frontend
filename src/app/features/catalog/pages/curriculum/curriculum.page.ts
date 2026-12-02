@@ -1,53 +1,38 @@
-// features/catalog/pages/curriculum/curriculum.page.ts
-import { Component, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { CourseTableComponent } from '../../components/course-table.component';
 import { CurriculumService } from '../../services/curriculum.service';
-import { CourseCatalogItem } from '../../models/course-catalog.model';
 
 @Component({
-    selector: 'app-curriculum',
-    templateUrl: './curriculum.page.html',
-    styleUrls: ['./curriculum.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [CommonModule, RouterModule]
-})
-export class CurriculumPage implements OnInit {
-
-  degreeCourseName = '';
-  courses = signal<CourseCatalogItem[]>([]);
-  isLoading = signal(true);
-  errorMessage = signal<string | null>(null);
-
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly curriculumService: CurriculumService
-  ) {}
-
-  ngOnInit(): void {
-    this.degreeCourseName = this.route.snapshot.paramMap.get('degreeCourseName') ?? '';
-    if (!this.degreeCourseName) {
-      this.errorMessage.set('No degree course specified.');
-      this.isLoading.set(false);
-      return;
-    }
-    this.load();
-  }
-
-  totalCfu(): number {
-    return this.courses().reduce((sum, c) => sum + c.cfu, 0);
-  }
-
-  private load(): void {
-    this.curriculumService.getCoursesByDegreeCourse(this.degreeCourseName).subscribe({
-      next: result => {
-        this.courses.set(result.content);
-        this.isLoading.set(false);
-      },
-      error: () => {
-        this.errorMessage.set('Failed to load curriculum.');
-        this.isLoading.set(false);
+  selector: 'app-curriculum',
+  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent, CourseTableComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="page">
+      <ui-page-header [title]="degreeCourseName()" description="Courses of the degree, year by year." back="/catalog" backLabel="All degree courses" />
+      @if (courses.isLoading()) {
+        <ui-loading [rows]="8" />
+      } @else if (courses.error()) {
+        <ui-empty-state icon="fa-plug-circle-exclamation" title="The curriculum couldn't be loaded" text="Check your connection and reload the page." />
+      } @else {
+        <section class="panel panel--flush"><app-course-table [courses]="items()" /></section>
       }
-    });
-  }
+    </div>
+  `,
+})
+export class CurriculumPage {
+  private readonly curriculum = inject(CurriculumService);
+
+  /** Route parameter (withComponentInputBinding). */
+  readonly degreeCourseName = input.required<string>();
+
+  protected readonly courses = rxResource({
+    params: () => this.degreeCourseName(),
+    stream: ({ params }) => this.curriculum.getCoursesByDegreeCourse(params),
+  });
+  protected readonly items = computed(() => this.courses.value()?.content ?? []);
 }

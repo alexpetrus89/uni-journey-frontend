@@ -1,34 +1,16 @@
-<main class="container">
+<div class="page">
+  <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null">
+    <a class="btn btn--primary" routerLink="/user_admin/users/new"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> New staff account</a>
+  </ui-page-header>
 
-  <section class="page-header">
-    <h1>Welcome, <span class="username-highlight">{{ username() }}</span> 🛡️</h1>
-    <p class="subtitle">Manage the accounts of the university</p>
-  </section>
-
-  <section class="card-grid">
+  <div class="figures">
     @for (k of kinds; track k.kind) {
-      <a class="card link-card" [routerLink]="['/user_admin/users', k.kind]">
-        <div class="card-icon"><i class="fa-solid" [class]="k.icon"></i></div>
-        <h3>{{ k.label }}</h3>
-        <p><span class="stat">{{ totals()[k.kind] ?? '–' }}</span> accounts</p>
-        <p>View and manage →</p>
+      <a class="figure" [routerLink]="['/user_admin/users', k.kind]">
+        <span class="figure__value">{{ totals.value()?.[k.kind] ?? '–' }}</span>
+        <span class="figure__label">{{ k.label }}</span>
       </a>
     }
-
-    <a class="card link-card" routerLink="/user_admin/users/new">
-      <div class="card-icon"><i class="fa-solid fa-user-plus"></i></div>
-      <h3>New staff account</h3>
-      <p>Register a professor or an administrator →</p>
-    </a>
-
-    <article class="card">
-      <div class="card-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
-      <h3>Logout</h3>
-      <p><button class="btn ghost" type="button" (click)="logout()">Log out safely →</button></p>
-    </article>
-  </section>
-
-  <div class="form-actions">
-    <a routerLink="/" class="home-link"><i class="fa-solid fa-house"></i> Back to Home</a>
   </div>
-</main>
+
+  <app-invite-professor />
+</div>

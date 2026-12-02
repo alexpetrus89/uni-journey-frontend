@@ -5,7 +5,7 @@ import { Observable, map, throwError } from 'rxjs';
 import { API } from '../../../core/config/api-endpoints';
 import { HalClient } from '../../../core/hal/hal-client.service';
 import { embedded, HalCollection, linkPath, Rels } from '../../../core/hal/hal.model';
-import { StudyPlanCourse, StudyPlanDto, SwapCourseRequest } from '../models/study-plan.model';
+import { StudyPlanCourse, StudyPlan, SwapCourseRequest } from '../models/study-plan.model';
 
 @Injectable({ providedIn: 'root' })
 export class StudyPlanService {
@@ -13,8 +13,8 @@ export class StudyPlanService {
   private readonly hal = inject(HalClient);
 
   /** GET /api/v1/study-plan — the authenticated student's plan (HAL). */
-  getStudyPlan(): Observable<StudyPlanDto> {
-    return this.http.get<StudyPlanDto>(API.study_plan.study_plan);
+  getStudyPlan(): Observable<StudyPlan> {
+    return this.http.get<StudyPlan>(API.study_plan.study_plan);
   }
 
   /**
@@ -34,7 +34,7 @@ export class StudyPlanService {
   }
 
   /** Follows the candidate's `swap` link (present only if it can replace the chosen course). */
-  swapCourse(candidate: StudyPlanCourse, request: SwapCourseRequest): Observable<StudyPlanDto> {
-    return this.hal.follow<StudyPlanDto>(candidate, Rels.SWAP, 'PUT', request);
+  swapCourse(candidate: StudyPlanCourse, request: SwapCourseRequest): Observable<StudyPlan> {
+    return this.hal.follow<StudyPlan>(candidate, Rels.SWAP, 'PUT', request);
   }
 }

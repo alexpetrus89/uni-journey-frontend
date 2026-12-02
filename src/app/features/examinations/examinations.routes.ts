@@ -1,14 +1,8 @@
 import { Routes } from '@angular/router';
 
 export const EXAMINATIONS_ROUTES: Routes = [
-  {
-    path: '',
-    loadComponent: () =>
-      import('./pages/examination-menu/examination-menu.component').then(
-        (m) => m.ExaminationMenuComponent,
-      ),
-    title: 'Examination menu',
-  },
+  // the sidebar replaces the old exam menu
+  { path: '', pathMatch: 'full', redirectTo: 'booklet' },
   {
     path: 'booklet',
     loadComponent: () =>
@@ -21,7 +15,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/appeals-available/appeals-available.component').then(
         (m) => m.AppealsAvailableComponent,
       ),
-    title: 'Available appeals',
+    title: 'Book an exam',
   },
   {
     path: 'appeals/booked',
@@ -29,7 +23,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/appeals-booked/appeals-booked.component').then(
         (m) => m.AppealsBookedComponent,
       ),
-    title: 'Booked appeals',
+    title: 'My bookings',
   },
   {
     path: 'outcomes',
@@ -37,7 +31,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/outcomes-list/outcomes-list.component').then(
         (m) => m.OutcomesListComponent,
       ),
-    title: 'Evaluation',
+    title: 'Results',
   },
   {
     path: 'outcomes/:id',
@@ -45,6 +39,6 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/outcome-detail/outcome-detail.component').then(
         (m) => m.OutcomeDetailComponent,
       ),
-    title: 'Outcome',
+    title: 'Result',
   },
 ];

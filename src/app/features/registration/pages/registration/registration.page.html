@@ -1,176 +1,146 @@
-<main class="registration-wrapper">
-  <div class="registration-card">
-    <h2>Registration</h2>
+<div class="auth auth--wide">
+  <h1>Create your account</h1>
 
-    <p class="subtitle">Create your account and start your Uni Journey.</p>
-
-    @if (errorMessage) {
-      <div class="alert-error">{{ errorMessage }}</div>
-    }
-    @if (successMessage) {
-      <div class="alert-success">
-        <div>{{ successMessage }}</div>
-        @if (successReferenceCode && successReferenceLabel) {
-          <div>
-            <strong>{{ successReferenceLabel }}:</strong> {{ successReferenceCode }}
-          </div>
-        }
+  @if (created(); as created) {
+    <section class="panel">
+      <div class="alert alert--success" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span>{{ created.message }}</span>
       </div>
-    }
+      @if (created.referenceCode) {
+        <p>Your {{ created.role === 'STUDENT' ? 'student register number' : 'professor code' }} is
+          <span class="badge badge--primary code">{{ created.referenceCode }}</span>. Keep it: you'll need it at exams.</p>
+      }
+      <button class="btn btn--primary" type="button" (click)="goToSignIn()">Sign in</button>
+    </section>
+  } @else {
+    <section class="panel">
+      <div class="providers">
+        <a class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Sign up with Google</a>
+        <a class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> Sign up with GitHub</a>
+      </div>
+      <p class="divider">or fill in your details</p>
 
-    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
-
-      <label for="username">Username</label>
-      <input type="email" id="username" formControlName="username" name="username" autocomplete="username"
-        required placeholder="name@example.com">
-      @if (getFieldError('username'); as error) {
-        <small class="field-error">{{ error }}</small>
+      @if (error(); as error) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
       }
 
-      <label for="password">Password</label>
-      <input type="password" id="password" formControlName="password" name="password" autocomplete="new-password"
-        required placeholder="Enter your password">
-      @if (getFieldError('password'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
+        <div class="field field--wide">
+          <span class="field__label" id="role-label">I am a</span>
+          <div class="segmented" role="group" aria-labelledby="role-label">
+            <button type="button" [attr.aria-pressed]="role() === 'STUDENT'" (click)="form.controls.role.setValue('STUDENT')">
+              <i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Student
+            </button>
+            <button type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
+              <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Professor
+            </button>
+          </div>
+          <span class="field__hint">Administrator accounts are created by another administrator.</span>
+        </div>
 
-      <app-password-rules [passwordControl]="passwordControl"></app-password-rules>
-
-      <label for="confirm">Confirm Password</label>
-      <input type="password" id="confirm" formControlName="confirm" name="confirm" autocomplete="new-password"
-        required placeholder="Confirm your password">
-      @if (getFieldError('confirm'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="firstName">First name</label>
-      <input formControlName="firstName" placeholder="John">
-      @if (getFieldError('firstName'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="lastName">Last name</label>
-      <input formControlName="lastName" placeholder="Doe">
-      @if (getFieldError('lastName'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="dob">Date of Birth</label>
-      <input type="date" id="dob" formControlName="dob" title="Date of Birth">
-      @if (getFieldError('dob'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="role">Role</label>
-      <select id="role" formControlName="role" title="Select your role">
-        <option value="STUDENT">Student</option>
-        <option value="PROFESSOR">Professor</option>
-      </select>
-      <small class="field-hint">Administrator accounts are created by an existing administrator.</small>
-
-      <label for="taxCode">Tax Code</label>
-      <input id="taxCode" formControlName="taxCode" placeholder="Your tax code">
-      @if (getFieldError('taxCode'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="street">Street</label>
-      <input formControlName="street" placeholder="Your street">
-      @if (getFieldError('street'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="city">City</label>
-      <input formControlName="city" placeholder="Your city">
-      @if (getFieldError('city'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="country">Country</label>
-      <select id="country" formControlName="country" required>
-        <option value="">Select your country</option>
-        @for (c of countries; track c) {
-          <option [value]="c.code">{{ c.name }}</option>
-        }
-      </select>
-      @if (getFieldError('country'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="zip">ZIP</label>
-      <input formControlName="zip" placeholder="Your ZIP code">
-      @if (getFieldError('zip'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      <label for="phone">Phone</label>
-      <input formControlName="phone" placeholder="+393331234567">
-      @if (getFieldError('phone'); as error) {
-        <small class="field-error">{{ error }}</small>
-      }
-
-      @if (isStudentRole) {
-        <section class="student-panel">
-          <h3>Student information</h3>
-          @if (degreeCourses.length > 0) {
+        @if (role() === 'STUDENT') {
+          <div class="field">
             <label for="degreeCourse">Degree course</label>
             <select id="degreeCourse" formControlName="degreeCourse">
-              <option value="">Select your degree course</option>
-              @for (course of degreeCourses; track course) {
-                <option [value]="course.name">
-                  {{ course.name }} - {{ course.graduationClass }}
-                </option>
+              <option value="">Choose your degree course</option>
+              @for (course of sortedDegreeCourses(); track course.name) {
+                <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
               }
             </select>
-          } @else {
-            <label for="degreeCourse">Degree course</label>
-            <input id="degreeCourse" formControlName="degreeCourse" placeholder="Enter your degree course name">
-          }
-          @if (getFieldError('degreeCourse'); as error) {
-            <small class="field-error">{{ error }}</small>
-          }
-          <label for="ordering">Study plan ordering</label>
-          <input id="ordering" formControlName="ordering" placeholder="ORD270">
-          <small class="field-hint">This value is required for student registration.</small>
-          @if (getFieldError('ordering'); as error) {
-            <small class="field-error">{{ error }}</small>
-          }
-        </section>
-      }
+            @if (fieldError('degreeCourse'); as e) { <span class="field__error">{{ e }}</span> }
+          </div>
+          <div class="field">
+            <label for="ordering">Study plan regulation</label>
+            <input id="ordering" formControlName="ordering" />
+            <span class="field__hint">Leave {{ form.controls.ordering.defaultValue }} unless your faculty says otherwise.</span>
+            @if (fieldError('ordering'); as e) { <span class="field__error">{{ e }}</span> }
+          </div>
+        } @else {
+          <div class="field field--wide">
+            <label for="invitationCode">Invitation code</label>
+            <input id="invitationCode" formControlName="invitationCode" autocomplete="off" />
+            <span class="field__hint">An administrator sends it to you. It works once, with the e-mail it was issued for.</span>
+            @if (fieldError('invitationCode'); as e) { <span class="field__error">{{ e }}</span> }
+          </div>
+        }
 
-      @if (isProfessorRole) {
-        <section class="student-panel">
-          <h3>Professor information</h3>
-          <label for="invitationCode">Invitation code</label>
-          <input id="invitationCode" formControlName="invitationCode" placeholder="XXXX-XXXX-XXXX" autocomplete="off">
-          <small class="field-hint">Ask an administrator for a code. It works once, for the email you use as username.</small>
-          @if (getFieldError('invitationCode'); as error) {
-            <small class="field-error">{{ error }}</small>
-          }
-        </section>
-      }
+        <div class="field field--wide">
+          <label for="username">E-mail (you'll sign in with it)</label>
+          <input id="username" type="email" formControlName="username" autocomplete="username" />
+          @if (fieldError('username'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="password-rules" />
+          <app-password-rules #rules id="password-rules" [value]="password()" />
+          @if (fieldError('password'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="confirm">Repeat the password</label>
+          <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" />
+          @if (mismatch()) { <span class="field__error">The two passwords are different.</span> }
+          @else if (fieldError('confirm'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn primary-btn" [disabled]="isSubmitting">Register</button>
-        <button type="button" class="btn secondary-btn" (click)="resetForm()" [disabled]="isSubmitting">Reset</button>
-      </div>
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" formControlName="firstName" autocomplete="given-name" />
+          @if (fieldError('firstName'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" formControlName="lastName" autocomplete="family-name" />
+          @if (fieldError('lastName'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date" formControlName="dob" autocomplete="bday" />
+          @if (fieldError('dob'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="taxCode">Tax code</label>
+          <input id="taxCode" formControlName="taxCode" maxlength="16" class="code" />
+          @if (fieldError('taxCode'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
+          @if (fieldError('phone'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
 
-      <div class="divider"><span>Or</span></div>
+        <div class="field field--wide">
+          <label for="street">Street address</label>
+          <input id="street" formControlName="street" autocomplete="street-address" />
+          @if (fieldError('street'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" formControlName="city" autocomplete="address-level2" />
+          @if (fieldError('city'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="zip">Postcode</label>
+          <input id="zip" formControlName="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" />
+          @if (fieldError('zip'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" formControlName="country" autocomplete="country">
+            <option value="">Choose a country</option>
+            @for (c of countries; track c.code) { <option [value]="c.code">{{ c.name }}</option> }
+          </select>
+          @if (fieldError('country'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
 
-      <div class="social-registration">
-        <button class="btn social google" type="button" (click)="registrationWithGoogle()">
-          <i class="fab fa-google"></i> Google
-        </button>
-        <button class="btn social github" type="button" (click)="registrationWithGithub()">
-          <i class="fab fa-github"></i> GitHub
-        </button>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Creating your account…' : 'Create account' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
 
-      </div>
-    </form>
-
-    <p class="login-link">
-      Already registered? <a routerLink="/login">Click here</a> to login.
-    </p>
-
-  </div>
-</main>
+  <p class="foot">Already registered? <a routerLink="/login">Sign in</a></p>
+</div>

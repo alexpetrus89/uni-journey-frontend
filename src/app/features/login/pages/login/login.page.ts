@@ -1,89 +1,50 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { AuthService } from '../../../../core/services/auth/auth.service';
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { SessionStore } from '../../../../core/session/session.store';
+
+const MESSAGES: Partial<Record<ApiError['code'], string>> = {
+  INVALID_CREDENTIALS: 'The username or password is not correct.',
+  ACCOUNT_LOCKED: 'This account is locked after too many failed attempts. Reset your password to unlock it.',
+  TOO_MANY_REQUESTS: 'Too many attempts from this device. Wait a few minutes and try again.',
+  CSRF_TOKEN_INVALID: 'The page expired. Reload it and sign in again.',
+  SERVICE_UNAVAILABLE: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
+};
 
 @Component({
-    selector: 'app-login',
-    templateUrl: './login.page.html',
-    styleUrls: ['./login.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, RouterModule]
+  selector: 'app-login',
+  imports: [ReactiveFormsModule, RouterLink],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './login.page.html',
+  styleUrl: './login.page.scss',
 })
-export class LoginPage implements OnInit {
+export class LoginPage {
+  private readonly session = inject(SessionStore);
 
-  username = '';
-  password = '';
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    username: ['', [Validators.required]],
+    password: ['', [Validators.required]],
+  });
+  protected readonly submitting = signal(false);
+  protected readonly error = signal<string | null>(null);
+  protected readonly providers = API.auth;
 
-  errorMessage: string | null = null;
-  greeting = '';
-
-  darkMode: boolean = false;
-  isLoading: boolean = false;
-
-  constructor(private readonly authService: AuthService) {}
-
-
-  /* ================= LIFECYCLE =============== */
-  ngOnInit(): void {
-    this.initGreeting();
+  protected async submit(): Promise<void> {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.error.set(null);
+    this.submitting.set(true);
+    try {
+      await this.session.login(this.form.getRawValue());
+      // the browser is now leaving for the role's home
+    } catch (err) {
+      this.submitting.set(false);
+      this.error.set(MESSAGES[(err as ApiError)?.code] ?? 'Sign-in failed. Try again.');
+    }
   }
-
-
-  /* =================== LOGIN ================= */
-  login(): void {
-    this.errorMessage = null;
-    this.isLoading = true;
-
-    this.authService.login({ username: this.username, password: this.password })
-      .subscribe({
-        next: () => {
-          this.isLoading = false;
-          globalThis.location.href = API.auth.profile;
-        },
-
-        error: (err: ApiError) => {
-          this.isLoading = false;
-          switch (err?.code) {
-            case 'INVALID_CREDENTIALS':
-              this.errorMessage = 'Invalid username or password.';
-              break;
-            case 'TOO_MANY_REQUESTS':
-              this.errorMessage = 'Too many login attempts. Please wait and try again.';
-              break;
-            case 'CSRF_TOKEN_INVALID':
-              this.errorMessage = 'Your session has expired. Please reload the page.';
-              break;
-            case 'SERVICE_UNAVAILABLE':
-              this.errorMessage = 'Service temporarily unavailable. Please try again later.';
-              break;
-            default:
-              this.errorMessage = 'Unexpected error during login. Please try again.';
-          }
-        }
-
-      });
-  }
-
-  loginWithGoogle(): void {
-    globalThis.location.href = API.auth.google;
-  }
-
-  loginWithGithub(): void {
-    globalThis.location.href = API.auth.github;
-  }
-
-
-  /* ================ PRIVATE ================= */
-  private initGreeting(): void {
-    const hour = new Date().getHours();
-    if (hour < 12) this.greeting = 'Good morning! Login to your account.';
-    else if (hour < 18) this.greeting = 'Good afternoon! Login to your account.';
-    else this.greeting = 'Good evening! Login to your account.';
-  }
-
-
 }

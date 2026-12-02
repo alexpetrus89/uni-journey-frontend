@@ -8,6 +8,7 @@ import { HalCollection, Rels, toPage } from '../../../core/hal/hal.model';
 import {
   ManagedUser,
   PageResult,
+  ProfessorInvitation,
   RegistrationResponse,
   StaffRegistrationRequest,
   UserKind,
@@ -34,5 +35,10 @@ export class AdminUsersService {
   registerStaff(request: StaffRegistrationRequest): Observable<RegistrationResponse> {
     const url = request.role === 'ADMIN' ? API.admin.admins : API.admin.professors;
     return this.http.post<RegistrationResponse>(url, request);
+  }
+
+  /** Single-use code for a professor's public registration. */
+  inviteProfessor(email: string): Observable<ProfessorInvitation> {
+    return this.http.post<ProfessorInvitation>(`${API.admin.professors}/invitations`, { email });
   }
 }

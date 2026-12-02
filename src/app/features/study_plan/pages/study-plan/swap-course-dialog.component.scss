@@ -1,0 +1,20 @@
+:host {
+  display: flex; flex-direction: column; gap: var(--space-4);
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 4rem); overflow-y: auto;
+  padding: var(--space-5); background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-overlay);
+}
+
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); max-height: 18rem; overflow-y: auto; }
+
+.option {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3);
+  padding: var(--space-3); border: 1px solid var(--color-line); border-radius: var(--radius-md); cursor: pointer;
+  &:hover { border-color: var(--color-line-strong); }
+  &.is-selected { border-color: var(--color-primary); background: var(--color-primary-soft); }
+  input { accent-color: var(--color-primary); }
+  .name { font-weight: 600; }
+  .muted { font-size: var(--text-xs); }
+}
+
+.form-actions { justify-content: flex-end; }

@@ -1,35 +1,18 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { shareReplay } from 'rxjs/operators';
+import { inject, Injectable } from '@angular/core';
+import { Observable, shareReplay } from 'rxjs';
+
 import { API } from '../../../core/config/api-endpoints';
 import { DegreeCourse } from '../../degree_course/models/degree-course.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class CatalogService {
+  private readonly http = inject(HttpClient);
 
-  private catalog$: Observable<DegreeCourse[]> | null = null;
+  /** The degree course catalog changes rarely: fetched once per visit and shared. */
+  private readonly catalog$ = this.http.get<DegreeCourse[]>(API.degreeCourse.catalog).pipe(shareReplay({ bufferSize: 1, refCount: false }));
 
-  constructor(private readonly http: HttpClient) {}
-
-  /**
-   * Recupera il catalogo dei corsi di laurea.
-   * La prima chiamata esegue la richiesta HTTP.
-   * Le chiamate successive ritornano i dati memorizzati in cache lato client.
-   */
   getCatalog(): Observable<DegreeCourse[]> {
-    this.catalog$ ??= this.http
-      .get<DegreeCourse[]>(API.degreeCourse.catalog)
-      .pipe(shareReplay(1)); // salva l'ultima emissione per tutte le sottoscrizioni future
     return this.catalog$;
   }
-
-  /**
-   * Resetta la cache lato client.
-   * Utile se vuoi forzare un aggiornamento dei dati dal server.
-   */
-  clearCache(): void { this.catalog$ = null; }
-
 }

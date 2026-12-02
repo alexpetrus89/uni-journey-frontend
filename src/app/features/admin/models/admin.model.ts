@@ -59,3 +59,10 @@ export interface RegistrationResponse {
   readonly message: string;
   readonly referenceCode: string;
 }
+
+/** POST /professors/invitations (backend ProfessorInvitationView). */
+export interface ProfessorInvitation {
+  readonly code: string;
+  readonly email: string;
+  readonly expiresAt: string; // ISO instant
+}

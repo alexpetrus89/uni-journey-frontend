@@ -1,0 +1,42 @@
+<h2 id="swap-title">Replace {{ course.name }}</h2>
+<p class="muted">Choose a course worth {{ course.cfu }} CFU. Your bookings for exams of {{ course.name }} will be cancelled.</p>
+
+<div class="field">
+  <label for="degree">Degree course</label>
+  <select id="degree" [value]="degreeCourse()" (change)="degreeCourse.set($any($event.target).value)">
+    @for (dc of degreeCourses(); track dc.name) { <option [value]="dc.name">{{ dc.name }}</option> }
+  </select>
+</div>
+
+<fieldset>
+  <legend class="field__label">Course to add</legend>
+  @if (candidates.isLoading()) {
+    <p class="muted">Loading courses…</p>
+  } @else if (swappable().length === 0) {
+    <p class="muted">No course of this degree can replace {{ course.name }}. Try another degree course.</p>
+  } @else {
+    <ul class="options">
+      @for (candidate of swappable(); track candidate.name) {
+        <li>
+          <label class="option" [class.is-selected]="selected() === candidate">
+            <input type="radio" name="candidate" [checked]="selected() === candidate" (change)="selected.set(candidate)" />
+            <span class="name">{{ candidate.name }}</span>
+            <span class="muted">Year {{ candidate.yearOfStudy }} · {{ candidate.cfu }} CFU</span>
+          </label>
+        </li>
+      }
+    </ul>
+  }
+  @if (others() > 0) { <p class="field__hint">{{ others() }} more {{ others() === 1 ? 'course is' : 'courses are' }} hidden: different CFU.</p> }
+</fieldset>
+
+@if (error(); as error) {
+  <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+}
+
+<div class="form-actions">
+  <button class="btn" type="button" (click)="ref.close()">Cancel</button>
+  <button class="btn btn--primary" type="button" [disabled]="!selected() || saving()" (click)="confirm()">
+    {{ saving() ? 'Swapping…' : 'Swap courses' }}
+  </button>
+</div>

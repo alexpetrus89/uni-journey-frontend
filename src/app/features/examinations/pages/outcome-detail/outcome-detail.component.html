@@ -1,81 +1,45 @@
-<section class="card-container">
-  <div class="card">
-    @if (loading()) {
-      <p class="status-text">Loading…</p>
-    } @else {
-    @if (outcome(); as outcome) {
-      <h1 class="title">📋 Outcome</h1>
+<div class="page page--narrow">
+  @if (outcome.isLoading()) {
+    <ui-loading [rows]="5" />
+  } @else if (outcome.value(); as outcome) {
+    <ui-page-header [title]="outcome.appeal.course" [description]="outcome.appeal.degreeCourse + ' · exam of ' + outcome.appeal.date"
+                    back="/user_student/examinations/outcomes" backLabel="All results" />
 
-      <div class="appeal">
-        <p><strong>Course:</strong> {{ outcome.appeal.course }}</p>
-        <p><strong>Date:</strong> {{ outcome.appeal.date }}</p>
-        @if (outcome.present) {
-          <p><strong>Grade:</strong> {{ outcome.grade }}</p>
-          @if (outcome.withHonors) {
-            <p><strong>With honors 🎓</strong></p>
-          }
+    <section class="panel result" [class.passed]="result() === 'PASSED'">
+      <div class="score">
+        @if (result() === 'PASSED') {
+          <span class="grade" [class.honours]="outcome.withHonors">{{ outcome.grade }}@if (outcome.withHonors) {<abbr title="cum laude">L</abbr>}</span>
+          <span class="muted">out of 30{{ outcome.withHonors ? ', cum laude' : '' }}</span>
+        } @else {
+          <span class="grade fail">{{ label[result()!] }}</span>
+          @if (result() === 'INSUFFICIENT') { <span class="muted">Grade {{ outcome.grade }}, the pass mark is 18</span> }
         }
       </div>
 
-      @switch (result()) {
-        @case ('ABSENT') {
-          <div class="appeal result-block insufficient">
-            <p><strong>Result:</strong> Absent</p>
-            @if (canResolve()) {
-              <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
-                Confirm
-              </button>
-            }
-          </div>
-        }
-        @case ('INSUFFICIENT') {
-          <div class="appeal result-block insufficient">
-            <p><strong>Result:</strong> Insufficient</p>
-            @if (canResolve()) {
-              <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
-                Confirm
-              </button>
-            }
-          </div>
-        }
-        @case ('FAILED') {
-          <div class="appeal result-block failed">
-            <p><strong>Result:</strong> Failed</p>
-          </div>
-        }
-        @case ('PASSED') {
-          <div class="appeal result-block passed">
-            @if (!confirmingRefusal()) {
+      @if (canAccept() || canResolve()) {
+        <div class="decision">
+          @if (result() === 'PASSED') {
+            <p>Accept the grade to record it in your booklet, or refuse it to take the exam again.</p>
+            <div class="form-actions">
               @if (canAccept()) {
-                <button type="button" class="btn" [disabled]="submitting()" (click)="acceptGrade()">
-                  Accept grade
-                </button>
+                <button class="btn btn--primary" type="button" [disabled]="busy()" (click)="accept()">Accept and record</button>
               }
               @if (canResolve()) {
-                <button type="button" class="btn btn-secondary" [disabled]="submitting()" (click)="requestRefusal()">
-                  Refuse grade
-                </button>
+                <button class="btn btn--danger" type="button" [disabled]="busy()" (click)="refuse()">Refuse grade</button>
               }
-            } @else {
-              <p class="confirm-text">⚠️ Are you sure you want to refuse this grade?</p>
-              <button type="button" class="btn" [disabled]="submitting()" (click)="confirmRefusal()">
-                Yes, refuse
-              </button>
-              <button type="button" class="btn btn-secondary" [disabled]="submitting()" (click)="cancelRefusal()">
-                Cancel
-              </button>
-            }
-          </div>
-        }
+            </div>
+          } @else {
+            <p>Confirm you've seen this result. You can book the exam again in a later session.</p>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="button" [disabled]="busy()" (click)="acknowledge()">Confirm</button>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="muted">This result is closed: no decision is needed.</p>
       }
-      @if (!canAccept() && !canResolve()) {
-        <p class="status-text">This outcome is already closed.</p>
-      }
-    } @else {
-      <p class="status-text">Outcome not found.</p>
-    }
-    }
-  </div>
-</section>
-
-<app-back-link routerLink="/user_student/examinations/outcomes" label="Back to list" />
+    </section>
+  } @else {
+    <ui-empty-state icon="fa-magnifying-glass" title="This result doesn't exist or isn't yours" />
+  }
+</div>

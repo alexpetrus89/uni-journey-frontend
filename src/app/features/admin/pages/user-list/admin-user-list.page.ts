@@ -1,91 +1,74 @@
-import { Component, computed, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ManagedUser, USER_KINDS, UserKind, userCode } from '../../models/admin.model';
-import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 
 const PAGE_SIZE = 20;
 
 @Component({
-    selector: 'app-admin-user-list',
-    templateUrl: './admin-user-list.page.html',
-    styleUrls: ['../../../../shared/styles/management.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+  selector: 'app-admin-user-list',
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './admin-user-list.page.html',
 })
-export class AdminUserListPage implements OnInit {
+export class AdminUserListPage {
   private readonly users = inject(AdminUsersService);
   private readonly toast = inject(ToastService);
-  private readonly route = inject(ActivatedRoute);
+  private readonly confirm = inject(ConfirmService);
 
-  readonly kinds = USER_KINDS;
-  readonly kind = signal<UserKind>('students');
-  readonly page = signal(0);
-  readonly total = signal(0);
-  readonly rows = signal<readonly ManagedUser[]>([]);
-  readonly loading = signal(true);
-  readonly error = signal<string | null>(null);
-  readonly filter = signal('');
+  /** Route parameter: students | professors | admins. */
+  readonly kindParam = input<string>('students', { alias: 'kind' });
 
-  readonly label = computed(() => this.kinds.find(k => k.kind === this.kind())?.label ?? '');
-  readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
-  readonly visible = computed(() => {
-    const q = this.filter().trim().toLowerCase();
-    if (!q) return this.rows();
-    return this.rows().filter(u =>
-      `${u.firstName} ${u.lastName} ${u.username} ${userCode(u)}`.toLowerCase().includes(q));
+  protected readonly kinds = USER_KINDS;
+  protected readonly kind = computed<UserKind>(() => {
+    const k = this.kindParam() as UserKind;
+    return this.kinds.some((x) => x.kind === k) ? k : 'students';
   });
+  protected readonly label = computed(() => this.kinds.find((k) => k.kind === this.kind())?.label ?? '');
+  protected readonly page = linkedSignal({ source: this.kind, computation: () => 0 });
+  private readonly version = signal(0);
 
-  readonly code = userCode;
+  protected readonly result = rxResource({
+    params: () => ({ kind: this.kind(), page: this.page(), version: this.version() }),
+    stream: ({ params }) => this.users.list(params.kind, params.page, PAGE_SIZE),
+  });
+  protected readonly total = computed(() => this.result.value()?.totalElements ?? 0);
+  protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
+  protected readonly query = linkedSignal({ source: this.kind, computation: () => '' });
+  protected readonly visible = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const rows = this.result.value()?.content ?? [];
+    return q ? rows.filter((u) => `${u.firstName} ${u.lastName} ${u.username} ${userCode(u)}`.toLowerCase().includes(q)) : rows;
+  });
+  protected readonly code = userCode;
 
-  ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const k = params.get('kind') as UserKind;
-      this.kind.set(this.kinds.some(x => x.kind === k) ? k : 'students');
-      this.page.set(0);
-      this.filter.set('');
-      this.load();
-    });
-  }
-
-  goTo(page: number): void {
-    this.page.set(Math.min(Math.max(0, page), this.lastPage()));
-    this.load();
-  }
-
-  /** Delete is offered only when the backend sends the `delete` link. */
-  canDelete(u: ManagedUser): boolean {
+  protected canDelete(u: ManagedUser): boolean {
     return hasLink(u, Rels.DELETE);
   }
 
-  remove(u: ManagedUser): void {
-    if (!confirm(`Delete ${u.firstName} ${u.lastName} (${u.username})? This cannot be undone.`)) return;
+  protected async remove(u: ManagedUser): Promise<void> {
+    const ok = await this.confirm.confirm({
+      title: `Delete ${u.firstName} ${u.lastName}?`,
+      message: `The account ${u.username} will be removed and its owner will no longer be able to sign in. This can't be undone.`,
+      confirmLabel: 'Delete account',
+      danger: true,
+    });
+    if (!ok) return;
     this.users.delete(u).subscribe({
       next: () => {
         this.toast.success('Account deleted.');
-        this.load();
+        this.version.update((v) => v + 1);
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? 'Could not delete the account.'),
-    });
-  }
-
-  private load(): void {
-    this.loading.set(true);
-    this.error.set(null);
-    this.users.list(this.kind(), this.page(), PAGE_SIZE).subscribe({
-      next: res => {
-        this.rows.set(res.content);
-        this.total.set(res.totalElements);
-        this.loading.set(false);
-      },
-      error: (err: ApiError) => {
-        this.rows.set([]);
-        this.error.set(err?.message ?? 'Could not load the accounts.');
-        this.loading.set(false);
-      },
+      error: (err: ApiError) => this.toast.error(err?.message ?? 'The account could not be deleted.'),
     });
   }
 }

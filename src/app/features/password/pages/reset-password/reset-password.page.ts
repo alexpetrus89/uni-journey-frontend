@@ -1,96 +1,55 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterModule } from '@angular/router';
-import { PasswordService } from '../../../../core/services/password/password.service';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { PasswordService } from '../../../../core/services/password/password.service';
+import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 
 @Component({
-    selector: 'app-reset-password',
-    templateUrl: './reset-password.page.html',
-    styleUrls: ['./reset-password.page.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [FormsModule, RouterModule]
+  selector: 'app-reset-password',
+  imports: [ReactiveFormsModule, RouterLink, PasswordRulesComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './reset-password.page.html',
+  styleUrl: '../../../auth-shared/auth-card.scss',
 })
-export class ResetPasswordPage implements OnInit {
+export class ResetPasswordPage {
+  private readonly passwords = inject(PasswordService);
 
-  readonly specialCharsHint = 'One special character (!@#$%^&*())';
+  /** From the e-mail link: /reset-password?token=… (bound by withComponentInputBinding). */
+  readonly token = input<string | undefined>();
 
-  token: string | null = null;
-  password = '';
-  confirm = '';
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(30)]],
+    confirm: ['', Validators.required],
+  });
+  private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
+  protected readonly password = computed(() => this.value().password ?? '');
+  protected readonly mismatch = computed(() => !!this.value().confirm && this.value().confirm !== this.value().password);
 
-  isLoading = false;
-  errorMessage: string | null = null;
-  successMessage: string | null = null;
+  protected readonly submitting = signal(false);
+  protected readonly done = signal(false);
+  protected readonly error = signal<string | null>(null);
 
-  // Stato live delle regole password
-  rules = {
-    length: false,
-    uppercase: false,
-    lowercase: false,
-    number: false,
-    special: false
-  };
-
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly passwordService: PasswordService
-  ) {}
-
-  ngOnInit(): void {
-    // Il link arriva come /reset-password?token=abc123
-    this.token = this.route.snapshot.queryParamMap.get('token');
-  }
-
-  validatePassword(): void {
-    const v = this.password;
-    this.rules.length    = v.length >= 8;
-    this.rules.uppercase = /[A-Z]/.test(v);
-    this.rules.lowercase = /[a-z]/.test(v);
-    this.rules.number    = /\d/.test(v);
-    this.rules.special   = /[!@#$%^&*()]/.test(v);
-  }
-
-  isFormValid(): boolean {
-    return (
-      Object.values(this.rules).every(Boolean) &&
-      this.password === this.confirm &&
-      !!this.token
-    );
-  }
-
-  resetPassword(): void {
-    if (!this.isFormValid() || !this.token) return;
-
-    this.errorMessage = null;
-    this.isLoading = true;
-
-    const token = this.token;
-
-    this.passwordService.resetPassword(token, this.password).subscribe({
-      next: () => {
-        this.isLoading = false;
-        this.successMessage = 'Password reset successfully! You can now log in.';
-        this.password = '';
-        this.confirm = '';
-      },
+  protected submit(rulesOk: boolean): void {
+    const token = this.token();
+    if (!token || this.form.invalid || !rulesOk || this.mismatch()) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.error.set(null);
+    this.submitting.set(true);
+    this.passwords.resetPassword(token, this.form.getRawValue().password).subscribe({
+      next: () => this.done.set(true),
       error: (err: ApiError) => {
-        this.isLoading = false;
-        switch (err?.code) {
-          // token non valido/scaduto o password che non rispetta le regole: il messaggio del backend e' specifico
-          case 'DOMAIN_VALIDATION':
-          case 'VALIDATION_FAILED':
-            this.errorMessage = err.message ?? 'Invalid or expired reset link. Please request a new one.';
-            break;
-          case 'PASSWORD_REUSED':
-            this.errorMessage = 'This password was already used. Choose a different one.';
-            break;
-          default:
-            this.errorMessage = err?.message ?? 'Something went wrong. Please try again later.';
-        }
-      }
+        this.submitting.set(false);
+        this.error.set(
+          err?.code === 'PASSWORD_REUSED'
+            ? 'You used this password recently. Choose a different one.'
+            : (err?.message ?? 'The link is invalid or has expired. Request a new one.'),
+        );
+      },
     });
   }
-
 }

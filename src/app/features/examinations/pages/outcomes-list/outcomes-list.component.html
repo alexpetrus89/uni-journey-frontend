@@ -1,36 +1,42 @@
-<section class="card-container">
-  <div class="card">
-    <h1 class="title">📋 Select appeal</h1>
+<div class="page">
+  <ui-page-header title="Results" description="Grades from your exams. Accept a passing grade to record it in your booklet, or refuse it and retake the exam.">
+    <label class="visually-hidden" for="search">Search results</label>
+    <input id="search" class="input" type="search" placeholder="Search by course or date" [value]="query()" (input)="query.set($any($event.target).value)" />
+  </ui-page-header>
 
-    @if (loading()) {
-      <p class="status-text">Loading…</p>
-    } @else if (outcomes().length === 0) {
-      <p class="status-text">No evaluations available yet.</p>
-    } @else {
-      <input
-        type="text"
-        class="filter-input"
-        placeholder="🔍 Search by course, degree or date…"
-        [value]="filterText()"
-        (input)="filterText.set($any($event.target).value)"
-      />
-
-      <div class="appeal-list">
-        @for (outcome of filteredOutcomes(); track outcome.id) {
-          <a class="appeal-card" [routerLink]="['/user_student/examinations/outcomes', outcome.id]">
-            <div class="course">
-              <span>{{ outcome.appeal.degreeCourse }}</span>
-            </div>
-            <div class="details">
-              <span>{{ outcome.appeal.course }}</span> •
-              <span>{{ outcome.appeal.date }}</span>
-            </div>
-            <div class="description">{{ outcome.appeal.description }}</div>
-          </a>
-        }
+  @if (outcomes.isLoading()) {
+    <ui-loading [rows]="4" />
+  } @else if (outcomes.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your results couldn't be loaded" text="Reload the page in a moment." />
+  } @else if ((outcomes.value() ?? []).length === 0) {
+    <ui-empty-state icon="fa-square-poll-vertical" title="No result is waiting for you" text="You'll get a notification when a professor records a grade." />
+  } @else {
+    <section class="panel panel--flush">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th scope="col">Exam date</th><th scope="col">Course</th><th scope="col">Result</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.outcome.id) {
+              <tr>
+                <td class="nowrap">{{ row.outcome.appeal.date }}</td>
+                <td><strong>{{ row.outcome.appeal.course }}</strong><br /><span class="muted">{{ row.outcome.appeal.degreeCourse }}</span></td>
+                <td>
+                  @if (row.result === 'PASSED') {
+                    <span class="badge badge--success">{{ row.outcome.grade }}{{ row.outcome.withHonors ? ' cum laude' : '' }}</span>
+                  } @else {
+                    <span class="badge badge--danger">{{ label[row.result] }}</span>
+                  }
+                </td>
+                <td class="actions"><a class="btn btn--sm" [routerLink]="[row.outcome.id]">Review</a></td>
+              </tr>
+            } @empty {
+              <tr><td colspan="4" class="muted">Nothing matches “{{ query() }}”.</td></tr>
+            }
+          </tbody>
+        </table>
       </div>
-    }
-  </div>
-</section>
-
-<app-back-link routerLink="/user_student/examinations" label="Back to menu" />
+    </section>
+  }
+</div>

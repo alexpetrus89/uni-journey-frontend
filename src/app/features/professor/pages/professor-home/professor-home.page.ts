@@ -1,69 +1,29 @@
-import { Component, inject, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 
-import { AuthService } from '../../../../core/services/auth/auth.service';
-import { ToastService } from '../../../../shared/services/toast.service';
-import { UserNotification } from '../../../user/models/notification.model';
-import { NotificationService } from '../../../user/services/notification.service';
-import { TeachingCourse } from '../../models/teaching.model';
+import { SessionStore } from '../../../../core/session/session.store';
+import { greeting } from '../../../../shared/greeting';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { TeachingService } from '../../services/teaching.service';
 
+/** Where the professor lands after signing in: what's coming up, what to grade, the courses taught. */
 @Component({
-    selector: 'app-professor-home',
-    templateUrl: './professor-home.page.html',
-    styleUrls: ['../../../../shared/styles/management.scss'],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    imports: [RouterModule]
+  selector: 'app-professor-home',
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './professor-home.page.html',
 })
-export class ProfessorHomePage implements OnInit, OnDestroy {
-  private readonly authService = inject(AuthService);
+export class ProfessorHomePage {
   private readonly teaching = inject(TeachingService);
-  private readonly notificationService = inject(NotificationService);
-  private readonly toast = inject(ToastService);
+  protected readonly session = inject(SessionStore);
+  protected readonly greeting = greeting();
 
-  readonly username = signal('Professor');
-  readonly courses = signal<TeachingCourse[]>([]);
-  /** Counters come from the backend's paged, filtered lists (only the totals are needed). */
-  readonly upcomingCount = signal(0);
-  readonly toGradeCount = signal(0);
-  readonly notifications = signal<UserNotification[]>([]);
-  readonly greeting = greetingFor(new Date().getHours());
-
-  ngOnInit(): void {
-    this.authService.getUserProfile().subscribe(p => p?.username && this.username.set(p.username));
-    this.teaching.getCourses().subscribe({ next: c => this.courses.set(c), error: () => this.courses.set([]) });
-    this.teaching.getAppeals('UPCOMING', 0, 1).subscribe({ next: p => this.upcomingCount.set(p.page.totalElements) });
-    this.teaching.getAppeals('TO_GRADE', 0, 1).subscribe({ next: p => this.toGradeCount.set(p.page.totalElements) });
-    this.notificationService.getAll().subscribe({
-      next: list => this.notifications.set(list),
-      error: () => this.notifications.set([]),
-    });
-    this.notificationService.connectWebSocket(n => {
-      this.notifications.update(list => [n, ...list]);
-      this.toast.show('🔔 New notification received!', 'info');
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.notificationService.disconnectWebSocket();
-  }
-
-  markAsRead(n: UserNotification): void {
-    this.notificationService.markAsRead(n.id).subscribe({
-      next: () => this.notifications.update(list => list.filter(x => x.id !== n.id)),
-    });
-  }
-
-  logout(): void {
-    this.authService.logout().subscribe({
-      next: () => (globalThis.location.href = '/home'),
-      error: () => (globalThis.location.href = '/home'),
-    });
-  }
-}
-
-function greetingFor(hour: number): string {
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
+  protected readonly courses = rxResource({ stream: () => this.teaching.getCourses() });
+  /** Only the totals of the backend's filtered pages are needed. */
+  protected readonly upcoming = rxResource({ stream: () => this.teaching.getAppeals('UPCOMING', 0, 5) });
+  protected readonly toGrade = rxResource({ stream: () => this.teaching.getAppeals('TO_GRADE', 0, 1).pipe(map((p) => p.page.totalElements)) });
+  protected readonly upcomingItems = computed(() => this.upcoming.value()?.items ?? []);
 }
