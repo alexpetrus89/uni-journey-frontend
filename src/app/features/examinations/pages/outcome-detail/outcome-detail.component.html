@@ -21,17 +21,21 @@
         @case ('ABSENT') {
           <div class="appeal result-block insufficient">
             <p><strong>Result:</strong> Absent</p>
-            <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
-              Confirm
-            </button>
+            @if (canResolve()) {
+              <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
+                Confirm
+              </button>
+            }
           </div>
         }
         @case ('INSUFFICIENT') {
           <div class="appeal result-block insufficient">
             <p><strong>Result:</strong> Insufficient</p>
-            <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
-              Confirm
-            </button>
+            @if (canResolve()) {
+              <button type="button" class="btn" [disabled]="submitting()" (click)="confirmResult()">
+                Confirm
+              </button>
+            }
           </div>
         }
         @case ('FAILED') {
@@ -42,12 +46,16 @@
         @case ('PASSED') {
           <div class="appeal result-block passed">
             @if (!confirmingRefusal()) {
-              <button type="button" class="btn" [disabled]="submitting()" (click)="acceptGrade()">
-                Accept grade
-              </button>
-              <button type="button" class="btn btn-secondary" [disabled]="submitting()" (click)="requestRefusal()">
-                Refuse grade
-              </button>
+              @if (canAccept()) {
+                <button type="button" class="btn" [disabled]="submitting()" (click)="acceptGrade()">
+                  Accept grade
+                </button>
+              }
+              @if (canResolve()) {
+                <button type="button" class="btn btn-secondary" [disabled]="submitting()" (click)="requestRefusal()">
+                  Refuse grade
+                </button>
+              }
             } @else {
               <p class="confirm-text">⚠️ Are you sure you want to refuse this grade?</p>
               <button type="button" class="btn" [disabled]="submitting()" (click)="confirmRefusal()">
@@ -59,6 +67,9 @@
             }
           </div>
         }
+      }
+      @if (!canAccept() && !canResolve()) {
+        <p class="status-text">This outcome is already closed.</p>
       }
     } @else {
       <p class="status-text">Outcome not found.</p>

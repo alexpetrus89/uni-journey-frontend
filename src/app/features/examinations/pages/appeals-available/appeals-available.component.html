@@ -29,14 +29,18 @@
             <td>{{ appeal.description }}</td>
             <td>{{ appeal.date }}</td>
             <td>
-              <button
-                type="button"
-                class="book-button"
-                [disabled]="bookingId() === appeal.id"
-                (click)="book(appeal)"
-              >
-                {{ bookingId() === appeal.id ? 'Booking…' : 'Book' }}
-              </button>
+              @if (canBook(appeal)) {
+                <button
+                  type="button"
+                  class="book-button"
+                  [disabled]="bookingId() === appeal.id"
+                  (click)="book(appeal)"
+                >
+                  {{ bookingId() === appeal.id ? 'Booking…' : 'Book' }}
+                </button>
+              } @else {
+                <span class="status-text">Closed</span>
+              }
             </td>
           </tr>
         }

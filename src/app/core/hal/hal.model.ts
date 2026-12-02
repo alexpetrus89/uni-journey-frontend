@@ -1,0 +1,90 @@
+/**
+ * Minimal HAL (application/hal+json) support.
+ *
+ * The backend adds a link to a resource only when the action is allowed for the current user
+ * right now: the UI shows a button if and only if the link is there, and never re-implements
+ * the business rules (dates, ownership, states...). Relation names and their HTTP methods are
+ * listed in {@link Rels} and mirror common/web/hateoas/Rels on the backend.
+ */
+export interface HalLink {
+  readonly href: string;
+  readonly templated?: boolean;
+}
+
+export type HalLinks = Readonly<Record<string, HalLink | readonly HalLink[] | undefined>>;
+
+export interface HalResource {
+  readonly _links?: HalLinks;
+}
+
+export interface PageMetadata {
+  readonly size: number;
+  readonly totalElements: number;
+  readonly totalPages: number;
+  readonly number: number;
+}
+
+export interface HalCollection<T> extends HalResource {
+  readonly _embedded?: Readonly<Record<string, readonly T[]>>;
+  readonly page?: PageMetadata;
+}
+
+/** A page of items plus the navigation links of the collection. */
+export interface HalPage<T> {
+  readonly items: readonly T[];
+  readonly page: PageMetadata;
+  readonly links: HalLinks;
+}
+
+export const Rels = {
+  SELF: 'self',
+  BOOK: 'book',                     // POST
+  CANCEL_BOOKING: 'cancel-booking', // DELETE
+  DELETE: 'delete',                 // DELETE
+  OUTCOMES: 'outcomes',             // GET
+  RECORD: 'record',                 // PUT
+  ACCEPT: 'accept',                 // POST
+  RESOLVE: 'resolve',               // POST
+  BOOKLET: 'booklet',               // GET
+  FIRST: 'first',
+  PREV: 'prev',
+  NEXT: 'next',
+  LAST: 'last',
+} as const;
+
+export type Rel = (typeof Rels)[keyof typeof Rels];
+
+export function link(resource: HalResource | null | undefined, rel: string): HalLink | undefined {
+  const value = resource?._links?.[rel];
+  return Array.isArray(value) ? value[0] : (value as HalLink | undefined);
+}
+
+export function hasLink(resource: HalResource | null | undefined, rel: string): boolean {
+  return link(resource, rel) !== undefined;
+}
+
+/**
+ * Path + query of a link. The backend builds absolute URLs from the request it received; using
+ * only the path keeps calls on the same origin, so they go through the dev proxy / nginx and keep
+ * the session and XSRF cookies.
+ */
+export function linkPath(resource: HalResource | null | undefined, rel: string): string | undefined {
+  const target = link(resource, rel);
+  if (!target) return undefined;
+  const url = new URL(target.href, globalThis.location?.origin ?? 'http://localhost');
+  return url.pathname + url.search;
+}
+
+/** Items of a HAL collection; an empty collection has no _embedded at all. */
+export function embedded<T>(collection: HalCollection<T> | null | undefined, rel: string): readonly T[] {
+  return collection?._embedded?.[rel] ?? [];
+}
+
+export function toPage<T>(collection: HalCollection<T>, rel: string): HalPage<T> {
+  const items = embedded(collection, rel);
+  return {
+    items,
+    page: collection.page ?? { size: items.length, totalElements: items.length, totalPages: 1, number: 0 },
+    links: collection._links ?? {},
+  };
+}

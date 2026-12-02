@@ -10,17 +10,17 @@
     <a class="card link-card" routerLink="/user_professor/appeals">
       <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
       <h3>Exam appeals</h3>
-      <p><span class="stat">{{ upcoming().length }}</span> upcoming</p>
+      <p><span class="stat">{{ upcomingCount() }}</span> upcoming</p>
       <p>Schedule new appeals and see who booked →</p>
     </a>
 
     <a class="card link-card" routerLink="/user_professor/appeals" [queryParams]="{ view: 'grade' }">
       <div class="card-icon">
         <i class="fa-solid fa-pen-to-square"></i>
-        @if (toGrade().length > 0) { <span class="badge">{{ toGrade().length }}</span> }
+        @if (toGradeCount() > 0) { <span class="badge">{{ toGradeCount() }}</span> }
       </div>
       <h3>Record results</h3>
-      <p>{{ toGrade().length }} appeal(s) with booked students to grade →</p>
+      <p>{{ toGradeCount() }} appeal(s) with booked students to grade →</p>
     </a>
 
     <article class="card">

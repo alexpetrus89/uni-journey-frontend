@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 
 import { BackLinkComponent } from '../../../../shared/components/back-link/back-link.component';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 
@@ -21,17 +22,22 @@ export class AppealsBookedComponent {
   protected readonly loading = signal(true);
   protected readonly deletingId = signal<number | null>(null);
 
+  /** The backend sends a `cancel-booking` link only up to the appeal day. */
+  protected canCancel(appeal: ExaminationAppeal): boolean {
+    return hasLink(appeal, Rels.CANCEL_BOOKING);
+  }
+
   constructor() {
     this.loadAppeals();
   }
 
   protected cancelBooking(appeal: ExaminationAppeal): void {
-    if (this.deletingId() !== null) {
+    if (this.deletingId() !== null || !this.canCancel(appeal)) {
       return;
     }
 
     this.deletingId.set(appeal.id);
-    this.appealService.cancelBooking(appeal.id).subscribe({
+    this.appealService.cancelBooking(appeal).subscribe({
       next: () => {
         this.appeals.update((list) => list.filter((a) => a.id !== appeal.id));
         this.deletingId.set(null);

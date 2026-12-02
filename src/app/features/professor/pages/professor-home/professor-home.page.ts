@@ -1,11 +1,11 @@
-import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { AuthService } from '../../../../core/services/auth/auth.service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { UserNotification } from '../../../user/models/notification.model';
 import { NotificationService } from '../../../user/services/notification.service';
-import { ProfessorAppeal, TeachingCourse, todayIso } from '../../models/teaching.model';
+import { TeachingCourse } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 
 @Component({
@@ -23,25 +23,17 @@ export class ProfessorHomePage implements OnInit, OnDestroy {
 
   readonly username = signal('Professor');
   readonly courses = signal<TeachingCourse[]>([]);
-  readonly appeals = signal<ProfessorAppeal[]>([]);
+  /** Counters come from the backend's paged, filtered lists (only the totals are needed). */
+  readonly upcomingCount = signal(0);
+  readonly toGradeCount = signal(0);
   readonly notifications = signal<UserNotification[]>([]);
   readonly greeting = greetingFor(new Date().getHours());
-
-  readonly upcoming = computed(() => {
-    const today = todayIso();
-    return this.appeals().filter(a => a.date > today).sort((a, b) => a.date.localeCompare(b.date));
-  });
-
-  /** Past or today's appeals with booked students: results still to record. */
-  readonly toGrade = computed(() => {
-    const today = todayIso();
-    return this.appeals().filter(a => a.date <= today && a.students.length > 0);
-  });
 
   ngOnInit(): void {
     this.authService.getUserProfile().subscribe(p => p?.username && this.username.set(p.username));
     this.teaching.getCourses().subscribe({ next: c => this.courses.set(c), error: () => this.courses.set([]) });
-    this.teaching.getAppeals().subscribe({ next: a => this.appeals.set(a), error: () => this.appeals.set([]) });
+    this.teaching.getAppeals('UPCOMING', 0, 1).subscribe({ next: p => this.upcomingCount.set(p.page.totalElements) });
+    this.teaching.getAppeals('TO_GRADE', 0, 1).subscribe({ next: p => this.toGradeCount.set(p.page.totalElements) });
     this.notificationService.getAll().subscribe({
       next: list => this.notifications.set(list),
       error: () => this.notifications.set([]),

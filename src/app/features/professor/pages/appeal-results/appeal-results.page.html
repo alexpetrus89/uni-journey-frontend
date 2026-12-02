@@ -29,19 +29,19 @@
                 <td>{{ r.register }}</td>
                 <td>{{ r.firstName }} {{ r.lastName }}</td>
                 <td>
-                  <input type="checkbox" [disabled]="r.resolved"
+                  <input type="checkbox" [disabled]="!canRecord(r)"
                          [ngModel]="draft(r.register).present"
                          (ngModelChange)="onPresentChange(r.register, $event)" />
                 </td>
                 <td>
                   <input class="inline-input" type="number" min="0" [max]="maxGrade"
-                         [disabled]="r.resolved || !draft(r.register).present"
+                         [disabled]="!canRecord(r) || !draft(r.register).present"
                          [ngModel]="draft(r.register).grade"
                          (ngModelChange)="onGradeChange(r.register, $event)" />
                 </td>
                 <td>
                   <input type="checkbox"
-                         [disabled]="r.resolved || draft(r.register).grade !== maxGrade"
+                         [disabled]="!canRecord(r) || draft(r.register).grade !== maxGrade"
                          [ngModel]="draft(r.register).withHonors"
                          (ngModelChange)="onHonorsChange(r.register, $event)" />
                 </td>
@@ -55,7 +55,7 @@
                   }
                 </td>
                 <td>
-                  @if (!r.resolved) {
+                  @if (canRecord(r)) {
                     <button class="btn small" type="button"
                             [disabled]="saving() === r.register || !isDirty(r)"
                             (click)="save(r)">

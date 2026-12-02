@@ -1,4 +1,7 @@
-import { ExaminationAppeal } from '../../examinations/models/examination-appeal.model';
+import { HalResource } from '../../../core/hal/hal.model';
+import { AppealStudent, ExaminationAppeal } from '../../examinations/models/examination-appeal.model';
+
+export type { AppealStudent };
 
 /** Course taught by the authenticated professor (GET /teaching/courses). */
 export interface TeachingCourse {
@@ -9,16 +12,11 @@ export interface TeachingCourse {
   readonly degreeCourseName: string | null;
 }
 
-export interface AppealStudent {
-  readonly register: string;
-  readonly firstName: string | null;
-  readonly lastName: string | null;
-}
+/** Appeal as seen by its professor: booked students + links `self`, `delete`, `outcomes`. */
+export type ProfessorAppeal = ExaminationAppeal;
 
-/** Appeal as seen by its professor: includes the booked students. */
-export interface ProfessorAppeal extends ExaminationAppeal {
-  readonly students: readonly AppealStudent[];
-}
+/** Server-side filter of GET /teaching/appeals. */
+export type AppealFilter = 'UPCOMING' | 'TO_GRADE' | 'ALL';
 
 export interface CreateAppealRequest {
   readonly courseId: string;
@@ -26,8 +24,8 @@ export interface CreateAppealRequest {
   readonly description: string | null;
 }
 
-/** One row of the appeal report: a booked student and his outcome, if any. */
-export interface AppealOutcome {
+/** One row of the appeal report: a booked student and his outcome, if any; link `record` while gradable. */
+export interface AppealOutcome extends HalResource {
   readonly register: string;
   readonly firstName: string | null;
   readonly lastName: string | null;

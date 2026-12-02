@@ -1,13 +1,20 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { HalPage, hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { ProfessorAppeal, TeachingCourse, todayIso } from '../../models/teaching.model';
+import { AppealFilter, ProfessorAppeal, TeachingCourse } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 
 type View = 'upcoming' | 'grade' | 'all';
+
+const FILTER_BY_VIEW: Record<View, AppealFilter> = {
+  upcoming: 'UPCOMING',
+  grade: 'TO_GRADE',
+  all: 'ALL',
+};
 
 @Component({
   selector: 'app-professor-appeals',
@@ -22,8 +29,10 @@ export class ProfessorAppealsPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
 
+  readonly rels = Rels;
   readonly courses = signal<TeachingCourse[]>([]);
-  readonly appeals = signal<ProfessorAppeal[]>([]);
+  /** Current page, filtered and paged by the backend. */
+  readonly page = signal<HalPage<ProfessorAppeal> | null>(null);
   readonly loading = signal(true);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
@@ -37,16 +46,6 @@ export class ProfessorAppealsPage implements OnInit {
     description: ['', Validators.maxLength(255)],
   });
 
-  readonly visible = computed(() => {
-    const today = todayIso();
-    const list = this.appeals();
-    switch (this.view()) {
-      case 'upcoming': return list.filter(a => a.date > today).sort((a, b) => a.date.localeCompare(b.date));
-      case 'grade':    return list.filter(a => a.date <= today && a.students.length > 0);
-      default:         return list;
-    }
-  });
-
   ngOnInit(): void {
     const v = this.route.snapshot.queryParamMap.get('view');
     if (v === 'grade' || v === 'all') this.view.set(v);
@@ -54,8 +53,38 @@ export class ProfessorAppealsPage implements OnInit {
     this.load();
   }
 
-  isPast(a: ProfessorAppeal): boolean {
-    return a.date <= todayIso();
+  appeals(): readonly ProfessorAppeal[] {
+    return this.page()?.items ?? [];
+  }
+
+  /** Buttons follow the links sent by the backend. */
+  canDelete(a: ProfessorAppeal): boolean {
+    return hasLink(a, Rels.DELETE);
+  }
+
+  canGrade(a: ProfessorAppeal): boolean {
+    return hasLink(a, Rels.OUTCOMES);
+  }
+
+  hasPage(rel: string): boolean {
+    const page = this.page();
+    return !!page && hasLink({ _links: page.links }, rel);
+  }
+
+  setView(view: View): void {
+    if (this.view() === view) return;
+    this.view.set(view);
+    this.load();
+  }
+
+  goTo(rel: string): void {
+    const current = this.page();
+    if (!current) return;
+    this.loading.set(true);
+    this.teaching.getAppealsPage(current, rel).subscribe({
+      next: page => this.show(page),
+      error: (err: ApiError) => this.fail(err),
+    });
   }
 
   toggle(a: ProfessorAppeal): void {
@@ -72,9 +101,9 @@ export class ProfessorAppealsPage implements OnInit {
     this.teaching.createAppeal({ courseId, date, description: description.trim() || null }).subscribe({
       next: created => {
         this.saving.set(false);
-        this.appeals.update(list => [created, ...list]);
         this.form.reset({ courseId, date: '', description: '' });
         this.view.set('upcoming');
+        this.load();
         this.toast.success(`Appeal for "${created.course}" scheduled on ${created.date}.`);
       },
       error: (err: ApiError) => {
@@ -85,11 +114,12 @@ export class ProfessorAppealsPage implements OnInit {
   }
 
   remove(a: ProfessorAppeal): void {
+    if (!this.canDelete(a)) return;
     if (!confirm(`Delete the appeal of "${a.course}" on ${a.date}?`)) return;
-    this.teaching.deleteAppeal(a.id).subscribe({
+    this.teaching.deleteAppeal(a).subscribe({
       next: () => {
-        this.appeals.update(list => list.filter(x => x.id !== a.id));
         this.toast.success('Appeal deleted.');
+        this.load();
       },
       error: (err: ApiError) => this.toast.error(err?.message ?? 'Could not delete the appeal.'),
     });
@@ -97,16 +127,21 @@ export class ProfessorAppealsPage implements OnInit {
 
   private load(): void {
     this.loading.set(true);
-    this.teaching.getAppeals().subscribe({
-      next: list => {
-        this.appeals.set(list);
-        this.loading.set(false);
-      },
-      error: (err: ApiError) => {
-        this.error.set(err?.message ?? 'Could not load your appeals.');
-        this.loading.set(false);
-      },
+    this.error.set(null);
+    this.teaching.getAppeals(FILTER_BY_VIEW[this.view()]).subscribe({
+      next: page => this.show(page),
+      error: (err: ApiError) => this.fail(err),
     });
+  }
+
+  private show(page: HalPage<ProfessorAppeal>): void {
+    this.page.set(page);
+    this.loading.set(false);
+  }
+
+  private fail(err: ApiError): void {
+    this.error.set(err?.message ?? 'Could not load your appeals.');
+    this.loading.set(false);
   }
 }
 

@@ -2,7 +2,10 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
+import { switchMap } from 'rxjs';
+
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE, ProfessorAppeal } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
@@ -38,12 +41,15 @@ export class AppealResultsPage implements OnInit {
   readonly gradedCount = computed(() => this.rows().filter(r => r.graded).length);
 
   ngOnInit(): void {
-    this.teaching.getAppeals().subscribe({
-      next: list => this.appeal.set(list.find(a => a.id === this.appealId) ?? null),
-    });
-    this.teaching.getOutcomes(this.appealId).subscribe({
+    // the appeal's `outcomes` link leads to the report: no URL built here
+    this.teaching.getAppeal(this.appealId).pipe(
+      switchMap(appeal => {
+        this.appeal.set(appeal);
+        return this.teaching.getOutcomes(appeal);
+      }),
+    ).subscribe({
       next: rows => {
-        this.rows.set(rows);
+        this.rows.set([...rows]);
         this.drafts.set(Object.fromEntries(rows.map(r => [r.register, toDraft(r)])));
         this.loading.set(false);
       },
@@ -52,6 +58,11 @@ export class AppealResultsPage implements OnInit {
         this.loading.set(false);
       },
     });
+  }
+
+  /** A row can be edited while the backend offers its `record` link. */
+  canRecord(row: AppealOutcome): boolean {
+    return hasLink(row, Rels.RECORD);
   }
 
   draft(register: string): Draft {
@@ -84,9 +95,10 @@ export class AppealResultsPage implements OnInit {
   }
 
   save(row: AppealOutcome): void {
+    if (!this.canRecord(row)) return;
     const d = this.draft(row.register);
     this.saving.set(row.register);
-    this.teaching.recordOutcome(this.appealId, row.register, d).subscribe({
+    this.teaching.recordOutcome(row, d).subscribe({
       next: saved => {
         this.saving.set(null);
         this.rows.update(list => list.map(r => (r.register === saved.register ? saved : r)));

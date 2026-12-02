@@ -49,9 +49,9 @@
     <div class="toolbar">
       <h2>Your appeals</h2>
       <div class="tabs">
-        <button type="button" [class.active]="view() === 'upcoming'" (click)="view.set('upcoming')">Upcoming</button>
-        <button type="button" [class.active]="view() === 'grade'" (click)="view.set('grade')">To grade</button>
-        <button type="button" [class.active]="view() === 'all'" (click)="view.set('all')">All</button>
+        <button type="button" [class.active]="view() === 'upcoming'" (click)="setView('upcoming')">Upcoming</button>
+        <button type="button" [class.active]="view() === 'grade'" (click)="setView('grade')">To grade</button>
+        <button type="button" [class.active]="view() === 'all'" (click)="setView('all')">All</button>
       </div>
     </div>
 
@@ -66,7 +66,7 @@
             <tr><th>Date</th><th>Course</th><th>Degree course</th><th>Booked</th><th>Description</th><th></th></tr>
           </thead>
           <tbody>
-            @for (a of visible(); track a.id) {
+            @for (a of appeals(); track a.id) {
               <tr>
                 <td>{{ a.date }}</td>
                 <td>{{ a.course }}</td>
@@ -78,10 +78,10 @@
                 </td>
                 <td class="muted">{{ a.description }}</td>
                 <td class="actions">
-                  @if (isPast(a)) {
+                  @if (canGrade(a)) {
                     <a class="btn small" [routerLink]="['/user_professor/appeals', a.id]">Results</a>
                   }
-                  @if (a.students.length === 0) {
+                  @if (canDelete(a)) {
                     <button class="btn small danger" type="button" (click)="remove(a)">Delete</button>
                   }
                 </td>
@@ -101,6 +101,15 @@
           </tbody>
         </table>
       </div>
+      @if (page(); as p) {
+        @if (p.page.totalPages > 1) {
+          <div class="toolbar">
+            <button class="btn small ghost" type="button" [disabled]="!hasPage(rels.PREV)" (click)="goTo(rels.PREV)">← Previous</button>
+            <span class="muted">Page {{ p.page.number + 1 }} of {{ p.page.totalPages }} · {{ p.page.totalElements }} appeals</span>
+            <button class="btn small ghost" type="button" [disabled]="!hasPage(rels.NEXT)" (click)="goTo(rels.NEXT)">Next →</button>
+          </div>
+        }
+      }
     }
   </section>
 

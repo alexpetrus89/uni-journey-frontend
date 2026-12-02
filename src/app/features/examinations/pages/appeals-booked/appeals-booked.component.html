@@ -27,14 +27,18 @@
             <td>{{ appeal.description }}</td>
             <td>{{ appeal.date }}</td>
             <td>
-              <button
-                type="button"
-                class="delete-button"
-                [disabled]="deletingId() === appeal.id"
-                (click)="cancelBooking(appeal)"
-              >
-                {{ deletingId() === appeal.id ? 'Deleting…' : 'Delete' }}
-              </button>
+              @if (canCancel(appeal)) {
+                <button
+                  type="button"
+                  class="delete-button"
+                  [disabled]="deletingId() === appeal.id"
+                  (click)="cancelBooking(appeal)"
+                >
+                  {{ deletingId() === appeal.id ? 'Deleting…' : 'Delete' }}
+                </button>
+              } @else {
+                <span class="status-text">No longer cancellable</span>
+              }
             </td>
           </tr>
         }

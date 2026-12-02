@@ -4,6 +4,7 @@ import { switchMap } from 'rxjs';
 
 import { BackLinkComponent } from '../../../../shared/back-link/back-link.component';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ExaminationOutcome, resolveOutcomeResult } from '../../models/examination-outcome.model';
 import { ExaminationService } from '../../services/examination.service';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
@@ -27,6 +28,10 @@ export class OutcomeDetailComponent {
   protected readonly loading = signal(true);
   protected readonly submitting = signal(false);
   protected readonly confirmingRefusal = signal(false);
+
+  /** Actions come from the outcome's links, not from local grade rules. */
+  protected readonly canAccept = computed(() => hasLink(this.outcome(), Rels.ACCEPT));
+  protected readonly canResolve = computed(() => hasLink(this.outcome(), Rels.RESOLVE));
 
   protected readonly result = computed(() => {
     const outcome = this.outcome();
@@ -55,12 +60,12 @@ export class OutcomeDetailComponent {
 
   protected acceptGrade(): void {
     const outcome = this.outcome();
-    if (!outcome || this.submitting()) {
+    if (!outcome || this.submitting() || !this.canAccept()) {
       return;
     }
 
     this.submitting.set(true);
-    this.examinationService.acceptGrade(outcome.id).subscribe({
+    this.examinationService.acceptGrade(outcome).subscribe({
       next: () => {
         this.toastService.success(`Grade for "${outcome.appeal.course}" registered.`);
         this.router.navigate(['/examinations/booklet']);
@@ -90,12 +95,12 @@ export class OutcomeDetailComponent {
 
   private resolveOutcome(message: string, successMessage: string): void {
     const outcome = this.outcome();
-    if (!outcome || this.submitting()) {
+    if (!outcome || this.submitting() || !this.canResolve()) {
       return;
     }
 
     this.submitting.set(true);
-    this.outcomeService.resolveOutcome(outcome.id, message).subscribe({
+    this.outcomeService.resolveOutcome(outcome, message).subscribe({
       next: () => {
         this.toastService.success(successMessage);
         this.router.navigate(['/examinations/outcomes']);

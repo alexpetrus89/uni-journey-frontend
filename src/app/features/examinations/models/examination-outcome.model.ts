@@ -1,6 +1,8 @@
+import { HalResource } from '../../../core/hal/hal.model';
 import { ExaminationAppeal } from './examination-appeal.model';
 
-export interface ExaminationOutcome {
+/** Student outcome (HAL): links `accept` and `resolve` are present only while allowed. */
+export interface ExaminationOutcome extends HalResource {
   readonly id: number;
   readonly register: string;
   readonly appeal: ExaminationAppeal;

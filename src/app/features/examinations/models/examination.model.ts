@@ -1,4 +1,6 @@
-export interface Examination {
+import { HalResource } from '../../../core/hal/hal.model';
+
+export interface Examination extends HalResource {
   readonly courseName: string;
   readonly courseCfu: number;
   readonly grade: number;
