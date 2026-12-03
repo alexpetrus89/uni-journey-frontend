@@ -37,6 +37,15 @@ describe('SessionStore', () => {
     expect(store.home()).toBe('/home');
   });
 
+  it('signs in without leaving the app', async () => {
+    const login = store.login({ username: 'ada@uni.it', password: 'x' });
+    http.expectOne('/api/v1/auth/login').flush({ username: 'ada@uni.it', role: 'ROLE_ADMIN' });
+
+    expect(await login).toEqual({ username: 'ada@uni.it', role: 'ROLE_ADMIN' });
+    expect(store.home()).toBe('/user_admin/admin-home');
+    expect(await store.load()).toEqual({ username: 'ada@uni.it', role: 'ROLE_ADMIN' });
+  });
+
   it('forgets the user on logout', async () => {
     const user = store.load();
     http.expectOne('/api/v1/auth/me').flush({ username: 'bob@uni.it', role: 'ROLE_STUDENT' });

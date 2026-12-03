@@ -7,7 +7,7 @@ export interface SessionUser {
   readonly message?: string;
 }
 
-/** Landing page of each role: the backend redirects here after login (RedirectLoginServiceImpl). */
+/** Landing page of each role (the backend uses the same paths in RedirectLoginServiceImpl for OAuth logins). */
 export const HOME_BY_ROLE: Readonly<Record<AppRole, string>> = {
   ROLE_STUDENT: '/user_student/student-home',
   ROLE_PROFESSOR: '/user_professor/professor-home',

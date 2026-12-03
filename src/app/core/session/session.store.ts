@@ -49,12 +49,15 @@ export class SessionStore {
   }
 
   /**
-   * Form login. On success the browser goes to GET /auth/profile, which redirects to the
-   * role's home: the same path as Google/GitHub logins, so every login ends the same way.
+   * Form login. The caller then navigates inside the app: going through the backend redirect
+   * (GET /auth/profile) would leave for app.frontend.base-url, which may be another origin
+   * (e.g. http://localhost behind nginx while the dev server runs on :4200).
    */
-  async login(request: LoginRequest): Promise<void> {
-    await firstValueFrom(this.http.post<SessionUser>(API.auth.login, request));
-    globalThis.location.assign(API.auth.profile);
+  async login(request: LoginRequest): Promise<SessionUser> {
+    const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.login, request));
+    this.state.set(user);
+    this.pending = Promise.resolve(user);
+    return user;
   }
 
   /** Ends the session on the backend; the caller decides where to go next. */

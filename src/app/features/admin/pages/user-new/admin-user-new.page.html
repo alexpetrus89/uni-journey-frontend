@@ -3,9 +3,6 @@
                   back="/user_admin/admin-home" backLabel="Overview" />
 
   <section class="panel">
-    @if (error(); as error) {
-      <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
-    }
     <form class="form-grid" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
       <div class="field field--wide">
         <span class="field__label" id="role-label">Role</span>
@@ -85,6 +82,11 @@
         </select>
         @if (invalid('country'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
+
+      <!-- next to the button: on a long form an alert at the top stays out of sight -->
+      @if (error(); as error) {
+        <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+      }
 
       <div class="form-actions">
         <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Creating…' : 'Create account' }}</button>

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
@@ -23,6 +23,10 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
 })
 export class LoginPage {
   private readonly session = inject(SessionStore);
+  private readonly router = inject(Router);
+
+  /** Set by the guards (?returnUrl=…): where the user was going before signing in. */
+  readonly returnUrl = input<string>();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     username: ['', [Validators.required]],
@@ -41,10 +45,15 @@ export class LoginPage {
     this.submitting.set(true);
     try {
       await this.session.login(this.form.getRawValue());
-      // the browser is now leaving for the role's home
+      await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
     } catch (err) {
       this.submitting.set(false);
       this.error.set(MESSAGES[(err as ApiError)?.code] ?? 'Sign-in failed. Try again.');
     }
   }
+}
+
+/** Only paths inside the app: never a full URL or a protocol-relative one (open redirect). */
+function safeReturnUrl(url: string | undefined): string | null {
+  return url && url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/login') ? url : null;
 }
