@@ -1,0 +1,26 @@
+<div class="page page--narrow">
+  <ui-page-header title="Choose a role" description="Your account has more than one role. Pick the one you want to act with now: you can switch later from the menu." />
+
+  @if (error(); as error) {
+    <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+  }
+
+  <ul class="roles">
+    @for (role of session.roles(); track role) {
+      <li class="panel">
+        <i class="fa-solid {{ cards[role].icon }} icon" aria-hidden="true"></i>
+        <div class="text">
+          <h2>
+            {{ cards[role].label }}
+            @if (role === session.activeRole()) { <span class="badge badge--primary">Current</span> }
+          </h2>
+          <p class="muted">{{ cards[role].text }}</p>
+        </div>
+        <button class="btn btn--primary" type="button" [disabled]="choosing() !== null" (click)="choose(role)"
+                [attr.aria-label]="'Continue as ' + cards[role].label.toLowerCase()">
+          {{ choosing() === role ? 'Opening…' : 'Continue' }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>

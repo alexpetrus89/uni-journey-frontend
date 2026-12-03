@@ -1,0 +1,46 @@
+<div class="page page--narrow">
+  <ui-page-header title="Become a student" description="Add a student profile to your account: you keep your other roles and switch between them from the menu."
+                  [back]="session.home()" backLabel="Back" />
+
+  <section class="panel">
+    @if (done()) {
+      <div class="alert alert--success" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+        <span>Your student profile is ready, with the study plan of your degree course.</span>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="button" [disabled]="switching()" (click)="switchToStudent()">
+          {{ switching() ? 'Switching…' : 'Switch to student' }}
+        </button>
+        <a class="btn btn--ghost" [routerLink]="session.home()">Not now</a>
+      </div>
+    } @else {
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field field--wide">
+          <label for="degreeCourseName">Degree course</label>
+          <select id="degreeCourseName" formControlName="degreeCourseName" [attr.aria-invalid]="invalid('degreeCourseName')">
+            <option value="">Choose your degree course</option>
+            @for (course of sortedDegreeCourses(); track course.name) {
+              <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
+            }
+          </select>
+          @if (invalid('degreeCourseName')) { <span class="field__error">Required.</span> }
+        </div>
+        <div class="field">
+          <label for="ordering">Study plan regulation</label>
+          <input id="ordering" formControlName="ordering" [attr.aria-invalid]="invalid('ordering')" />
+          <span class="field__hint">Leave {{ defaultOrdering }} unless your faculty says otherwise.</span>
+          @if (invalid('ordering')) { <span class="field__error">Required.</span> }
+        </div>
+
+        @if (error(); as error) {
+          <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Adding…' : 'Become a student' }}</button>
+        </div>
+      </form>
+    }
+  </section>
+</div>

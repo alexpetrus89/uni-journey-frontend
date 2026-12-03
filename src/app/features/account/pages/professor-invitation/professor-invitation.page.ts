@@ -1,0 +1,74 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+
+import { ApiError } from '../../../../core/models/error/api-error.model';
+import { SessionStore } from '../../../../core/session/session.store';
+import { ToastService } from '../../../../shared/services/toast.service';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { MyProfilesService } from '../../services/my-profiles.service';
+
+const MESSAGES: Partial<Record<ApiError['code'], string>> = {
+  INVALID_INVITATION: 'This invitation code is not valid for your e-mail, or it was already used.',
+  PROFILE_EXISTS: 'Your account already has a professor profile.',
+};
+
+/** /account/professor-invitation: adds a professor profile with an invitation code bound to the account e-mail. */
+@Component({
+  selector: 'app-professor-invitation',
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './professor-invitation.page.html',
+})
+export class ProfessorInvitationPage {
+  protected readonly session = inject(SessionStore);
+  private readonly profiles = inject(MyProfilesService);
+  private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
+
+  protected readonly form = inject(NonNullableFormBuilder).group({
+    invitationCode: ['', [Validators.required, Validators.maxLength(32)]],
+  });
+
+  protected readonly saving = signal(false);
+  protected readonly done = signal(false);
+  protected readonly switching = signal(false);
+  protected readonly error = signal<string | null>(null);
+
+  protected get invalid(): boolean {
+    const c = this.form.controls.invitationCode;
+    return c.touched && c.invalid;
+  }
+
+  protected submit(): void {
+    this.error.set(null);
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    this.saving.set(true);
+    const invitationCode = this.form.getRawValue().invitationCode.trim().toUpperCase();
+    this.profiles.becomeProfessor({ invitationCode }).subscribe({
+      next: async () => {
+        await this.session.refresh();
+        this.saving.set(false);
+        this.done.set(true);
+      },
+      error: (err: ApiError) => {
+        this.saving.set(false);
+        this.error.set(MESSAGES[err?.code] ?? err?.message ?? 'The professor profile could not be created.');
+      },
+    });
+  }
+
+  protected async switchToProfessor(): Promise<void> {
+    this.switching.set(true);
+    try {
+      await this.session.setActiveRole('ROLE_PROFESSOR');
+      await this.router.navigateByUrl(this.session.home());
+    } catch (err) {
+      this.switching.set(false);
+      this.toast.error((err as ApiError)?.message ?? 'The role could not be switched.');
+    }
+  }
+}

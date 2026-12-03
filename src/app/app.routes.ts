@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 
+import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { roleChoiceGuard } from './core/guards/role-choice.guard';
 import { roleGuard } from './core/guards/role.guard';
 
 /**
@@ -42,6 +44,19 @@ export const routes: Routes = [
   {
     path: 'catalog',
     loadChildren: () => import('./features/catalog/catalog.routes').then((m) => m.CATALOG_ROUTES),
+  },
+
+  // ---------- any signed-in account (one account, many profiles) ----------
+  {
+    path: 'choose-role',
+    title: 'Choose a role',
+    canActivate: [roleChoiceGuard],
+    loadComponent: () => import('./features/account/pages/choose-role/choose-role.page').then((m) => m.ChooseRolePage),
+  },
+  {
+    path: 'account',
+    canActivate: [authGuard],
+    loadChildren: () => import('./features/account/account.routes').then((m) => m.ACCOUNT_ROUTES),
   },
 
   // ---------- student ----------
