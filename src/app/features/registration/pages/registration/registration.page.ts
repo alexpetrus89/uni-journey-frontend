@@ -65,6 +65,8 @@ export class RegistrationPage {
 
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** 409 ACCOUNT_EXISTS: the e-mail or tax code belongs to an account that can add this profile itself. */
+  protected readonly accountExists = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
   protected readonly created = signal<RegistrationResponse | null>(null);
 
@@ -98,6 +100,7 @@ export class RegistrationPage {
   }
 
   protected submit(rulesOk: boolean): void {
+    this.accountExists.set(false);
     if (this.form.invalid || !rulesOk || this.mismatch()) {
       this.form.markAllAsTouched();
       this.error.set('Some fields need your attention.');
@@ -113,6 +116,7 @@ export class RegistrationPage {
       error: (err: ApiError) => {
         this.submitting.set(false);
         this.serverErrors.set(err?.errors ?? {});
+        this.accountExists.set(err?.code === 'ACCOUNT_EXISTS');
         this.error.set(
           err?.status === 503 ? 'Registration is temporarily unavailable. Try again later.' : (err?.message ?? 'Registration failed. Try again.'),
         );
