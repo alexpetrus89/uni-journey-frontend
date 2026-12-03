@@ -8,6 +8,11 @@ export const ADMIN_ROUTES: Routes = [
     title: 'Admin home',
   },
   {
+    path: 'monitoring',
+    loadComponent: () => import('./pages/monitoring/monitoring.page').then(m => m.MonitoringPage),
+    title: 'Monitoring',
+  },
+  {
     path: 'users/new',
     loadComponent: () => import('./pages/user-new/admin-user-new.page').then(m => m.AdminUserNewPage),
     title: 'New staff account',

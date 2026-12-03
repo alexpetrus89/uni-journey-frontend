@@ -1,0 +1,89 @@
+<div class="page">
+  <ui-page-header title="Monitoring"
+                  description="Logs, metrics and container health of the running stack. The tools open in a new tab and you are already signed in to them.">
+    <button class="btn" type="button" (click)="check()">
+      <i class="fa-solid fa-rotate" aria-hidden="true"></i> Check again
+    </button>
+  </ui-page-header>
+
+  <!-- status of the four tools -->
+  <ul class="status" aria-label="Status of the monitoring tools">
+    @for (tool of tools; track tool.id) {
+      @let s = status()[tool.id];
+      <li class="status__item" [attr.data-status]="s">
+        <span class="status__dot" aria-hidden="true"></span>
+        <span class="status__name">{{ tool.name }}</span>
+        <span class="status__text">{{ statusLabel[s] }}</span>
+      </li>
+    }
+  </ul>
+
+  <!-- how the pieces fit together -->
+  <section class="panel" aria-labelledby="flow-title">
+    <h2 id="flow-title">How it fits together</h2>
+    <ol class="flow" aria-label="Logs">
+      <li>Backend and containers <small>write logs</small></li>
+      <li>Alloy <small>collects them</small></li>
+      <li>Loki <small>stores them</small></li>
+      <li class="flow__end">Grafana <small>you search them</small></li>
+    </ol>
+    <ol class="flow" aria-label="Metrics">
+      <li>Backend actuator, cAdvisor <small>expose numbers</small></li>
+      <li>Prometheus <small>reads them every 15 s</small></li>
+      <li class="flow__end">Grafana <small>you chart them</small></li>
+    </ol>
+  </section>
+
+  <!-- one card per tool -->
+  <div class="tools">
+    @for (tool of tools; track tool.id) {
+      <section class="panel tool" [attr.aria-labelledby]="'tool-' + tool.id">
+        <header class="tool__head">
+          <span class="tool__icon" aria-hidden="true"><i class="fa-solid {{ tool.icon }}"></i></span>
+          <h2 [id]="'tool-' + tool.id">{{ tool.name }}</h2>
+          <span class="badge" [class.badge--success]="status()[tool.id] === 'up'" [class.badge--danger]="status()[tool.id] === 'down'">
+            {{ statusLabel[status()[tool.id]] }}
+          </span>
+        </header>
+        <p>{{ tool.role }}</p>
+        <ul class="tool__watch">
+          @for (item of tool.watch; track item) { <li>{{ item }}</li> }
+        </ul>
+        <div class="cluster tool__actions">
+          @if (tool.open; as open) {
+            <a class="btn btn--primary btn--sm" [href]="open.href" target="_blank" rel="noopener">
+              {{ open.label }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span class="visually-hidden">(opens in a new tab)</span>
+            </a>
+          } @else {
+            <span class="muted">Search it from Grafana → Explore.</span>
+          }
+          @for (link of tool.links; track link.href) {
+            <a class="btn btn--sm" [href]="link.href" target="_blank" rel="noopener">{{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          }
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- following one request -->
+  <section class="panel stack" aria-labelledby="trace-title">
+    <h2 id="trace-title" class="flush">Following one request</h2>
+    <p>
+      When the app shows an error with a reference such as <span class="code">(ref: 3f9a1c2e)</span>, that is the start of
+      the request's trace id. In Grafana open Explore, pick Loki and search:
+    </p>
+    <div class="cluster">
+      <code class="code query">{{ logsQuery }} |= "3f9a1c2e"</code>
+      <button class="btn btn--sm btn--ghost" type="button" (click)="copyQuery()">
+        <i class="fa-solid" [class.fa-copy]="!copied()" [class.fa-check]="copied()" aria-hidden="true"></i>
+        {{ copied() ? 'Copied' : 'Copy the base query' }}
+      </button>
+    </div>
+    <p class="muted small">
+      Only administrators get through: every request to these tools is checked by the backend first.
+      If a tool shows "Not reachable", start the stack with the observability profile (<span class="code">.\start.ps1</span> without
+      <span class="code">-SkipObservability</span>).
+    </p>
+  </section>
+</div>
