@@ -4,6 +4,8 @@ import { Router, RouterLink } from '@angular/router';
 
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { safeReturnUrl } from '../../../../core/routing/safe-return-url';
+import { CHOOSE_ROLE_URL, needsRoleChoice } from '../../../../core/session/session.model';
 import { SessionStore } from '../../../../core/session/session.store';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
@@ -44,16 +46,17 @@ export class LoginPage {
     this.error.set(null);
     this.submitting.set(true);
     try {
-      await this.session.login(this.form.getRawValue());
-      await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
+      const user = await this.session.login(this.form.getRawValue());
+      const returnUrl = safeReturnUrl(this.returnUrl());
+      if (needsRoleChoice(user)) {
+        // several roles: the user picks one at every sign-in, then goes on to returnUrl if any
+        await this.router.navigate([CHOOSE_ROLE_URL], { queryParams: returnUrl ? { returnUrl } : {} });
+      } else {
+        await this.router.navigateByUrl(returnUrl ?? this.session.home());
+      }
     } catch (err) {
       this.submitting.set(false);
       this.error.set(MESSAGES[(err as ApiError)?.code] ?? 'Sign-in failed. Try again.');
     }
   }
-}
-
-/** Only paths inside the app: never a full URL or a protocol-relative one (open redirect). */
-function safeReturnUrl(url: string | undefined): string | null {
-  return url && url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/login') ? url : null;
 }

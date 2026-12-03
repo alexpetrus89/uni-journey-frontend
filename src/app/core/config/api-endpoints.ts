@@ -8,9 +8,15 @@ export const API = {
     logout:  `${BASE}/auth/logout`,
     me:      `${BASE}/auth/me`,
     profile: `${BASE}/auth/profile`,
+    activeRole: `${BASE}/auth/active-role`,
     google: `/oauth2/authorization/google`,
     github: `/oauth2/authorization/github`
   },
+  me: {
+    studentProfile:   `${BASE}/me/profiles/student`,
+    professorProfile: `${BASE}/me/profiles/professor`,
+  },
+  accounts: `${BASE}/accounts`,
   registration: {
     register: `${BASE}/registration`,
   },
