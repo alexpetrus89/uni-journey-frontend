@@ -9,7 +9,13 @@ export const WS_TOPICS = {
   userDeleted:'/user/topic/user-deleted',
   accountLocked:'/user/topic/account-locked',
   accountUnlocked:'/user/topic/account-unlocked',
-  studyPlanUpdate:'/user/topic/study-plan-updated'
+  studyPlanUpdate:'/user/topic/study-plan-updated',
+  examAppealBooked:'/user/topic/exam-appeal-booked',
+  examAppealBookingCancelled:'/user/topic/exam-appeal-booking-cancelled',
+  examOutcomeResolved:'/user/topic/exam-outcome-resolved',
+  examinationAccepted:'/user/topic/examination-accepted',
+  /** Backend fallback for an event type without its own topic (web-socket-topics.json). */
+  notifications:'/user/topic/notifications'
 } as const;
 
 export const WS_ENDPOINT = '/api/v1/ws';
