@@ -9,10 +9,12 @@ import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { accountIdOf } from '../../models/account.model';
 import { ManagedUser, USER_KINDS, UserKind, userCode } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 
 const PAGE_SIZE = 20;
+const PROFILE_LABEL: Record<UserKind, string> = { students: 'student', professors: 'professor', admins: 'administrator' };
 
 @Component({
   selector: 'app-admin-user-list',
@@ -50,25 +52,27 @@ export class AdminUserListPage {
     return q ? rows.filter((u) => `${u.firstName} ${u.lastName} ${u.username} ${userCode(u)}`.toLowerCase().includes(q)) : rows;
   });
   protected readonly code = userCode;
+  protected readonly accountId = accountIdOf;
 
   protected canDelete(u: ManagedUser): boolean {
     return hasLink(u, Rels.DELETE);
   }
 
   protected async remove(u: ManagedUser): Promise<void> {
+    const profile = PROFILE_LABEL[this.kind()];
     const ok = await this.confirm.confirm({
-      title: `Delete ${u.firstName} ${u.lastName}?`,
-      message: `The account ${u.username} will be removed and its owner will no longer be able to sign in. This can't be undone.`,
-      confirmLabel: 'Delete account',
+      title: `Remove the ${profile} profile of ${u.firstName} ${u.lastName}?`,
+      message: `${u.username} will no longer be able to act as ${profile}. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.`,
+      confirmLabel: 'Remove profile',
       danger: true,
     });
     if (!ok) return;
     this.users.delete(u).subscribe({
       next: () => {
-        this.toast.success('Account deleted.');
+        this.toast.success('Profile removed.');
         this.version.update((v) => v + 1);
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? 'The account could not be deleted.'),
+      error: (err: ApiError) => this.toast.error(err?.message ?? 'The profile could not be removed.'),
     });
   }
 }

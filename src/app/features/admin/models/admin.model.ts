@@ -14,7 +14,10 @@ export interface PageResult<T> {
   readonly totalElements: number;
 }
 
-/** Fields shared by StudentView, ProfessorView and AdminView (HAL: links `self`, `delete`). */
+/**
+ * Fields shared by StudentView, ProfessorView and AdminView: one profile of an account
+ * (HAL: links `self`, `delete`, `account` → /accounts/{userId}).
+ */
 export interface ManagedUser extends HalResource {
   readonly id: string;
   readonly username: string;

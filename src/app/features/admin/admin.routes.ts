@@ -13,6 +13,11 @@ export const ADMIN_ROUTES: Routes = [
     title: 'New staff account',
   },
   {
+    path: 'accounts/:id',
+    loadComponent: () => import('./pages/account-detail/account-detail.page').then(m => m.AccountDetailPage),
+    title: 'Account',
+  },
+  {
     path: 'users/:kind',
     loadComponent: () => import('./pages/user-list/admin-user-list.page').then(m => m.AdminUserListPage),
     title: 'Accounts',

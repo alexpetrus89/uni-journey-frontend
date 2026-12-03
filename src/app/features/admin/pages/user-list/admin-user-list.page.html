@@ -36,13 +36,18 @@
             @for (u of visible(); track u.id) {
               <tr>
                 <td><span class="code">{{ code(u) }}</span></td>
-                <td><strong>{{ u.firstName }} {{ u.lastName }}</strong></td>
+                <td><a [routerLink]="['/user_admin/accounts', accountId(u)]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a></td>
                 <td class="muted">{{ u.username }}</td>
                 @if (kind() === 'students') { <td>{{ u.degreeCourse?.name ?? '—' }}</td> }
                 <td>{{ u.city }}</td>
                 <td class="num">{{ u.age }}</td>
                 <td class="actions">
-                  @if (canDelete(u)) { <button class="btn btn--danger btn--sm" type="button" (click)="remove(u)">Delete</button> }
+                  <a class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(u)]"
+                     [attr.aria-label]="'Profiles of ' + u.firstName + ' ' + u.lastName">Profiles</a>
+                  @if (canDelete(u)) {
+                    <button class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
+                            [attr.aria-label]="'Remove profile of ' + u.firstName + ' ' + u.lastName">Remove</button>
+                  }
                 </td>
               </tr>
             } @empty {

@@ -1,0 +1,92 @@
+<div class="page page--narrow">
+  @if (account.isLoading() && !account.value()) {
+    <ui-page-header title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-loading [rows]="6" />
+  } @else if (account.error()) {
+    <ui-page-header title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-empty-state icon="fa-user-slash" title="This account couldn't be loaded" text="It may have been deleted. Go back to the list and try again." />
+  } @else if (account.value(); as a) {
+    <ui-page-header [title]="a.firstName + ' ' + a.lastName" [description]="a.username" back="/user_admin/users/students" backLabel="Accounts">
+      <span class="cluster" aria-label="Roles">
+        @for (r of profileRoles; track r.role) {
+          @if (has(r.role)) { <span class="badge badge--primary">{{ r.label }}</span> }
+        }
+      </span>
+    </ui-page-header>
+
+    <section class="panel stack">
+      <h2>Account</h2>
+      <ul class="list">
+        <li><span class="muted">E-mail</span><span>{{ a.username }}</span></li>
+        <li><span class="muted">Tax code</span><span class="code">{{ a.taxCode }}</span></li>
+      </ul>
+    </section>
+
+    <section class="panel stack" aria-labelledby="profiles-title">
+      <h2 id="profiles-title">Profiles</h2>
+      <ul class="list">
+        @for (r of profileRoles; track r.role) {
+          <li>
+            <span class="profile">
+              <strong><i class="fa-solid {{ r.icon }}" aria-hidden="true"></i> {{ r.label }}</strong>
+              @if (has(r.role)) {
+                @switch (r.role) {
+                  @case ('STUDENT') {
+                    <span class="muted">Register <span class="code">{{ a.student?.register ?? '—' }}</span> · {{ degreeCourse(a) ?? '—' }}</span>
+                  }
+                  @case ('PROFESSOR') {
+                    <span class="muted">Professor code <span class="code">{{ a.professor?.professorCode ?? '—' }}</span></span>
+                  }
+                }
+              } @else {
+                <span class="muted">No profile</span>
+              }
+            </span>
+            <span class="cluster">
+              @if (canRemove(a, r.role)) {
+                <button class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="remove(a, r.role)"
+                        [attr.aria-label]="'Remove ' + r.label.toLowerCase() + ' profile'">Remove profile</button>
+              }
+              @if (canAdd(a, r.role)) {
+                <button class="btn btn--sm" type="button" [disabled]="busy() || (r.role === 'STUDENT' && addingStudent())"
+                        (click)="add(a, r.role)" [attr.aria-label]="'Add ' + r.label.toLowerCase() + ' profile'">Add profile</button>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+
+      @if (addingStudent()) {
+        <form class="form-grid" [formGroup]="studentForm" (ngSubmit)="submitStudent(a)" novalidate aria-label="Add student profile">
+          <div class="field">
+            <label for="degreeCourseName">Degree course</label>
+            <select id="degreeCourseName" formControlName="degreeCourseName">
+              <option value="">Choose a degree course</option>
+              @for (course of sortedDegreeCourses(); track course.name) {
+                <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
+              }
+            </select>
+            @if (studentForm.controls.degreeCourseName.touched && studentForm.controls.degreeCourseName.invalid) {
+              <span class="field__error">Required.</span>
+            }
+          </div>
+          <div class="field">
+            <label for="ordering">Study plan regulation</label>
+            <input id="ordering" formControlName="ordering" />
+            @if (studentForm.controls.ordering.touched && studentForm.controls.ordering.invalid) {
+              <span class="field__error">Required.</span>
+            }
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" [disabled]="busy()">{{ busy() ? 'Adding…' : 'Add student profile' }}</button>
+            <button class="btn btn--ghost" type="button" (click)="addingStudent.set(false)">Cancel</button>
+          </div>
+        </form>
+      }
+
+      @if (error(); as error) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+      }
+    </section>
+  }
+</div>
