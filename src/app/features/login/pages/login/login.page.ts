@@ -10,7 +10,6 @@ import { SessionStore } from '../../../../core/session/session.store';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   INVALID_CREDENTIALS: 'The username or password is not correct.',
-  ACCOUNT_LOCKED: 'This account is locked after too many failed attempts. Reset your password to unlock it.',
   TOO_MANY_REQUESTS: 'Too many attempts from this device. Wait a few minutes and try again.',
   CSRF_TOKEN_INVALID: 'The page expired. Reload it and sign in again.',
   SERVICE_UNAVAILABLE: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
@@ -36,6 +35,8 @@ export class LoginPage {
   });
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** Right password, but expired: the page offers the reset instead of a plain error. */
+  protected readonly passwordExpired = signal(false);
   protected readonly providers = API.auth;
 
   protected async submit(): Promise<void> {
@@ -44,6 +45,7 @@ export class LoginPage {
       return;
     }
     this.error.set(null);
+    this.passwordExpired.set(false);
     this.submitting.set(true);
     try {
       const user = await this.session.login(this.form.getRawValue());
@@ -56,6 +58,10 @@ export class LoginPage {
       }
     } catch (err) {
       this.submitting.set(false);
+      if ((err as ApiError)?.code === 'PASSWORD_EXPIRED') {
+        this.passwordExpired.set(true);
+        return;
+      }
       this.error.set(MESSAGES[(err as ApiError)?.code] ?? 'Sign-in failed. Try again.');
     }
   }
