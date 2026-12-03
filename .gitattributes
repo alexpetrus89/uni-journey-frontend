@@ -1,0 +1,11 @@
+# The repository stores LF; working copies get their platform's line endings.
+* text=auto
+
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf
+
+*.ico    binary
+*.png    binary
+*.jpg    binary
+*.woff   binary
+*.woff2  binary
