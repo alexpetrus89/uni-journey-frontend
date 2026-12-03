@@ -33,13 +33,15 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
     icon: 'fa-chart-line',
     role: 'Where you look at everything: dashboards for metrics and a search for logs.',
     watch: [
-      'The UniJourney dashboard: log and error rate per service, CPU, memory and network of each container, JVM heap.',
+      'University dashboard: students, professors and multi-role accounts, exam bookings, grades, swaps, operations refused and why, sign-ins, late notifications.',
+      'Observability dashboard: log and error rate per service, CPU, memory and network of each container, JVM heap.',
       'Explore → Loki to search the logs, Explore → Prometheus to chart any metric.',
     ],
     health: `${BASE}/grafana/api/health`,
     open: { label: 'Open Grafana', href: `${BASE}/grafana/` },
     links: [
-      { label: 'UniJourney dashboard', href: `${BASE}/grafana/d/unijourney-observability` },
+      { label: 'University dashboard', href: `${BASE}/grafana/d/unijourney-university` },
+      { label: 'Observability dashboard', href: `${BASE}/grafana/d/unijourney-observability` },
       { label: 'Explore logs', href: `${BASE}/grafana/explore` },
     ],
   },
@@ -50,7 +52,8 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
     role: 'Collects the numbers: every 15 seconds it reads the backend metrics and the container statistics.',
     watch: [
       'Targets: both sources (backend actuator, cAdvisor) should be UP; DOWN means the backend is not running.',
-      'Useful metrics: http_server_requests_seconds (latency and status of every endpoint), hikaricp_connections_active, jvm_memory_used_bytes.',
+      'UniJourney metrics: unijourney_commands_seconds (every use case, with outcome and refusal reason), unijourney_accounts, unijourney_outbox_messages.',
+      'Technical metrics: http_server_requests_seconds (latency and status of every endpoint), hikaricp_connections_active, jvm_memory_used_bytes.',
     ],
     health: `${BASE}/prometheus/-/ready`,
     open: { label: 'Open Prometheus', href: `${BASE}/prometheus/` },
