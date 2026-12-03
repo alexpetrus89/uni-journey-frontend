@@ -24,3 +24,31 @@ export const ROLE_CARDS: Readonly<Record<AppRole, { readonly label: string; read
   ROLE_PROFESSOR: { label: 'Professor', icon: 'fa-chalkboard-user', text: 'Your courses, exam appeals and results to record.' },
   ROLE_ADMIN: { label: 'Administrator', icon: 'fa-user-shield', text: 'Accounts of students, professors and administrators.' },
 };
+
+/** GET /api/v1/me/account (HAL): the signed-in account as its holder sees it. */
+export interface MyAccount {
+  readonly username: string;
+  readonly firstName: string;
+  readonly lastName: string;
+  /** ISO date (yyyy-MM-dd). */
+  readonly dob: string;
+  readonly taxCode: string;
+  readonly phone: string | null;
+  readonly street: string;
+  readonly zipCode: string;
+  readonly city: string;
+  /** ISO 3166 code for accounts created by this app; older data may hold a name. */
+  readonly country: string;
+  readonly roles: readonly AppRole[];
+  readonly student?: { readonly register: string; readonly degreeCourse: string };
+  readonly professor?: { readonly professorCode: string };
+}
+
+/** PUT /api/v1/me/account/contact: the only data the holder can change. */
+export interface ContactDetails {
+  readonly street: string;
+  readonly zipCode: string;
+  readonly city: string;
+  readonly country: string;
+  readonly phone: string;
+}

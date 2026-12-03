@@ -1,0 +1,93 @@
+<div class="page page--narrow">
+  <ui-page-header title="My account" description="Your data at the university. You can keep your address and phone number up to date." />
+
+  @if (account.isLoading() && !account.value()) {
+    <ui-loading [rows]="6" />
+  } @else if (account.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your account couldn't be loaded" text="Reload the page; if it keeps failing, contact the student office." />
+  } @else if (account.value(); as a) {
+    <section class="panel stack" aria-labelledby="identity-title">
+      <header class="spread">
+        <h2 id="identity-title" class="flush">Personal data</h2>
+        <span class="badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Read only</span>
+      </header>
+      <dl class="facts">
+        <div><dt>Name</dt><dd>{{ a.firstName }} {{ a.lastName }}</dd></div>
+        <div><dt>Date of birth</dt><dd>{{ a.dob | date: 'longDate' }}</dd></div>
+        <div><dt>Tax code</dt><dd class="code">{{ a.taxCode }}</dd></div>
+        <div><dt>E-mail (sign-in)</dt><dd>{{ a.username }}</dd></div>
+      </dl>
+      <p class="muted small">These data identify you and cannot be changed here. If something is wrong, contact the student office.</p>
+    </section>
+
+    @if (a.student || a.professor) {
+      <section class="panel stack" aria-labelledby="codes-title">
+        <header class="spread">
+          <h2 id="codes-title" class="flush">University codes</h2>
+          <span class="badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Assigned by the system</span>
+        </header>
+        <dl class="facts">
+          @if (a.student; as s) {
+            <div><dt>Student register</dt><dd class="code">{{ s.register }}</dd></div>
+            <div><dt>Degree course</dt><dd>{{ s.degreeCourse }}</dd></div>
+          }
+          @if (a.professor; as p) {
+            <div><dt>Professor code</dt><dd class="code">{{ p.professorCode }}</dd></div>
+          }
+        </dl>
+      </section>
+    }
+
+    <section class="panel stack" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="flush">Contact details</h2>
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <div class="field field--wide">
+          <label for="street">Address</label>
+          <input id="street" formControlName="street" autocomplete="street-address" maxlength="100"
+                 [attr.aria-invalid]="!!fieldError('street')" [attr.aria-describedby]="fieldError('street') ? 'street-error' : null" />
+          @if (fieldError('street'); as e) { <span class="field__error" id="street-error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="zipCode">Postcode</label>
+          <input id="zipCode" formControlName="zipCode" autocomplete="postal-code" inputmode="numeric" maxlength="5"
+                 [attr.aria-invalid]="!!fieldError('zipCode')" [attr.aria-describedby]="fieldError('zipCode') ? 'zip-error' : null" />
+          @if (fieldError('zipCode'); as e) { <span class="field__error" id="zip-error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" formControlName="city" autocomplete="address-level2" maxlength="50"
+                 [attr.aria-invalid]="!!fieldError('city')" [attr.aria-describedby]="fieldError('city') ? 'city-error' : null" />
+          @if (fieldError('city'); as e) { <span class="field__error" id="city-error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="country">Country of residence</label>
+          <select id="country" formControlName="country" autocomplete="country"
+                  [attr.aria-invalid]="!!fieldError('country')" [attr.aria-describedby]="fieldError('country') ? 'country-error' : null">
+            @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.name }}</option> }
+          </select>
+          @if (fieldError('country'); as e) { <span class="field__error" id="country-error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="+39 333 1234567"
+                 [attr.aria-invalid]="!!fieldError('phone')" [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : 'phone-hint'" />
+          @if (fieldError('phone'); as e) { <span class="field__error" id="phone-error">{{ e }}</span> }
+          @else { <span class="field__hint" id="phone-hint">With the country prefix, spaces are removed.</span> }
+        </div>
+
+        @if (error(); as error) {
+          <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+        }
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit" [disabled]="saving() || form.pristine">
+            {{ saving() ? 'Saving…' : 'Save contact details' }}
+          </button>
+          @if (form.dirty && !saving()) {
+            <button class="btn btn--ghost" type="button" (click)="reset()">Undo changes</button>
+          }
+        </div>
+      </form>
+    </section>
+  }
+</div>

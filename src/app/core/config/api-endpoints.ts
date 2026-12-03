@@ -15,6 +15,8 @@ export const API = {
   me: {
     studentProfile:   `${BASE}/me/profiles/student`,
     professorProfile: `${BASE}/me/profiles/professor`,
+    account:          `${BASE}/me/account`,
+    contact:          `${BASE}/me/account/contact`,
   },
   accounts: `${BASE}/accounts`,
   registration: {

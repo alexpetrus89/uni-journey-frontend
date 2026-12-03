@@ -31,6 +31,9 @@
             }
           </div>
         }
+        <a class="btn btn--ghost btn--sm" routerLink="/account/details" routerLinkActive="is-active">
+          <i class="fa-solid fa-id-card" aria-hidden="true"></i> My account
+        </a>
         @if (canBecomeStudent()) {
           <a class="btn btn--ghost btn--sm" routerLink="/account/become-student">
             <i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Become a student
