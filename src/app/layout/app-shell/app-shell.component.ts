@@ -4,9 +4,11 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 
+import { ApiError } from '../../core/models/error/api-error.model';
 import { NotificationStore } from '../../core/notifications/notification.store';
 import { ErrorService } from '../../core/services/error/error.service';
 import { ThemeService } from '../../core/services/theme/theme.service';
+import { AppRole } from '../../core/session/session.model';
 import { SessionStore } from '../../core/session/session.store';
 import { ToastService } from '../../shared/services/toast.service';
 import { ToastContainerComponent } from '../../shared/toast-container/toast-container.component';
@@ -34,20 +36,26 @@ export class AppShellComponent {
   private readonly router = inject(Router);
 
   protected readonly menuOpen = signal(false);
+  protected readonly switching = signal(false);
+  protected readonly roleLabels = ROLE_LABEL;
   protected readonly nav = computed(() => {
-    const role = this.session.role();
+    const role = this.session.activeRole();
     return role ? NAV_BY_ROLE[role] : [];
   });
   protected readonly roleLabel = computed(() => {
-    const role = this.session.role();
-    return role ? ROLE_LABEL[role] : '';
+    const role = this.session.activeRole();
+    return role ? ROLE_LABEL[role] : 'No role chosen';
   });
+  /** The account's other roles, offered by "Switch role". */
+  protected readonly otherRoles = computed(() => this.session.roles().filter((r) => r !== this.session.activeRole()));
+  protected readonly canBecomeStudent = computed(() => !this.session.roles().includes('ROLE_STUDENT'));
+  protected readonly canBecomeProfessor = computed(() => !this.session.roles().includes('ROLE_PROFESSOR'));
 
   constructor() {
     const destroyRef = inject(DestroyRef);
 
-    // live notifications only while signed in
-    effect(() => (this.session.isAuthenticated() ? this.notifications.connect() : this.notifications.disconnect()));
+    // live notifications only while signed in and acting with a role
+    effect(() => (this.session.activeRole() ? this.notifications.connect() : this.notifications.disconnect()));
     const stop = this.notifications.onReceive((n) => this.toast.info(n.message));
     destroyRef.onDestroy(stop);
 
@@ -55,6 +63,21 @@ export class AppShellComponent {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed())
       .subscribe(() => this.menuOpen.set(false));
+  }
+
+  /** PUT /auth/active-role, then the home of the new role. */
+  protected async switchTo(role: AppRole): Promise<void> {
+    if (this.switching()) return;
+    this.switching.set(true);
+    try {
+      await this.session.setActiveRole(role);
+      await this.router.navigateByUrl(this.session.home());
+      this.toast.success(`You are now acting as ${ROLE_LABEL[role].toLowerCase()}.`);
+    } catch (err) {
+      this.toast.error((err as ApiError)?.message ?? 'The role could not be switched.');
+    } finally {
+      this.switching.set(false);
+    }
   }
 
   protected async logout(): Promise<void> {

@@ -21,6 +21,26 @@
       </nav>
       <div class="account">
         <p class="who"><span class="name">{{ session.user()?.username }}</span><span class="role">{{ roleLabel() }}</span></p>
+        @if (session.hasSeveralRoles()) {
+          <div class="switch" role="group" aria-labelledby="switch-role-label">
+            <span class="section" id="switch-role-label">Switch role</span>
+            @for (role of otherRoles(); track role) {
+              <button class="btn btn--ghost btn--sm" type="button" [disabled]="switching()" (click)="switchTo(role)">
+                <i class="fa-solid fa-repeat" aria-hidden="true"></i> {{ roleLabels[role] }}
+              </button>
+            }
+          </div>
+        }
+        @if (canBecomeStudent()) {
+          <a class="btn btn--ghost btn--sm" routerLink="/account/become-student">
+            <i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Become a student
+          </a>
+        }
+        @if (canBecomeProfessor()) {
+          <a class="btn btn--ghost btn--sm" routerLink="/account/professor-invitation">
+            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> I have a professor invitation
+          </a>
+        }
         <button class="btn btn--ghost btn--sm" type="button" (click)="logout()">
           <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out
         </button>
