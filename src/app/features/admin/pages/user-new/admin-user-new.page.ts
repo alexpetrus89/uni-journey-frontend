@@ -31,7 +31,7 @@ export class AdminUserNewPage implements OnInit {
   protected readonly form = inject(NonNullableFormBuilder).group({
     role: ['PROFESSOR' as StaffRole],
     username: ['', [Validators.required, Validators.email, Validators.maxLength(50)]],
-    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(30)]],
+    password: ['', Validators.required],
     confirm: ['', Validators.required],
     firstName: ['', [Validators.required, Validators.minLength(2)]],
     lastName: ['', [Validators.required, Validators.minLength(2)]],
@@ -90,7 +90,7 @@ export class AdminUserNewPage implements OnInit {
 
 const MESSAGES: Partial<Record<string, string>> = {
   username: 'Enter a valid e-mail address.',
-  password: 'Use 8 to 30 characters.',
+  password: 'Follow the rules below.',
   firstName: 'At least 2 characters.',
   lastName: 'At least 2 characters.',
   taxCode: '16 letters or digits.',

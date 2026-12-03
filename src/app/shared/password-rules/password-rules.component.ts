@@ -1,15 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
-/** Same rules as the backend password policy (length, cases, digit, special character). */
-const RULES = [
-  { label: 'At least 8 characters', test: (v: string) => v.length >= 8 },
-  { label: 'An uppercase letter', test: (v: string) => /[A-Z]/.test(v) },
-  { label: 'A lowercase letter', test: (v: string) => /[a-z]/.test(v) },
-  { label: 'A number', test: (v: string) => /\d/.test(v) },
-  { label: 'A special character: ! @ # $ % ^ & * ( )', test: (v: string) => /[!@#$%^&*()]/.test(v) },
-] as const;
+import { PasswordPolicyStore } from '../../core/password-policy/password-policy.store';
 
-/** Live checklist under a new-password field. */
+/** Live checklist under a new-password field. The rules come from the backend password policy. */
 @Component({
   selector: 'app-password-rules',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,11 +10,13 @@ const RULES = [
   styleUrl: './password-rules.component.scss',
 })
 export class PasswordRulesComponent {
+  private readonly policy = inject(PasswordPolicyStore);
+
   readonly value = input('');
 
   protected readonly rules = computed(() => {
     const value = this.value() ?? '';
-    return RULES.map((rule) => ({ label: rule.label, ok: rule.test(value) }));
+    return this.policy.rules().map((rule) => ({ label: rule.label, ok: rule.test(value) }));
   });
 
   /** True when every rule passes (parents use it to enable submit). */

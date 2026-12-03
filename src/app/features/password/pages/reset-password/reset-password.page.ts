@@ -21,7 +21,7 @@ export class ResetPasswordPage {
   readonly token = input<string | undefined>();
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(30)]],
+    password: ['', Validators.required],
     confirm: ['', Validators.required],
   });
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });

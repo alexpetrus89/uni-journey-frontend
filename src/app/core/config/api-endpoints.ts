@@ -19,7 +19,8 @@ export const API = {
   },
   password: {
     forgot: `${BASE}/password/forgot`,
-    reset: `${BASE}/password/reset`
+    reset: `${BASE}/password/reset`,
+    policy: `${BASE}/password/policy`
   },
   notification: {
     notification: `${BASE}/notification`,
