@@ -1,0 +1,49 @@
+<div class="page">
+  <ui-page-header title="Locked accounts"
+                  description="Accounts are locked after 5 wrong passwords in a row. They stay locked until you unlock them, set a new password, or the holder resets it by e-mail." />
+
+  @if (error(); as e) {
+    <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+  }
+
+  @if (locked.isLoading() && !locked.value()) {
+    <ui-loading [rows]="5" />
+  } @else if (locked.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="Locked accounts couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    <section class="panel panel--flush">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th><th scope="col">E-mail</th><th scope="col">Roles</th>
+              <th scope="col" class="num">Failed attempts</th><th scope="col">Last failed sign-in</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of locked.value(); track item.id) {
+              <tr>
+                <td><a [routerLink]="['/user_admin/accounts', accountId(item)]"><strong>{{ item.firstName }} {{ item.lastName }}</strong></a></td>
+                <td class="muted">{{ item.username }}</td>
+                <td>{{ roleLabels(item) }}</td>
+                <td class="num">{{ item.failedLoginAttempts }}</td>
+                <td>{{ item.lastFailedLogin ? (item.lastFailedLogin | date: 'medium') : '—' }}</td>
+                <td class="actions">
+                  <a class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(item)]"
+                     [attr.aria-label]="'Open the account of ' + item.firstName + ' ' + item.lastName">Open</a>
+                  @if (canUnlock(item)) {
+                    <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === item.id" (click)="unlock(item)"
+                            [attr.aria-label]="'Unlock the account of ' + item.firstName + ' ' + item.lastName">Unlock</button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6"><ui-empty-state icon="fa-lock-open" title="No locked accounts" text="Everyone can sign in." /></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>

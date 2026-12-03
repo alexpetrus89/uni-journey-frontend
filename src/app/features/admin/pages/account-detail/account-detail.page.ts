@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { hasLink } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
@@ -11,6 +13,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import {
+  AccountRels,
   AccountView,
   addProfileRel,
   degreeCourseName,
@@ -27,18 +30,24 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   PROFILE_EXISTS: 'The account already has this profile.',
 };
 
+const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
+  SELF_ACTION_FORBIDDEN: 'Change your own password from the sign-in page with "Forgot password".',
+  PASSWORD_REUSED: 'This password was used recently on this account. Choose a different one.',
+};
+
 /**
  * /user_admin/accounts/:id: one account with all its profiles. Add/remove buttons appear only
  * when the backend offers the matching HAL link.
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
     .profile { display: flex; flex-direction: column; gap: var(--space-1); }
     .profile i { width: 1.25rem; color: var(--color-primary); }
+    .security__state { display: flex; align-items: center; gap: var(--space-2); }
   `,
 })
 export class AccountDetailPage {
@@ -71,6 +80,73 @@ export class AccountDetailPage {
     degreeCourseName: ['', Validators.required],
     ordering: ['ORD270', Validators.required],
   });
+
+  // --- sign-in security ---------------------------------------------------------------------
+
+  protected readonly settingPassword = signal(false);
+  protected readonly securityBusy = signal(false);
+  protected readonly securityError = signal<string | null>(null);
+  protected readonly passwordForm = inject(NonNullableFormBuilder).group({
+    password: ['', Validators.required],
+    confirm: ['', Validators.required],
+  });
+  private readonly passwordValue = toSignal(this.passwordForm.valueChanges, { initialValue: this.passwordForm.getRawValue() });
+  protected readonly newPassword = computed(() => this.passwordValue().password ?? '');
+  protected readonly mismatch = computed(() => !!this.passwordValue().confirm && this.passwordValue().confirm !== this.passwordValue().password);
+  private readonly passwordRules = viewChild(PasswordRulesComponent);
+
+  protected canUnlock(account: AccountView): boolean {
+    return hasLink(account, AccountRels.UNLOCK);
+  }
+
+  protected canSetPassword(account: AccountView): boolean {
+    return hasLink(account, AccountRels.SET_PASSWORD);
+  }
+
+  protected async unlock(account: AccountView): Promise<void> {
+    const ok = await this.confirm.confirm({
+      title: 'Unlock this account?',
+      message: `${account.firstName} ${account.lastName} will be able to sign in again with the current password. The failed attempts are cleared.`,
+      confirmLabel: 'Unlock account',
+    });
+    if (!ok) return;
+    this.runSecurity(this.accounts.unlock(account), 'Account unlocked.');
+  }
+
+  protected openPasswordForm(): void {
+    this.securityError.set(null);
+    this.passwordForm.reset();
+    this.settingPassword.set(true);
+  }
+
+  protected submitPassword(account: AccountView): void {
+    const rulesOk = this.passwordRules()?.valid() ?? true;
+    if (this.passwordForm.invalid || !rulesOk || this.mismatch()) {
+      this.passwordForm.markAllAsTouched();
+      return;
+    }
+    this.runSecurity(this.accounts.setPassword(account, this.passwordForm.getRawValue().password), 'New password set. The account holder has been notified by e-mail.', () => {
+      this.settingPassword.set(false);
+      this.passwordForm.reset();
+    });
+  }
+
+  private runSecurity(call: ReturnType<AccountsService['get']>, success: string, after?: () => void): void {
+    this.securityError.set(null);
+    this.securityBusy.set(true);
+    call.subscribe({
+      next: (updated) => {
+        this.securityBusy.set(false);
+        this.account.set(updated);
+        this.toast.success(success);
+        after?.();
+      },
+      error: (err: ApiError) => {
+        this.securityBusy.set(false);
+        this.securityError.set(SECURITY_MESSAGES[err?.code] ?? err?.message ?? 'The change could not be saved.');
+      },
+    });
+  }
 
   protected canAdd(account: AccountView, role: ProfileRole): boolean {
     return hasLink(account, addProfileRel(role));

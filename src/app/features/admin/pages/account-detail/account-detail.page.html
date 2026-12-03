@@ -22,6 +22,74 @@
       </ul>
     </section>
 
+    @if (a.security; as s) {
+      <section class="panel stack" aria-labelledby="security-title">
+        <h2 id="security-title">Sign-in</h2>
+        <ul class="list">
+          <li>
+            <span class="muted">Status</span>
+            <span class="security__state">
+              @if (s.locked) {
+                <span class="badge badge--danger"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>
+              } @else if (s.passwordExpired) {
+                <span class="badge badge--warning"><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> Password expired</span>
+              } @else {
+                <span class="badge badge--success"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Can sign in</span>
+              }
+            </span>
+          </li>
+          <li><span class="muted">Failed attempts in a row</span><span>{{ s.failedLoginAttempts }}</span></li>
+          <li><span class="muted">Last failed sign-in</span><span>{{ s.lastFailedLogin ? (s.lastFailedLogin | date: 'medium') : '—' }}</span></li>
+          <li><span class="muted">Password valid until</span><span>{{ s.passwordExpiresOn ? (s.passwordExpiresOn | date: 'longDate') : '—' }}</span></li>
+        </ul>
+
+        @if (s.locked) {
+          <p class="muted">Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</p>
+        } @else if (s.passwordExpired) {
+          <p class="muted">The holder can't sign in until the password is changed: they can use "Forgot password", or you can set a new one.</p>
+        }
+
+        @if (canUnlock(a) || canSetPassword(a)) {
+          <div class="cluster">
+            @if (canUnlock(a)) {
+              <button class="btn btn--primary btn--sm" type="button" [disabled]="securityBusy()" (click)="unlock(a)">
+                <i class="fa-solid fa-lock-open" aria-hidden="true"></i> Unlock account
+              </button>
+            }
+            @if (canSetPassword(a) && !settingPassword()) {
+              <button class="btn btn--sm" type="button" [disabled]="securityBusy()" (click)="openPasswordForm()">
+                <i class="fa-solid fa-key" aria-hidden="true"></i> Set a new password
+              </button>
+            }
+          </div>
+        }
+
+        @if (settingPassword()) {
+          <form class="form-grid" [formGroup]="passwordForm" (ngSubmit)="submitPassword(a)" novalidate aria-label="Set a new password">
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="new-password-rules" required />
+              <app-password-rules id="new-password-rules" [value]="newPassword()" />
+            </div>
+            <div class="field">
+              <label for="confirm-password">Repeat the new password</label>
+              <input id="confirm-password" type="password" formControlName="confirm" autocomplete="new-password" required />
+              @if (mismatch()) { <span class="field__error">The two passwords are different.</span> }
+            </div>
+            <p class="muted">The account is unlocked and the holder gets an e-mail saying the password was changed. Give them the new password through a safe channel.</p>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit" [disabled]="securityBusy()">{{ securityBusy() ? 'Saving…' : 'Set password' }}</button>
+              <button class="btn btn--ghost" type="button" (click)="settingPassword.set(false)">Cancel</button>
+            </div>
+          </form>
+        }
+
+        @if (securityError(); as e) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+        }
+      </section>
+    }
+
     <section class="panel stack" aria-labelledby="profiles-title">
       <h2 id="profiles-title">Profiles</h2>
       <ul class="list">

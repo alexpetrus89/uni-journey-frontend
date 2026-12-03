@@ -23,7 +23,35 @@ export interface AccountView extends HalResource {
   readonly roles: readonly string[];
   readonly student?: { readonly register: string; readonly degreeCourse: string | { readonly name?: string } | null } | null;
   readonly professor?: { readonly professorCode: string } | null;
+  /** Sign-in state. Links `unlock` (POST) and `set-password` (PUT) appear only when allowed. */
+  readonly security?: AccountSecurity | null;
 }
+
+export interface AccountSecurity {
+  /** Locked after too many consecutive wrong passwords; only an unlock or a new password lifts it. */
+  readonly locked: boolean;
+  readonly failedLoginAttempts: number;
+  readonly lastFailedLogin: string | null;
+  readonly passwordExpiresOn: string | null;
+  /** An expired password blocks the sign-in until it is changed. */
+  readonly passwordExpired: boolean;
+}
+
+/** GET /api/v1/accounts/locked: `_embedded.lockedAccounts`, each with `account` and `unlock` links. */
+export interface LockedAccount extends HalResource {
+  readonly id: string;
+  readonly username: string;
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly roles: readonly string[];
+  readonly failedLoginAttempts: number;
+  readonly lastFailedLogin: string | null;
+}
+
+export const AccountRels = {
+  UNLOCK: 'unlock',             // POST
+  SET_PASSWORD: 'set-password', // PUT { password }
+} as const;
 
 /** POST /accounts/{id}/profiles/STUDENT */
 export interface AddStudentProfileRequest {

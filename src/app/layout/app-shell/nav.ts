@@ -49,6 +49,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
         { label: 'Professors', icon: 'fa-chalkboard-user', link: '/user_admin/users/professors' },
         { label: 'Administrators', icon: 'fa-user-shield', link: '/user_admin/users/admins' },
         { label: 'New staff account', icon: 'fa-user-plus', link: '/user_admin/users/new' },
+        { label: 'Locked accounts', icon: 'fa-user-lock', link: '/user_admin/locked-accounts' },
       ],
     },
     { title: 'System', items: [{ label: 'Monitoring', icon: 'fa-chart-line', link: '/user_admin/monitoring' }] },

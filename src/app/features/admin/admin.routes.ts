@@ -18,6 +18,11 @@ export const ADMIN_ROUTES: Routes = [
     title: 'New staff account',
   },
   {
+    path: 'locked-accounts',
+    loadComponent: () => import('./pages/locked-accounts/locked-accounts.page').then(m => m.LockedAccountsPage),
+    title: 'Locked accounts',
+  },
+  {
     path: 'accounts/:id',
     loadComponent: () => import('./pages/account-detail/account-detail.page').then(m => m.AccountDetailPage),
     title: 'Account',
