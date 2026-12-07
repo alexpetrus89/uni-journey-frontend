@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
+import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
 import { ErrorService } from '../services/error/error.service';
 
 /** Chiamate che gestiscono da sole il 401: niente redirect al login. */
@@ -11,10 +12,21 @@ const SILENT_401_URLS = ['/auth/me', '/auth/login'];
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const errorService = inject(ErrorService);
   const router = inject(Router);
+  const reporter = inject(ClientErrorReporter);
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
       const apiError = toApiError(err, req);
+
+      // server failures and unreachable server: worth knowing even if the user doesn't tell us
+      if (apiError.status === 0 || apiError.status >= 500) {
+        reporter.report({
+          kind: 'http',
+          message: `${req.method} ${req.url.split('?')[0]} -> ${apiError.code}`,
+          status: apiError.status,
+          traceId: apiError.traceId,
+        });
+      }
 
       switch (apiError.code) {
         case 'NETWORK_ERROR':

@@ -1,11 +1,12 @@
 import { HttpClient, provideHttpClient, withInterceptors, withXsrfConfiguration } from '@angular/common/http';
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import { ApplicationConfig, ErrorHandler, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter, TitleStrategy, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { routes } from './app.routes';
 import { API } from './core/config/api-endpoints';
 import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { ReportingErrorHandler } from './core/services/error/reporting-error-handler';
 import { AppTitleStrategy } from './core/routing/app-title.strategy';
 import { SessionStore } from './core/session/session.store';
 
@@ -26,6 +27,8 @@ function bootstrapSession(): Promise<unknown> {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // uncaught errors also go to the backend logs (Loki)
+    { provide: ErrorHandler, useClass: ReportingErrorHandler },
     provideZonelessChangeDetection(),
     provideHttpClient(
       withInterceptors([errorInterceptor]),

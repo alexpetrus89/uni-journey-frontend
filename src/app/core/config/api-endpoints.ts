@@ -20,6 +20,7 @@ export const API = {
   },
   accounts: `${BASE}/accounts`,
   auditEvents: `${BASE}/audit-events`,
+  clientErrors: `${BASE}/client-errors`,
   registration: {
     register: `${BASE}/registration`,
   },
