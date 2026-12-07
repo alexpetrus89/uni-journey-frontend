@@ -82,6 +82,8 @@ jobs:
           SPRING_MAIL_HOST: localhost
           SPRING_MAIL_PORT: '2525'
           MANAGEMENT_HEALTH_MAIL_ENABLED: 'false'
+          # one backend instance: Spring's in-memory STOMP broker instead of the RabbitMQ relay
+          WEBSOCKET_BROKER: simple
           MAIL_USERNAME: e2e
           MAIL_PASSWORD: e2e
           EMAIL_USERNAME: e2e@example.com
