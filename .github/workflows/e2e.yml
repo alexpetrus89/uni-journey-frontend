@@ -78,6 +78,10 @@ jobs:
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
           SPRING_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          # no real SMTP in CI: e-mails fail fast against a closed local port and are retried
+          SPRING_MAIL_HOST: localhost
+          SPRING_MAIL_PORT: '2525'
+          MANAGEMENT_HEALTH_MAIL_ENABLED: 'false'
           MAIL_USERNAME: e2e
           MAIL_PASSWORD: e2e
           EMAIL_USERNAME: e2e@example.com
@@ -89,7 +93,7 @@ jobs:
           # no Vault in CI: skip its config imports (like the backend's own tests do)
           nohup java -jar target/*.jar --spring.cloud.vault.enabled=false --spring.config.on-not-found=ignore > backend.log 2>&1 &
           for i in $(seq 1 90); do
-            if curl -sf http://localhost:8082/actuator/health > /dev/null; then echo "backend up"; exit 0; fi
+            if curl -sf http://localhost:8082/actuator/health/readiness > /dev/null; then echo "backend up"; exit 0; fi
             sleep 2
           done
           echo "backend did not start"; tail -n 200 backend.log; exit 1
