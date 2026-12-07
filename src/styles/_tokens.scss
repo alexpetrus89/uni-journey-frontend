@@ -24,8 +24,9 @@
 
   --color-seal: #b7791f;
   --color-seal-soft: #f7ecd9;
+  --color-seal-ink: #875912; // seal hue dark enough for small text on seal-soft (WCAG AA)
 
-  --color-success: #2f7d4f;
+  --color-success: #2a7347;
   --color-success-soft: #e3f1e8;
   --color-danger: #b3261e;
   --color-danger-soft: #f9e4e2;
@@ -100,6 +101,7 @@
 
   --color-seal: #e0a84a;
   --color-seal-soft: #3a2e17;
+  --color-seal-ink: #e0a84a;
 
   --color-success: #6cc28f;
   --color-success-soft: #173126;
