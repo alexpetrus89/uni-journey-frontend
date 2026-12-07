@@ -74,8 +74,6 @@ jobs:
         working-directory: backend
         env:
           SPRING_PROFILES_ACTIVE: dev
-          SPRING_CLOUD_VAULT_ENABLED: 'false'
-          SPRING_CONFIG_IMPORT: classpath:password-policy.yml
           DB_URL: jdbc:postgresql://localhost:5432/uni_journey
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
@@ -88,7 +86,8 @@ jobs:
           GITHUB_CLIENT_ID: e2e
           GITHUB_CLIENT_SECRET: e2e
         run: |
-          nohup java -jar target/*.jar > backend.log 2>&1 &
+          # no Vault in CI: skip its config imports (like the backend's own tests do)
+          nohup java -jar target/*.jar --spring.cloud.vault.enabled=false --spring.config.on-not-found=ignore > backend.log 2>&1 &
           for i in $(seq 1 90); do
             if curl -sf http://localhost:8082/actuator/health > /dev/null; then echo "backend up"; exit 0; fi
             sleep 2
