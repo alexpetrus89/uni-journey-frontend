@@ -1,0 +1,79 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Message broker"
+                  description="RabbitMQ carries the real-time notifications: whichever backend instance sends one, it reaches the browser wherever it is connected.">
+    <button i18n class="btn" type="button" (click)="refresh()" [disabled]="status.isLoading()">
+      <i class="fa-solid fa-rotate" aria-hidden="true"></i> Refresh
+    </button>
+  </ui-page-header>
+
+  @if (status.isLoading() && !status.value()) {
+    <ui-loading [rows]="3" />
+  } @else if (status.error()) {
+    <div i18n class="alert alert--danger" role="alert">
+      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>The broker status couldn't be read. Check that the backend is running, then refresh.
+    </div>
+  } @else if (status.value(); as s) {
+    <section class="panel stack" aria-labelledby="state-title">
+      <h2 i18n id="state-title" class="visually-hidden">Current state</h2>
+      @let state = s.broker === 'simple' ? 'memory' : s.brokerAvailable ? 'up' : 'down';
+      <p class="state" [attr.data-state]="state" role="status">
+        <span class="state__dot" aria-hidden="true"></span>
+        @switch (state) {
+          @case ('up') { <span i18n>Connected to RabbitMQ</span> }
+          @case ('down') { <span i18n>RabbitMQ can't be reached: notifications don't arrive in real time</span> }
+          @default { <span i18n>In-memory broker: RabbitMQ is not used</span> }
+        }
+      </p>
+      <dl class="facts">
+        @if (s.relayAddress; as address) {
+          <div><dt i18n>Address</dt><dd class="code">{{ address }}</dd></div>
+          <div><dt i18n>Connections from this instance</dt><dd>{{ s.stompConnections }}</dd></div>
+        }
+        <div><dt i18n>Users online</dt><dd>{{ s.connectedUsers }}</dd></div>
+      </dl>
+      @if (state === 'down') {
+        <p i18n class="muted small">Nothing is lost: notifications are saved and show up when the page is reloaded. The backend reconnects by itself as soon as RabbitMQ is back.</p>
+      }
+      @if (state === 'memory') {
+        <p i18n class="muted small">This backend runs Spring's in-memory broker (WEBSOCKET_BROKER=simple), which is correct for a single instance only.</p>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="flow-title">
+      <h2 i18n id="flow-title">How a notification travels</h2>
+      <ol i18n-aria-label class="flow" aria-label="Path of a notification">
+        <li i18n>Backend instance <small>sends it</small></li>
+        <li i18n>RabbitMQ <small>routes it</small></li>
+        <li i18n>Instance holding the WebSocket <small>forwards it</small></li>
+        <li i18n class="flow__end">Browser <small>shows it</small></li>
+      </ol>
+    </section>
+
+    @if (s.broker === 'relay') {
+      <section class="panel stack" aria-labelledby="console-title">
+        <header class="spread">
+          <h2 i18n id="console-title" class="flush">RabbitMQ console</h2>
+          <a class="btn btn--primary btn--sm" [href]="console" target="_blank" rel="noopener">
+            <ng-container i18n>Open the console</ng-container> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span i18n class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </header>
+        <p i18n>Sign in with the RabbitMQ user kept in Vault at <code>secret/uni-journey/rabbitmq</code>.</p>
+        <ul class="watch">
+          <li>
+            <a i18n [href]="console + '#/connections'" target="_blank" rel="noopener">Connections</a>:
+            <ng-container i18n>one per open browser tab, plus one "system" connection per backend instance.</ng-container>
+          </li>
+          <li>
+            <a i18n [href]="console + '#/queues'" target="_blank" rel="noopener">Queues</a>:
+            <ng-container i18n>one temporary queue per browser subscription; it disappears when the tab is closed.</ng-container>
+          </li>
+          <li>
+            <a i18n [href]="console + '#/exchanges'" target="_blank" rel="noopener">Exchanges</a>:
+            <ng-container i18n>amq.topic is where the backend publishes; its message rate is the notification traffic.</ng-container>
+          </li>
+        </ul>
+      </section>
+    }
+  }
+</div>

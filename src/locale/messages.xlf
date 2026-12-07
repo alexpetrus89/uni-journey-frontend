@@ -587,6 +587,7 @@
     <unit id="6304432362546770951">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:45,46</note>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:29</note>
       </notes>
       <segment>
         <source>Address</source>
@@ -867,7 +868,7 @@
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:13</note>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:60</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:61</note>
       </notes>
       <segment>
         <source>Audit log</source>
@@ -903,9 +904,19 @@
         <source>Locked accounts</source>
       </segment>
     </unit>
-    <unit id="8847639182828358964">
+    <unit id="2930776383958129909">
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:33</note>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:60</note>
+      </notes>
+      <segment>
+        <source>Message broker</source>
+      </segment>
+    </unit>
+    <unit id="8847639182828358964">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:38</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
         <note category="location">src/app/layout/app-shell/nav.ts:58</note>
       </notes>
@@ -915,7 +926,7 @@
     </unit>
     <unit id="4086606389696938932">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:38</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:43</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:18,19</note>
@@ -926,7 +937,7 @@
     </unit>
     <unit id="5016419499983434110">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:43</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
         <note category="location">src/app/layout/app-shell/nav.ts:46</note>
       </notes>
       <segment>
@@ -1917,6 +1928,223 @@
         <source>The account could not be unlocked.</source>
       </segment>
     </unit>
+    <unit id="5586015315134957803">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:3,4</note>
+      </notes>
+      <segment>
+        <source>RabbitMQ carries the real-time notifications: whichever backend instance sends one, it reaches the browser wherever it is connected.</source>
+      </segment>
+    </unit>
+    <unit id="9154940221539632565">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:5,7</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-rotate&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Refresh </source>
+      </segment>
+    </unit>
+    <unit id="5797094367890886575">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:13,15</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-exclamation&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>The broker status couldn&apos;t be read. Check that the backend is running, then refresh. </source>
+      </segment>
+    </unit>
+    <unit id="4849277051965761197">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Current state</source>
+      </segment>
+    </unit>
+    <unit id="8671405723957275767">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Connected to RabbitMQ</source>
+      </segment>
+    </unit>
+    <unit id="3241370575726674943">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>RabbitMQ can&apos;t be reached: notifications don&apos;t arrive in real time</source>
+      </segment>
+    </unit>
+    <unit id="6229163702726402264">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>In-memory broker: RabbitMQ is not used</source>
+      </segment>
+    </unit>
+    <unit id="5529176201639296685">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Connections from this instance</source>
+      </segment>
+    </unit>
+    <unit id="5915146492396015427">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:32</note>
+      </notes>
+      <segment>
+        <source>Users online</source>
+      </segment>
+    </unit>
+    <unit id="6299716585225327948">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Nothing is lost: notifications are saved and show up when the page is reloaded. The backend reconnects by itself as soon as RabbitMQ is back.</source>
+      </segment>
+    </unit>
+    <unit id="543556195568139431">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source>This backend runs Spring&apos;s in-memory broker (WEBSOCKET_BROKER=simple), which is correct for a single instance only.</source>
+      </segment>
+    </unit>
+    <unit id="3365026493978312765">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>How a notification travels</source>
+      </segment>
+    </unit>
+    <unit id="3624204570831484099">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:44,45</note>
+      </notes>
+      <segment>
+        <source>Path of a notification</source>
+      </segment>
+    </unit>
+    <unit id="7634267081388366686">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Backend instance <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">sends it</pc></source>
+      </segment>
+    </unit>
+    <unit id="6193318003822655452">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:46,47</note>
+      </notes>
+      <segment>
+        <source>RabbitMQ <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">routes it</pc></source>
+      </segment>
+    </unit>
+    <unit id="5463687379927321092">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:47,48</note>
+      </notes>
+      <segment>
+        <source>Instance holding the WebSocket <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">forwards it</pc></source>
+      </segment>
+    </unit>
+    <unit id="4173465678655505856">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:48,50</note>
+      </notes>
+      <segment>
+        <source>Browser <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">shows it</pc></source>
+      </segment>
+    </unit>
+    <unit id="6320868109941145918">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:55,56</note>
+      </notes>
+      <segment>
+        <source>RabbitMQ console</source>
+      </segment>
+    </unit>
+    <unit id="3573974725011330190">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:57</note>
+      </notes>
+      <segment>
+        <source>Open the console</source>
+      </segment>
+    </unit>
+    <unit id="7910686896025980900">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:58,59</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>(opens in a new tab)</source>
+      </segment>
+    </unit>
+    <unit id="8107874004311546608">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>Sign in with the RabbitMQ user kept in Vault at <pc id="0" equivStart="START_TAG_CODE" equivEnd="CLOSE_TAG_CODE" type="other" dispStart="&lt;code&gt;" dispEnd="&lt;/code&gt;">secret/uni-journey/rabbitmq</pc>.</source>
+      </segment>
+    </unit>
+    <unit id="2557623954339695776">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Connections</source>
+      </segment>
+    </unit>
+    <unit id="6165910134639119671">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:65</note>
+      </notes>
+      <segment>
+        <source>one per open browser tab, plus one &quot;system&quot; connection per backend instance.</source>
+      </segment>
+    </unit>
+    <unit id="3773481646951286006">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:68,69</note>
+      </notes>
+      <segment>
+        <source>Queues</source>
+      </segment>
+    </unit>
+    <unit id="4284902826815728276">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:69</note>
+      </notes>
+      <segment>
+        <source>one temporary queue per browser subscription; it disappears when the tab is closed.</source>
+      </segment>
+    </unit>
+    <unit id="4179241263520629185">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:72,73</note>
+      </notes>
+      <segment>
+        <source>Exchanges</source>
+      </segment>
+    </unit>
+    <unit id="2714892855250175181">
+      <notes>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:73</note>
+      </notes>
+      <segment>
+        <source>amq.topic is where the backend publishes; its message rate is the notification traffic.</source>
+      </segment>
+    </unit>
     <unit id="4126810435817258255">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:34</note>
@@ -2195,14 +2423,6 @@
       </notes>
       <segment>
         <source>Grafana <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">you chart them</pc></source>
-      </segment>
-    </unit>
-    <unit id="7910686896025980900">
-      <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:56,57</note>
-      </notes>
-      <segment>
-        <source>(opens in a new tab)</source>
       </segment>
     </unit>
     <unit id="1415684011385550811">
@@ -2574,7 +2794,7 @@
         <note category="location">src/app/layout/app-shell/app-shell.component.html:78,79</note>
         <note category="location">src/app/layout/app-shell/nav.ts:36</note>
         <note category="location">src/app/layout/app-shell/nav.ts:41</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:63</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:64</note>
       </notes>
       <segment>
         <source>Degree courses</source>
@@ -4648,7 +4868,7 @@
       <notes>
         <note category="location">src/app/layout/app-shell/nav.ts:36</note>
         <note category="location">src/app/layout/app-shell/nav.ts:41</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:63</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:64</note>
       </notes>
       <segment>
         <source>University</source>

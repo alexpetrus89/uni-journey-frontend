@@ -1,0 +1,90 @@
+.state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font-weight: 600;
+  --dot: var(--color-ink-muted);
+
+  &[data-state='up'] { --dot: var(--color-success); }
+  &[data-state='down'] { --dot: var(--color-danger); }
+}
+
+.state__dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 18%, transparent);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+
+  div {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-sunken);
+  }
+
+  dt { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  dd { margin: 0; font-size: var(--text-lg); font-weight: 600; }
+  dd.code { font-size: var(--text-base); overflow-wrap: anywhere; }
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-sunken);
+    font-weight: 600;
+  }
+
+  li:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * var(--space-6) / 2 - 0.4em);
+    transform: translateY(-50%);
+    color: var(--color-ink-muted);
+    font-weight: 400;
+  }
+
+  small { font-weight: 400; color: var(--color-ink-muted); }
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+
+    li:not(:last-child)::after {
+      content: '↓';
+      top: auto;
+      right: auto;
+      bottom: calc(-1 * var(--space-5) + 0.1rem);
+      left: var(--space-3);
+      transform: none;
+    }
+  }
+}
+
+.watch {
+  margin: 0;
+  padding-left: 1.2em;
+
+  li + li { margin-top: var(--space-2); }
+}

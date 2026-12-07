@@ -28,6 +28,11 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`Locked accounts`,
   },
   {
+    path: 'message-broker',
+    loadComponent: () => import('./pages/message-broker/message-broker.page').then(m => m.MessageBrokerPage),
+    title: $localize`Message broker`,
+  },
+  {
     path: 'blocked-ips',
     loadComponent: () => import('./pages/blocked-ips/blocked-ips.page').then(m => m.BlockedIpsPage),
     title: $localize`Blocked IPs`,

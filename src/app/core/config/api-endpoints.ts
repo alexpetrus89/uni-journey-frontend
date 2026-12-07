@@ -22,6 +22,9 @@ export const API = {
   },
   accounts: `${BASE}/accounts`,
   auditEvents: `${BASE}/audit-events`,
+  system: {
+    websocket: `${BASE}/system/websocket`,
+  },
   clientErrors: `${BASE}/client-errors`,
   registration: {
     register: `${BASE}/registration`,

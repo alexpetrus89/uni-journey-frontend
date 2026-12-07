@@ -57,6 +57,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
       items: [
         { label: $localize`Blocked IPs`, icon: 'fa-shield-halved', link: '/user_admin/blocked-ips' },
         { label: $localize`Monitoring`, icon: 'fa-chart-line', link: '/user_admin/monitoring' },
+        { label: $localize`Message broker`, icon: 'fa-tower-broadcast', link: '/user_admin/message-broker' },
         { label: $localize`Audit log`, icon: 'fa-clipboard-list', link: '/user_admin/audit' },
       ],
     },
