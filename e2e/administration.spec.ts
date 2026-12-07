@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test';
+
+import { ADMIN, expectAccessible, signIn } from './support';
+
+test.describe('administration', () => {
+  test.beforeEach(async ({ page }) => signIn(page, ADMIN));
+
+  test('the audit log shows the sign-in that just happened', async ({ page }) => {
+    await page.getByRole('link', { name: 'Audit log' }).click();
+
+    const row = page.getByRole('row').filter({ hasText: 'Sign in' }).filter({ hasText: ADMIN }).first();
+    await expect(row).toBeVisible();
+    await expect(row).toContainText('Succeeded');
+    await expectAccessible(page);
+  });
+
+  test('the audit log filters by outcome', async ({ page }) => {
+    await page.goto('/user_admin/audit');
+    await page.getByLabel('Outcome').selectOption('FAILURE');
+    await page.getByRole('button', { name: 'Search' }).click();
+
+    await expect(page.getByRole('row').filter({ hasText: 'Succeeded' })).toHaveCount(0);
+  });
+
+  test('locked accounts and monitoring pages open and are accessible', async ({ page }) => {
+    await page.getByRole('link', { name: 'Locked accounts' }).click();
+    await expect(page.getByRole('heading', { name: 'Locked accounts' })).toBeVisible();
+    await expectAccessible(page);
+
+    await page.getByRole('link', { name: 'Monitoring' }).click();
+    await expect(page.getByRole('heading', { name: /monitoring/i })).toBeVisible();
+  });
+});

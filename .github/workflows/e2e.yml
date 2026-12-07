@@ -1,0 +1,125 @@
+name: End-to-end
+
+# Playwright against the real backend: Postgres, Redis and Kafka as service containers, the
+# backend jar built from the same-named branch of uni-journey-backend (develop when there is
+# none), started with the dev profile (seeded accounts) and Vault disabled.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Playwright (full stack)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16.15-alpine
+        env:
+          POSTGRES_DB: uni_journey
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uni_journey"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4-alpine
+        ports: ['6379:6379']
+      kafka:
+        image: apache/kafka:3.9.1
+        ports: ['9092:9092']
+
+    steps:
+      - name: Checkout frontend
+        uses: actions/checkout@v4
+
+      - name: Pick the backend branch
+        id: backend
+        run: |
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          if git ls-remote --exit-code --heads https://github.com/alexpetrus89/uni-journey-backend "$branch" > /dev/null; then
+            echo "ref=$branch" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=develop" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout backend
+        uses: actions/checkout@v4
+        with:
+          repository: alexpetrus89/uni-journey-backend
+          ref: ${{ steps.backend.outputs.ref }}
+          path: backend
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+
+      - name: Build backend
+        working-directory: backend
+        run: ./mvnw -B -ntp -q package -DskipTests -Djacoco.skip=true
+
+      - name: Start backend
+        working-directory: backend
+        env:
+          SPRING_PROFILES_ACTIVE: dev
+          SPRING_CLOUD_VAULT_ENABLED: 'false'
+          SPRING_CONFIG_IMPORT: classpath:password-policy.yml
+          DB_URL: jdbc:postgresql://localhost:5432/uni_journey
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          SPRING_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          MAIL_USERNAME: e2e
+          MAIL_PASSWORD: e2e
+          EMAIL_USERNAME: e2e@example.com
+          GOOGLE_CLIENT_ID: e2e
+          GOOGLE_CLIENT_SECRET: e2e
+          GITHUB_CLIENT_ID: e2e
+          GITHUB_CLIENT_SECRET: e2e
+        run: |
+          nohup java -jar target/*.jar > backend.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:8082/actuator/health > /dev/null; then echo "backend up"; exit 0; fi
+            sleep 2
+          done
+          echo "backend did not start"; tail -n 200 backend.log; exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright
+        run: npx playwright test
+
+      - name: Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: Backend log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-log
+          path: backend/backend.log
+          retention-days: 7
