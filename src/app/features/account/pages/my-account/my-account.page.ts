@@ -15,11 +15,11 @@ import { MyAccountService } from '../../services/my-account.service';
 type ContactField = keyof ContactDetails;
 
 const MESSAGES: Readonly<Record<ContactField, string>> = {
-  street: 'Enter the street and number (up to 100 characters).',
-  zipCode: 'The postcode has 5 digits.',
-  city: 'Enter the city (up to 50 characters).',
-  country: 'Choose a country.',
-  phone: 'Use 7 to 15 digits, optionally starting with +.',
+  street: $localize`Enter the street and number (up to 100 characters).`,
+  zipCode: $localize`The postcode has 5 digits.`,
+  city: $localize`Enter the city (up to 50 characters).`,
+  country: $localize`Choose a country.`,
+  phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
 };
 
 /**
@@ -139,7 +139,7 @@ export class MyAccountPage {
           this.saving.set(false);
           this.account.set(account);
           this.reset(account);
-          this.toast.success('Contact details saved.');
+          this.toast.success($localize`Contact details saved.`);
         },
         error: (err: ApiError) => {
           this.saving.set(false);

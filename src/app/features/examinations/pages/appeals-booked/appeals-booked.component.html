@@ -1,20 +1,20 @@
 <div class="page">
-  <ui-page-header title="My bookings" description="Exams you're booked for. You can cancel a booking until the exam day." />
+  <ui-page-header i18n-title i18n-description title="My bookings" description="Exams you're booked for. You can cancel a booking until the exam day." />
 
   @if (appeals.isLoading()) {
     <ui-loading [rows]="4" />
   } @else if (appeals.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your bookings couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your bookings couldn't be loaded" text="Reload the page in a moment." />
   } @else if (sorted().length === 0) {
-    <ui-empty-state icon="fa-calendar-check" title="You haven't booked any exam">
-      <a class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+    <ui-empty-state i18n-title icon="fa-calendar-check" title="You haven't booked any exam">
+      <a i18n class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
     </ui-empty-state>
   } @else {
     <section class="panel panel--flush">
       <div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Details</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
           </thead>
           <tbody>
             @for (appeal of sorted(); track appeal.id) {
@@ -25,10 +25,10 @@
                 <td class="actions">
                   @if (canCancel(appeal)) {
                     <button class="btn btn--danger btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="cancel(appeal)">
-                      {{ busyId() === appeal.id ? 'Cancelling…' : 'Cancel booking' }}
+                      @if (busyId() === appeal.id) {<ng-container i18n>Cancelling…</ng-container>} @else {<ng-container i18n>Cancel booking</ng-container>}
                     </button>
                   } @else {
-                    <span class="badge">Exam day reached</span>
+                    <span i18n class="badge">Exam day reached</span>
                   }
                 </td>
               </tr>

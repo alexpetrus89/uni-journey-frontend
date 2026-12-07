@@ -1,41 +1,41 @@
 <div class="page">
-  <ui-page-header title="Audit log"
+  <ui-page-header i18n-title title="Audit log"
                   [description]="total() + (filtered() ? ' matching records' : ' records') + ' · who did what, on what, when and from where'" />
 
-  <form class="panel filters" (submit)="$event.preventDefault(); search()" aria-label="Filter the audit log">
+  <form i18n-aria-label class="panel filters" (submit)="$event.preventDefault(); search()" aria-label="Filter the audit log">
     <div class="field">
-      <label for="actor">Done by</label>
-      <input id="actor" type="search" placeholder="E-mail" [value]="draft().actor" (input)="edit('actor', $any($event.target).value)" />
+      <label i18n for="actor">Done by</label>
+      <input i18n-placeholder id="actor" type="search" placeholder="E-mail" [value]="draft().actor" (input)="edit('actor', $any($event.target).value)" />
     </div>
     <div class="field">
-      <label for="action">Action</label>
+      <label i18n for="action">Action</label>
       <select id="action" [value]="draft().action" (change)="edit('action', $any($event.target).value)">
-        <option value="">All actions</option>
+        <option i18n value="">All actions</option>
         @for (a of actions.value() ?? []; track a) {
           <option [value]="a" [selected]="a === draft().action">{{ label(a) }}</option>
         }
       </select>
     </div>
     <div class="field">
-      <label for="outcome">Outcome</label>
+      <label i18n for="outcome">Outcome</label>
       <select id="outcome" [value]="draft().outcome" (change)="edit('outcome', $any($event.target).value)">
-        <option value="">Any</option>
-        <option value="SUCCESS">Succeeded</option>
-        <option value="FAILURE">Refused or failed</option>
+        <option i18n value="">Any</option>
+        <option i18n value="SUCCESS">Succeeded</option>
+        <option i18n value="FAILURE">Refused or failed</option>
       </select>
     </div>
     <div class="field">
-      <label for="from">From</label>
+      <label i18n for="from">From</label>
       <input id="from" type="date" [value]="draft().from" (change)="edit('from', $any($event.target).value)" />
     </div>
     <div class="field">
-      <label for="to">To</label>
+      <label i18n for="to">To</label>
       <input id="to" type="date" [value]="draft().to" (change)="edit('to', $any($event.target).value)" />
     </div>
     <div class="cluster">
-      <button class="btn btn--primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+      <button i18n class="btn btn--primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
       @if (filtered()) {
-        <button class="btn btn--ghost" type="button" (click)="clear()">Clear</button>
+        <button i18n class="btn btn--ghost" type="button" (click)="clear()">Clear</button>
       }
     </div>
   </form>
@@ -43,15 +43,15 @@
   @if (result.isLoading() && !result.value()) {
     <ui-loading [rows]="10" />
   } @else if (result.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="The audit log couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The audit log couldn't be loaded" text="Reload the page in a moment." />
   } @else {
     <section class="panel panel--flush">
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr>
-              <th scope="col">When</th><th scope="col">Done by</th><th scope="col">Action</th>
-              <th scope="col">On</th><th scope="col">Outcome</th><th scope="col">From IP</th>
+              <th i18n scope="col">When</th><th i18n scope="col">Done by</th><th i18n scope="col">Action</th>
+              <th i18n scope="col">On</th><th i18n scope="col">Outcome</th><th i18n scope="col">From IP</th>
             </tr>
           </thead>
           <tbody>
@@ -63,7 +63,7 @@
                     {{ e.actor }}
                     @if (e.actorRole) { <span class="muted">({{ e.actorRole.toLowerCase() }})</span> }
                   } @else {
-                    <span class="muted">System or not signed in</span>
+                    <span i18n class="muted">System or not signed in</span>
                   }
                 </td>
                 <td>
@@ -83,17 +83,17 @@
                 </td>
                 <td>
                   @if (e.outcome === 'SUCCESS') {
-                    <span class="badge badge--success">Succeeded</span>
+                    <span i18n class="badge badge--success">Succeeded</span>
                   } @else {
-                    <span class="badge badge--danger">Refused</span>
+                    <span i18n class="badge badge--danger">Refused</span>
                     @if (e.errorCode) { <div class="muted"><span class="code">{{ e.errorCode }}</span></div> }
                   }
                 </td>
                 <td class="muted nowrap">{{ e.clientIp ?? '—' }}</td>
               </tr>
             } @empty {
-              <tr><td colspan="6"><ui-empty-state icon="fa-clipboard-list" title="Nothing recorded"
-                                                  [text]="filtered() ? 'No record matches these filters.' : 'Actions appear here as people use the application.'" /></td></tr>
+              <tr><td colspan="6"><ui-empty-state i18n-title icon="fa-clipboard-list" title="Nothing recorded"
+                                                  [text]="emptyText()" /></td></tr>
             }
           </tbody>
         </table>
@@ -101,12 +101,12 @@
     </section>
 
     @if (lastPage() > 0) {
-      <nav class="spread" aria-label="Pagination">
-        <button class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+      <nav i18n-aria-label class="spread" aria-label="Pagination">
+        <button i18n class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
           <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Newer
         </button>
-        <span class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
-        <button class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
+        <span i18n class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
+        <button i18n class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
           Older <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
       </nav>

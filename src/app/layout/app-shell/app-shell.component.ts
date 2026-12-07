@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, LOCALE_ID, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -30,6 +30,12 @@ import { NAV_BY_ROLE, ROLE_LABEL } from './nav';
 export class AppShellComponent {
   protected readonly session = inject(SessionStore);
   protected readonly theme = inject(ThemeService);
+  protected readonly themeLabel = computed(() =>
+    this.theme.theme() === 'dark' ? $localize`Switch to light theme` : $localize`Switch to dark theme`);
+  /** The other UI language: Italian is served at "/", English at "/en/" (see angular.json i18n). */
+  protected readonly otherLanguage = inject(LOCALE_ID).startsWith('it')
+    ? { lang: 'en', name: 'English', base: '/en' }
+    : { lang: 'it', name: 'Italiano', base: '' };
   protected readonly errors = inject(ErrorService);
   private readonly notifications = inject(NotificationStore);
   private readonly toast = inject(ToastService);
@@ -44,7 +50,7 @@ export class AppShellComponent {
   });
   protected readonly roleLabel = computed(() => {
     const role = this.session.activeRole();
-    return role ? ROLE_LABEL[role] : 'No role chosen';
+    return role ? ROLE_LABEL[role] : $localize`No role chosen`;
   });
   /** The account's other roles, offered by "Switch role". */
   protected readonly otherRoles = computed(() => this.session.roles().filter((r) => r !== this.session.activeRole()));
@@ -72,7 +78,7 @@ export class AppShellComponent {
     try {
       await this.session.setActiveRole(role);
       await this.router.navigateByUrl(this.session.home());
-      this.toast.success(`You are now acting as ${ROLE_LABEL[role].toLowerCase()}.`);
+      this.toast.success($localize`You are now acting as ${ROLE_LABEL[role].toLowerCase()}.`);
     } catch (err) {
       this.toast.error((err as ApiError)?.message ?? 'The role could not be switched.');
     } finally {
@@ -83,5 +89,11 @@ export class AppShellComponent {
   protected async logout(): Promise<void> {
     await this.session.logout();
     await this.router.navigateByUrl('/home');
+  }
+
+  /** Full reload into the other locale build, keeping the current route (the session cookie is shared). */
+  protected switchLanguage(event: Event): void {
+    event.preventDefault();
+    window.location.assign(this.otherLanguage.base + this.router.url);
   }
 }

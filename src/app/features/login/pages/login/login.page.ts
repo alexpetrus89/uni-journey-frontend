@@ -9,10 +9,10 @@ import { CHOOSE_ROLE_URL, needsRoleChoice } from '../../../../core/session/sessi
 import { SessionStore } from '../../../../core/session/session.store';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  INVALID_CREDENTIALS: 'The username or password is not correct.',
-  TOO_MANY_REQUESTS: 'Too many attempts from this device. Wait a few minutes and try again.',
-  CSRF_TOKEN_INVALID: 'The page expired. Reload it and sign in again.',
-  SERVICE_UNAVAILABLE: 'Sign-in is temporarily unavailable. Try again in a few minutes.',
+  INVALID_CREDENTIALS: $localize`The username or password is not correct.`,
+  TOO_MANY_REQUESTS: $localize`Too many attempts from this device. Wait a few minutes and try again.`,
+  CSRF_TOKEN_INVALID: $localize`The page expired. Reload it and sign in again.`,
+  SERVICE_UNAVAILABLE: $localize`Sign-in is temporarily unavailable. Try again in a few minutes.`,
 };
 
 @Component({

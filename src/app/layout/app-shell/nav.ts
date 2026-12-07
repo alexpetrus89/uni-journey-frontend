@@ -19,14 +19,14 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
   ROLE_STUDENT: [
     { title: null, items: [{ label: 'Overview', icon: 'fa-house', link: '/user_student/student-home', exact: true }] },
     {
-      title: 'Studies',
+      title: $localize`Studies`,
       items: [
         { label: 'Study plan', icon: 'fa-list-check', link: '/study_plan/read' },
         { label: 'Booklet', icon: 'fa-book', link: '/user_student/examinations/booklet' },
       ],
     },
     {
-      title: 'Exams',
+      title: $localize`Exams`,
       items: [
         { label: 'Book an exam', icon: 'fa-calendar-plus', link: '/user_student/examinations/appeals/available' },
         { label: 'My bookings', icon: 'fa-calendar-check', link: '/user_student/examinations/appeals/booked' },
@@ -43,7 +43,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
   ROLE_ADMIN: [
     { title: null, items: [{ label: 'Overview', icon: 'fa-house', link: '/user_admin/admin-home', exact: true }] },
     {
-      title: 'Accounts',
+      title: $localize`Accounts`,
       items: [
         { label: 'Students', icon: 'fa-user-graduate', link: '/user_admin/users/students' },
         { label: 'Professors', icon: 'fa-chalkboard-user', link: '/user_admin/users/professors' },
@@ -53,7 +53,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
       ],
     },
     {
-      title: 'System',
+      title: $localize`System`,
       items: [
         { label: 'Monitoring', icon: 'fa-chart-line', link: '/user_admin/monitoring' },
         { label: 'Audit log', icon: 'fa-clipboard-list', link: '/user_admin/audit' },

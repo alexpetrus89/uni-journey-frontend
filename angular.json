@@ -35,7 +35,11 @@
               "node_modules/@angular/cdk/overlay-prebuilt.css",
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "polyfills": [
+              "@angular/localize/init"
+            ],
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -54,14 +58,24 @@
               "outputHashing": "all",
               "optimization": {
                 "scripts": true,
-                "styles": { "minify": true, "inlineCritical": false },
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
                 "fonts": true
-              }
+              },
+              "localize": true
             },
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "localize": [
+                "it"
+              ]
+            },
+            "english": {
+              "localize": false
             }
           },
           "defaultConfiguration": "production"
@@ -74,6 +88,9 @@
             },
             "development": {
               "buildTarget": "uni-journey-frontend-app:build:development"
+            },
+            "english": {
+              "buildTarget": "uni-journey-frontend-app:build:development,english"
             }
           },
           "defaultConfiguration": "development",
@@ -82,17 +99,34 @@
           }
         },
         "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "buildTarget": "uni-journey-frontend-app:build",
+            "format": "xlf2",
+            "outputPath": "src/locale"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "runner": "vitest",
-            "coverageInclude": ["src/app/**/*.ts"],
-            "coverageExclude": ["src/app/**/*.spec.ts"],
-            "coverageReporters": ["text-summary", "lcov"],
-            "coverageThresholds": { "statements": 30, "branches": 40, "functions": 25, "lines": 28 }
+            "coverageInclude": [
+              "src/app/**/*.ts"
+            ],
+            "coverageExclude": [
+              "src/app/**/*.spec.ts"
+            ],
+            "coverageReporters": [
+              "text-summary",
+              "lcov"
+            ],
+            "coverageThresholds": {
+              "statements": 30,
+              "branches": 40,
+              "functions": 25,
+              "lines": 28
+            }
           }
         },
         "lint": {
@@ -102,6 +136,18 @@
               "src/**/*.ts",
               "src/**/*.html"
             ]
+          }
+        }
+      },
+      "i18n": {
+        "sourceLocale": {
+          "code": "en",
+          "baseHref": "/en/"
+        },
+        "locales": {
+          "it": {
+            "translation": "src/locale/messages.it.xlf",
+            "baseHref": "/"
           }
         }
       }

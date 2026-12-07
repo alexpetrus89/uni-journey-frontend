@@ -1,26 +1,26 @@
 <div class="page">
-  <ui-page-header title="Degree courses" description="Every degree course of the university, with its full curriculum.">
-    <label class="visually-hidden" for="search">Search degree courses</label>
-    <input id="search" class="input" type="search" placeholder="Search by name or class" [value]="query()" (input)="query.set($any($event.target).value)" />
+  <ui-page-header i18n-title i18n-description title="Degree courses" description="Every degree course of the university, with its full curriculum.">
+    <label i18n class="visually-hidden" for="search">Search degree courses</label>
+    <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by name or class" [value]="query()" (input)="query.set($any($event.target).value)" />
   </ui-page-header>
 
   @if (courses.isLoading()) {
     <ui-loading [rows]="6" />
   } @else if (courses.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="The catalog couldn't be loaded" text="Check your connection and reload the page." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The catalog couldn't be loaded" text="Check your connection and reload the page." />
   } @else {
     <ol class="catalog">
       @for (course of visible(); track course.name) {
         <li>
           <a [routerLink]="['/catalog/curriculum', course.name]">
             <span class="name">{{ course.name }}</span>
-            <span class="meta muted">Class {{ course.graduationClass }}</span>
-            <span class="meta muted">{{ course.duration }} {{ course.duration === 1 ? 'year' : 'years' }}</span>
+            <span i18n class="meta muted">Class {{ course.graduationClass }}</span>
+            <span class="meta muted">{{ course.duration }} @if (course.duration === 1) {<ng-container i18n>year</ng-container>} @else {<ng-container i18n>years</ng-container>}</span>
             <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
           </a>
         </li>
       } @empty {
-        <li><ui-empty-state title="No degree course matches" [text]="'Nothing found for “' + query() + '”.'" /></li>
+        <li><ui-empty-state i18n-title title="No degree course matches" i18n-text text="Nothing found for “{{ query() }}”." /></li>
       }
     </ol>
   }

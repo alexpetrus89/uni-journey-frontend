@@ -17,16 +17,16 @@ import { NotificationStore } from '../../core/notifications/notification.store';
     </button>
     <ng-template cdkConnectedOverlay [cdkConnectedOverlayOrigin]="origin" [cdkConnectedOverlayOpen]="open()"
                  [cdkConnectedOverlayPositions]="positions" (overlayOutsideClick)="open.set(false)" (detach)="open.set(false)">
-      <section class="panel menu" role="dialog" aria-label="Notifications">
-        <header><h2>Notifications</h2></header>
+      <section i18n-aria-label class="panel menu" role="dialog" aria-label="Notifications">
+        <header><h2 i18n>Notifications</h2></header>
         @if (store.items().length === 0) {
-          <p class="muted">You're up to date.</p>
+          <p i18n class="muted">You're up to date.</p>
         } @else {
           <ul class="list">
             @for (n of store.items(); track n.id) {
               <li>
                 <span>{{ n.message }}</span>
-                <button class="btn btn--sm" type="button" (click)="store.markAsRead(n)">Dismiss</button>
+                <button i18n class="btn btn--sm" type="button" (click)="store.markAsRead(n)">Dismiss</button>
               </li>
             }
           </ul>

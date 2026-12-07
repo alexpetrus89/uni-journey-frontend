@@ -18,7 +18,7 @@ export interface ConfirmOptions {
     <h2 id="confirm-title">{{ data.title }}</h2>
     <p id="confirm-message">{{ data.message }}</p>
     <div class="form-actions">
-      <button class="btn" type="button" (click)="ref.close(false)">{{ data.cancelLabel ?? 'Cancel' }}</button>
+      <button class="btn" type="button" (click)="ref.close(false)">{{ cancelLabel }}</button>
       <button class="btn" type="button" cdkFocusInitial [class.btn--primary]="!data.danger" [class.btn--danger]="data.danger"
               (click)="ref.close(true)">{{ data.confirmLabel }}</button>
     </div>
@@ -33,4 +33,5 @@ export interface ConfirmOptions {
 export class ConfirmDialogComponent {
   protected readonly data = inject<ConfirmOptions>(DIALOG_DATA);
   protected readonly ref = inject<DialogRef<boolean>>(DialogRef);
+  protected readonly cancelLabel = this.data.cancelLabel ?? $localize`Cancel`;
 }

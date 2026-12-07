@@ -28,6 +28,10 @@ export class StudyPlanPage {
   protected readonly plan = rxResource({ stream: () => this.service.getStudyPlan() });
 
   protected readonly totalCfu = computed(() => (this.plan.value()?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
+  protected readonly summary = computed(() => {
+    const plan = this.plan.value();
+    return plan ? $localize`Regulation ${plan.ordering}:ordering: · ${this.totalCfu()}:cfu: CFU in total` : null;
+  });
   protected readonly years = computed(() => {
     const byYear = new Map<number, StudyPlanCourse[]>();
     for (const course of this.plan.value()?.courses ?? []) {
@@ -52,7 +56,7 @@ export class StudyPlanPage {
     ref.closed.subscribe((updated) => {
       if (!updated) return;
       this.plan.set(updated);
-      this.toast.success(`"${course.name}" replaced. Bookings for its exams were cancelled.`);
+      this.toast.success($localize`"${course.name}" replaced. Bookings for its exams were cancelled.`);
     });
   }
 }

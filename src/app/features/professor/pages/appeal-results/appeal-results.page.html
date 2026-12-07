@@ -1,24 +1,24 @@
 <div class="page">
-  <ui-page-header title="Record results" back="/user_professor/appeals" backLabel="Exam appeals"
+  <ui-page-header i18n-title title="Record results" back="/user_professor/appeals" backLabel="Exam appeals"
                   [description]="appeal() ? appeal()!.course + ' · ' + appeal()!.degreeCourse + ' · ' + appeal()!.date : null" />
 
   @if (report.isLoading()) {
     <ui-loading [rows]="6" />
   } @else if (report.error()) {
-    <ui-empty-state icon="fa-lock" title="Results can't be recorded for this session"
+    <ui-empty-state i18n-title i18n-text icon="fa-lock" title="Results can't be recorded for this session"
                     text="Results open on the exam day, for sessions with booked students." />
   } @else {
     <section class="panel panel--flush">
       <header class="spread">
-        <h2>Booked students</h2>
-        <span class="muted">{{ gradedCount() }} of {{ rows().length }} graded</span>
+        <h2 i18n>Booked students</h2>
+        <span i18n class="muted">{{ gradedCount() }} of {{ rows().length }} graded</span>
       </header>
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr>
-              <th scope="col">Student</th><th scope="col">Present</th><th scope="col">Grade</th><th scope="col">Cum laude</th>
-              <th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+              <th i18n scope="col">Student</th><th i18n scope="col">Present</th><th i18n scope="col">Grade</th><th i18n scope="col">Cum laude</th>
+              <th i18n scope="col">Status</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -29,16 +29,16 @@
                 <td><strong>{{ r.firstName }} {{ r.lastName }}</strong><br /><span class="code muted">{{ r.register }}</span></td>
                 <td>
                   <label class="check"><input type="checkbox" [checked]="d.present" [disabled]="!editable"
-                         (change)="setPresent(r.register, $any($event.target).checked)" /><span class="visually-hidden">Present</span></label>
+                         (change)="setPresent(r.register, $any($event.target).checked)" /><span i18n class="visually-hidden">Present</span></label>
                 </td>
                 <td>
                   <input class="input grade" type="number" min="0" [max]="maxGrade" placeholder="–" [value]="r.graded || d.grade ? d.grade : ''"
-                         [disabled]="!editable || !d.present" [attr.aria-label]="'Grade for ' + r.register"
+                         [disabled]="!editable || !d.present" i18n-aria-label aria-label="Grade for {{ r.register }}"
                          (change)="setGrade(r.register, $any($event.target).value)" />
                 </td>
                 <td>
                   <label class="check"><input type="checkbox" [checked]="d.withHonors" [disabled]="!editable || d.grade !== maxGrade"
-                         (change)="setHonours(r.register, $any($event.target).checked)" /><span class="visually-hidden">Cum laude</span></label>
+                         (change)="setHonours(r.register, $any($event.target).checked)" /><span i18n class="visually-hidden">Cum laude</span></label>
                 </td>
                 <td>
                   @let s = status(r);
@@ -47,18 +47,18 @@
                 <td class="actions">
                   @if (editable) {
                     <button class="btn btn--primary btn--sm" type="button" [disabled]="savingRegister() === r.register || !isDirty(r)" (click)="save(r)">
-                      {{ savingRegister() === r.register ? 'Saving…' : (r.graded ? 'Update' : 'Save') }}
+                      @if (savingRegister() === r.register) {<ng-container i18n>Saving…</ng-container>} @else if (r.graded) {<ng-container i18n>Update</ng-container>} @else {<ng-container i18n>Save</ng-container>}
                     </button>
                   }
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="6" class="muted">Nobody booked this session.</td></tr>
+              <tr><td i18n colspan="6" class="muted">Nobody booked this session.</td></tr>
             }
           </tbody>
         </table>
       </div>
     </section>
-    <p class="muted">The pass mark is {{ passMark }}. Students are notified when you save a result; once they accept or refuse it, it can't be changed.</p>
+    <p i18n class="muted">The pass mark is {{ passMark }}. Students are notified when you save a result; once they accept or refuse it, it can't be changed.</p>
   }
 </div>

@@ -23,10 +23,10 @@ export class HomePage {
   protected readonly session = inject(SessionStore);
 
   protected readonly sample: readonly SampleEntry[] = [
-    { course: 'Mathematical analysis I', cfu: 12, grade: '27', date: '14 Feb' },
-    { course: 'Programming fundamentals', cfu: 9, grade: '30', honours: true, date: '21 Feb' },
-    { course: 'Linear algebra', cfu: 6, grade: '25', date: '18 Jun' },
-    { course: 'Computer architecture', cfu: 9, grade: '28', date: '2 Jul' },
+    { course: $localize`Mathematical analysis I`, cfu: 12, grade: '27', date: $localize`14 Feb` },
+    { course: $localize`Programming fundamentals`, cfu: 9, grade: '30', honours: true, date: $localize`21 Feb` },
+    { course: $localize`Linear algebra`, cfu: 6, grade: '25', date: $localize`18 Jun` },
+    { course: $localize`Computer architecture`, cfu: 9, grade: '28', date: $localize`2 Jul` },
   ];
 
   /** CFU-weighted, one decimal: the same rule the real booklet uses. */

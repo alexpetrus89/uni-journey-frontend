@@ -1,11 +1,11 @@
 <div class="auth">
-  <h1>Sign in</h1>
+  <h1 i18n>Sign in</h1>
 
   <section class="panel">
     @if (passwordExpired()) {
       <div class="alert alert--warning" role="alert">
         <i class="fa-solid fa-hourglass-end" aria-hidden="true"></i>
-        <span>Your password has expired. <a routerLink="/forgot-password">Choose a new one</a> with the link we send by e-mail, then sign in.</span>
+        <span i18n>Your password has expired. <a routerLink="/forgot-password">Choose a new one</a> with the link we send by e-mail, then sign in.</span>
       </div>
     }
     @if (error(); as error) {
@@ -14,27 +14,27 @@
 
     <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="field">
-        <label for="username">E-mail</label>
+        <label i18n for="username">E-mail</label>
         <input id="username" type="email" formControlName="username" autocomplete="username" required />
       </div>
       <div class="field">
         <div class="spread">
-          <label for="password">Password</label>
-          <a routerLink="/forgot-password" class="small">Forgot your password?</a>
+          <label i18n for="password">Password</label>
+          <a i18n routerLink="/forgot-password" class="small">Forgot your password?</a>
         </div>
         <input id="password" type="password" formControlName="password" autocomplete="current-password" required />
       </div>
       <button class="btn btn--primary btn--block" type="submit" [disabled]="submitting()">
-        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+        @if (submitting()) {<ng-container i18n>Signing in…</ng-container>} @else {<ng-container i18n>Sign in</ng-container>}
       </button>
     </form>
 
-    <p class="divider">or continue with</p>
+    <p i18n class="divider">or continue with</p>
     <div class="providers">
-      <a class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</a>
-      <a class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      <a i18n class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</a>
+      <a i18n class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
     </div>
   </section>
 
-  <p class="foot">New here? <a routerLink="/registration">Create an account</a></p>
+  <p i18n class="foot">New here? <a routerLink="/registration">Create an account</a></p>
 </div>

@@ -13,21 +13,21 @@ import { AdminUsersService } from '../../services/admin-users.service';
   template: `
     <section class="panel" aria-labelledby="invite-title">
       <header>
-        <h2 id="invite-title">Invite a professor</h2>
-        <p class="muted">The professor registers with this code and the same e-mail. The code works once.</p>
+        <h2 i18n id="invite-title">Invite a professor</h2>
+        <p i18n class="muted">The professor registers with this code and the same e-mail. The code works once.</p>
       </header>
       <form class="invite" [formGroup]="form" (ngSubmit)="invite()" novalidate>
         <div class="field">
-          <label for="invite-email">Professor's e-mail</label>
+          <label i18n for="invite-email">Professor's e-mail</label>
           <input id="invite-email" type="email" formControlName="email" autocomplete="off" />
           @if (error(); as error) { <span class="field__error">{{ error }}</span> }
         </div>
-        <button class="btn btn--primary" type="submit" [disabled]="sending()">{{ sending() ? 'Creating…' : 'Create invitation' }}</button>
+        <button class="btn btn--primary" type="submit" [disabled]="sending()">@if (sending()) {<ng-container i18n>Creating…</ng-container>} @else {<ng-container i18n>Create invitation</ng-container>}</button>
       </form>
       @if (invitation(); as inv) {
         <div class="alert alert--success" role="status">
           <i class="fa-solid fa-ticket" aria-hidden="true"></i>
-          <span>Code for {{ inv.email }}: <strong class="code">{{ inv.code }}</strong>. Valid until {{ inv.expiresAt.slice(0, 10) }}.</span>
+          <span i18n>Code for {{ inv.email }}: <strong class="code">{{ inv.code }}</strong>. Valid until {{ inv.expiresAt.slice(0, 10) }}.</span>
         </div>
       }
     </section>

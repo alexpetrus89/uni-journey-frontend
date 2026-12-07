@@ -10,9 +10,9 @@ import { EmptyStateComponent } from '../ui/empty-state.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page page--narrow">
-      <ui-empty-state icon="fa-compass" title="This page doesn't exist"
+      <ui-empty-state i18n-title i18n-text icon="fa-compass" title="This page doesn't exist"
                       text="The address may be mistyped, or the page has moved.">
-        <a class="btn btn--primary" [routerLink]="session.home()">Go to your home page</a>
+        <a i18n class="btn btn--primary" [routerLink]="session.home()">Go to your home page</a>
       </ui-empty-state>
     </div>
   `,

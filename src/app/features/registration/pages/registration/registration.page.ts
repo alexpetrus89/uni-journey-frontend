@@ -17,8 +17,8 @@ const DEFAULT_ORDERING = 'ORD270';
 
 /** Messages for the client-side checks; the backend's field errors are shown as they come. */
 const PATTERN_MESSAGES: Record<string, string> = {
-  zip: 'The postcode has 5 digits.',
-  phone: 'Use 7 to 15 digits, optionally starting with +.',
+  zip: $localize`The postcode has 5 digits.`,
+  phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
 };
 
 @Component({
@@ -90,13 +90,13 @@ export class RegistrationPage {
     if (server) return server;
     const control = this.form.controls[name];
     if (!control.invalid || !control.touched) return null;
-    if (control.hasError('required')) return 'Required.';
-    if (control.hasError('email')) return 'Enter a valid e-mail address.';
+    if (control.hasError('required')) return $localize`Required.`;
+    if (control.hasError('email')) return $localize`Enter a valid e-mail address.`;
     if (control.hasError('minlength') || control.hasError('maxlength')) {
       return name === 'taxCode' ? 'The tax code has 16 characters.' : 'Too long.';
     }
     if (control.hasError('pattern')) return PATTERN_MESSAGES[name] ?? 'Invalid value.';
-    return 'Invalid value.';
+    return $localize`Invalid value.`;
   }
 
   protected submit(rulesOk: boolean): void {

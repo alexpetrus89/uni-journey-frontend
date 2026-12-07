@@ -1,56 +1,56 @@
 <div class="page">
   <section class="hero">
     <div class="intro">
-      <h1>Your degree, from study plan to final grade.</h1>
-      <p class="lead">
+      <h1 i18n>Your degree, from study plan to final grade.</h1>
+      <p i18n class="lead">
         Plan your courses, book exams and follow every grade in your booklet.
         Professors schedule exam sessions and record results in the same place.
       </p>
       <div class="cluster">
         @if (session.isAuthenticated()) {
-          <a class="btn btn--primary" [routerLink]="session.home()">Go to your overview</a>
+          <a i18n class="btn btn--primary" [routerLink]="session.home()">Go to your overview</a>
         } @else {
-          <a class="btn btn--primary" routerLink="/login">Sign in</a>
-          <a class="btn" routerLink="/registration">Create an account</a>
+          <a i18n class="btn btn--primary" routerLink="/login">Sign in</a>
+          <a i18n class="btn" routerLink="/registration">Create an account</a>
         }
-        <a class="btn btn--ghost" routerLink="/catalog">Browse degree courses</a>
+        <a i18n class="btn btn--ghost" routerLink="/catalog">Browse degree courses</a>
       </div>
     </div>
 
-    <figure class="booklet" aria-label="Example of a student booklet">
+    <figure i18n-aria-label class="booklet" aria-label="Example of a student booklet">
       <figcaption>
-        <span class="serif">Booklet</span>
-        <span class="muted">Computer science · year 1</span>
+        <span i18n class="serif">Booklet</span>
+        <span i18n class="muted">Computer science · year 1</span>
       </figcaption>
       <ol>
         @for (entry of sample; track entry.course) {
           <li>
-            <span class="course">{{ entry.course }}<small class="muted">{{ entry.cfu }} CFU · {{ entry.date }}</small></span>
+            <span class="course">{{ entry.course }}<small i18n class="muted">{{ entry.cfu }} CFU · {{ entry.date }}</small></span>
             <span class="grade" [class.honours]="entry.honours">
-              {{ entry.grade }}@if (entry.honours) {<abbr title="cum laude">L</abbr>}
+              {{ entry.grade }}@if (entry.honours) {<abbr i18n-title title="cum laude">L</abbr>}
             </span>
           </li>
         }
       </ol>
       <div class="average">
-        <span class="muted">Weighted average</span>
+        <span i18n class="muted">Weighted average</span>
         <span class="serif">{{ sampleAverage }}</span>
       </div>
     </figure>
   </section>
 
-  <section class="roles" aria-label="Who it is for">
+  <section i18n-aria-label class="roles" aria-label="Who it is for">
     <div>
-      <h2>Students</h2>
-      <p class="muted">See your study plan, swap elective courses, book exams and accept or refuse each grade.</p>
+      <h2 i18n>Students</h2>
+      <p i18n class="muted">See your study plan, swap elective courses, book exams and accept or refuse each grade.</p>
     </div>
     <div>
-      <h2>Professors</h2>
-      <p class="muted">Schedule exam sessions for your courses, see who booked and record the results.</p>
+      <h2 i18n>Professors</h2>
+      <p i18n class="muted">Schedule exam sessions for your courses, see who booked and record the results.</p>
     </div>
     <div>
-      <h2>Administrators</h2>
-      <p class="muted">Manage student and staff accounts and invite new professors.</p>
+      <h2 i18n>Administrators</h2>
+      <p i18n class="muted">Manage student and staff accounts and invite new professors.</p>
     </div>
   </section>
 </div>

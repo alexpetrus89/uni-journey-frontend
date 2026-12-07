@@ -23,12 +23,12 @@ export function passwordRules(policy: PasswordPolicy): readonly PasswordRule[] {
   const specials = [...policy.specialCharacters];
   return [
     {
-      label: `${policy.minLength} to ${policy.maxLength} characters`,
+      label: $localize`${policy.minLength} to ${policy.maxLength} characters`,
       test: (v) => v.length >= policy.minLength && v.length <= policy.maxLength,
     },
-    { label: 'An uppercase letter', test: (v) => /[A-Z]/.test(v) },
-    { label: 'A lowercase letter', test: (v) => /[a-z]/.test(v) },
-    { label: 'A number', test: (v) => /\d/.test(v) },
+    { label: $localize`An uppercase letter`, test: (v) => /[A-Z]/.test(v) },
+    { label: $localize`A lowercase letter`, test: (v) => /[a-z]/.test(v) },
+    { label: $localize`A number`, test: (v) => /\d/.test(v) },
     { label: `A special character: ${specials.join(' ')}`, test: (v) => specials.some((c) => v.includes(c)) },
   ];
 }

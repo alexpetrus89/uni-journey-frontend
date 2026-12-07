@@ -46,7 +46,7 @@ export class ResetPasswordPage {
         this.submitting.set(false);
         this.error.set(
           err?.code === 'PASSWORD_REUSED'
-            ? 'You used this password recently. Choose a different one.'
+            ? $localize`You used this password recently. Choose a different one.`
             : (err?.message ?? 'The link is invalid or has expired. Request a new one.'),
         );
       },

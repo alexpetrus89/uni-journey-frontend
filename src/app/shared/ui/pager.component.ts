@@ -8,12 +8,12 @@ import { hasLink, HalLinks, PageMetadata, Rels } from '../../core/hal/hal.model'
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (page().totalPages > 1) {
-      <nav class="spread" aria-label="Pagination">
-        <button class="btn btn--sm" type="button" [disabled]="!hasPrev()" (click)="navigate.emit(rels.PREV)">
+      <nav i18n-aria-label class="spread" aria-label="Pagination">
+        <button i18n class="btn btn--sm" type="button" [disabled]="!hasPrev()" (click)="navigate.emit(rels.PREV)">
           <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
         </button>
-        <span class="muted">Page {{ page().number + 1 }} of {{ page().totalPages }}</span>
-        <button class="btn btn--sm" type="button" [disabled]="!hasNext()" (click)="navigate.emit(rels.NEXT)">
+        <span i18n class="muted">Page {{ page().number + 1 }} of {{ page().totalPages }}</span>
+        <button i18n class="btn btn--sm" type="button" [disabled]="!hasNext()" (click)="navigate.emit(rels.NEXT)">
           Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
       </nav>

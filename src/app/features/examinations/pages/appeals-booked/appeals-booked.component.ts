@@ -35,10 +35,10 @@ export class AppealsBookedComponent {
   protected async cancel(appeal: ExaminationAppeal): Promise<void> {
     if (this.busyId() !== null || !this.canCancel(appeal)) return;
     const ok = await this.confirm.confirm({
-      title: 'Cancel this booking?',
-      message: `You will no longer be on the list for ${appeal.course} on ${appeal.date}. You can book again while bookings are open.`,
-      confirmLabel: 'Cancel booking',
-      cancelLabel: 'Keep it',
+      title: $localize`Cancel this booking?`,
+      message: $localize`You will no longer be on the list for ${appeal.course} on ${appeal.date}. You can book again while bookings are open.`,
+      confirmLabel: $localize`Cancel booking`,
+      cancelLabel: $localize`Keep it`,
       danger: true,
     });
     if (!ok) return;
@@ -47,7 +47,7 @@ export class AppealsBookedComponent {
       next: () => {
         this.busyId.set(null);
         this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
-        this.toast.success(`Booking cancelled: ${appeal.course}.`);
+        this.toast.success($localize`Booking cancelled: ${appeal.course}.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

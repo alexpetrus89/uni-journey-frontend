@@ -50,10 +50,10 @@ export class OutcomeDetailComponent {
     this.busy.set(true);
     this.exams.acceptGrade(outcome).subscribe({
       next: () => {
-        this.toast.success(`${outcome.appeal.course}: ${outcome.grade} recorded in your booklet.`);
+        this.toast.success($localize`${outcome.appeal.course}:value:: ${outcome.grade} recorded in your booklet.`);
         void this.router.navigateByUrl('/user_student/examinations/booklet');
       },
-      error: (err: ApiError) => this.fail(err, 'The grade could not be recorded. Try again.'),
+      error: (err: ApiError) => this.fail(err, $localize`The grade could not be recorded. Try again.`),
     });
   }
 
@@ -61,17 +61,17 @@ export class OutcomeDetailComponent {
     const outcome = this.outcome.value();
     if (!outcome) return;
     const ok = await this.confirm.confirm({
-      title: 'Refuse this grade?',
-      message: `The ${outcome.grade} in ${outcome.appeal.course} will not be recorded, and you'll need to take the exam again. This can't be undone.`,
-      confirmLabel: 'Refuse grade',
-      cancelLabel: 'Go back',
+      title: $localize`Refuse this grade?`,
+      message: $localize`The ${outcome.grade} in ${outcome.appeal.course} will not be recorded, and you'll need to take the exam again. This can't be undone.`,
+      confirmLabel: $localize`Refuse grade`,
+      cancelLabel: $localize`Go back`,
       danger: true,
     });
-    if (ok) this.resolve('Refused by the student', 'Grade refused.');
+    if (ok) this.resolve($localize`Refused by the student`, $localize`Grade refused.`);
   }
 
   protected acknowledge(): void {
-    this.resolve('Acknowledged by the student', 'Result acknowledged.');
+    this.resolve($localize`Acknowledged by the student`, $localize`Result acknowledged.`);
   }
 
   private resolve(message: string, done: string): void {
@@ -83,7 +83,7 @@ export class OutcomeDetailComponent {
         this.toast.success(done);
         void this.router.navigateByUrl('/user_student/examinations/outcomes');
       },
-      error: (err: ApiError) => this.fail(err, 'Something went wrong. Try again.'),
+      error: (err: ApiError) => this.fail(err, $localize`Something went wrong. Try again.`),
     });
   }
 

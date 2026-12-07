@@ -95,7 +95,7 @@ export class ProfessorAppealsPage {
       next: (created) => {
         this.saving.set(false);
         this.form.reset({ courseId, date: '', description: '' });
-        this.toast.success(`Exam scheduled: ${created.course}, ${created.date}.`);
+        this.toast.success($localize`Exam scheduled: ${created.course}, ${created.date}.`);
         this.reload('upcoming');
       },
       error: (err: ApiError) => {
@@ -108,15 +108,15 @@ export class ProfessorAppealsPage {
   protected async remove(a: ProfessorAppeal): Promise<void> {
     if (!this.canDelete(a)) return;
     const ok = await this.confirm.confirm({
-      title: 'Delete this exam session?',
-      message: `${a.course} on ${a.date} will be removed. Nobody has booked it yet.`,
-      confirmLabel: 'Delete session',
+      title: $localize`Delete this exam session?`,
+      message: $localize`${a.course} on ${a.date} will be removed. Nobody has booked it yet.`,
+      confirmLabel: $localize`Delete session`,
       danger: true,
     });
     if (!ok) return;
     this.teaching.deleteAppeal(a).subscribe({
       next: () => {
-        this.toast.success('Exam session deleted.');
+        this.toast.success($localize`Exam session deleted.`);
         this.reload(this.view());
       },
       error: (err: ApiError) => this.toast.error(err?.message ?? 'The session could not be deleted.'),

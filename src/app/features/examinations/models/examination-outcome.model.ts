@@ -33,6 +33,6 @@ export function resolveOutcomeResult(outcome: ExaminationOutcome): OutcomeResult
 export const RESULT_LABEL: Readonly<Record<OutcomeResult, string>> = {
   ABSENT: 'Absent',
   FAILED: 'Failed',
-  INSUFFICIENT: 'Not passed',
+  INSUFFICIENT: $localize`Not passed`,
   PASSED: 'Passed',
 };

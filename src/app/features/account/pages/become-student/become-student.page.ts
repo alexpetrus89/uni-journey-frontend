@@ -12,7 +12,7 @@ import { DEFAULT_ORDERING } from '../../models/account.model';
 import { MyProfilesService } from '../../services/my-profiles.service';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  PROFILE_EXISTS: 'Your account already has a student profile.',
+  PROFILE_EXISTS: $localize`Your account already has a student profile.`,
 };
 
 /** /account/become-student: adds a student profile (and its study plan) to the signed-in account. */

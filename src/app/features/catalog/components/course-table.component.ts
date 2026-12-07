@@ -21,20 +21,20 @@ export interface CourseRow {
       <table class="table table--fixed">
         <thead>
           <tr>
-            <th scope="col">Course</th>
-            @if (showDegreeCourse()) { <th scope="col" class="col-degree hide-sm">Degree course</th> }
-            <th scope="col" class="col-type">Type</th>
-            <th scope="col" class="num col-cfu">CFU</th>
+            <th i18n scope="col">Course</th>
+            @if (showDegreeCourse()) { <th i18n scope="col" class="col-degree hide-sm">Degree course</th> }
+            <th i18n scope="col" class="col-type">Type</th>
+            <th i18n scope="col" class="num col-cfu">CFU</th>
           </tr>
         </thead>
         @for (year of years(); track year.year) {
           <tbody>
-            <tr class="year"><th [attr.colspan]="columns()" scope="rowgroup">Year {{ year.year }} <span class="muted">· {{ year.cfu }} CFU</span></th></tr>
+            <tr class="year"><th i18n [attr.colspan]="columns()" scope="rowgroup">Year {{ year.year }} <span class="muted">· {{ year.cfu }} CFU</span></th></tr>
             @for (course of year.courses; track course.name) {
               <tr>
                 <td>
                   {{ course.name }}
-                  @if (course.mandatoryCourse) { <span class="badge" title="Mandatory: it can't be replaced">Mandatory</span> }
+                  @if (course.mandatoryCourse) { <span i18n-title i18n class="badge" title="Mandatory: it can't be replaced">Mandatory</span> }
                 </td>
                 @if (showDegreeCourse()) { <td class="muted hide-sm">{{ course.degreeCourse }}</td> }
                 <td><span class="badge badge--primary">{{ course.type | courseType }}</span></td>
@@ -44,7 +44,7 @@ export interface CourseRow {
           </tbody>
         }
         <tfoot>
-          <tr><td [attr.colspan]="columns() - 1">Total</td><td class="num">{{ total() }} CFU</td></tr>
+          <tr><td i18n [attr.colspan]="columns() - 1">Total</td><td i18n class="num">{{ total() }} CFU</td></tr>
         </tfoot>
       </table>
     </div>

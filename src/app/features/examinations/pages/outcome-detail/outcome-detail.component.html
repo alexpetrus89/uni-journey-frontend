@@ -8,38 +8,38 @@
     <section class="panel result" [class.passed]="result() === 'PASSED'">
       <div class="score">
         @if (result() === 'PASSED') {
-          <span class="grade" [class.honours]="outcome.withHonors">{{ outcome.grade }}@if (outcome.withHonors) {<abbr title="cum laude">L</abbr>}</span>
-          <span class="muted">out of 30{{ outcome.withHonors ? ', cum laude' : '' }}</span>
+          <span class="grade" [class.honours]="outcome.withHonors">{{ outcome.grade }}@if (outcome.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}</span>
+          <span i18n class="muted">out of 30{{ outcome.withHonors ? ', cum laude' : '' }}</span>
         } @else {
           <span class="grade fail">{{ label[result()!] }}</span>
-          @if (result() === 'INSUFFICIENT') { <span class="muted">Grade {{ outcome.grade }}, the pass mark is 18</span> }
+          @if (result() === 'INSUFFICIENT') { <span i18n class="muted">Grade {{ outcome.grade }}, the pass mark is 18</span> }
         }
       </div>
 
       @if (canAccept() || canResolve()) {
         <div class="decision">
           @if (result() === 'PASSED') {
-            <p>Accept the grade to record it in your booklet, or refuse it to take the exam again.</p>
+            <p i18n>Accept the grade to record it in your booklet, or refuse it to take the exam again.</p>
             <div class="form-actions">
               @if (canAccept()) {
-                <button class="btn btn--primary" type="button" [disabled]="busy()" (click)="accept()">Accept and record</button>
+                <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="accept()">Accept and record</button>
               }
               @if (canResolve()) {
-                <button class="btn btn--danger" type="button" [disabled]="busy()" (click)="refuse()">Refuse grade</button>
+                <button i18n class="btn btn--danger" type="button" [disabled]="busy()" (click)="refuse()">Refuse grade</button>
               }
             </div>
           } @else {
-            <p>Confirm you've seen this result. You can book the exam again in a later session.</p>
+            <p i18n>Confirm you've seen this result. You can book the exam again in a later session.</p>
             <div class="form-actions">
-              <button class="btn btn--primary" type="button" [disabled]="busy()" (click)="acknowledge()">Confirm</button>
+              <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="acknowledge()">Confirm</button>
             </div>
           }
         </div>
       } @else {
-        <p class="muted">This result is closed: no decision is needed.</p>
+        <p i18n class="muted">This result is closed: no decision is needed.</p>
       }
     </section>
   } @else {
-    <ui-empty-state icon="fa-magnifying-glass" title="This result doesn't exist or isn't yours" />
+    <ui-empty-state i18n-title icon="fa-magnifying-glass" title="This result doesn't exist or isn't yours" />
   }
 </div>

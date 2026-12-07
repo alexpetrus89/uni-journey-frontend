@@ -20,6 +20,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 })
 export class LoadingComponent {
   readonly rows = input(4);
-  readonly label = input('Loading…');
+  readonly label = input($localize`Loading…`);
   protected readonly lines = computed(() => Array.from({ length: this.rows() }, (_, i) => [92, 76, 84, 64][i % 4]));
 }

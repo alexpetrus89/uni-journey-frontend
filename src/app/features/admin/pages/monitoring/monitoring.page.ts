@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/cor
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { LOGS_QUERY, MONITORING_TOOLS, ToolId, ToolStatus } from './monitoring.model';
 
-const STATUS_LABEL: Readonly<Record<ToolStatus, string>> = { checking: 'Checking…', up: 'Running', down: 'Not reachable' };
+const STATUS_LABEL: Readonly<Record<ToolStatus, string>> = { checking: $localize`Checking…`, up: $localize`Running`, down: $localize`Not reachable` };
 
 /** Entry point to the monitoring tools, with what each one is for. Administrators only. */
 @Component({

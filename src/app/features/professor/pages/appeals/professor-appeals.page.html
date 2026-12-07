@@ -1,31 +1,31 @@
 <div class="page">
-  <ui-page-header title="Exam appeals" description="Schedule exam sessions for your courses, see who booked and record the results." />
+  <ui-page-header i18n-title i18n-description title="Exam appeals" description="Schedule exam sessions for your courses, see who booked and record the results." />
 
   <section class="panel" id="new-appeal" aria-labelledby="new-title">
-    <header><h2 id="new-title">Schedule an exam</h2></header>
+    <header><h2 i18n id="new-title">Schedule an exam</h2></header>
     @if (courses().length === 0) {
-      <p class="muted">No course is assigned to you yet. Ask an administrator.</p>
+      <p i18n class="muted">No course is assigned to you yet. Ask an administrator.</p>
     } @else {
       <form class="form-grid" [formGroup]="form" (ngSubmit)="create()" novalidate>
         <div class="field">
-          <label for="courseId">Course</label>
+          <label i18n for="courseId">Course</label>
           <select id="courseId" formControlName="courseId">
-            <option value="" disabled>Choose a course</option>
+            <option i18n value="" disabled>Choose a course</option>
             @for (c of courses(); track c.id) { <option [value]="c.id">{{ c.name }} ({{ c.degreeCourseName }})</option> }
           </select>
-          @if (form.controls.courseId.touched && form.controls.courseId.invalid) { <span class="field__error">Choose a course.</span> }
+          @if (form.controls.courseId.touched && form.controls.courseId.invalid) { <span i18n class="field__error">Choose a course.</span> }
         </div>
         <div class="field">
-          <label for="date">Date</label>
+          <label i18n for="date">Date</label>
           <input id="date" type="date" formControlName="date" [min]="minDate" />
-          @if (form.controls.date.touched && form.controls.date.invalid) { <span class="field__error">Choose a date from tomorrow on.</span> }
+          @if (form.controls.date.touched && form.controls.date.invalid) { <span i18n class="field__error">Choose a date from tomorrow on.</span> }
         </div>
         <div class="field field--wide">
-          <label for="description">Details for students</label>
-          <input id="description" formControlName="description" maxlength="255" placeholder="Room, written or oral, what to bring" />
+          <label i18n for="description">Details for students</label>
+          <input i18n-placeholder id="description" formControlName="description" maxlength="255" placeholder="Room, written or oral, what to bring" />
         </div>
         <div class="form-actions">
-          <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Scheduling…' : 'Schedule exam' }}</button>
+          <button class="btn btn--primary" type="submit" [disabled]="saving()">@if (saving()) {<ng-container i18n>Scheduling…</ng-container>} @else {<ng-container i18n>Schedule exam</ng-container>}</button>
         </div>
       </form>
     }
@@ -33,25 +33,25 @@
 
   <section class="panel panel--flush" aria-labelledby="list-title">
     <header class="spread">
-      <h2 id="list-title">Your sessions</h2>
-      <div class="segmented" role="group" aria-label="Show">
-        <button type="button" [attr.aria-pressed]="view() === 'upcoming'" (click)="setView('upcoming')">Upcoming</button>
-        <button type="button" [attr.aria-pressed]="view() === 'grade'" (click)="setView('grade')">To grade</button>
-        <button type="button" [attr.aria-pressed]="view() === 'all'" (click)="setView('all')">All</button>
+      <h2 i18n id="list-title">Your sessions</h2>
+      <div i18n-aria-label class="segmented" role="group" aria-label="Show">
+        <button i18n type="button" [attr.aria-pressed]="view() === 'upcoming'" (click)="setView('upcoming')">Upcoming</button>
+        <button i18n type="button" [attr.aria-pressed]="view() === 'grade'" (click)="setView('grade')">To grade</button>
+        <button i18n type="button" [attr.aria-pressed]="view() === 'all'" (click)="setView('all')">All</button>
       </div>
     </header>
 
     @if (page.isLoading() && !page.value()) {
       <div class="pad"><ui-loading [rows]="4" /></div>
     } @else if (page.error()) {
-      <ui-empty-state icon="fa-plug-circle-exclamation" title="Your sessions couldn't be loaded" text="Reload the page in a moment." />
+      <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your sessions couldn't be loaded" text="Reload the page in a moment." />
     } @else if (appeals().length === 0) {
-      <ui-empty-state icon="fa-calendar" title="No session in this view" />
+      <ui-empty-state i18n-title icon="fa-calendar" title="No session in this view" />
     } @else {
       <div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Booked</th><th scope="col">Details</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Booked</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
           </thead>
           <tbody>
             @for (a of appeals(); track a.id) {
@@ -66,8 +66,8 @@
                 </td>
                 <td class="muted">{{ a.description }}</td>
                 <td class="actions">
-                  @if (canGrade(a)) { <a class="btn btn--primary btn--sm" [routerLink]="['/user_professor/appeals', a.id]">Record results</a> }
-                  @if (canDelete(a)) { <button class="btn btn--danger btn--sm" type="button" (click)="remove(a)">Delete</button> }
+                  @if (canGrade(a)) { <a i18n class="btn btn--primary btn--sm" [routerLink]="['/user_professor/appeals', a.id]">Record results</a> }
+                  @if (canDelete(a)) { <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(a)">Delete</button> }
                 </td>
               </tr>
               @if (expanded() === a.id) {

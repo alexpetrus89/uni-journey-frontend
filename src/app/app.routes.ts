@@ -13,31 +13,31 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
     path: 'home',
-    title: 'Home',
+    title: $localize`Home`,
     loadComponent: () => import('./features/home/pages/home/home.page').then((m) => m.HomePage),
   },
   {
     path: 'login',
-    title: 'Sign in',
+    title: $localize`Sign in`,
     canActivate: [guestGuard],
     loadComponent: () => import('./features/login/pages/login/login.page').then((m) => m.LoginPage),
   },
   {
     path: 'registration',
-    title: 'Create account',
+    title: $localize`Create account`,
     canActivate: [guestGuard],
     loadComponent: () =>
       import('./features/registration/pages/registration/registration.page').then((m) => m.RegistrationPage),
   },
   {
     path: 'forgot-password',
-    title: 'Reset your password',
+    title: $localize`Reset your password`,
     loadComponent: () =>
       import('./features/password/pages/forgot-password/forgot-password.page').then((m) => m.ForgotPasswordPage),
   },
   {
     path: 'reset-password',
-    title: 'Choose a new password',
+    title: $localize`Choose a new password`,
     loadComponent: () =>
       import('./features/password/pages/reset-password/reset-password.page').then((m) => m.ResetPasswordPage),
   },
@@ -49,7 +49,7 @@ export const routes: Routes = [
   // ---------- any signed-in account (one account, many profiles) ----------
   {
     path: 'choose-role',
-    title: 'Choose a role',
+    title: $localize`Choose a role`,
     canActivate: [roleChoiceGuard],
     loadComponent: () => import('./features/account/pages/choose-role/choose-role.page').then((m) => m.ChooseRolePage),
   },
@@ -66,7 +66,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'student-home',
-        title: 'Overview',
+        title: $localize`Overview`,
         loadComponent: () => import('./features/student/pages/home/student-home.page').then((m) => m.StudentHomePage),
       },
       {
@@ -99,7 +99,7 @@ export const routes: Routes = [
 
   {
     path: '**',
-    title: 'Page not found',
+    title: $localize`Page not found`,
     loadComponent: () => import('./shared/not-found/not-found.component').then((m) => m.NotFoundComponent),
   },
 ];

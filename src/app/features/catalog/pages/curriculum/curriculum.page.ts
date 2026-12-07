@@ -13,11 +13,11 @@ import { CurriculumService } from '../../services/curriculum.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page">
-      <ui-page-header [title]="degreeCourseName()" description="Courses of the degree, year by year." back="/catalog" backLabel="All degree courses" />
+      <ui-page-header i18n-description [title]="degreeCourseName()" description="Courses of the degree, year by year." back="/catalog" backLabel="All degree courses" />
       @if (courses.isLoading()) {
         <ui-loading [rows]="8" />
       } @else if (courses.error()) {
-        <ui-empty-state icon="fa-plug-circle-exclamation" title="The curriculum couldn't be loaded" text="Check your connection and reload the page." />
+        <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The curriculum couldn't be loaded" text="Check your connection and reload the page." />
       } @else {
         <section class="panel panel--flush"><app-course-table [courses]="items()" /></section>
       }

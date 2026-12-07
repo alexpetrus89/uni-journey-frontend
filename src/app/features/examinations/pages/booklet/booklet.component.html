@@ -1,34 +1,34 @@
 <div class="page">
-  <ui-page-header title="Booklet" description="Every exam you passed and accepted, with the averages used for graduation." />
+  <ui-page-header i18n-title i18n-description title="Booklet" description="Every exam you passed and accepted, with the averages used for graduation." />
 
   @if (booklet.isLoading()) {
     <ui-loading [rows]="6" />
   } @else if (booklet.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your booklet couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your booklet couldn't be loaded" text="Reload the page in a moment." />
   } @else if (entries().length === 0) {
-    <ui-empty-state icon="fa-book" title="No exams in your booklet yet"
+    <ui-empty-state i18n-title i18n-text icon="fa-book" title="No exams in your booklet yet"
                     text="When you accept a passing grade, the exam is recorded here.">
-      <a class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+      <a i18n class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
     </ui-empty-state>
   } @else {
     <div class="figures">
-      <div class="figure"><span class="figure__value">{{ summary().weightedAverage }}</span><span class="figure__label">Weighted average</span></div>
-      <div class="figure figure--seal"><span class="figure__value">{{ summary().graduationBase }}</span><span class="figure__label">Graduation base, out of 110</span></div>
-      <div class="figure"><span class="figure__value">{{ summary().totalCfu }}</span><span class="figure__label">CFU earned in {{ summary().exams }} exams</span></div>
+      <div class="figure"><span class="figure__value">{{ summary().weightedAverage }}</span><span i18n class="figure__label">Weighted average</span></div>
+      <div class="figure figure--seal"><span class="figure__value">{{ summary().graduationBase }}</span><span i18n class="figure__label">Graduation base, out of 110</span></div>
+      <div class="figure"><span class="figure__value">{{ summary().totalCfu }}</span><span i18n class="figure__label">CFU earned in {{ summary().exams }} exams</span></div>
     </div>
 
-    <section class="record" aria-label="Recorded exams">
+    <section i18n-aria-label class="record" aria-label="Recorded exams">
       <ol>
         @for (exam of entries(); track exam.courseName + exam.date) {
           <li>
             <div class="course">
               <span class="name">{{ exam.courseName }}</span>
-              <span class="muted">{{ exam.degreeCourseName }} · {{ exam.courseCfu }} CFU</span>
+              <span i18n class="muted">{{ exam.degreeCourseName }} · {{ exam.courseCfu }} CFU</span>
             </div>
             <time class="date" [attr.datetime]="exam.date">{{ exam.date }}</time>
             <span class="grade" [class.honours]="exam.withHonors">
-              {{ exam.grade }}@if (exam.withHonors) {<abbr title="cum laude">L</abbr>}
-              <span class="visually-hidden">out of 30{{ exam.withHonors ? ', cum laude' : '' }}</span>
+              {{ exam.grade }}@if (exam.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}
+              <span i18n class="visually-hidden">out of 30{{ exam.withHonors ? ', cum laude' : '' }}</span>
             </span>
           </li>
         }

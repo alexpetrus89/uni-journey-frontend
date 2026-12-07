@@ -61,15 +61,15 @@ export class AdminUserListPage {
   protected async remove(u: ManagedUser): Promise<void> {
     const profile = PROFILE_LABEL[this.kind()];
     const ok = await this.confirm.confirm({
-      title: `Remove the ${profile} profile of ${u.firstName} ${u.lastName}?`,
-      message: `${u.username} will no longer be able to act as ${profile}. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.`,
-      confirmLabel: 'Remove profile',
+      title: $localize`Remove the ${profile} profile of ${u.firstName} ${u.lastName}?`,
+      message: $localize`${u.username} will no longer be able to act as ${profile}. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.`,
+      confirmLabel: $localize`Remove profile`,
       danger: true,
     });
     if (!ok) return;
     this.users.delete(u).subscribe({
       next: () => {
-        this.toast.success('Profile removed.');
+        this.toast.success($localize`Profile removed.`);
         this.version.update((v) => v + 1);
       },
       error: (err: ApiError) => this.toast.error(err?.message ?? 'The profile could not be removed.'),

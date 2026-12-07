@@ -1,15 +1,15 @@
 <div class="page">
   <ui-page-header [title]="label()" [description]="total() + ' accounts'">
-    <label class="visually-hidden" for="filter">Filter this page</label>
-    <input id="filter" class="input" type="search" placeholder="Name, e-mail or code" [value]="query()" (input)="query.set($any($event.target).value)" />
+    <label i18n class="visually-hidden" for="filter">Filter this page</label>
+    <input i18n-placeholder id="filter" class="input" type="search" placeholder="Name, e-mail or code" [value]="query()" (input)="query.set($any($event.target).value)" />
     @if (kind() !== 'students') {
-      <a class="btn btn--primary" routerLink="/user_admin/users/new" [queryParams]="{ role: kind() === 'admins' ? 'ADMIN' : 'PROFESSOR' }">
+      <a i18n class="btn btn--primary" routerLink="/user_admin/users/new" [queryParams]="{ role: kind() === 'admins' ? 'ADMIN' : 'PROFESSOR' }">
         <i class="fa-solid fa-user-plus" aria-hidden="true"></i> New
       </a>
     }
   </ui-page-header>
 
-  <nav class="segmented" aria-label="Account type">
+  <nav i18n-aria-label class="segmented" aria-label="Account type">
     @for (k of kinds; track k.kind) {
       <a [routerLink]="['/user_admin/users', k.kind]" [class.is-active]="k.kind === kind()" [attr.aria-current]="k.kind === kind() ? 'page' : null">
         <i class="fa-solid {{ k.icon }}" aria-hidden="true"></i> {{ k.label }}
@@ -20,16 +20,16 @@
   @if (result.isLoading() && !result.value()) {
     <ui-loading [rows]="8" />
   } @else if (result.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="Accounts couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Accounts couldn't be loaded" text="Reload the page in a moment." />
   } @else {
     <section class="panel panel--flush">
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr>
-              <th scope="col">Code</th><th scope="col">Name</th><th scope="col">E-mail</th>
-              @if (kind() === 'students') { <th scope="col">Degree course</th> }
-              <th scope="col">City</th><th scope="col" class="num">Age</th><th scope="col"><span class="visually-hidden">Actions</span></th>
+              <th i18n scope="col">Code</th><th i18n scope="col">Name</th><th i18n scope="col">E-mail</th>
+              @if (kind() === 'students') { <th i18n scope="col">Degree course</th> }
+              <th i18n scope="col">City</th><th i18n scope="col" class="num">Age</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -42,16 +42,16 @@
                 <td>{{ u.city }}</td>
                 <td class="num">{{ u.age }}</td>
                 <td class="actions">
-                  <a class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(u)]"
-                     [attr.aria-label]="'Profiles of ' + u.firstName + ' ' + u.lastName">Profiles</a>
+                  <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(u)]"
+                     i18n-aria-label aria-label="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
                   @if (canDelete(u)) {
-                    <button class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
-                            [attr.aria-label]="'Remove profile of ' + u.firstName + ' ' + u.lastName">Remove</button>
+                    <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
+                            i18n-aria-label aria-label="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
                   }
                 </td>
               </tr>
             } @empty {
-              <tr><td colspan="7"><ui-empty-state title="No accounts here" /></td></tr>
+              <tr><td colspan="7"><ui-empty-state i18n-title title="No accounts here" /></td></tr>
             }
           </tbody>
         </table>
@@ -59,12 +59,12 @@
     </section>
 
     @if (lastPage() > 0) {
-      <nav class="spread" aria-label="Pagination">
-        <button class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+      <nav i18n-aria-label class="spread" aria-label="Pagination">
+        <button i18n class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
           <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
         </button>
-        <span class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
-        <button class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
+        <span i18n class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
+        <button i18n class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
           Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
       </nav>

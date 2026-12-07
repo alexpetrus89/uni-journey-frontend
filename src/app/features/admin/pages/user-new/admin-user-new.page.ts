@@ -76,7 +76,7 @@ export class AdminUserNewPage implements OnInit {
     this.saving.set(true);
     this.users.registerStaff({ ...value, taxCode: value.taxCode.toUpperCase() }).subscribe({
       next: (res) => {
-        this.toast.success(`${res.username} created (${res.referenceCode}).`);
+        this.toast.success($localize`${res.username} created (${res.referenceCode}).`);
         void this.router.navigate(['/user_admin/users', value.role === 'ADMIN' ? 'admins' : 'professors']);
       },
       error: (err: ApiError) => {
@@ -89,11 +89,11 @@ export class AdminUserNewPage implements OnInit {
 }
 
 const MESSAGES: Partial<Record<string, string>> = {
-  username: 'Enter a valid e-mail address.',
-  password: 'Follow the rules below.',
-  firstName: 'At least 2 characters.',
-  lastName: 'At least 2 characters.',
-  taxCode: '16 letters or digits.',
-  phone: 'Use 7 to 15 digits, optionally starting with +.',
-  zip: 'The postcode has 5 digits.',
+  username: $localize`Enter a valid e-mail address.`,
+  password: $localize`Follow the rules below.`,
+  firstName: $localize`At least 2 characters.`,
+  lastName: $localize`At least 2 characters.`,
+  taxCode: $localize`16 letters or digits.`,
+  phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
+  zip: $localize`The postcode has 5 digits.`,
 };

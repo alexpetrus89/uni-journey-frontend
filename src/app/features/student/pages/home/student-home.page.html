@@ -3,24 +3,24 @@
 
   <section class="progress panel" aria-labelledby="progress-title">
     <div class="spread">
-      <h2 id="progress-title">Your progress</h2>
-      <a routerLink="/user_student/examinations/booklet">Open the booklet</a>
+      <h2 i18n id="progress-title">Your progress</h2>
+      <a i18n routerLink="/user_student/examinations/booklet">Open the booklet</a>
     </div>
     <div class="figures">
       <div class="figure">
         <span class="figure__value">{{ summary().totalCfu }}<small class="muted"> / {{ planCfu() || '–' }}</small></span>
-        <span class="figure__label">CFU earned</span>
+        <span i18n class="figure__label">CFU earned</span>
       </div>
       <div class="figure">
         <span class="figure__value">{{ summary().exams ? summary().weightedAverage : '–' }}</span>
-        <span class="figure__label">Weighted average</span>
+        <span i18n class="figure__label">Weighted average</span>
       </div>
       <div class="figure figure--seal">
         <span class="figure__value">{{ summary().exams ? summary().graduationBase : '–' }}</span>
-        <span class="figure__label">Graduation base (out of 110)</span>
+        <span i18n class="figure__label">Graduation base (out of 110)</span>
       </div>
     </div>
-    <div class="meter" role="progressbar" aria-label="CFU earned out of the study plan" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+    <div i18n-aria-label class="meter" role="progressbar" aria-label="CFU earned out of the study plan" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
       <span [style.width.%]="progress()"></span>
     </div>
   </section>
@@ -28,8 +28,8 @@
   <div class="columns">
     <section class="panel" aria-labelledby="exams-title">
       <header class="spread">
-        <h2 id="exams-title">Your next exams</h2>
-        <a routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+        <h2 i18n id="exams-title">Your next exams</h2>
+        <a i18n routerLink="/user_student/examinations/appeals/available">Book an exam</a>
       </header>
       @if (bookings.isLoading()) {
         <ui-loading [rows]="3" />
@@ -41,7 +41,7 @@
               <span class="date">{{ appeal.date }}</span>
             </li>
           } @empty {
-            <li class="muted">No exam booked.</li>
+            <li i18n class="muted">No exam booked.</li>
           }
         </ul>
       }
@@ -49,8 +49,8 @@
 
     <section class="panel" aria-labelledby="results-title">
       <header class="spread">
-        <h2 id="results-title">Results to decide on</h2>
-        <a routerLink="/user_student/examinations/outcomes">All results</a>
+        <h2 i18n id="results-title">Results to decide on</h2>
+        <a i18n routerLink="/user_student/examinations/outcomes">All results</a>
       </header>
       @if (outcomes.isLoading()) {
         <ui-loading [rows]="3" />
@@ -62,7 +62,7 @@
               <span class="date">{{ outcome.appeal.date }}</span>
             </li>
           } @empty {
-            <li class="muted">No result is waiting for you.</li>
+            <li i18n class="muted">No result is waiting for you.</li>
           }
         </ul>
       }

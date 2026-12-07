@@ -25,14 +25,14 @@ import {
 import { AccountsService } from '../../services/accounts.service';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  LAST_PROFILE: 'This is the only profile of the account: delete the account from its list instead.',
+  LAST_PROFILE: $localize`This is the only profile of the account: delete the account from its list instead.`,
   SELF_ACTION_FORBIDDEN: "You can't change the profiles of your own account.",
-  PROFILE_EXISTS: 'The account already has this profile.',
+  PROFILE_EXISTS: $localize`The account already has this profile.`,
 };
 
 const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  SELF_ACTION_FORBIDDEN: 'Change your own password from the sign-in page with "Forgot password".',
-  PASSWORD_REUSED: 'This password was used recently on this account. Choose a different one.',
+  SELF_ACTION_FORBIDDEN: $localize`Change your own password from the sign-in page with "Forgot password".`,
+  PASSWORD_REUSED: $localize`This password was used recently on this account. Choose a different one.`,
 };
 
 /**
@@ -105,12 +105,12 @@ export class AccountDetailPage {
 
   protected async unlock(account: AccountView): Promise<void> {
     const ok = await this.confirm.confirm({
-      title: 'Unlock this account?',
-      message: `${account.firstName} ${account.lastName} will be able to sign in again with the current password. The failed attempts are cleared.`,
-      confirmLabel: 'Unlock account',
+      title: $localize`Unlock this account?`,
+      message: $localize`${account.firstName} ${account.lastName} will be able to sign in again with the current password. The failed attempts are cleared.`,
+      confirmLabel: $localize`Unlock account`,
     });
     if (!ok) return;
-    this.runSecurity(this.accounts.unlock(account), 'Account unlocked.');
+    this.runSecurity(this.accounts.unlock(account), $localize`Account unlocked.`);
   }
 
   protected openPasswordForm(): void {
@@ -125,7 +125,7 @@ export class AccountDetailPage {
       this.passwordForm.markAllAsTouched();
       return;
     }
-    this.runSecurity(this.accounts.setPassword(account, this.passwordForm.getRawValue().password), 'New password set. The account holder has been notified by e-mail.', () => {
+    this.runSecurity(this.accounts.setPassword(account, this.passwordForm.getRawValue().password), $localize`New password set. The account holder has been notified by e-mail.`, () => {
       this.settingPassword.set(false);
       this.passwordForm.reset();
     });
@@ -166,7 +166,7 @@ export class AccountDetailPage {
       this.addingStudent.set(true);
       return;
     }
-    this.run(this.accounts.addProfile(account, role), `${label(role)} profile added.`);
+    this.run(this.accounts.addProfile(account, role), $localize`${label(role)} profile added.`);
   }
 
   protected submitStudent(account: AccountView): void {
@@ -177,7 +177,7 @@ export class AccountDetailPage {
     const v = this.studentForm.getRawValue();
     this.run(
       this.accounts.addProfile(account, 'STUDENT', { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase() }),
-      'Student profile added.',
+      $localize`Student profile added.`,
       () => {
         this.addingStudent.set(false);
         this.studentForm.reset();
@@ -187,13 +187,13 @@ export class AccountDetailPage {
 
   protected async remove(account: AccountView, role: ProfileRole): Promise<void> {
     const ok = await this.confirm.confirm({
-      title: `Remove the ${label(role).toLowerCase()} profile?`,
-      message: `${account.firstName} ${account.lastName} will no longer be able to act as ${label(role).toLowerCase()}. The account and its other profiles stay.`,
-      confirmLabel: 'Remove profile',
+      title: $localize`Remove the ${label(role).toLowerCase()} profile?`,
+      message: $localize`${account.firstName} ${account.lastName} will no longer be able to act as ${label(role).toLowerCase()}. The account and its other profiles stay.`,
+      confirmLabel: $localize`Remove profile`,
       danger: true,
     });
     if (!ok) return;
-    this.run(this.accounts.removeProfile(account, role), `${label(role)} profile removed.`);
+    this.run(this.accounts.removeProfile(account, role), $localize`${label(role)} profile removed.`);
   }
 
   private run(call: ReturnType<AccountsService['get']>, success: string, after?: () => void): void {

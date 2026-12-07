@@ -9,8 +9,8 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { MyProfilesService } from '../../services/my-profiles.service';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  INVALID_INVITATION: 'This invitation code is not valid for your e-mail, or it was already used.',
-  PROFILE_EXISTS: 'Your account already has a professor profile.',
+  INVALID_INVITATION: $localize`This invitation code is not valid for your e-mail, or it was already used.`,
+  PROFILE_EXISTS: $localize`Your account already has a professor profile.`,
 };
 
 /** /account/professor-invitation: adds a professor profile with an invitation code bound to the account e-mail. */

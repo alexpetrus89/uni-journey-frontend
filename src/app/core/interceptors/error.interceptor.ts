@@ -70,8 +70,8 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
     return {
       status: 0,
       code: 'NETWORK_ERROR',
-      title: 'Network error',
-      message: 'Cannot reach the server.',
+      title: $localize`Network error`,
+      message: $localize`Cannot reach the server.`,
       path: req.url
     };
   }
@@ -95,7 +95,7 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
     status: err.status,
     code: codeFromStatus(err.status),
     title: err.statusText || 'Error',
-    message: 'Unexpected error occurred',
+    message: $localize`Unexpected error occurred`,
     path: req.url,
     traceId: err.headers.get('X-Request-Id') ?? undefined
   };
@@ -125,5 +125,5 @@ function codeFromStatus(status: number): ErrorCode {
 
 /** Il riferimento permette di ritrovare la richiesta nei log del backend. */
 function withReference(message: string, traceId?: string): string {
-  return traceId ? `${message} (ref: ${traceId.substring(0, 8)})` : message;
+  return traceId ? $localize`${message} (ref: ${traceId.substring(0, 8)})` : message;
 }

@@ -1,26 +1,26 @@
 <div class="page page--narrow">
-  <ui-page-header title="I have a professor invitation" description="Add a professor profile to your account with the code an administrator sent to your e-mail."
+  <ui-page-header i18n-title i18n-description title="I have a professor invitation" description="Add a professor profile to your account with the code an administrator sent to your e-mail."
                   [back]="session.home()" backLabel="Back" />
 
   <section class="panel">
     @if (done()) {
       <div class="alert alert--success" role="status">
         <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-        <span>Your professor profile is ready.</span>
+        <span i18n>Your professor profile is ready.</span>
       </div>
       <div class="form-actions">
         <button class="btn btn--primary" type="button" [disabled]="switching()" (click)="switchToProfessor()">
-          {{ switching() ? 'Switching…' : 'Switch to professor' }}
+          @if (switching()) {<ng-container i18n>Switching…</ng-container>} @else {<ng-container i18n>Switch to professor</ng-container>}
         </button>
-        <a class="btn btn--ghost" [routerLink]="session.home()">Not now</a>
+        <a i18n class="btn btn--ghost" [routerLink]="session.home()">Not now</a>
       </div>
     } @else {
       <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="field">
-          <label for="invitationCode">Invitation code</label>
+          <label i18n for="invitationCode">Invitation code</label>
           <input id="invitationCode" formControlName="invitationCode" autocomplete="off" class="code" [attr.aria-invalid]="invalid" />
-          <span class="field__hint">It works once, with the e-mail you sign in with.</span>
-          @if (invalid) { <span class="field__error">Enter the code you received.</span> }
+          <span i18n class="field__hint">It works once, with the e-mail you sign in with.</span>
+          @if (invalid) { <span i18n class="field__error">Enter the code you received.</span> }
         </div>
 
         @if (error(); as error) {
@@ -28,7 +28,7 @@
         }
 
         <div class="form-actions">
-          <button class="btn btn--primary" type="submit" [disabled]="saving()">{{ saving() ? 'Adding…' : 'Add professor profile' }}</button>
+          <button class="btn btn--primary" type="submit" [disabled]="saving()">@if (saving()) {<ng-container i18n>Adding…</ng-container>} @else {<ng-container i18n>Add professor profile</ng-container>}</button>
         </div>
       </form>
     }

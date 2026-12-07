@@ -44,9 +44,9 @@ export class LockedAccountsPage {
 
   protected async unlock(item: LockedAccount): Promise<void> {
     const ok = await this.confirm.confirm({
-      title: 'Unlock this account?',
-      message: `${item.firstName} ${item.lastName} will be able to sign in again with the current password.`,
-      confirmLabel: 'Unlock account',
+      title: $localize`Unlock this account?`,
+      message: $localize`${item.firstName} ${item.lastName} will be able to sign in again with the current password.`,
+      confirmLabel: $localize`Unlock account`,
     });
     if (!ok) return;
     this.error.set(null);
@@ -55,7 +55,7 @@ export class LockedAccountsPage {
       next: () => {
         this.busyId.set(null);
         this.locked.update((list) => list?.filter((l) => l.id !== item.id));
-        this.toast.success(`${item.firstName} ${item.lastName} can sign in again.`);
+        this.toast.success($localize`${item.firstName} ${item.lastName} can sign in again.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

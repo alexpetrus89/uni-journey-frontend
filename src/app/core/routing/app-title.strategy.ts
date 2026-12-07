@@ -9,6 +9,6 @@ export class AppTitleStrategy extends TitleStrategy {
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const page = this.buildTitle(snapshot);
-    this.title.setTitle(page ? `${page} · Uni Journey` : 'Uni Journey');
+    this.title.setTitle(page ? $localize`${page} · Uni Journey` : $localize`Uni Journey`);
   }
 }

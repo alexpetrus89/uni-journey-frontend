@@ -1,33 +1,33 @@
 <div class="page">
-  <ui-page-header title="Book an exam" description="Exam sessions for the courses in your study plan." />
+  <ui-page-header i18n-title i18n-description title="Book an exam" description="Exam sessions for the courses in your study plan." />
 
   @if (appeals.isLoading()) {
     <ui-loading [rows]="6" />
   } @else if (appeals.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="Exam sessions couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Exam sessions couldn't be loaded" text="Reload the page in a moment." />
   } @else if (sorted().length === 0) {
-    <ui-empty-state icon="fa-calendar" title="No exam session open right now" text="Sessions appear here as soon as your professors schedule them." />
+    <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="No exam session open right now" text="Sessions appear here as soon as your professors schedule them." />
   } @else {
     <section class="panel panel--flush">
       <div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th scope="col">Date</th><th scope="col">Course</th><th scope="col">Professor</th><th scope="col">Details</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Professor</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
           </thead>
           <tbody>
             @for (appeal of sorted(); track appeal.id) {
               <tr>
                 <td class="nowrap">{{ appeal.date }}</td>
-                <td><strong>{{ appeal.course }}</strong><br /><span class="muted">{{ appeal.degreeCourse }} · {{ appeal.courseCfu }} CFU</span></td>
+                <td><strong>{{ appeal.course }}</strong><br /><span i18n class="muted">{{ appeal.degreeCourse }} · {{ appeal.courseCfu }} CFU</span></td>
                 <td>{{ appeal.professorFullName }}</td>
                 <td class="muted">{{ appeal.description }}</td>
                 <td class="actions">
                   @if (canBook(appeal)) {
                     <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="book(appeal)">
-                      {{ busyId() === appeal.id ? 'Booking…' : 'Book' }}
+                      @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
                     </button>
                   } @else {
-                    <span class="badge">Bookings closed</span>
+                    <span i18n class="badge">Bookings closed</span>
                   }
                 </td>
               </tr>

@@ -1,5 +1,5 @@
 <div class="page page--narrow">
-  <ui-page-header title="Choose a role" description="Your account has more than one role. Pick the one you want to act with now: you can switch later from the menu." />
+  <ui-page-header i18n-title i18n-description title="Choose a role" description="Your account has more than one role. Pick the one you want to act with now: you can switch later from the menu." />
 
   @if (error(); as error) {
     <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
@@ -12,13 +12,13 @@
         <div class="text">
           <h2>
             {{ cards[role].label }}
-            @if (role === session.activeRole()) { <span class="badge badge--primary">Current</span> }
+            @if (role === session.activeRole()) { <span i18n class="badge badge--primary">Current</span> }
           </h2>
           <p class="muted">{{ cards[role].text }}</p>
         </div>
         <button class="btn btn--primary" type="button" [disabled]="choosing() !== null" (click)="choose(role)"
-                [attr.aria-label]="'Continue as ' + cards[role].label.toLowerCase()">
-          {{ choosing() === role ? 'Opening…' : 'Continue' }}
+                i18n-aria-label aria-label="Continue as {{ cards[role].label.toLowerCase() }}">
+          @if (choosing() === role) {<ng-container i18n>Opening…</ng-container>} @else {<ng-container i18n>Continue</ng-container>}
         </button>
       </li>
     }

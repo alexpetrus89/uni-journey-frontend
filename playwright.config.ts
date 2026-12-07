@@ -21,7 +21,7 @@ export default defineConfig({
   webServer: process.env['E2E_BASE_URL']
     ? undefined
     : {
-        command: 'npx ng serve --proxy-config proxy.conf.json --port 4200',
+        command: 'npx ng serve --configuration english --proxy-config proxy.conf.json --port 4200',
         url: 'http://localhost:4200',
         reuseExistingServer: !process.env['CI'],
         timeout: 180_000,

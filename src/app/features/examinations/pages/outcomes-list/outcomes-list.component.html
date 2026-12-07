@@ -1,21 +1,21 @@
 <div class="page">
-  <ui-page-header title="Results" description="Grades from your exams. Accept a passing grade to record it in your booklet, or refuse it and retake the exam.">
-    <label class="visually-hidden" for="search">Search results</label>
-    <input id="search" class="input" type="search" placeholder="Search by course or date" [value]="query()" (input)="query.set($any($event.target).value)" />
+  <ui-page-header i18n-title i18n-description title="Results" description="Grades from your exams. Accept a passing grade to record it in your booklet, or refuse it and retake the exam.">
+    <label i18n class="visually-hidden" for="search">Search results</label>
+    <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by course or date" [value]="query()" (input)="query.set($any($event.target).value)" />
   </ui-page-header>
 
   @if (outcomes.isLoading()) {
     <ui-loading [rows]="4" />
   } @else if (outcomes.error()) {
-    <ui-empty-state icon="fa-plug-circle-exclamation" title="Your results couldn't be loaded" text="Reload the page in a moment." />
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your results couldn't be loaded" text="Reload the page in a moment." />
   } @else if ((outcomes.value() ?? []).length === 0) {
-    <ui-empty-state icon="fa-square-poll-vertical" title="No result is waiting for you" text="You'll get a notification when a professor records a grade." />
+    <ui-empty-state i18n-title i18n-text icon="fa-square-poll-vertical" title="No result is waiting for you" text="You'll get a notification when a professor records a grade." />
   } @else {
     <section class="panel panel--flush">
       <div class="table-wrap">
         <table class="table">
           <thead>
-            <tr><th scope="col">Exam date</th><th scope="col">Course</th><th scope="col">Result</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            <tr><th i18n scope="col">Exam date</th><th i18n scope="col">Course</th><th i18n scope="col">Result</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
           </thead>
           <tbody>
             @for (row of rows(); track row.outcome.id) {
@@ -29,10 +29,10 @@
                     <span class="badge badge--danger">{{ label[row.result] }}</span>
                   }
                 </td>
-                <td class="actions"><a class="btn btn--sm" [routerLink]="[row.outcome.id]">Review</a></td>
+                <td class="actions"><a i18n class="btn btn--sm" [routerLink]="[row.outcome.id]">Review</a></td>
               </tr>
             } @empty {
-              <tr><td colspan="4" class="muted">Nothing matches “{{ query() }}”.</td></tr>
+              <tr><td i18n colspan="4" class="muted">Nothing matches “{{ query() }}”.</td></tr>
             }
           </tbody>
         </table>

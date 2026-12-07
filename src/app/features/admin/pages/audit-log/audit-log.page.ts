@@ -42,6 +42,8 @@ export class AuditLogPage {
   protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
   protected readonly filtered = computed(() => JSON.stringify(this.filters()) !== JSON.stringify(NO_AUDIT_FILTERS));
   protected readonly label = actionLabel;
+  protected readonly emptyText = computed(() =>
+    this.filtered() ? $localize`No record matches these filters.` : $localize`Actions appear here as people use the application.`);
 
   protected edit<K extends keyof AuditFilters>(key: K, value: AuditFilters[K]): void {
     this.draft.update((d) => ({ ...d, [key]: value }));

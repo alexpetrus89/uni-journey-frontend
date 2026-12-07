@@ -6,6 +6,6 @@ import { AppShellComponent } from './layout/app-shell/app-shell.component';
   selector: 'app-root',
   imports: [AppShellComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: '<app-shell />',
+  template: `<app-shell />`,
 })
 export class AppComponent {}

@@ -36,7 +36,7 @@ export class AppealsAvailableComponent {
       next: () => {
         this.busyId.set(null);
         this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
-        this.toast.success(`Booked: ${appeal.course}, ${appeal.date}.`);
+        this.toast.success($localize`Booked: ${appeal.course}, ${appeal.date}.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

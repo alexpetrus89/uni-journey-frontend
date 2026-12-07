@@ -1,5 +1,5 @@
 <div class="auth auth--wide">
-  <h1>Create your account</h1>
+  <h1 i18n>Create your account</h1>
 
   @if (created(); as created) {
     <section class="panel">
@@ -8,38 +8,38 @@
         <span>{{ created.message }}</span>
       </div>
       @if (created.referenceCode) {
-        <p>Your {{ created.role === 'STUDENT' ? 'student register number' : 'professor code' }} is
+        <p i18n>Your @if (created.role === 'STUDENT') {student register number} @else {professor code} is
           <span class="badge badge--primary code">{{ created.referenceCode }}</span>. Keep it: you'll need it at exams.</p>
       }
-      <button class="btn btn--primary" type="button" (click)="goToSignIn()">Sign in</button>
+      <button i18n class="btn btn--primary" type="button" (click)="goToSignIn()">Sign in</button>
     </section>
   } @else {
     <section class="panel">
       <div class="providers">
-        <a class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Sign up with Google</a>
-        <a class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> Sign up with GitHub</a>
+        <a i18n class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Sign up with Google</a>
+        <a i18n class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> Sign up with GitHub</a>
       </div>
-      <p class="divider">or fill in your details</p>
+      <p i18n class="divider">or fill in your details</p>
 
       <form class="form-grid" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
         <div class="field field--wide">
-          <span class="field__label" id="role-label">I am a</span>
+          <span i18n class="field__label" id="role-label">I am a</span>
           <div class="segmented" role="group" aria-labelledby="role-label">
-            <button type="button" [attr.aria-pressed]="role() === 'STUDENT'" (click)="form.controls.role.setValue('STUDENT')">
+            <button i18n type="button" [attr.aria-pressed]="role() === 'STUDENT'" (click)="form.controls.role.setValue('STUDENT')">
               <i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Student
             </button>
-            <button type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
+            <button i18n type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
               <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Professor
             </button>
           </div>
-          <span class="field__hint">Administrator accounts are created by another administrator.</span>
+          <span i18n class="field__hint">Administrator accounts are created by another administrator.</span>
         </div>
 
         @if (role() === 'STUDENT') {
           <div class="field">
-            <label for="degreeCourse">Degree course</label>
+            <label i18n for="degreeCourse">Degree course</label>
             <select id="degreeCourse" formControlName="degreeCourse">
-              <option value="">Choose your degree course</option>
+              <option i18n value="">Choose your degree course</option>
               @for (course of sortedDegreeCourses(); track course.name) {
                 <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
               }
@@ -47,83 +47,83 @@
             @if (fieldError('degreeCourse'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
           <div class="field">
-            <label for="ordering">Study plan regulation</label>
+            <label i18n for="ordering">Study plan regulation</label>
             <input id="ordering" formControlName="ordering" />
-            <span class="field__hint">Leave {{ form.controls.ordering.defaultValue }} unless your faculty says otherwise.</span>
+            <span i18n class="field__hint">Leave {{ form.controls.ordering.defaultValue }} unless your faculty says otherwise.</span>
             @if (fieldError('ordering'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
         } @else {
           <div class="field field--wide">
-            <label for="invitationCode">Invitation code</label>
+            <label i18n for="invitationCode">Invitation code</label>
             <input id="invitationCode" formControlName="invitationCode" autocomplete="off" />
-            <span class="field__hint">An administrator sends it to you. It works once, with the e-mail it was issued for.</span>
+            <span i18n class="field__hint">An administrator sends it to you. It works once, with the e-mail it was issued for.</span>
             @if (fieldError('invitationCode'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
         }
 
         <div class="field field--wide">
-          <label for="username">E-mail (you'll sign in with it)</label>
+          <label i18n for="username">E-mail (you'll sign in with it)</label>
           <input id="username" type="email" formControlName="username" autocomplete="username" />
           @if (fieldError('username'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="password">Password</label>
+          <label i18n for="password">Password</label>
           <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="password-rules" />
           <app-password-rules #rules id="password-rules" [value]="password()" />
           @if (fieldError('password'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="confirm">Repeat the password</label>
+          <label i18n for="confirm">Repeat the password</label>
           <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" />
-          @if (mismatch()) { <span class="field__error">The two passwords are different.</span> }
+          @if (mismatch()) { <span i18n class="field__error">The two passwords are different.</span> }
           @else if (fieldError('confirm'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
 
         <div class="field">
-          <label for="firstName">First name</label>
+          <label i18n for="firstName">First name</label>
           <input id="firstName" formControlName="firstName" autocomplete="given-name" />
           @if (fieldError('firstName'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="lastName">Last name</label>
+          <label i18n for="lastName">Last name</label>
           <input id="lastName" formControlName="lastName" autocomplete="family-name" />
           @if (fieldError('lastName'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="dob">Date of birth</label>
+          <label i18n for="dob">Date of birth</label>
           <input id="dob" type="date" formControlName="dob" autocomplete="bday" />
           @if (fieldError('dob'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="taxCode">Tax code</label>
+          <label i18n for="taxCode">Tax code</label>
           <input id="taxCode" formControlName="taxCode" maxlength="16" class="code" />
           @if (fieldError('taxCode'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="phone">Phone</label>
+          <label i18n for="phone">Phone</label>
           <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
           @if (fieldError('phone'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
 
         <div class="field field--wide">
-          <label for="street">Street address</label>
+          <label i18n for="street">Street address</label>
           <input id="street" formControlName="street" autocomplete="street-address" />
           @if (fieldError('street'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="city">City</label>
+          <label i18n for="city">City</label>
           <input id="city" formControlName="city" autocomplete="address-level2" />
           @if (fieldError('city'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="zip">Postcode</label>
+          <label i18n for="zip">Postcode</label>
           <input id="zip" formControlName="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" />
           @if (fieldError('zip'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label for="country">Country</label>
+          <label i18n for="country">Country</label>
           <select id="country" formControlName="country" autocomplete="country">
-            <option value="">Choose a country</option>
+            <option i18n value="">Choose a country</option>
             @for (c of countries; track c.code) { <option [value]="c.code">{{ c.name }}</option> }
           </select>
           @if (fieldError('country'); as e) { <span class="field__error">{{ e }}</span> }
@@ -133,7 +133,7 @@
         @if (accountExists()) {
           <div class="alert alert--info field--wide" role="alert">
             <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-            <span>You already have an account: sign in and add the profile from your account menu. <a routerLink="/login">Sign in</a></span>
+            <span i18n>You already have an account: sign in and add the profile from your account menu. <a routerLink="/login">Sign in</a></span>
           </div>
         } @else if (error(); as error) {
           <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
@@ -141,12 +141,12 @@
 
         <div class="form-actions">
           <button class="btn btn--primary" type="submit" [disabled]="submitting()">
-            {{ submitting() ? 'Creating your account…' : 'Create account' }}
+            @if (submitting()) {<ng-container i18n>Creating your account…</ng-container>} @else {<ng-container i18n>Create account</ng-container>}
           </button>
         </div>
       </form>
     </section>
   }
 
-  <p class="foot">Already registered? <a routerLink="/login">Sign in</a></p>
+  <p i18n class="foot">Already registered? <a routerLink="/login">Sign in</a></p>
 </div>

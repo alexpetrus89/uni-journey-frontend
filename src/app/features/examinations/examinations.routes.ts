@@ -7,7 +7,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
     path: 'booklet',
     loadComponent: () =>
       import('./pages/booklet/booklet.component').then((m) => m.BookletComponent),
-    title: 'Booklet',
+    title: $localize`Booklet`,
   },
   {
     path: 'appeals/available',
@@ -15,7 +15,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/appeals-available/appeals-available.component').then(
         (m) => m.AppealsAvailableComponent,
       ),
-    title: 'Book an exam',
+    title: $localize`Book an exam`,
   },
   {
     path: 'appeals/booked',
@@ -23,7 +23,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/appeals-booked/appeals-booked.component').then(
         (m) => m.AppealsBookedComponent,
       ),
-    title: 'My bookings',
+    title: $localize`My bookings`,
   },
   {
     path: 'outcomes',
@@ -31,7 +31,7 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/outcomes-list/outcomes-list.component').then(
         (m) => m.OutcomesListComponent,
       ),
-    title: 'Results',
+    title: $localize`Results`,
   },
   {
     path: 'outcomes/:id',
@@ -39,6 +39,6 @@ export const EXAMINATIONS_ROUTES: Routes = [
       import('./pages/outcome-detail/outcome-detail.component').then(
         (m) => m.OutcomeDetailComponent,
       ),
-    title: 'Result',
+    title: $localize`Result`,
   },
 ];

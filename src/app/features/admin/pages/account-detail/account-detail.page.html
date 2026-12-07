@@ -1,13 +1,13 @@
 <div class="page page--narrow">
   @if (account.isLoading() && !account.value()) {
-    <ui-page-header title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" backLabel="Accounts" />
     <ui-loading [rows]="6" />
   } @else if (account.error()) {
-    <ui-page-header title="Account" back="/user_admin/users/students" backLabel="Accounts" />
-    <ui-empty-state icon="fa-user-slash" title="This account couldn't be loaded" text="It may have been deleted. Go back to the list and try again." />
+    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-empty-state i18n-title i18n-text icon="fa-user-slash" title="This account couldn't be loaded" text="It may have been deleted. Go back to the list and try again." />
   } @else if (account.value(); as a) {
     <ui-page-header [title]="a.firstName + ' ' + a.lastName" [description]="a.username" back="/user_admin/users/students" backLabel="Accounts">
-      <span class="cluster" aria-label="Roles">
+      <span i18n-aria-label class="cluster" aria-label="Roles">
         @for (r of profileRoles; track r.role) {
           @if (has(r.role)) { <span class="badge badge--primary">{{ r.label }}</span> }
         }
@@ -15,49 +15,49 @@
     </ui-page-header>
 
     <section class="panel stack">
-      <h2>Account</h2>
+      <h2 i18n>Account</h2>
       <ul class="list">
-        <li><span class="muted">E-mail</span><span>{{ a.username }}</span></li>
-        <li><span class="muted">Tax code</span><span class="code">{{ a.taxCode }}</span></li>
+        <li><span i18n class="muted">E-mail</span><span>{{ a.username }}</span></li>
+        <li><span i18n class="muted">Tax code</span><span class="code">{{ a.taxCode }}</span></li>
       </ul>
     </section>
 
     @if (a.security; as s) {
       <section class="panel stack" aria-labelledby="security-title">
-        <h2 id="security-title">Sign-in</h2>
+        <h2 i18n id="security-title">Sign-in</h2>
         <ul class="list">
           <li>
-            <span class="muted">Status</span>
+            <span i18n class="muted">Status</span>
             <span class="security__state">
               @if (s.locked) {
-                <span class="badge badge--danger"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>
+                <span i18n class="badge badge--danger"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>
               } @else if (s.passwordExpired) {
-                <span class="badge badge--warning"><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> Password expired</span>
+                <span i18n class="badge badge--warning"><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> Password expired</span>
               } @else {
-                <span class="badge badge--success"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Can sign in</span>
+                <span i18n class="badge badge--success"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Can sign in</span>
               }
             </span>
           </li>
-          <li><span class="muted">Failed attempts in a row</span><span>{{ s.failedLoginAttempts }}</span></li>
-          <li><span class="muted">Last failed sign-in</span><span>{{ s.lastFailedLogin ? (s.lastFailedLogin | date: 'medium') : '—' }}</span></li>
-          <li><span class="muted">Password valid until</span><span>{{ s.passwordExpiresOn ? (s.passwordExpiresOn | date: 'longDate') : '—' }}</span></li>
+          <li><span i18n class="muted">Failed attempts in a row</span><span>{{ s.failedLoginAttempts }}</span></li>
+          <li><span i18n class="muted">Last failed sign-in</span><span>{{ s.lastFailedLogin ? (s.lastFailedLogin | date: 'medium') : '—' }}</span></li>
+          <li><span i18n class="muted">Password valid until</span><span>{{ s.passwordExpiresOn ? (s.passwordExpiresOn | date: 'longDate') : '—' }}</span></li>
         </ul>
 
         @if (s.locked) {
-          <p class="muted">Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</p>
+          <p i18n class="muted">Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</p>
         } @else if (s.passwordExpired) {
-          <p class="muted">The holder can't sign in until the password is changed: they can use "Forgot password", or you can set a new one.</p>
+          <p i18n class="muted">The holder can't sign in until the password is changed: they can use "Forgot password", or you can set a new one.</p>
         }
 
         @if (canUnlock(a) || canSetPassword(a)) {
           <div class="cluster">
             @if (canUnlock(a)) {
-              <button class="btn btn--primary btn--sm" type="button" [disabled]="securityBusy()" (click)="unlock(a)">
+              <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="securityBusy()" (click)="unlock(a)">
                 <i class="fa-solid fa-lock-open" aria-hidden="true"></i> Unlock account
               </button>
             }
             @if (canSetPassword(a) && !settingPassword()) {
-              <button class="btn btn--sm" type="button" [disabled]="securityBusy()" (click)="openPasswordForm()">
+              <button i18n class="btn btn--sm" type="button" [disabled]="securityBusy()" (click)="openPasswordForm()">
                 <i class="fa-solid fa-key" aria-hidden="true"></i> Set a new password
               </button>
             }
@@ -65,21 +65,21 @@
         }
 
         @if (settingPassword()) {
-          <form class="form-grid" [formGroup]="passwordForm" (ngSubmit)="submitPassword(a)" novalidate aria-label="Set a new password">
+          <form i18n-aria-label class="form-grid" [formGroup]="passwordForm" (ngSubmit)="submitPassword(a)" novalidate aria-label="Set a new password">
             <div class="field">
-              <label for="new-password">New password</label>
+              <label i18n for="new-password">New password</label>
               <input id="new-password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="new-password-rules" required />
               <app-password-rules id="new-password-rules" [value]="newPassword()" />
             </div>
             <div class="field">
-              <label for="confirm-password">Repeat the new password</label>
+              <label i18n for="confirm-password">Repeat the new password</label>
               <input id="confirm-password" type="password" formControlName="confirm" autocomplete="new-password" required />
-              @if (mismatch()) { <span class="field__error">The two passwords are different.</span> }
+              @if (mismatch()) { <span i18n class="field__error">The two passwords are different.</span> }
             </div>
-            <p class="muted">The account is unlocked and the holder gets an e-mail saying the password was changed. Give them the new password through a safe channel.</p>
+            <p i18n class="muted">The account is unlocked and the holder gets an e-mail saying the password was changed. Give them the new password through a safe channel.</p>
             <div class="form-actions">
-              <button class="btn btn--primary" type="submit" [disabled]="securityBusy()">{{ securityBusy() ? 'Saving…' : 'Set password' }}</button>
-              <button class="btn btn--ghost" type="button" (click)="settingPassword.set(false)">Cancel</button>
+              <button class="btn btn--primary" type="submit" [disabled]="securityBusy()">@if (securityBusy()) {<ng-container i18n>Saving…</ng-container>} @else {<ng-container i18n>Set password</ng-container>}</button>
+              <button i18n class="btn btn--ghost" type="button" (click)="settingPassword.set(false)">Cancel</button>
             </div>
           </form>
         }
@@ -91,7 +91,7 @@
     }
 
     <section class="panel stack" aria-labelledby="profiles-title">
-      <h2 id="profiles-title">Profiles</h2>
+      <h2 i18n id="profiles-title">Profiles</h2>
       <ul class="list">
         @for (r of profileRoles; track r.role) {
           <li>
@@ -100,24 +100,24 @@
               @if (has(r.role)) {
                 @switch (r.role) {
                   @case ('STUDENT') {
-                    <span class="muted">Register <span class="code">{{ a.student?.register ?? '—' }}</span> · {{ degreeCourse(a) ?? '—' }}</span>
+                    <span i18n class="muted">Register <span class="code">{{ a.student?.register ?? '—' }}</span> · {{ degreeCourse(a) ?? '—' }}</span>
                   }
                   @case ('PROFESSOR') {
-                    <span class="muted">Professor code <span class="code">{{ a.professor?.professorCode ?? '—' }}</span></span>
+                    <span i18n class="muted">Professor code <span class="code">{{ a.professor?.professorCode ?? '—' }}</span></span>
                   }
                 }
               } @else {
-                <span class="muted">No profile</span>
+                <span i18n class="muted">No profile</span>
               }
             </span>
             <span class="cluster">
               @if (canRemove(a, r.role)) {
-                <button class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="remove(a, r.role)"
-                        [attr.aria-label]="'Remove ' + r.label.toLowerCase() + ' profile'">Remove profile</button>
+                <button i18n class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="remove(a, r.role)"
+                        i18n-aria-label aria-label="Remove {{ r.label.toLowerCase() }} profile">Remove profile</button>
               }
               @if (canAdd(a, r.role)) {
-                <button class="btn btn--sm" type="button" [disabled]="busy() || (r.role === 'STUDENT' && addingStudent())"
-                        (click)="add(a, r.role)" [attr.aria-label]="'Add ' + r.label.toLowerCase() + ' profile'">Add profile</button>
+                <button i18n class="btn btn--sm" type="button" [disabled]="busy() || (r.role === 'STUDENT' && addingStudent())"
+                        (click)="add(a, r.role)" i18n-aria-label aria-label="Add {{ r.label.toLowerCase() }} profile">Add profile</button>
               }
             </span>
           </li>
@@ -125,29 +125,29 @@
       </ul>
 
       @if (addingStudent()) {
-        <form class="form-grid" [formGroup]="studentForm" (ngSubmit)="submitStudent(a)" novalidate aria-label="Add student profile">
+        <form i18n-aria-label class="form-grid" [formGroup]="studentForm" (ngSubmit)="submitStudent(a)" novalidate aria-label="Add student profile">
           <div class="field">
-            <label for="degreeCourseName">Degree course</label>
+            <label i18n for="degreeCourseName">Degree course</label>
             <select id="degreeCourseName" formControlName="degreeCourseName">
-              <option value="">Choose a degree course</option>
+              <option i18n value="">Choose a degree course</option>
               @for (course of sortedDegreeCourses(); track course.name) {
                 <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
               }
             </select>
             @if (studentForm.controls.degreeCourseName.touched && studentForm.controls.degreeCourseName.invalid) {
-              <span class="field__error">Required.</span>
+              <span i18n class="field__error">Required.</span>
             }
           </div>
           <div class="field">
-            <label for="ordering">Study plan regulation</label>
+            <label i18n for="ordering">Study plan regulation</label>
             <input id="ordering" formControlName="ordering" />
             @if (studentForm.controls.ordering.touched && studentForm.controls.ordering.invalid) {
-              <span class="field__error">Required.</span>
+              <span i18n class="field__error">Required.</span>
             }
           </div>
           <div class="form-actions">
-            <button class="btn btn--primary" type="submit" [disabled]="busy()">{{ busy() ? 'Adding…' : 'Add student profile' }}</button>
-            <button class="btn btn--ghost" type="button" (click)="addingStudent.set(false)">Cancel</button>
+            <button class="btn btn--primary" type="submit" [disabled]="busy()">@if (busy()) {<ng-container i18n>Adding…</ng-container>} @else {<ng-container i18n>Add student profile</ng-container>}</button>
+            <button i18n class="btn btn--ghost" type="button" (click)="addingStudent.set(false)">Cancel</button>
           </div>
         </form>
       }

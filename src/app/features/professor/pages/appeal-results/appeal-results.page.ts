@@ -85,11 +85,11 @@ export class AppealResultsPage {
   }
 
   protected status(row: AppealOutcome): { label: string; tone: string } {
-    if (row.resolved) return { label: 'Closed by the student', tone: 'badge--primary' };
-    if (!row.graded) return { label: 'To grade', tone: 'badge--warning' };
-    if (!row.present) return { label: 'Absent', tone: '' };
-    if (row.grade < MIN_PASSING_GRADE) return { label: 'Not passed', tone: 'badge--danger' };
-    return { label: row.withHonors ? '30 cum laude' : `${row.grade} / 30`, tone: 'badge--success' };
+    if (row.resolved) return { label: $localize`Closed by the student`, tone: 'badge--primary' };
+    if (!row.graded) return { label: $localize`To grade`, tone: 'badge--warning' };
+    if (!row.present) return { label: $localize`Absent`, tone: '' };
+    if (row.grade < MIN_PASSING_GRADE) return { label: $localize`Not passed`, tone: 'badge--danger' };
+    return { label: row.withHonors ? $localize`30 cum laude` : $localize`${row.grade} / 30`, tone: 'badge--success' };
   }
 
   protected save(row: AppealOutcome): void {
@@ -100,7 +100,7 @@ export class AppealResultsPage {
         this.savingRegister.set(null);
         this.rows.update((list) => list.map((r) => (r.register === saved.register ? saved : r)));
         this.patch(saved.register, toDraft(saved));
-        this.toast.success(`Saved for ${saved.firstName ?? ''} ${saved.lastName ?? saved.register}. The student has been notified.`);
+        this.toast.success($localize`Saved for ${saved.firstName ?? ''} ${saved.lastName ?? saved.register}. The student has been notified.`);
       },
       error: (err: ApiError) => {
         this.savingRegister.set(null);
