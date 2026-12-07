@@ -2395,13 +2395,13 @@
         <target>amq.topic è dove pubblica il backend; il suo ritmo di messaggi è il traffico delle notifiche.</target>
       </segment>
     </unit>
-    <unit id="4126810435817258255">
+    <unit id="1019682214019296413">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:34</note>
       </notes>
       <segment>
-        <source>Where you look at everything: dashboards for metrics and a search for logs.</source>
-        <target>Dove guardi tutto: dashboard per le metriche e una ricerca per i log.</target>
+        <source>Where you look at everything: dashboards for metrics, a search for logs and the traces of single requests.</source>
+        <target>Dove guardi tutto: dashboard per le metriche, ricerca nei log e tracce delle singole richieste.</target>
       </segment>
     </unit>
     <unit id="5593367841376407692">
@@ -2422,13 +2422,13 @@
         <target>Dashboard osservabilità: frequenza di log ed errori per servizio, CPU, memoria e rete di ogni container, heap della JVM.</target>
       </segment>
     </unit>
-    <unit id="5965569749191843738">
+    <unit id="1158960615338047716">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:38</note>
       </notes>
       <segment>
-        <source>Explore → Loki to search the logs, Explore → Prometheus to chart any metric.</source>
-        <target>Explore → Loki per cercare nei log, Explore → Prometheus per rappresentare qualsiasi metrica.</target>
+        <source>Explore → Loki to search the logs, Explore → Prometheus to chart any metric, Explore → Tempo to follow one request (a trace id in a log line opens its trace).</source>
+        <target>Explore → Loki per cercare nei log, Explore → Prometheus per fare il grafico di qualsiasi metrica, Explore → Tempo per seguire una richiesta (il trace id in una riga di log apre la sua traccia).</target>
       </segment>
     </unit>
     <unit id="5276538766502776311">
@@ -2467,22 +2467,22 @@
         <target>Esplora i log</target>
       </segment>
     </unit>
-    <unit id="4696468052571711126">
+    <unit id="5261646415783891421">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:52</note>
       </notes>
       <segment>
-        <source>Collects the numbers: every 15 seconds it reads the backend metrics and the container statistics.</source>
-        <target>Raccoglie i numeri: ogni 15 secondi legge le metriche del backend e le statistiche dei container.</target>
+        <source>Collects the numbers: every 15 seconds it reads the backend metrics, the container statistics, Redis and RabbitMQ.</source>
+        <target>Raccoglie i numeri: ogni 15 secondi legge le metriche del backend, le statistiche dei container, Redis e RabbitMQ.</target>
       </segment>
     </unit>
-    <unit id="38990389223628686">
+    <unit id="2148653339095162400">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:54</note>
       </notes>
       <segment>
-        <source>Targets: both sources (backend actuator, cAdvisor) should be UP; DOWN means the backend is not running.</source>
-        <target>Targets: entrambe le sorgenti (backend actuator, cAdvisor) devono essere UP; DOWN significa che il backend non è in esecuzione.</target>
+        <source>Targets: every source (backend actuator, cAdvisor, Redis, RabbitMQ) should be UP; DOWN means that service is not running.</source>
+        <target>Targets: ogni sorgente (actuator del backend, cAdvisor, Redis, RabbitMQ) deve essere UP; DOWN significa che quel servizio non è attivo.</target>
       </segment>
     </unit>
     <unit id="2473492556852926089">
@@ -2683,13 +2683,13 @@
         <target>Metriche</target>
       </segment>
     </unit>
-    <unit id="3076173339865035966">
+    <unit id="1200397107754464410">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:31,32</note>
       </notes>
       <segment>
-        <source>Backend actuator, cAdvisor <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">expose numbers</pc></source>
-        <target>Backend actuator, cAdvisor <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">espongono i numeri</pc></target>
+        <source>Backend, containers, Redis, RabbitMQ <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">expose numbers</pc></source>
+        <target>Backend, container, Redis, RabbitMQ <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">espongono numeri</pc></target>
       </segment>
     </unit>
     <unit id="5470266353660852559">

@@ -2145,12 +2145,12 @@
         <source>amq.topic is where the backend publishes; its message rate is the notification traffic.</source>
       </segment>
     </unit>
-    <unit id="4126810435817258255">
+    <unit id="1019682214019296413">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:34</note>
       </notes>
       <segment>
-        <source>Where you look at everything: dashboards for metrics and a search for logs.</source>
+        <source>Where you look at everything: dashboards for metrics, a search for logs and the traces of single requests.</source>
       </segment>
     </unit>
     <unit id="5593367841376407692">
@@ -2169,12 +2169,12 @@
         <source>Observability dashboard: log and error rate per service, CPU, memory and network of each container, JVM heap.</source>
       </segment>
     </unit>
-    <unit id="5965569749191843738">
+    <unit id="1158960615338047716">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:38</note>
       </notes>
       <segment>
-        <source>Explore → Loki to search the logs, Explore → Prometheus to chart any metric.</source>
+        <source>Explore → Loki to search the logs, Explore → Prometheus to chart any metric, Explore → Tempo to follow one request (a trace id in a log line opens its trace).</source>
       </segment>
     </unit>
     <unit id="5276538766502776311">
@@ -2209,20 +2209,20 @@
         <source>Explore logs</source>
       </segment>
     </unit>
-    <unit id="4696468052571711126">
+    <unit id="5261646415783891421">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:52</note>
       </notes>
       <segment>
-        <source>Collects the numbers: every 15 seconds it reads the backend metrics and the container statistics.</source>
+        <source>Collects the numbers: every 15 seconds it reads the backend metrics, the container statistics, Redis and RabbitMQ.</source>
       </segment>
     </unit>
-    <unit id="38990389223628686">
+    <unit id="2148653339095162400">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:54</note>
       </notes>
       <segment>
-        <source>Targets: both sources (backend actuator, cAdvisor) should be UP; DOWN means the backend is not running.</source>
+        <source>Targets: every source (backend actuator, cAdvisor, Redis, RabbitMQ) should be UP; DOWN means that service is not running.</source>
       </segment>
     </unit>
     <unit id="2473492556852926089">
@@ -2401,12 +2401,12 @@
         <source>Metrics</source>
       </segment>
     </unit>
-    <unit id="3076173339865035966">
+    <unit id="1200397107754464410">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:31,32</note>
       </notes>
       <segment>
-        <source>Backend actuator, cAdvisor <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">expose numbers</pc></source>
+        <source>Backend, containers, Redis, RabbitMQ <pc id="0" equivStart="START_SMALL_TEXT" equivEnd="CLOSE_SMALL_TEXT" type="other" dispStart="&lt;small&gt;" dispEnd="&lt;/small&gt;">expose numbers</pc></source>
       </segment>
     </unit>
     <unit id="5470266353660852559">

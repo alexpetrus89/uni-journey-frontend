@@ -1,26 +1,38 @@
-# UniJourneyFrontendApp
+# UniJourney frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.3.
+Angular 22 single-page application of UniJourney (students, professors, administrators).
+The backend lives in `uni-journey-backend`; its README explains how to start the whole stack.
 
-## Development server
+- **Stack:** standalone components, signals and `rxResource`, zoneless change detection,
+  HAL (HATEOAS) client: a button is shown only when the backend sends the link for that action.
+- **Quality:** ESLint, Vitest unit tests with coverage thresholds, Playwright end-to-end tests
+  with axe accessibility checks (WCAG 2.1 A/AA), npm audit and CodeQL in CI.
+- **Errors:** uncaught errors and failed API calls (5xx, network) are reported to the backend
+  (`POST /api/v1/client-errors`), which counts them and raises a Grafana alert on spikes.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Development
 
-## Code scaffolding
+```powershell
+npm ci
+npm start          # ng serve on http://localhost:4200, /api proxied to the backend on 8081
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Use the app through nginx (http://localhost, started by the backend's `start.ps1`): it is the same
+origin as in production, with the security headers and the monitoring tools.
 
-## Build
+| Command | What it does |
+|---|---|
+| `npm test` | unit tests (Vitest) |
+| `npx ng test --coverage --watch=false` | unit tests with the coverage report and thresholds |
+| `npm run lint` | ESLint |
+| `npm run build` | production build, Italian and English |
+| `npm run e2e` | Playwright against a running backend with the dev seed (see `e2e/support.ts`) |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Production image
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+`Dockerfile` builds both locales and serves them with unprivileged nginx on port 8080 (Italian at
+`/`, English at `/en/`, SPA fallback per locale). Pushing a `vX.Y.Z` tag runs
+`.github/workflows/release.yml`, which publishes the image to GHCR.
 
 ## Languages (i18n)
 
@@ -38,7 +50,3 @@ The UI ships in Italian (default, served at `/`) and English (served at `/en/`),
   (the Playwright suite uses it). `ng build` (production) builds both, in `dist/.../browser/it` and
   `browser/en`; the Docker image serves them at `/` and `/en/`.
 - The language link in the top bar reloads the page in the other build, keeping the route.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
