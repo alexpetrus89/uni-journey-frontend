@@ -89,5 +89,18 @@
         </div>
       </form>
     </section>
+
+    <section class="panel stack" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Your data</h2>
+      <p class="muted">
+        Download a copy of everything the university holds about you: personal details, profiles, exams,
+        notifications and the actions done on your account. The file is in JSON, readable by other programs.
+      </p>
+      <div class="cluster">
+        <button class="btn" type="button" [disabled]="exporting()" (click)="downloadMyData()">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> {{ exporting() ? 'Preparing…' : 'Download my data' }}
+        </button>
+      </div>
+    </section>
   }
 </div>

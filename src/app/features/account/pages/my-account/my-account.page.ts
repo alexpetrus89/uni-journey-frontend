@@ -52,6 +52,7 @@ export class MyAccountPage {
   });
 
   protected readonly saving = signal(false);
+  protected readonly exporting = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly serverErrors = signal<Partial<Record<ContactField, string>>>({});
 
@@ -73,6 +74,26 @@ export class MyAccountPage {
     effect(() => {
       const account = this.account.value();
       if (account && !this.form.dirty) untracked(() => this.reset(account));
+    });
+  }
+
+  /** Downloads the personal data export as a JSON file. */
+  protected downloadMyData(): void {
+    this.exporting.set(true);
+    this.accounts.exportData().subscribe({
+      next: (blob) => {
+        this.exporting.set(false);
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `unijourney-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+      },
+      error: () => {
+        this.exporting.set(false);
+        this.toast.error('Your data could not be downloaded. Try again in a moment.');
+      },
     });
   }
 

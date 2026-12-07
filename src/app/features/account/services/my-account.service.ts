@@ -18,4 +18,9 @@ export class MyAccountService {
   updateContact(details: ContactDetails): Observable<MyAccount> {
     return this.http.put<MyAccount>(API.me.contact, details);
   }
+
+  /** Everything the university holds about this account (GDPR access and portability), as JSON. */
+  exportData(): Observable<Blob> {
+    return this.http.get(API.me.dataExport, { responseType: 'blob' });
+  }
 }
