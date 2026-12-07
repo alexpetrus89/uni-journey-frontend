@@ -72,7 +72,7 @@ export class AdminUserListPage {
         this.toast.success($localize`Profile removed.`);
         this.version.update((v) => v + 1);
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? 'The profile could not be removed.'),
+      error: (err: ApiError) => this.toast.error(err?.message ?? $localize`The profile could not be removed.`),
     });
   }
 }

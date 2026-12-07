@@ -38,7 +38,7 @@ export class ChooseRolePage {
       await this.session.setActiveRole(role);
       await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
     } catch (err) {
-      this.error.set((err as ApiError)?.message ?? 'The role could not be selected. Try again.');
+      this.error.set((err as ApiError)?.message ?? $localize`The role could not be selected. Try again.`);
     } finally {
       this.choosing.set(null);
     }

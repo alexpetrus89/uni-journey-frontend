@@ -80,7 +80,7 @@ export class AppShellComponent {
       await this.router.navigateByUrl(this.session.home());
       this.toast.success($localize`You are now acting as ${ROLE_LABEL[role].toLowerCase()}.`);
     } catch (err) {
-      this.toast.error((err as ApiError)?.message ?? 'The role could not be switched.');
+      this.toast.error((err as ApiError)?.message ?? $localize`The role could not be switched.`);
     } finally {
       this.switching.set(false);
     }

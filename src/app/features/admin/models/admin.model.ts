@@ -4,9 +4,9 @@ import { HalResource } from '../../../core/hal/hal.model';
 export type UserKind = 'students' | 'professors' | 'admins';
 
 export const USER_KINDS: readonly { kind: UserKind; label: string; icon: string }[] = [
-  { kind: 'students', label: 'Students', icon: 'fa-user-graduate' },
-  { kind: 'professors', label: 'Professors', icon: 'fa-chalkboard-user' },
-  { kind: 'admins', label: 'Administrators', icon: 'fa-user-shield' },
+  { kind: 'students', label: $localize`Students`, icon: 'fa-user-graduate' },
+  { kind: 'professors', label: $localize`Professors`, icon: 'fa-chalkboard-user' },
+  { kind: 'admins', label: $localize`Administrators`, icon: 'fa-user-shield' },
 ];
 
 export interface PageResult<T> {

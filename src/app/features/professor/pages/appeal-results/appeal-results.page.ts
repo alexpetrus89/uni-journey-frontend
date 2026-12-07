@@ -104,7 +104,7 @@ export class AppealResultsPage {
       },
       error: (err: ApiError) => {
         this.savingRegister.set(null);
-        this.toast.error(err?.message ?? 'The result could not be saved.');
+        this.toast.error(err?.message ?? $localize`The result could not be saved.`);
       },
     });
   }

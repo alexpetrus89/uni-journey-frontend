@@ -64,7 +64,7 @@ export class BecomeStudentPage {
       error: (err: ApiError) => {
         this.saving.set(false);
         // CONFLICT_OF_INTEREST: the detail names the courses, shown as it comes
-        this.error.set(MESSAGES[err?.code] ?? err?.message ?? 'The student profile could not be created.');
+        this.error.set(MESSAGES[err?.code] ?? err?.message ?? $localize`The student profile could not be created.`);
       },
     });
   }
@@ -76,7 +76,7 @@ export class BecomeStudentPage {
       await this.router.navigateByUrl(this.session.home());
     } catch (err) {
       this.switching.set(false);
-      this.toast.error((err as ApiError)?.message ?? 'The role could not be switched.');
+      this.toast.error((err as ApiError)?.message ?? $localize`The role could not be switched.`);
     }
   }
 }

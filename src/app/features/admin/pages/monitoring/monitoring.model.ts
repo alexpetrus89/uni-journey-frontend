@@ -38,11 +38,11 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
       $localize`Explore → Loki to search the logs, Explore → Prometheus to chart any metric.`,
     ],
     health: `${BASE}/grafana/api/health`,
-    open: { label: 'Open Grafana', href: `${BASE}/grafana/` },
+    open: { label: $localize`Open Grafana`, href: `${BASE}/grafana/` },
     links: [
-      { label: 'University dashboard', href: `${BASE}/grafana/d/unijourney-university` },
-      { label: 'Observability dashboard', href: `${BASE}/grafana/d/unijourney-observability` },
-      { label: 'Explore logs', href: `${BASE}/grafana/explore` },
+      { label: $localize`University dashboard`, href: `${BASE}/grafana/d/unijourney-university` },
+      { label: $localize`Observability dashboard`, href: `${BASE}/grafana/d/unijourney-observability` },
+      { label: $localize`Explore logs`, href: `${BASE}/grafana/explore` },
     ],
   },
   {
@@ -56,10 +56,10 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
       $localize`Technical metrics: http_server_requests_seconds (latency and status of every endpoint), hikaricp_connections_active, jvm_memory_used_bytes.`,
     ],
     health: `${BASE}/prometheus/-/ready`,
-    open: { label: 'Open Prometheus', href: `${BASE}/prometheus/` },
+    open: { label: $localize`Open Prometheus`, href: `${BASE}/prometheus/` },
     links: [
-      { label: 'Targets', href: `${BASE}/prometheus/targets` },
-      { label: 'Query metrics', href: `${BASE}/prometheus/graph` },
+      { label: $localize`Targets`, href: `${BASE}/prometheus/targets` },
+      { label: $localize`Query metrics`, href: `${BASE}/prometheus/graph` },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
       $localize`If logs are missing in Grafana, start here: a red component tells which source stopped.`,
     ],
     health: `${BASE}/alloy/-/ready`,
-    open: { label: 'Open Alloy', href: `${BASE}/alloy/` },
+    open: { label: $localize`Open Alloy`, href: `${BASE}/alloy/` },
     links: [],
   },
   {

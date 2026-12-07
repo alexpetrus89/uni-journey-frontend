@@ -51,7 +51,7 @@ export class AppealsBookedComponent {
       },
       error: (err: ApiError) => {
         this.busyId.set(null);
-        this.toast.error(err?.message ?? 'The booking could not be cancelled. Try again.');
+        this.toast.error(err?.message ?? $localize`The booking could not be cancelled. Try again.`);
       },
     });
   }

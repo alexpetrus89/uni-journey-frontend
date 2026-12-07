@@ -4,9 +4,9 @@ import { HalResource, linkPath } from '../../../core/hal/hal.model';
 export type ProfileRole = 'STUDENT' | 'PROFESSOR' | 'ADMIN';
 
 export const PROFILE_ROLES: readonly { role: ProfileRole; label: string; icon: string }[] = [
-  { role: 'ADMIN', label: 'Administrator', icon: 'fa-user-shield' },
-  { role: 'PROFESSOR', label: 'Professor', icon: 'fa-chalkboard-user' },
-  { role: 'STUDENT', label: 'Student', icon: 'fa-user-graduate' },
+  { role: 'ADMIN', label: $localize`Administrator`, icon: 'fa-user-shield' },
+  { role: 'PROFESSOR', label: $localize`Professor`, icon: 'fa-chalkboard-user' },
+  { role: 'STUDENT', label: $localize`Student`, icon: 'fa-user-graduate' },
 ];
 
 /**

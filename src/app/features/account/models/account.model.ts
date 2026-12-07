@@ -20,9 +20,9 @@ export const DEFAULT_ORDERING = 'ORD270';
 
 /** How each role is presented in the role choice. */
 export const ROLE_CARDS: Readonly<Record<AppRole, { readonly label: string; readonly icon: string; readonly text: string }>> = {
-  ROLE_STUDENT: { label: 'Student', icon: 'fa-user-graduate', text: 'Study plan, exam bookings and results.' },
-  ROLE_PROFESSOR: { label: 'Professor', icon: 'fa-chalkboard-user', text: 'Your courses, exam appeals and results to record.' },
-  ROLE_ADMIN: { label: 'Administrator', icon: 'fa-user-shield', text: 'Accounts of students, professors and administrators.' },
+  ROLE_STUDENT: { label: $localize`Student`, icon: 'fa-user-graduate', text: $localize`Study plan, exam bookings and results.` },
+  ROLE_PROFESSOR: { label: $localize`Professor`, icon: 'fa-chalkboard-user', text: $localize`Your courses, exam appeals and results to record.` },
+  ROLE_ADMIN: { label: $localize`Administrator`, icon: 'fa-user-shield', text: $localize`Accounts of students, professors and administrators.` },
 };
 
 /** GET /api/v1/me/account (HAL): the signed-in account as its holder sees it. */

@@ -62,7 +62,7 @@ export class LoginPage {
         this.passwordExpired.set(true);
         return;
       }
-      this.error.set(MESSAGES[(err as ApiError)?.code] ?? 'Sign-in failed. Try again.');
+      this.error.set(MESSAGES[(err as ApiError)?.code] ?? $localize`Sign-in failed. Try again.`);
     }
   }
 }

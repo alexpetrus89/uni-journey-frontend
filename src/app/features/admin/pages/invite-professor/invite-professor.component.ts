@@ -48,7 +48,7 @@ export class InviteProfessorComponent {
 
   protected invite(): void {
     if (this.form.invalid) {
-      this.error.set('Enter a valid e-mail address.');
+      this.error.set($localize`Enter a valid e-mail address.`);
       return;
     }
     this.error.set(null);
@@ -61,7 +61,7 @@ export class InviteProfessorComponent {
       },
       error: (err: ApiError) => {
         this.sending.set(false);
-        this.error.set(err?.errors?.['email'] ?? err?.message ?? 'The invitation could not be created.');
+        this.error.set(err?.errors?.['email'] ?? err?.message ?? $localize`The invitation could not be created.`);
       },
     });
   }

@@ -30,7 +30,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
       switch (apiError.code) {
         case 'NETWORK_ERROR':
-          errorService.set('Cannot reach the server. Check your connection.');
+          errorService.set($localize`Cannot reach the server. Check your connection.`);
           break;
 
         // Solo la sessione mancante o scaduta porta al login: le credenziali errate
@@ -42,15 +42,15 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
           break;
 
         case 'CSRF_TOKEN_INVALID':
-          errorService.set('Your session has expired. Please reload the page and try again.');
+          errorService.set($localize`Your session has expired. Please reload the page and try again.`);
           break;
 
         case 'ACCESS_DENIED':
-          errorService.set('You do not have permission to perform this action.');
+          errorService.set($localize`You do not have permission to perform this action.`);
           break;
 
         case 'TOO_MANY_REQUESTS':
-          errorService.set('Too many requests. Please wait and try again.');
+          errorService.set($localize`Too many requests. Please wait and try again.`);
           break;
 
         default:
@@ -82,7 +82,7 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
       status: problem.status,
       code: problem.code ?? codeFromStatus(problem.status),
       title: problem.title ?? err.statusText,
-      message: problem.detail ?? problem.title ?? 'Unexpected error occurred',
+      message: problem.detail ?? problem.title ?? $localize`Unexpected error occurred`,
       path: problem.instance ?? req.url,
       traceId: problem.traceId ?? err.headers.get('X-Request-Id') ?? undefined,
       timestamp: problem.timestamp,

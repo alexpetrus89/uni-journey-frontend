@@ -62,7 +62,7 @@ export class AdminUserNewPage implements OnInit {
     const server = this.serverErrors()[name];
     if (server) return server;
     const c = this.form.controls[name];
-    return c.touched && c.invalid ? MESSAGES[name] ?? 'Required.' : null;
+    return c.touched && c.invalid ? MESSAGES[name] ?? $localize`Required.` : null;
   }
 
   protected submit(rulesOk: boolean): void {
@@ -82,7 +82,7 @@ export class AdminUserNewPage implements OnInit {
       error: (err: ApiError) => {
         this.saving.set(false);
         this.serverErrors.set(err?.errors ?? {});
-        this.error.set(err?.message ?? 'The account could not be created.');
+        this.error.set(err?.message ?? $localize`The account could not be created.`);
       },
     });
   }

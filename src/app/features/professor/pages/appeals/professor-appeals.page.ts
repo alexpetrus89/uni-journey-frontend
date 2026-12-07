@@ -87,7 +87,7 @@ export class ProfessorAppealsPage {
     const { courseId, date, description } = this.form.getRawValue();
     const course = this.courses().find((c) => c.id === courseId);
     if (!course || !hasLink(course, Rels.CREATE_APPEAL)) {
-      this.toast.error("You can't schedule exams for this course.");
+      this.toast.error($localize`You can't schedule exams for this course.`);
       return;
     }
     this.saving.set(true);
@@ -100,7 +100,7 @@ export class ProfessorAppealsPage {
       },
       error: (err: ApiError) => {
         this.saving.set(false);
-        this.toast.error(err?.message ?? 'The exam could not be scheduled.');
+        this.toast.error(err?.message ?? $localize`The exam could not be scheduled.`);
       },
     });
   }
@@ -119,7 +119,7 @@ export class ProfessorAppealsPage {
         this.toast.success($localize`Exam session deleted.`);
         this.reload(this.view());
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? 'The session could not be deleted.'),
+      error: (err: ApiError) => this.toast.error(err?.message ?? $localize`The session could not be deleted.`),
     });
   }
 

@@ -9,6 +9,7 @@ export const API = {
     me:      `${BASE}/auth/me`,
     profile: `${BASE}/auth/profile`,
     activeRole: `${BASE}/auth/active-role`,
+    blockedIps: `${BASE}/auth/blocked-ips`,
     google: `/oauth2/authorization/google`,
     github: `/oauth2/authorization/github`
   },

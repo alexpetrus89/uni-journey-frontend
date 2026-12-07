@@ -63,7 +63,7 @@ export class SwapCourseDialogComponent {
         next: (plan) => this.ref.close(plan),
         error: (err: ApiError) => {
           this.saving.set(false);
-          this.error.set(err?.message ?? 'The courses could not be swapped. Try again.');
+          this.error.set(err?.message ?? $localize`The courses could not be swapped. Try again.`);
         },
       });
   }

@@ -93,9 +93,9 @@ export class RegistrationPage {
     if (control.hasError('required')) return $localize`Required.`;
     if (control.hasError('email')) return $localize`Enter a valid e-mail address.`;
     if (control.hasError('minlength') || control.hasError('maxlength')) {
-      return name === 'taxCode' ? 'The tax code has 16 characters.' : 'Too long.';
+      return name === 'taxCode' ? $localize`The tax code has 16 characters.` : $localize`Too long.`;
     }
-    if (control.hasError('pattern')) return PATTERN_MESSAGES[name] ?? 'Invalid value.';
+    if (control.hasError('pattern')) return PATTERN_MESSAGES[name] ?? $localize`Invalid value.`;
     return $localize`Invalid value.`;
   }
 
@@ -103,7 +103,7 @@ export class RegistrationPage {
     this.accountExists.set(false);
     if (this.form.invalid || !rulesOk || this.mismatch()) {
       this.form.markAllAsTouched();
-      this.error.set('Some fields need your attention.');
+      this.error.set($localize`Some fields need your attention.`);
       return;
     }
     this.error.set(null);
@@ -118,7 +118,7 @@ export class RegistrationPage {
         this.serverErrors.set(err?.errors ?? {});
         this.accountExists.set(err?.code === 'ACCOUNT_EXISTS');
         this.error.set(
-          err?.status === 503 ? 'Registration is temporarily unavailable. Try again later.' : (err?.message ?? 'Registration failed. Try again.'),
+          err?.status === 503 ? $localize`Registration is temporarily unavailable. Try again later.` : (err?.message ?? $localize`Registration failed. Try again.`),
         );
       },
     });

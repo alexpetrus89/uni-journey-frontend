@@ -26,7 +26,7 @@ import { AccountsService } from '../../services/accounts.service';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   LAST_PROFILE: $localize`This is the only profile of the account: delete the account from its list instead.`,
-  SELF_ACTION_FORBIDDEN: "You can't change the profiles of your own account.",
+  SELF_ACTION_FORBIDDEN: $localize`You can't change the profiles of your own account.`,
   PROFILE_EXISTS: $localize`The account already has this profile.`,
 };
 
@@ -143,7 +143,7 @@ export class AccountDetailPage {
       },
       error: (err: ApiError) => {
         this.securityBusy.set(false);
-        this.securityError.set(SECURITY_MESSAGES[err?.code] ?? err?.message ?? 'The change could not be saved.');
+        this.securityError.set(SECURITY_MESSAGES[err?.code] ?? err?.message ?? $localize`The change could not be saved.`);
       },
     });
   }
@@ -209,7 +209,7 @@ export class AccountDetailPage {
       error: (err: ApiError) => {
         this.busy.set(false);
         // CONFLICT_OF_INTEREST and the others not mapped: the backend detail as it comes
-        this.error.set(MESSAGES[err?.code] ?? err?.message ?? 'The profile could not be changed.');
+        this.error.set(MESSAGES[err?.code] ?? err?.message ?? $localize`The profile could not be changed.`);
       },
     });
   }

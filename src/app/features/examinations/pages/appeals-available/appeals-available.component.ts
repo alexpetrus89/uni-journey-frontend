@@ -40,7 +40,7 @@ export class AppealsAvailableComponent {
       },
       error: (err: ApiError) => {
         this.busyId.set(null);
-        this.toast.error(err?.message ?? 'The booking failed. Try again.');
+        this.toast.error(err?.message ?? $localize`The booking failed. Try again.`);
       },
     });
   }

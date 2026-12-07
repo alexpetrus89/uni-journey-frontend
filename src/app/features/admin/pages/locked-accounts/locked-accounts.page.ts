@@ -60,8 +60,8 @@ export class LockedAccountsPage {
       error: (err: ApiError) => {
         this.busyId.set(null);
         this.error.set(err?.code === 'SELF_ACTION_FORBIDDEN'
-          ? "You can't unlock your own account here: use \"Forgot password\" on the sign-in page."
-          : (err?.message ?? 'The account could not be unlocked.'));
+          ? $localize`You can't unlock your own account here: use "Forgot password" on the sign-in page.`
+          : (err?.message ?? $localize`The account could not be unlocked.`));
       },
     });
   }

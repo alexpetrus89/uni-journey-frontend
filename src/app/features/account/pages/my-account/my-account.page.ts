@@ -92,7 +92,7 @@ export class MyAccountPage {
       },
       error: () => {
         this.exporting.set(false);
-        this.toast.error('Your data could not be downloaded. Try again in a moment.');
+        this.toast.error($localize`Your data could not be downloaded. Try again in a moment.`);
       },
     });
   }
@@ -144,7 +144,7 @@ export class MyAccountPage {
         error: (err: ApiError) => {
           this.saving.set(false);
           this.serverErrors.set((err?.errors ?? {}) as Partial<Record<ContactField, string>>);
-          this.error.set(err?.message ?? 'Your contact details could not be saved.');
+          this.error.set(err?.message ?? $localize`Your contact details could not be saved.`);
         },
       });
   }

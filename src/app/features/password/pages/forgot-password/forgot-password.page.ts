@@ -34,7 +34,7 @@ export class ForgotPasswordPage {
       next: () => this.sent.set(true),
       error: (err: ApiError) => {
         this.submitting.set(false);
-        this.error.set(err?.message ?? 'The e-mail could not be sent. Try again.');
+        this.error.set(err?.message ?? $localize`The e-mail could not be sent. Try again.`);
       },
     });
   }

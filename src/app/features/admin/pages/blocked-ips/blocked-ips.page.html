@@ -1,0 +1,43 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Blocked IPs"
+                  description="An IP is blocked for 30 minutes after 5 failed sign-ins within 15 minutes, whatever the account. The block ends by itself; unblock it to let it sign in sooner." />
+
+  @if (error(); as e) {
+    <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+  }
+
+  @if (blocked.isLoading() && !blocked.value()) {
+    <ui-loading [rows]="4" />
+  } @else if (blocked.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Blocked IPs couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    <section class="panel panel--flush">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th i18n scope="col">IP address</th><th i18n scope="col">Blocked until</th>
+              <th scope="col"><span i18n class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of blocked.value(); track item.ip) {
+              <tr>
+                <td><code>{{ item.ip }}</code></td>
+                <td>{{ item.blockedUntil | date: 'medium' }}</td>
+                <td class="actions">
+                  @if (canUnblock(item)) {
+                    <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyIp() === item.ip" (click)="unblock(item)"
+                            i18n-aria-label aria-label="Unblock {{ item.ip }}">Unblock</button>
+                  }
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="3"><ui-empty-state i18n-title i18n-text icon="fa-shield-halved" title="No blocked IPs" text="Nobody is shut out by failed sign-ins right now." /></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</div>
