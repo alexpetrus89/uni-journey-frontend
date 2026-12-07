@@ -52,7 +52,13 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
         { label: 'Locked accounts', icon: 'fa-user-lock', link: '/user_admin/locked-accounts' },
       ],
     },
-    { title: 'System', items: [{ label: 'Monitoring', icon: 'fa-chart-line', link: '/user_admin/monitoring' }] },
+    {
+      title: 'System',
+      items: [
+        { label: 'Monitoring', icon: 'fa-chart-line', link: '/user_admin/monitoring' },
+        { label: 'Audit log', icon: 'fa-clipboard-list', link: '/user_admin/audit' },
+      ],
+    },
     { title: 'University', items: [{ label: 'Degree courses', icon: 'fa-building-columns', link: '/catalog' }] },
   ],
 };

@@ -19,6 +19,7 @@ export const API = {
     contact:          `${BASE}/me/account/contact`,
   },
   accounts: `${BASE}/accounts`,
+  auditEvents: `${BASE}/audit-events`,
   registration: {
     register: `${BASE}/registration`,
   },

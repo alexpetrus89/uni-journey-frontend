@@ -1,0 +1,115 @@
+<div class="page">
+  <ui-page-header title="Audit log"
+                  [description]="total() + (filtered() ? ' matching records' : ' records') + ' · who did what, on what, when and from where'" />
+
+  <form class="panel filters" (submit)="$event.preventDefault(); search()" aria-label="Filter the audit log">
+    <div class="field">
+      <label for="actor">Done by</label>
+      <input id="actor" type="search" placeholder="E-mail" [value]="draft().actor" (input)="edit('actor', $any($event.target).value)" />
+    </div>
+    <div class="field">
+      <label for="action">Action</label>
+      <select id="action" [value]="draft().action" (change)="edit('action', $any($event.target).value)">
+        <option value="">All actions</option>
+        @for (a of actions.value() ?? []; track a) {
+          <option [value]="a" [selected]="a === draft().action">{{ label(a) }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="outcome">Outcome</label>
+      <select id="outcome" [value]="draft().outcome" (change)="edit('outcome', $any($event.target).value)">
+        <option value="">Any</option>
+        <option value="SUCCESS">Succeeded</option>
+        <option value="FAILURE">Refused or failed</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="from">From</label>
+      <input id="from" type="date" [value]="draft().from" (change)="edit('from', $any($event.target).value)" />
+    </div>
+    <div class="field">
+      <label for="to">To</label>
+      <input id="to" type="date" [value]="draft().to" (change)="edit('to', $any($event.target).value)" />
+    </div>
+    <div class="cluster">
+      <button class="btn btn--primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Search</button>
+      @if (filtered()) {
+        <button class="btn btn--ghost" type="button" (click)="clear()">Clear</button>
+      }
+    </div>
+  </form>
+
+  @if (result.isLoading() && !result.value()) {
+    <ui-loading [rows]="10" />
+  } @else if (result.error()) {
+    <ui-empty-state icon="fa-plug-circle-exclamation" title="The audit log couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    <section class="panel panel--flush">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">When</th><th scope="col">Done by</th><th scope="col">Action</th>
+              <th scope="col">On</th><th scope="col">Outcome</th><th scope="col">From IP</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (e of result.value()?.content ?? []; track e.id) {
+              <tr>
+                <td class="nowrap">{{ e.occurredAt | date: 'medium' }}</td>
+                <td>
+                  @if (e.actor) {
+                    {{ e.actor }}
+                    @if (e.actorRole) { <span class="muted">({{ e.actorRole.toLowerCase() }})</span> }
+                  } @else {
+                    <span class="muted">System or not signed in</span>
+                  }
+                </td>
+                <td>
+                  {{ label(e.action) }}
+                  @if ((e.details | keyvalue).length) {
+                    <div class="details">
+                      @for (d of e.details | keyvalue; track d.key) {
+                        <span class="badge">{{ d.key }}: {{ d.value }}</span>
+                      }
+                    </div>
+                  }
+                </td>
+                <td>
+                  @if (e.targetType) {
+                    <span class="muted">{{ e.targetType.toLowerCase() }}</span> {{ e.targetId ?? '' }}
+                  } @else { — }
+                </td>
+                <td>
+                  @if (e.outcome === 'SUCCESS') {
+                    <span class="badge badge--success">Succeeded</span>
+                  } @else {
+                    <span class="badge badge--danger">Refused</span>
+                    @if (e.errorCode) { <div class="muted"><span class="code">{{ e.errorCode }}</span></div> }
+                  }
+                </td>
+                <td class="muted nowrap">{{ e.clientIp ?? '—' }}</td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6"><ui-empty-state icon="fa-clipboard-list" title="Nothing recorded"
+                                                  [text]="filtered() ? 'No record matches these filters.' : 'Actions appear here as people use the application.'" /></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    @if (lastPage() > 0) {
+      <nav class="spread" aria-label="Pagination">
+        <button class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Newer
+        </button>
+        <span class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
+        <button class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
+          Older <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </nav>
+    }
+  }
+</div>
