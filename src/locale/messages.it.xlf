@@ -3513,13 +3513,13 @@
         <target>Prenotazione non riuscita. Riprova.</target>
       </segment>
     </unit>
-    <unit id="6949163292256532875">
+    <unit id="2715218737135172280">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:2,4</note>
       </notes>
       <segment>
-        <source>Exams you&apos;re booked for. You can cancel a booking until the exam day.</source>
-        <target>Gli esami a cui sei prenotato. Puoi annullare una prenotazione fino al giorno dell&apos;esame.</target>
+        <source>Exams you&apos;re booked for. You can cancel a booking until the day before the exam; from the exam day you accept or refuse the result.</source>
+        <target>Gli esami a cui sei prenotato. Puoi annullare una prenotazione fino al giorno prima dell&apos;esame; dal giorno dell&apos;esame accetti o rifiuti l&apos;esito.</target>
       </segment>
     </unit>
     <unit id="2273462822200623891">

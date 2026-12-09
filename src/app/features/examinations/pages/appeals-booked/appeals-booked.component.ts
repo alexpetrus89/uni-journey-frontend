@@ -12,7 +12,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 
-/** The student's bookings; each can be cancelled until the exam day (link `cancel-booking`). */
+/** The student's bookings; each can be cancelled until the day before the exam (link `cancel-booking`). */
 @Component({
   selector: 'app-appeals-booked',
   imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
