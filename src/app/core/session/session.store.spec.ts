@@ -45,6 +45,18 @@ describe('SessionStore', () => {
     expect(store.home()).toBe('/home');
   });
 
+  it('forgets an expired session without calling the backend', async () => {
+    const user = store.load();
+    http.expectOne('/api/v1/auth/me').flush(PROFESSOR);
+    await user;
+
+    store.clear();
+
+    expect(store.isAuthenticated()).toBe(false);
+    expect(await store.load()).toBeNull();
+    http.expectNone('/api/v1/auth/me');
+  });
+
   it('signs in without leaving the app', async () => {
     const admin: SessionUser = { username: 'ada@uni.it', roles: ['ROLE_ADMIN'], activeRole: 'ROLE_ADMIN' };
     const login = store.login({ username: 'ada@uni.it', password: 'x' });

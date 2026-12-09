@@ -3,8 +3,10 @@ import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
+import { safeReturnUrl } from '../routing/safe-return-url';
 import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
 import { ErrorService } from '../services/error/error.service';
+import { SessionStore } from '../session/session.store';
 
 /** Chiamate che gestiscono da sole il 401: niente redirect al login. */
 const SILENT_401_URLS = ['/auth/me', '/auth/login'];
@@ -13,6 +15,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const errorService = inject(ErrorService);
   const router = inject(Router);
   const reporter = inject(ClientErrorReporter);
+  const session = inject(SessionStore);
 
   return next(req).pipe(
     catchError((err: HttpErrorResponse) => {
@@ -37,7 +40,11 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         // restano sulla pagina di login, che mostra il proprio messaggio.
         case 'AUTHENTICATION_REQUIRED':
           if (!SILENT_401_URLS.some(url => req.url.includes(url)) && !router.url.startsWith('/login')) {
-            router.navigateByUrl('/login');
+            // the session is gone on the backend: forget the cached user too, otherwise the
+            // guest guard on /login would send the user straight back to the (stale) home
+            session.clear();
+            const returnUrl = router.url === '/' ? null : safeReturnUrl(router.url);
+            router.navigateByUrl(router.createUrlTree(['/login'], { queryParams: returnUrl ? { returnUrl } : {} }));
           }
           break;
 

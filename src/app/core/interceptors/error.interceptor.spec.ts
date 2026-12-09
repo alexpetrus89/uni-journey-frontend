@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { ApiError } from '../models/error/api-error.model';
 import { ErrorService } from '../services/error/error.service';
+import { SessionStore } from '../session/session.store';
 import { errorInterceptor } from './error.interceptor';
 
 describe('errorInterceptor', () => {
@@ -51,6 +52,21 @@ describe('errorInterceptor', () => {
     expect(navigate).not.toHaveBeenCalled();
 
     await fail('/api/v1/study-plan', 401, { status: 401, code: 'AUTHENTICATION_REQUIRED', title: 'x' });
-    expect(navigate).toHaveBeenCalledWith('/login');
+    expect(navigate).toHaveBeenCalledTimes(1);
+    expect(navigate.mock.calls[0][0].toString()).toBe('/login');
+  });
+
+  it('forgets the cached user on an expired session and remembers the page', async () => {
+    const router = TestBed.inject(Router);
+    const session = TestBed.inject(SessionStore);
+    const navigate = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
+    vi.spyOn(router, 'url', 'get').mockReturnValue('/study_plan/read');
+    const clear = vi.spyOn(session, 'clear');
+
+    await fail('/api/v1/study-plan', 401, { status: 401, code: 'AUTHENTICATION_REQUIRED', title: 'x' });
+
+    expect(clear).toHaveBeenCalled();
+    expect(session.user()).toBeNull();
+    expect(navigate.mock.calls[0][0].toString()).toBe('/login?returnUrl=%2Fstudy_plan%2Fread');
   });
 });

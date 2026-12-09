@@ -87,6 +87,14 @@ export class SessionStore {
     this.set(null);
   }
 
+  /**
+   * Forgets the signed-in user without calling the backend: the session is already gone there
+   * (expired, revoked by an admin, ended by a password reset).
+   */
+  clear(): void {
+    this.set(null);
+  }
+
   private set(user: SessionUser | null): void {
     this.state.set(user);
     this.pending = Promise.resolve(user);
