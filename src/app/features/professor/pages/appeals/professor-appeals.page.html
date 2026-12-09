@@ -48,7 +48,7 @@
     } @else if (appeals().length === 0) {
       <ui-empty-state i18n-title icon="fa-calendar" title="No session in this view" />
     } @else {
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table class="table">
           <thead>
             <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Booked</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>

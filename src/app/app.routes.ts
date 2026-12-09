@@ -30,6 +30,12 @@ export const routes: Routes = [
       import('./features/registration/pages/registration/registration.page').then((m) => m.RegistrationPage),
   },
   {
+    path: 'activate-account',
+    title: $localize`Activate your account`,
+    loadComponent: () =>
+      import('./features/registration/pages/activate-account/activate-account.page').then((m) => m.ActivateAccountPage),
+  },
+  {
     path: 'forgot-password',
     title: $localize`Reset your password`,
     loadComponent: () =>

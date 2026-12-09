@@ -4970,24 +4970,6 @@
         <target>E-mail (la userai per accedere)</target>
       </segment>
     </unit>
-    <unit id="1036162979811176669">
-      <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:136,137</note>
-      </notes>
-      <segment>
-        <source>You already have an account: sign in and add the profile from your account menu. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/login&quot;&gt;" dispEnd="&lt;/a&gt;">Sign in</pc></source>
-        <target>Hai già un account: accedi e aggiungi il profilo dal menu del tuo account. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/login&quot;&gt;" dispEnd="&lt;/a&gt;">Accedi</pc></target>
-      </segment>
-    </unit>
-    <unit id="6394300029325789751">
-      <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:144</note>
-      </notes>
-      <segment>
-        <source>Creating your account…</source>
-        <target>Creazione dell&apos;account in corso…</target>
-      </segment>
-    </unit>
     <unit id="4155606867351787079">
       <notes>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:151,153</note>
@@ -5572,6 +5554,72 @@
       <segment>
         <source>Loading…</source>
         <target>Caricamento…</target>
+      </segment>
+    </unit>
+    <unit id="2682190146249786745">
+      <segment>
+        <source>Activate your account</source>
+        <target>Attiva il tuo account</target>
+      </segment>
+    </unit>
+    <unit id="495749779520810742">
+      <segment>
+        <source>This link is incomplete. Open the link from the e-mail again, or <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/registration&quot;&gt;" dispEnd="&lt;/a&gt;">register again</pc>.</source>
+        <target>Questo link è incompleto. Apri di nuovo il link dell&apos;e-mail, oppure <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/registration&quot;&gt;" dispEnd="&lt;/a&gt;">registrati di nuovo</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="924756965199827162">
+      <segment>
+        <source>Your account is active.</source>
+        <target>Il tuo account è attivo.</target>
+      </segment>
+    </unit>
+    <unit id="1712766838030994570">
+      <segment>
+        <source>Choose the password you&apos;ll sign in with.</source>
+        <target>Scegli la password con cui accederai.</target>
+      </segment>
+    </unit>
+    <unit id="2037539283265259139">
+      <segment>
+        <source>Activating…</source>
+        <target>Attivazione…</target>
+      </segment>
+    </unit>
+    <unit id="8035236875410017721">
+      <segment>
+        <source>Activate account</source>
+        <target>Attiva l&apos;account</target>
+      </segment>
+    </unit>
+    <unit id="1994992636424561057">
+      <segment>
+        <source>The link is invalid or has expired. Register again.</source>
+        <target>Il link non è valido o è scaduto. Registrati di nuovo.</target>
+      </segment>
+    </unit>
+    <unit id="6781072732106736456">
+      <segment>
+        <source>Check your e-mail: we sent the next step to <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ email }}"/></pc>.</source>
+        <target>Controlla la posta: abbiamo inviato il passo successivo a <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ email }}"/></pc>.</target>
+      </segment>
+    </unit>
+    <unit id="4112906908184108874">
+      <segment>
+        <source>Open the link in the e-mail within 24 hours to choose your password and activate the account. If you don&apos;t see it, look in the spam folder.</source>
+        <target>Apri il link dell&apos;e-mail entro 24 ore per scegliere la password e attivare l&apos;account. Se non la trovi, guarda nella cartella spam.</target>
+      </segment>
+    </unit>
+    <unit id="423394666138499797">
+      <segment>
+        <source>If this address already has an account, the e-mail tells you how to add the profile to it instead.</source>
+        <target>Se questo indirizzo ha già un account, l&apos;e-mail ti spiega invece come aggiungergli il profilo.</target>
+      </segment>
+    </unit>
+    <unit id="4806835648552379794">
+      <segment>
+        <source>We&apos;ll send you a link to confirm it and choose your password.</source>
+        <target>Ti invieremo un link per confermarla e scegliere la password.</target>
       </segment>
     </unit>
   </file>

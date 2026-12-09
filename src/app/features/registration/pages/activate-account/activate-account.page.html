@@ -1,0 +1,41 @@
+<div class="auth">
+  <h1 i18n>Activate your account</h1>
+
+  <section class="panel">
+    @if (!token()) {
+      <div class="alert alert--danger" role="alert">
+        <i class="fa-solid fa-link-slash" aria-hidden="true"></i>
+        <span i18n>This link is incomplete. Open the link from the e-mail again, or <a routerLink="/registration">register again</a>.</span>
+      </div>
+    } @else if (created(); as created) {
+      <div class="alert alert--success" role="status">
+        <i class="fa-solid fa-circle-check" aria-hidden="true"></i><span i18n>Your account is active.</span>
+      </div>
+      @if (created.referenceCode) {
+        <p i18n>Your @if (created.role === 'STUDENT') {student register number} @else {professor code} is
+          <span class="badge badge--primary code">{{ created.referenceCode }}</span>. Keep it: you'll need it at exams.</p>
+      }
+      <a i18n class="btn btn--primary btn--block" routerLink="/login">Sign in</a>
+    } @else {
+      <p i18n>Choose the password you'll sign in with.</p>
+      @if (error(); as error) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+      }
+      <form class="stack" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
+        <div class="field">
+          <label i18n for="password">Password</label>
+          <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="password-rules" required />
+          <app-password-rules #rules id="password-rules" [value]="password()" />
+        </div>
+        <div class="field">
+          <label i18n for="confirm">Repeat the password</label>
+          <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" required />
+          @if (mismatch()) { <span i18n class="field__error">The two passwords are different.</span> }
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" [disabled]="submitting()">
+          @if (submitting()) {<ng-container i18n>Activating…</ng-container>} @else {<ng-container i18n>Activate account</ng-container>}
+        </button>
+      </form>
+    }
+  </section>
+</div>

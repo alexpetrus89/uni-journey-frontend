@@ -1,15 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { startWith } from 'rxjs';
 
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationRequest } from '../../../../core/models/registration/registration-request.model';
-import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
 import { CountriesService } from '../../../../shared/countries/countries.service';
-import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationService } from '../../services/registration.service';
 
@@ -23,14 +21,13 @@ const PATTERN_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink, PasswordRulesComponent],
+  imports: [ReactiveFormsModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
 })
 export class RegistrationPage {
   private readonly registration = inject(RegistrationService);
-  private readonly router = inject(Router);
   private readonly countriesService = inject(CountriesService);
 
   protected readonly providers = API.auth;
@@ -41,8 +38,6 @@ export class RegistrationPage {
   protected readonly form = inject(NonNullableFormBuilder).group({
     role: this.roleControl(),
     username: ['', [Validators.required, Validators.email, Validators.maxLength(50)]],
-    password: ['', Validators.required],
-    confirm: ['', Validators.required],
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     dob: ['', Validators.required],
@@ -60,15 +55,15 @@ export class RegistrationPage {
 
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
   protected readonly role = computed(() => this.value().role);
-  protected readonly password = computed(() => this.value().password ?? '');
-  protected readonly mismatch = computed(() => !!this.value().confirm && this.value().confirm !== this.value().password);
 
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
-  /** 409 ACCOUNT_EXISTS: the e-mail or tax code belongs to an account that can add this profile itself. */
-  protected readonly accountExists = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
-  protected readonly created = signal<RegistrationResponse | null>(null);
+  /**
+   * The e-mail the request was sent for. The answer is the same whatever is already registered:
+   * the outcome (activation link, or a notice to an existing account) arrives by e-mail.
+   */
+  protected readonly requestedFor = signal<string | null>(null);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -99,24 +94,23 @@ export class RegistrationPage {
     return $localize`Invalid value.`;
   }
 
-  protected submit(rulesOk: boolean): void {
-    this.accountExists.set(false);
-    if (this.form.invalid || !rulesOk || this.mismatch()) {
+  protected submit(): void {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.error.set($localize`Some fields need your attention.`);
       return;
     }
     this.error.set(null);
     this.submitting.set(true);
-    this.registration.register(this.toRequest()).subscribe({
-      next: (created) => {
+    const request = this.toRequest();
+    this.registration.register(request).subscribe({
+      next: () => {
         this.submitting.set(false);
-        this.created.set(created);
+        this.requestedFor.set(request.username);
       },
       error: (err: ApiError) => {
         this.submitting.set(false);
         this.serverErrors.set(err?.errors ?? {});
-        this.accountExists.set(err?.code === 'ACCOUNT_EXISTS');
         this.error.set(
           err?.status === 503 ? $localize`Registration is temporarily unavailable. Try again later.` : (err?.message ?? $localize`Registration failed. Try again.`),
         );
@@ -124,16 +118,10 @@ export class RegistrationPage {
     });
   }
 
-  protected goToSignIn(): void {
-    void this.router.navigateByUrl('/login');
-  }
-
   private toRequest(): RegistrationRequest {
     const v = this.form.getRawValue();
     const common = {
       username: v.username.trim(),
-      password: v.password,
-      confirm: v.confirm,
       firstName: v.firstName.trim(),
       lastName: v.lastName.trim(),
       dob: v.dob,

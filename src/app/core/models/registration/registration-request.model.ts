@@ -2,8 +2,6 @@ export type RoleType = 'STUDENT' | 'PROFESSOR' | 'ADMIN';
 
 export interface BaseRegistrationRequest {
   username: string;
-  password: string;
-  confirm: string;
   firstName: string;
   lastName: string;
   dob: string;
@@ -35,3 +33,15 @@ export interface ProfessorRegistrationRequest extends BaseRegistrationRequest {
 export type RegistrationRequest =
   | StudentRegistrationRequest
   | ProfessorRegistrationRequest;
+
+/** Body of POST /registration/activation: the token from the e-mail link and the chosen password. */
+export interface ActivationRequest {
+  token: string;
+  password: string;
+  confirm: string;
+}
+
+/** 202 of POST /registration: the same answer whatever is already registered. */
+export interface RegistrationRequested {
+  message: string;
+}

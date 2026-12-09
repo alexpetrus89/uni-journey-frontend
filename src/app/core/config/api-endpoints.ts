@@ -28,6 +28,7 @@ export const API = {
   clientErrors: `${BASE}/client-errors`,
   registration: {
     register: `${BASE}/registration`,
+    activation: `${BASE}/registration/activation`,
   },
   csrf: {
     csrf: `${BASE}/csrf`
