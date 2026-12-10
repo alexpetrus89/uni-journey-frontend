@@ -1,6 +1,16 @@
 <div class="page">
   <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null" />
 
+  @if (graduated(); as career) {
+    <div class="alert alert--success" role="status">
+      <i class="fa-solid fa-award" aria-hidden="true"></i>
+      <span>
+        <ng-container i18n>You graduated in {{ career.degreeCourse?.name }} with {{ finalGrade(career) }}.</ng-container>
+        <a i18n routerLink="/user_student/careers">See your careers and continue with a master degree</a>
+      </span>
+    </div>
+  }
+
   <section class="progress panel" aria-labelledby="progress-title">
     <div class="spread">
       <h2 i18n id="progress-title">Your progress</h2>

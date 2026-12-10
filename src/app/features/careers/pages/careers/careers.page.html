@@ -1,0 +1,97 @@
+<div class="page page--narrow">
+  <ui-page-header i18n-title i18n-description title="Careers"
+                  description="Your degree courses over time. Each one has its own register, study plan and booklet." />
+
+  @if (careers.isLoading() && !careers.value()) {
+    <ui-loading [rows]="4" />
+  } @else if (careers.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your careers couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (careers.value(); as list) {
+    @if (canEnroll()) {
+      <section class="panel stack enroll" aria-labelledby="enroll-title">
+        <h2 i18n id="enroll-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Continue with a master degree</h2>
+        <p i18n class="muted">You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</p>
+        <form i18n-aria-label class="form-grid" [formGroup]="form" (ngSubmit)="enroll(list)" novalidate aria-label="Enroll in a master degree course">
+          <div class="field">
+            <label i18n for="degreeCourseName">Master degree course</label>
+            <select id="degreeCourseName" formControlName="degreeCourseName">
+              <option i18n value="">Choose a degree course</option>
+              @for (course of masters(); track course.name) {
+                <option [value]="course.name">{{ course.name }}</option>
+              }
+            </select>
+            @if (form.controls.degreeCourseName.touched && form.controls.degreeCourseName.invalid) {
+              <span i18n class="field__error">Required.</span>
+            }
+          </div>
+          <div class="field">
+            <label i18n for="ordering">Study plan regulation</label>
+            <input id="ordering" formControlName="ordering" />
+            @if (form.controls.ordering.touched && form.controls.ordering.invalid) {
+              <span i18n class="field__error">Required.</span>
+            }
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" [disabled]="busy()">@if (busy()) {<ng-container i18n>Enrolling…</ng-container>} @else {<ng-container i18n>Enroll</ng-container>}</button>
+          </div>
+        </form>
+        @if (error(); as e) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+        }
+      </section>
+    }
+
+    <ol class="careers">
+      @for (career of items(); track career.careerId) {
+        <li class="panel stack career" [class.career--current]="career.current">
+          <header class="spread">
+            <div>
+              <h2 class="career__name">{{ career.degreeCourse?.name ?? '—' }}</h2>
+              <span class="muted">
+                @if (career.degreeCourse?.graduationClass === 'MASTER') {<ng-container i18n>Master degree</ng-container>}
+                @else if (career.degreeCourse?.graduationClass === 'BACHELOR') {<ng-container i18n>Bachelor degree</ng-container>}
+                @else { {{ career.degreeCourse?.graduationClass }} }
+                · <ng-container i18n>Register</ng-container> <span class="code">{{ career.register }}</span>
+              </span>
+            </div>
+            <span class="cluster">
+              @if (career.current) { <span i18n class="badge badge--primary">Current</span> }
+              @if (career.status === 'GRADUATED') {
+                <span i18n class="badge badge--seal"><i class="fa-solid fa-award" aria-hidden="true"></i> Graduated</span>
+              } @else {
+                <span i18n class="badge badge--success">Enrolled</span>
+              }
+            </span>
+          </header>
+
+          <ul class="list">
+            <li><span i18n class="muted">Enrolled on</span><span>{{ career.enrolledOn }}</span></li>
+            @if (career.graduatedOn) {
+              <li><span i18n class="muted">Graduated on</span><span>{{ career.graduatedOn }}</span></li>
+              <li><span i18n class="muted">Final grade</span><strong>{{ finalGrade(career) }}</strong></li>
+            }
+            @if (career.totalCfu) {
+              <li><span i18n class="muted">CFU earned</span><span>{{ career.earnedCfu }} / {{ career.totalCfu }}</span></li>
+            }
+          </ul>
+          @if (career.totalCfu) {
+            <div i18n-aria-label class="meter" role="progressbar" aria-label="CFU earned out of the study plan"
+                 [attr.aria-valuenow]="progress(career)" aria-valuemin="0" aria-valuemax="100">
+              <span [style.width.%]="progress(career)"></span>
+            </div>
+          }
+
+          @if (hasBooklet(career)) {
+            <div class="cluster">
+              <a i18n class="btn btn--sm" routerLink="/user_student/examinations/booklet" [queryParams]="bookletQuery(career)">
+                <i class="fa-solid fa-book" aria-hidden="true"></i> Open the booklet
+              </a>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li><ui-empty-state i18n-title i18n-text icon="fa-user-graduate" title="No careers yet" text="Your enrollment appears here." /></li>
+      }
+    </ol>
+  }
+</div>

@@ -21,6 +21,10 @@ export const API = {
     dataExport:       `${BASE}/me/data-export`,
   },
   accounts: `${BASE}/accounts`,
+  /** Student careers: the logged-in student's (GET, POST to enroll in a master). */
+  careers: `${BASE}/student/careers`,
+  /** Admin: students; careers of one at `${students}/{id}/careers`. */
+  students: `${BASE}/students`,
   auditEvents: `${BASE}/audit-events`,
   system: {
     websocket: `${BASE}/system/websocket`,

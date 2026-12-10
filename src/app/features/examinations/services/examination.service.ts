@@ -14,10 +14,13 @@ export class ExaminationService {
   private readonly hal = inject(HalClient);
   private readonly baseUrl = '/api/v1/examination';
 
-  /** Student's booklet — completed examinations. */
-  getBooklet(): Observable<readonly Examination[]> {
+  /**
+   * Student's booklet — completed examinations. Without `register`, the current career's; with
+   * it, the booklet of another of the student's careers (e.g. the bachelor during the master).
+   */
+  getBooklet(register?: string | null): Observable<readonly Examination[]> {
     return this.http
-      .get<HalCollection<Examination>>(`${this.baseUrl}/booklet`)
+      .get<HalCollection<Examination>>(`${this.baseUrl}/booklet`, register ? { params: { register } } : {})
       .pipe(map((c) => embedded(c, 'examinations')));
   }
 

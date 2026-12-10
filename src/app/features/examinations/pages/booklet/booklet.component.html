@@ -1,5 +1,9 @@
 <div class="page">
-  <ui-page-header i18n-title i18n-description title="Booklet" description="Every exam you passed and accepted, with the averages used for graduation." />
+  @if (register(); as reg) {
+    <ui-page-header i18n-title i18n-description i18n-backLabel title="Booklet of register {{ reg }}" description="The exams of one of your previous careers." back="/user_student/careers" backLabel="Careers" />
+  } @else {
+    <ui-page-header i18n-title i18n-description title="Booklet" description="Every exam you passed and accepted, with the averages used for graduation." />
+  }
 
   @if (booklet.isLoading()) {
     <ui-loading [rows]="6" />

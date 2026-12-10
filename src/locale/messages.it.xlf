@@ -5898,5 +5898,400 @@
         <target>Caricamento…</target>
       </segment>
     </unit>
+    <unit id="5779770381601735038">
+      <notes>
+        <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:24,25</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:26</note>
+      </notes>
+      <segment>
+        <source>Careers</source>
+      <target>Carriere</target>
+      </segment>
+    </unit>
+    <unit id="65492453301793474">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:28,29</note>
+      </notes>
+      <segment>
+        <source>The careers couldn&apos;t be loaded.</source>
+      <target>Non è stato possibile caricare le carriere.</target>
+      </segment>
+    </unit>
+    <unit id="3301086086650990787">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:36</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:54</note>
+      </notes>
+      <segment>
+        <source>Register</source>
+      <target>Matricola</target>
+      </segment>
+    </unit>
+    <unit id="7974454081628945184">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:37,38</note>
+      </notes>
+      <segment>
+        <source>enrolled on <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn }}"/></source>
+      <target>iscritto il <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3070551433901815771">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44</note>
+      </notes>
+      <segment>
+        <source>Graduated on <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn }}"/></source>
+      <target>Laureato il <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn }}"/></target>
+      </segment>
+    </unit>
+    <unit id="8361858401073797893">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44,45</note>
+      </notes>
+      <segment>
+        <source>Graduated · <ph id="0" equiv="INTERPOLATION" disp="{{ finalGrade(career) }}"/></source>
+      <target>Laureato · <ph id="0" equiv="INTERPOLATION" disp="{{ finalGrade(career) }}"/></target>
+      </segment>
+    </unit>
+    <unit id="532207452900928798">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:46,47</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:62,63</note>
+      </notes>
+      <segment>
+        <source>Enrolled</source>
+      <target>Iscritto</target>
+      </segment>
+    </unit>
+    <unit id="9135157344544506882">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:55,56</note>
+      </notes>
+      <segment>
+        <source>Every course of the current study plan is in the booklet: the degree can be awarded.</source>
+      <target>Tutti gli esami del piano di studi attuale sono nel libretto: si può conferire il titolo.</target>
+      </segment>
+    </unit>
+    <unit id="2967491586432986280">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:58,59</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Award the degree </source>
+      <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Conferisci il titolo </target>
+      </segment>
+    </unit>
+    <unit id="1782536211234503418">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:62,63</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:76</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:132</note>
+      </notes>
+      <segment>
+        <source>Award the degree</source>
+      <target>Conferisci il titolo</target>
+      </segment>
+    </unit>
+    <unit id="2881562912666601247">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:64,65</note>
+      </notes>
+      <segment>
+        <source>Final grade (out of 110)</source>
+      <target>Voto di laurea (su 110)</target>
+      </segment>
+    </unit>
+    <unit id="3239076135798907652">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:67,68</note>
+      </notes>
+      <segment>
+        <source>Between <ph id="0" equiv="INTERPOLATION" disp="{{ minGrade }}"/> and <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxGrade }}"/>.</source>
+      <target>Tra <ph id="0" equiv="INTERPOLATION" disp="{{ minGrade }}"/> e <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxGrade }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="6366146702431298754">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:72</note>
+      </notes>
+      <segment>
+        <source>Cum laude (only with 110)</source>
+      <target>Lode (solo con 110)</target>
+      </segment>
+    </unit>
+    <unit id="7747643282899236932">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:74,75</note>
+      </notes>
+      <segment>
+        <source>The degree is dated today and closes the career: no more bookings or study plan changes.</source>
+      <target>Il titolo ha la data di oggi e chiude la carriera: niente più prenotazioni né modifiche al piano di studi.</target>
+      </segment>
+    </unit>
+    <unit id="4374603368547193019">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:130</note>
+      </notes>
+      <segment>
+        <source>Award the degree?</source>
+      <target>Conferire il titolo?</target>
+      </segment>
+    </unit>
+    <unit id="6004186352655110798">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:131</note>
+      </notes>
+      <segment>
+        <source>Final grade <ph id="0" equiv="PH" disp="finalGrade"/>/110<ph id="1" equiv="PH_1" disp="honors ? $localize` cum laude` : &apos;&apos;"/>. The career is closed and cannot be reopened.</source>
+      <target>Voto di laurea <ph id="0" equiv="PH" disp="finalGrade"/>/110<ph id="1" equiv="PH_1" disp="honors ? $localize` cum laude` : &apos;&apos;"/>. La carriera viene chiusa e non si può riaprire.</target>
+      </segment>
+    </unit>
+    <unit id="8326344627411685584">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:131</note>
+      </notes>
+      <segment>
+        <source> cum laude</source>
+      <target> e lode</target>
+      </segment>
+    </unit>
+    <unit id="1244131718855778640">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:141</note>
+      </notes>
+      <segment>
+        <source>Degree awarded.</source>
+      <target>Titolo conferito.</target>
+      </segment>
+    </unit>
+    <unit id="4305164632771906953">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:146</note>
+      </notes>
+      <segment>
+        <source>The degree could not be awarded.</source>
+      <target>Non è stato possibile conferire il titolo.</target>
+      </segment>
+    </unit>
+    <unit id="2922254558355303801">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:50</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="career.finalGrade"/>/110 cum laude</source>
+      <target><ph id="0" equiv="PH" disp="career.finalGrade"/>/110 e lode</target>
+      </segment>
+    </unit>
+    <unit id="1449926882697774001">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>Your degree courses over time. Each one has its own register, study plan and booklet.</source>
+      <target>I tuoi corsi di laurea nel tempo. Ognuno ha la sua matricola, il suo piano di studi e il suo libretto.</target>
+      </segment>
+    </unit>
+    <unit id="567037119961738616">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:8</note>
+      </notes>
+      <segment>
+        <source>Your careers couldn&apos;t be loaded</source>
+      <target>Non è stato possibile caricare le tue carriere</target>
+      </segment>
+    </unit>
+    <unit id="133127440655982894">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:12,13</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Continue with a master degree</source>
+      <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Prosegui con la laurea magistrale</target>
+      </segment>
+    </unit>
+    <unit id="4074457340661468773">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</source>
+      <target>Hai conseguito la laurea triennale. Iscriviti a un corso di laurea magistrale: avrai una nuova matricola e un nuovo piano di studi, e il libretto della triennale resta consultabile qui.</target>
+      </segment>
+    </unit>
+    <unit id="9207854388174425103">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source>Enroll in a master degree course</source>
+      <target>Iscriviti a un corso di laurea magistrale</target>
+      </segment>
+    </unit>
+    <unit id="3277057956671820">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Master degree course</source>
+      <target>Corso di laurea magistrale</target>
+      </segment>
+    </unit>
+    <unit id="5680175011793547528">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:35</note>
+      </notes>
+      <segment>
+        <source>Enrolling…</source>
+      <target>Iscrizione in corso…</target>
+      </segment>
+    </unit>
+    <unit id="5409908137253431046">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:35</note>
+      </notes>
+      <segment>
+        <source>Enroll</source>
+      <target>Iscriviti</target>
+      </segment>
+    </unit>
+    <unit id="228547371196384047">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:51</note>
+      </notes>
+      <segment>
+        <source>Master degree</source>
+      <target>Laurea magistrale</target>
+      </segment>
+    </unit>
+    <unit id="2245082334155323244">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:52</note>
+      </notes>
+      <segment>
+        <source>Bachelor degree</source>
+      <target>Laurea triennale</target>
+      </segment>
+    </unit>
+    <unit id="451167721437197473">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Graduated</source>
+      <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Laureato</target>
+      </segment>
+    </unit>
+    <unit id="5941693139329380583">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:68</note>
+      </notes>
+      <segment>
+        <source>Enrolled on</source>
+      <target>Iscritto il</target>
+      </segment>
+    </unit>
+    <unit id="7324145068338831248">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:70</note>
+      </notes>
+      <segment>
+        <source>Graduated on</source>
+      <target>Laureato il</target>
+      </segment>
+    </unit>
+    <unit id="4771165758828028463">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:71</note>
+      </notes>
+      <segment>
+        <source>Final grade</source>
+      <target>Voto di laurea</target>
+      </segment>
+    </unit>
+    <unit id="7672921161537720332">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:87,89</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-book&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Open the booklet </source>
+      <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-book&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Apri il libretto </target>
+      </segment>
+    </unit>
+    <unit id="3312460175460614394">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:93</note>
+      </notes>
+      <segment>
+        <source>No careers yet</source>
+      <target>Nessuna carriera</target>
+      </segment>
+    </unit>
+    <unit id="4988032037684880296">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:93,94</note>
+      </notes>
+      <segment>
+        <source>Your enrollment appears here.</source>
+      <target>Qui compare la tua iscrizione.</target>
+      </segment>
+    </unit>
+    <unit id="7173444563262157871">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:77</note>
+      </notes>
+      <segment>
+        <source>You are enrolled in <ph id="0" equiv="PH" disp="career.degreeCourse?.name ?? v.degreeCourseName"/>. Your new register is <ph id="1" equiv="PH_1" disp="career.register"/>.</source>
+      <target>Sei iscritto a <ph id="0" equiv="PH" disp="career.degreeCourse?.name ?? v.degreeCourseName"/>. La tua nuova matricola è <ph id="1" equiv="PH_1" disp="career.register"/>.</target>
+      </segment>
+    </unit>
+    <unit id="1816965777079061836">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:82</note>
+      </notes>
+      <segment>
+        <source>The enrollment could not be completed.</source>
+      <target>Non è stato possibile completare l&apos;iscrizione.</target>
+      </segment>
+    </unit>
+    <unit id="2026825150940476060">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3</note>
+      </notes>
+      <segment>
+        <source>Booklet of register <ph id="0" equiv="INTERPOLATION" disp="{{ reg }}"/></source>
+      <target>Libretto della matricola <ph id="0" equiv="INTERPOLATION" disp="{{ reg }}"/></target>
+      </segment>
+    </unit>
+    <unit id="7045838549410700011">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3</note>
+      </notes>
+      <segment>
+        <source>The exams of one of your previous careers.</source>
+      <target>Gli esami di una tua carriera precedente.</target>
+      </segment>
+    </unit>
+    <unit id="5033625486358681735">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:8,9</note>
+      </notes>
+      <segment>
+        <source>You graduated in <ph id="0" equiv="INTERPOLATION" disp="{{ career.degreeCourse?.name }}"/> with <ph id="1" equiv="INTERPOLATION_1" disp="{{ finalGrade(career) }}"/>.</source>
+      <target>Ti sei laureato in <ph id="0" equiv="INTERPOLATION" disp="{{ career.degreeCourse?.name }}"/> con <ph id="1" equiv="INTERPOLATION_1" disp="{{ finalGrade(career) }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="7865547386018394758">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>See your careers and continue with a master degree</source>
+      <target>Vedi le tue carriere e prosegui con la magistrale</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
