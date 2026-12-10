@@ -156,5 +156,9 @@
         <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
       }
     </section>
+
+    @if (has('STUDENT')) {
+      <app-student-careers [accountId]="a.id" />
+    }
   }
 </div>

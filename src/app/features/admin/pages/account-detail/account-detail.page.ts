@@ -23,6 +23,7 @@ import {
   removeProfileRel,
 } from '../../models/account.model';
 import { AccountsService } from '../../services/accounts.service';
+import { StudentCareersComponent } from './student-careers.component';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
@@ -42,7 +43,7 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent, StudentCareersComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `

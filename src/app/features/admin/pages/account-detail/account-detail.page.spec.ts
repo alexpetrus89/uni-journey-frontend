@@ -34,6 +34,11 @@ describe('AccountDetailPage sign-in panel', () => {
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     http.expectOne('/api/v1/accounts/u-1').flush(view);
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    // The student section embeds the careers panel, which loads the careers of the account.
+    http.expectOne((r) => r.url.endsWith('/students/u-1/careers')).flush({ _embedded: { careers: [] }, _links: {} });
     await fixture.whenStable();
     fixture.detectChanges();
     return { fixture, http, page: fixture.nativeElement as HTMLElement };

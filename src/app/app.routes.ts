@@ -76,6 +76,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/student/pages/home/student-home.page').then((m) => m.StudentHomePage),
       },
       {
+        path: 'careers',
+        title: $localize`Careers`,
+        loadComponent: () => import('./features/careers/pages/careers/careers.page').then((m) => m.CareersPage),
+      },
+      {
         path: 'examinations',
         loadChildren: () => import('./features/examinations/examinations.routes').then((m) => m.EXAMINATIONS_ROUTES),
       },

@@ -11,6 +11,8 @@ import { ExaminationAppealService } from '../../../examinations/services/examina
 import { ExaminationOutcomeService } from '../../../examinations/services/examination-outcome.service';
 import { ExaminationService } from '../../../examinations/services/examination.service';
 import { StudyPlanService } from '../../../study_plan/services/study-plan.service';
+import { currentCareer, finalGradeLabel } from '../../../careers/models/career.model';
+import { CareersService } from '../../../careers/services/careers.service';
 
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
@@ -33,6 +35,15 @@ export class StudentHomePage {
   private readonly plan = rxResource({ stream: () => this.plans.getStudyPlan() });
   protected readonly bookings = rxResource({ stream: () => this.appeals.getBookedAppeals() });
   protected readonly outcomes = rxResource({ stream: () => this.results.getStudentOutcomes() });
+  private readonly careerService = inject(CareersService);
+  private readonly careers = rxResource({ stream: () => this.careerService.mine() });
+
+  /** The current career when its degree has been awarded: the student can go on with a master. */
+  protected readonly graduated = computed(() => {
+    const current = currentCareer(this.careers.value()?.items ?? []);
+    return current?.status === 'GRADUATED' ? current : null;
+  });
+  protected readonly finalGrade = finalGradeLabel;
 
   protected readonly summary = computed(() => computeBookletSummary(this.booklet.value() ?? []));
   protected readonly planCfu = computed(() => (this.plan.value()?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));

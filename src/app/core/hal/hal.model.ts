@@ -49,6 +49,9 @@ export const Rels = {
   REPLACE: 'replace',               // GET (swap candidates)
   SWAP: 'swap',                     // PUT
   CREATE_APPEAL: 'create-appeal',   // POST
+  CAREERS: 'careers',               // GET
+  ENROLL: 'enroll',                 // POST
+  GRADUATE: 'graduate',             // POST
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',
