@@ -1,4 +1,4 @@
-import { Career, careerProgress, currentCareer, finalGradeLabel } from './career.model';
+import { Career, careerDocuments, careerProgress, currentCareer, documentRel, finalGradeLabel } from './career.model';
 
 function career(overrides: Partial<Career> = {}): Career {
   return {
@@ -35,5 +35,22 @@ describe('career model', () => {
     const now = career({ careerId: 'now' });
     expect(currentCareer([now, old])?.careerId).toBe('now');
     expect(currentCareer([old])).toBeUndefined();
+  });
+});
+
+describe('career documents', () => {
+  it('lists only the documents the backend links, in a fixed order', () => {
+    const graduated = career({
+      status: 'GRADUATED',
+      _links: {
+        'document-degree-certificate': { href: '/api/v1/student/careers/100001/documents/degree-certificate' },
+        'document-booklet': { href: '/api/v1/student/careers/100001/documents/booklet' },
+        booklet: { href: '/api/v1/examination/booklet?register=100001' },
+      },
+    });
+
+    expect(careerDocuments(graduated)).toEqual(['booklet', 'degree-certificate']);
+    expect(careerDocuments(career())).toEqual([]);
+    expect(documentRel('transcript')).toBe('document-transcript');
   });
 });

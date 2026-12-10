@@ -6293,5 +6293,59 @@
       <target>Vedi le tue carriere e prosegui con la magistrale</target>
       </segment>
     </unit>
+    <unit id="2448445405887448647">
+      <notes>
+        <note category="location">src/app/features/careers/components/career-documents.component.ts:18,19</note>
+      </notes>
+      <segment>
+        <source>PDF documents</source>
+        <target>Documenti PDF</target>
+      </segment>
+    </unit>
+    <unit id="1078086213791508844">
+      <notes>
+        <note category="location">src/app/features/careers/components/career-documents.component.ts:53</note>
+      </notes>
+      <segment>
+        <source>The document could not be generated. Try again in a moment.</source>
+        <target>Non è stato possibile generare il documento. Riprova tra poco.</target>
+      </segment>
+    </unit>
+    <unit id="1236675548020608902">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:82</note>
+      </notes>
+      <segment>
+        <source>Transcript of records</source>
+        <target>Certificato degli esami sostenuti</target>
+      </segment>
+    </unit>
+    <unit id="7953184749293002084">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:84</note>
+      </notes>
+      <segment>
+        <source>Enrollment certificate</source>
+        <target>Certificato di iscrizione</target>
+      </segment>
+    </unit>
+    <unit id="3771400067057785749">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:86</note>
+      </notes>
+      <segment>
+        <source>Degree certificate</source>
+        <target>Certificato di laurea</target>
+      </segment>
+    </unit>
+    <unit id="8875062141134122860">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:80</note>
+      </notes>
+      <segment>
+        <source>Booklet printout</source>
+        <target>Stampa del libretto</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
