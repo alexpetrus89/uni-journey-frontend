@@ -83,7 +83,7 @@
     <unit id="5779770381601735038">
       <notes>
         <note category="location">src/app/app.routes.ts:80</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:24,25</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:26,27</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
         <note category="location">src/app/layout/app-shell/nav.ts:26</note>
@@ -680,7 +680,7 @@
     <unit id="6603000223840533819">
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:15,16</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:42,43</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44,45</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:58,59</note>
       </notes>
       <segment>
@@ -908,7 +908,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:84</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:81</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:76</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:79</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:31</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:50</note>
       </notes>
@@ -1432,7 +1432,7 @@
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:82,83</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:150,151</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:77,78</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:80,81</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:38,39</note>
         <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
       </notes>
@@ -1657,7 +1657,7 @@
     </unit>
     <unit id="65492453301793474">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:28,29</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:30,31</note>
       </notes>
       <segment>
         <source>The careers couldn&apos;t be loaded.</source>
@@ -1665,7 +1665,7 @@
     </unit>
     <unit id="3301086086650990787">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:36</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:38</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:54</note>
       </notes>
       <segment>
@@ -1674,7 +1674,7 @@
     </unit>
     <unit id="7974454081628945184">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:37,38</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:39,40</note>
       </notes>
       <segment>
         <source>enrolled on <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn }}"/></source>
@@ -1682,7 +1682,7 @@
     </unit>
     <unit id="3070551433901815771">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:46</note>
       </notes>
       <segment>
         <source>Graduated on <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn }}"/></source>
@@ -1690,7 +1690,7 @@
     </unit>
     <unit id="8361858401073797893">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44,45</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:46,47</note>
       </notes>
       <segment>
         <source>Graduated · <ph id="0" equiv="INTERPOLATION" disp="{{ finalGrade(career) }}"/></source>
@@ -1698,7 +1698,7 @@
     </unit>
     <unit id="532207452900928798">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:46,47</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:48,49</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:62,63</note>
       </notes>
       <segment>
@@ -1707,7 +1707,7 @@
     </unit>
     <unit id="9135157344544506882">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:55,56</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:58,59</note>
       </notes>
       <segment>
         <source>Every course of the current study plan is in the booklet: the degree can be awarded.</source>
@@ -1715,7 +1715,7 @@
     </unit>
     <unit id="2967491586432986280">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:58,59</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:61,62</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Award the degree </source>
@@ -1723,9 +1723,9 @@
     </unit>
     <unit id="1782536211234503418">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:62,63</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:76</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:132</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:65,66</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:79</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:137</note>
       </notes>
       <segment>
         <source>Award the degree</source>
@@ -1733,7 +1733,7 @@
     </unit>
     <unit id="2881562912666601247">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:64,65</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:67,68</note>
       </notes>
       <segment>
         <source>Final grade (out of 110)</source>
@@ -1741,7 +1741,7 @@
     </unit>
     <unit id="3239076135798907652">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:67,68</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:70,71</note>
       </notes>
       <segment>
         <source>Between <ph id="0" equiv="INTERPOLATION" disp="{{ minGrade }}"/> and <ph id="1" equiv="INTERPOLATION_1" disp="{{ maxGrade }}"/>.</source>
@@ -1749,7 +1749,7 @@
     </unit>
     <unit id="6366146702431298754">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:72</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:75</note>
       </notes>
       <segment>
         <source>Cum laude (only with 110)</source>
@@ -1757,7 +1757,7 @@
     </unit>
     <unit id="7747643282899236932">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:74,75</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:77,78</note>
       </notes>
       <segment>
         <source>The degree is dated today and closes the career: no more bookings or study plan changes.</source>
@@ -1765,7 +1765,7 @@
     </unit>
     <unit id="4374603368547193019">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:130</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:135</note>
       </notes>
       <segment>
         <source>Award the degree?</source>
@@ -1773,7 +1773,7 @@
     </unit>
     <unit id="6004186352655110798">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:131</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:136</note>
       </notes>
       <segment>
         <source>Final grade <ph id="0" equiv="PH" disp="finalGrade"/>/110<ph id="1" equiv="PH_1" disp="honors ? $localize` cum laude` : &apos;&apos;"/>. The career is closed and cannot be reopened.</source>
@@ -1781,7 +1781,7 @@
     </unit>
     <unit id="8326344627411685584">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:131</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:136</note>
       </notes>
       <segment>
         <source> cum laude</source>
@@ -1789,7 +1789,7 @@
     </unit>
     <unit id="1244131718855778640">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:141</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:146</note>
       </notes>
       <segment>
         <source>Degree awarded.</source>
@@ -1797,7 +1797,7 @@
     </unit>
     <unit id="4305164632771906953">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:146</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:151</note>
       </notes>
       <segment>
         <source>The degree could not be awarded.</source>
@@ -3195,12 +3195,60 @@
         <source>16 letters or digits.</source>
       </segment>
     </unit>
+    <unit id="2448445405887448647">
+      <notes>
+        <note category="location">src/app/features/careers/components/career-documents.component.ts:18,19</note>
+      </notes>
+      <segment>
+        <source>PDF documents</source>
+      </segment>
+    </unit>
+    <unit id="1078086213791508844">
+      <notes>
+        <note category="location">src/app/features/careers/components/career-documents.component.ts:53</note>
+      </notes>
+      <segment>
+        <source>The document could not be generated. Try again in a moment.</source>
+      </segment>
+    </unit>
     <unit id="2922254558355303801">
       <notes>
         <note category="location">src/app/features/careers/models/career.model.ts:50</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="career.finalGrade"/>/110 cum laude</source>
+      </segment>
+    </unit>
+    <unit id="8875062141134122860">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:80</note>
+      </notes>
+      <segment>
+        <source>Booklet printout</source>
+      </segment>
+    </unit>
+    <unit id="1236675548020608902">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:82</note>
+      </notes>
+      <segment>
+        <source>Transcript of records</source>
+      </segment>
+    </unit>
+    <unit id="7953184749293002084">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:84</note>
+      </notes>
+      <segment>
+        <source>Enrollment certificate</source>
+      </segment>
+    </unit>
+    <unit id="3771400067057785749">
+      <notes>
+        <note category="location">src/app/features/careers/models/career.model.ts:86</note>
+      </notes>
+      <segment>
+        <source>Degree certificate</source>
       </segment>
     </unit>
     <unit id="1449926882697774001">
@@ -3343,7 +3391,7 @@
     </unit>
     <unit id="3312460175460614394">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:93</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:94</note>
       </notes>
       <segment>
         <source>No careers yet</source>
@@ -3351,7 +3399,7 @@
     </unit>
     <unit id="4988032037684880296">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:93,94</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:94,95</note>
       </notes>
       <segment>
         <source>Your enrollment appears here.</source>
@@ -3359,7 +3407,7 @@
     </unit>
     <unit id="7173444563262157871">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:77</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:79</note>
       </notes>
       <segment>
         <source>You are enrolled in <ph id="0" equiv="PH" disp="career.degreeCourse?.name ?? v.degreeCourseName"/>. Your new register is <ph id="1" equiv="PH_1" disp="career.register"/>.</source>
@@ -3367,7 +3415,7 @@
     </unit>
     <unit id="1816965777079061836">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:82</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:84</note>
       </notes>
       <segment>
         <source>The enrollment could not be completed.</source>
