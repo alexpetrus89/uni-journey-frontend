@@ -12,9 +12,11 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { PagerComponent } from '../../../../shared/ui/pager.component';
-import { AppealFilter, ProfessorAppeal } from '../../models/teaching.model';
+import { AppealFilter, ProfessorAppeal, teachingKey, teachingLabel } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
+import { appealLabel } from '../../../examinations/models/examination-appeal.model';
 
 type View = 'upcoming' | 'grade' | 'all';
 
@@ -25,7 +27,7 @@ type PageRequest = { view: View; from?: HalPage<ProfessorAppeal>; rel?: string; 
 
 @Component({
   selector: 'app-professor-appeals',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
+  imports: [AppealLabelPipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-appeals.page.html',
   styleUrl: './professor-appeals.page.scss',
@@ -52,6 +54,8 @@ export class ProfessorAppealsPage {
   protected readonly expanded = signal<number | null>(null);
   protected readonly saving = signal(false);
   protected readonly minDate = tomorrowIso();
+  protected readonly teachingKey = teachingKey;
+  protected readonly teachingLabel = teachingLabel;
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     courseId: ['', Validators.required],
@@ -85,18 +89,18 @@ export class ProfessorAppealsPage {
       this.form.markAllAsTouched();
       return;
     }
-    const { courseId, date, description } = this.form.getRawValue();
-    const course = this.courses().find((c) => c.id === courseId);
+    const { courseId: key, date, description } = this.form.getRawValue();
+    const course = this.courses().find((c) => teachingKey(c) === key);
     if (!course || !hasLink(course, Rels.CREATE_APPEAL)) {
       this.toast.error($localize`You can't schedule exams for this course.`);
       return;
     }
     this.saving.set(true);
-    this.teaching.createAppeal(course, { courseId, date, description: description.trim() || null }).subscribe({
+    this.teaching.createAppeal(course, { courseId: course.id, moduleId: course.moduleId ?? null, date, description: description.trim() || null }).subscribe({
       next: (created) => {
         this.saving.set(false);
-        this.form.reset({ courseId, date: '', description: '' });
-        this.toast.success($localize`Exam scheduled: ${created.course}, ${created.date}.`);
+        this.form.reset({ courseId: key, date: '', description: '' });
+        this.toast.success($localize`Exam scheduled: ${appealLabel(created)}, ${created.date}.`);
         this.reload('upcoming');
       },
       error: (err: ApiError) => {
@@ -110,7 +114,7 @@ export class ProfessorAppealsPage {
     if (!this.canDelete(a)) return;
     const ok = await this.confirm.confirm({
       title: $localize`Delete this exam session?`,
-      message: $localize`${a.course} on ${a.date} will be removed. Nobody has booked it yet.`,
+      message: $localize`${appealLabel(a)} on ${a.date} will be removed. Nobody has booked it yet.`,
       confirmLabel: $localize`Delete session`,
       danger: true,
     });

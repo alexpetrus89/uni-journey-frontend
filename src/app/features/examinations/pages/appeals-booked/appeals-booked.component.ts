@@ -9,14 +9,15 @@ import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { ExaminationAppeal } from '../../models/examination-appeal.model';
+import { appealLabel, ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 
 /** The student's bookings; each can be cancelled until the day before the exam (link `cancel-booking`). */
 @Component({
   selector: 'app-appeals-booked',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './appeals-booked.component.html',
 })
@@ -37,7 +38,7 @@ export class AppealsBookedComponent {
     if (this.busyId() !== null || !this.canCancel(appeal)) return;
     const ok = await this.confirm.confirm({
       title: $localize`Cancel this booking?`,
-      message: $localize`You will no longer be on the list for ${appeal.course} on ${appeal.date}. You can book again while bookings are open.`,
+      message: $localize`You will no longer be on the list for ${appealLabel(appeal)} on ${appeal.date}. You can book again while bookings are open.`,
       confirmLabel: $localize`Cancel booking`,
       cancelLabel: $localize`Keep it`,
       danger: true,
@@ -48,7 +49,7 @@ export class AppealsBookedComponent {
       next: () => {
         this.busyId.set(null);
         this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
-        this.toast.success($localize`Booking cancelled: ${appeal.course}.`);
+        this.toast.success($localize`Booking cancelled: ${appealLabel(appeal)}.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

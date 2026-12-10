@@ -6293,5 +6293,78 @@
       <target>Vedi le tue carriere e prosegui con la magistrale</target>
       </segment>
     </unit>
+    <unit id="4012662621178629116">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:19,20</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Integrated courses in progress</source>
+        <target>Esami integrati in corso</target>
+      </segment>
+    </unit>
+    <unit id="3085862771775277128">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:21,22</note>
+      </notes>
+      <segment>
+        <source>An integrated course is recorded when you pass all its modules within the same academic year.</source>
+        <target>Un esame integrato viene verbalizzato quando superi tutti i suoi moduli nello stesso anno accademico.</target>
+      </segment>
+    </unit>
+    <unit id="1989284035024225695">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:41,42</note>
+      </notes>
+      <segment>
+        <source>to pass</source>
+        <target>da superare</target>
+      </segment>
+    </unit>
+    <unit id="5379478999308110517">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:46,47</note>
+      </notes>
+      <segment>
+        <source>The modules passed in <ph id="0" equiv="INTERPOLATION" disp="{{ partial.academicYear }}"/> have lapsed: take them again.</source>
+        <target>I moduli superati nel <ph id="0" equiv="INTERPOLATION" disp="{{ partial.academicYear }}"/> sono decaduti: vanno sostenuti di nuovo.</target>
+      </segment>
+    </unit>
+    <unit id="3035853039376365894">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:48,49</note>
+      </notes>
+      <segment>
+        <source>Pass the missing modules by <ph id="0" equiv="INTERPOLATION" disp="{{ partial.validUntil }}"/> (academic year <ph id="1" equiv="INTERPOLATION_1" disp="{{ partial.academicYear }}"/>).</source>
+        <target>Supera i moduli mancanti entro il <ph id="0" equiv="INTERPOLATION" disp="{{ partial.validUntil }}"/> (anno accademico <ph id="1" equiv="INTERPOLATION_1" disp="{{ partial.academicYear }}"/>).</target>
+      </segment>
+    </unit>
+    <unit id="105706210568663519">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:23,24</note>
+      </notes>
+      <segment>
+        <source>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module within the same academic year (by 31 August). Refuse it to take the module again.</source>
+        <target>Questo è un modulo di un esame integrato. Accetta il voto per conservarlo: l'esame viene verbalizzato nel libretto quando hai superato tutti i moduli nello stesso anno accademico (entro il 31 agosto). Rifiutalo per sostenere di nuovo il modulo.</target>
+      </segment>
+    </unit>
+    <unit id="3152541833791845594">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:61</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="module" disp="appealLabel(outcome.appeal)"/>: <ph id="1" equiv="PH_1" disp="outcome.grade"/> accepted. Pass <ph id="2" equiv="missing" disp="missing"/> by <ph id="3" equiv="deadline" disp="result.partial?.validUntil ?? &apos;&apos;"/> to record the course.</source>
+        <target><ph id="0" equiv="module" disp="appealLabel(outcome.appeal)"/>: <ph id="1" equiv="PH_1" disp="outcome.grade"/> accettato. Supera <ph id="2" equiv="missing" disp="missing"/> entro il <ph id="3" equiv="deadline" disp="result.partial?.validUntil ?? &apos;&apos;"/> per verbalizzare l'esame.</target>
+      </segment>
+    </unit>
+    <unit id="3760156990244833937">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:29</note>
+      </notes>
+      <segment>
+        <source>Integrated course:</source>
+        <target>Esame integrato:</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

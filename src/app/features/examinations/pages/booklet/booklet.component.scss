@@ -39,3 +39,45 @@ li {
   li { grid-template-columns: 1fr 4rem; }
   .date { grid-row: 2; }
 }
+
+// Integrated courses in progress: a lighter card above the record.
+.partials {
+  margin-bottom: var(--space-6);
+  h2 { font-size: var(--text-lg); margin: 0 0 var(--space-1); }
+  > p { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
+  > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+}
+
+.partial {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-primary, var(--color-ink));
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+
+  &--lapsed { border-left-color: var(--color-danger, var(--color-seal)); }
+}
+
+.partial__head { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--space-2); }
+
+.modules {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr auto;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+    border: 0;
+    align-items: center;
+  }
+  .missing { color: var(--color-ink-muted); }
+}
+
+.module-grade { font-family: var(--font-serif); font-weight: 600; abbr { text-decoration: none; font-size: 0.7em; vertical-align: super; } }
+.module-list { font-size: var(--text-xs, var(--text-sm)); }
+.partial__note { margin: var(--space-2) 0 0; font-size: var(--text-sm); }
+.partial__note--lapsed { color: var(--color-danger, var(--color-seal)); }

@@ -9,12 +9,51 @@
     <ui-loading [rows]="6" />
   } @else if (booklet.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your booklet couldn't be loaded" text="Reload the page in a moment." />
-  } @else if (entries().length === 0) {
+  } @else if (entries().length === 0 && inProgress().length === 0) {
     <ui-empty-state i18n-title i18n-text icon="fa-book" title="No exams in your booklet yet"
                     text="When you accept a passing grade, the exam is recorded here.">
       <a i18n class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
     </ui-empty-state>
   } @else {
+    @if (inProgress().length > 0) {
+      <section i18n-aria-label class="partials" aria-label="Integrated courses in progress">
+        <h2 i18n>Integrated courses in progress</h2>
+        <p i18n class="muted">An integrated course is recorded when you pass all its modules within the same academic year.</p>
+        <ul>
+          @for (partial of inProgress(); track partial.courseId) {
+            <li class="partial" [class.partial--lapsed]="partial.lapsed">
+              <div class="partial__head">
+                <span class="name">{{ partial.courseName }}</span>
+                <span i18n class="muted">{{ partial.degreeCourseName }} · {{ partial.courseCfu }} CFU</span>
+              </div>
+              <ul class="modules">
+                @for (module of partial.passedModules; track module.name) {
+                  <li>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>{{ module.name }} <span class="muted">· {{ module.cfu }} CFU</span></span>
+                    <span class="module-grade">{{ module.grade }}@if (module.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}</span>
+                  </li>
+                }
+                @for (module of partial.missingModules; track module.name) {
+                  <li class="missing">
+                    <i class="fa-regular fa-circle" aria-hidden="true"></i>
+                    <span>{{ module.name }} <span class="muted">· {{ module.cfu }} CFU</span></span>
+                    <span i18n class="muted">to pass</span>
+                  </li>
+                }
+              </ul>
+              @if (partial.lapsed) {
+                <p i18n class="partial__note partial__note--lapsed">The modules passed in {{ partial.academicYear }} have lapsed: take them again.</p>
+              } @else {
+                <p i18n class="partial__note">Pass the missing modules by {{ partial.validUntil }} (academic year {{ partial.academicYear }}).</p>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (entries().length > 0) {
     <div class="figures">
       <div class="figure"><span class="figure__value">{{ summary().weightedAverage }}</span><span i18n class="figure__label">Weighted average</span></div>
       <div class="figure figure--seal"><span class="figure__value">{{ summary().graduationBase }}</span><span i18n class="figure__label">Graduation base, out of 110</span></div>
@@ -28,6 +67,13 @@
             <div class="course">
               <span class="name">{{ exam.courseName }}</span>
               <span i18n class="muted">{{ exam.degreeCourseName }} · {{ exam.courseCfu }} CFU</span>
+              @if (exam.modules?.length) {
+                <span class="muted module-list">
+                  @for (module of exam.modules; track module.name; let last = $last) {
+                    {{ module.name }} {{ module.grade }}@if (module.withHonors) {L}@if (!last) {<span aria-hidden="true"> · </span>}
+                  }
+                </span>
+              }
             </div>
             <time class="date" [attr.datetime]="exam.date">{{ exam.date }}</time>
             <span class="grade" [class.honours]="exam.withHonors">
@@ -38,5 +84,6 @@
         }
       </ol>
     </section>
+    }
   }
 </div>

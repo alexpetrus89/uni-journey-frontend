@@ -11,7 +11,7 @@
           <label i18n for="courseId">Course</label>
           <select id="courseId" formControlName="courseId">
             <option i18n value="" disabled>Choose a course</option>
-            @for (c of courses(); track c.id) { <option [value]="c.id">{{ c.name }} ({{ c.degreeCourseName }})</option> }
+            @for (c of courses(); track teachingKey(c)) { <option [value]="teachingKey(c)">{{ teachingLabel(c) }} ({{ c.degreeCourseName }})</option> }
           </select>
           @if (form.controls.courseId.touched && form.controls.courseId.invalid) { <span i18n class="field__error">Choose a course.</span> }
         </div>
@@ -57,7 +57,7 @@
             @for (a of appeals(); track a.id) {
               <tr>
                 <td class="nowrap">{{ a.date }}</td>
-                <td><strong>{{ a.course }}</strong><br /><span class="muted">{{ a.degreeCourse }}</span></td>
+                <td><strong>{{ a | appealLabel }}</strong><br /><span class="muted">{{ a.degreeCourse }}</span></td>
                 <td>
                   <button class="btn btn--ghost btn--sm" type="button" [disabled]="a.students.length === 0"
                           [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a)">

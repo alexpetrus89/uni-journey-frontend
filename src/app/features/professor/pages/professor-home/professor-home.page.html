@@ -28,7 +28,7 @@
       <ul class="list">
         @for (appeal of upcomingItems(); track appeal.id) {
           <li>
-            <span><strong>{{ appeal.course }}</strong> <span i18n class="muted">· {{ appeal.students.length }} booked</span></span>
+            <span><strong>{{ appeal | appealLabel }}</strong> <span i18n class="muted">· {{ appeal.students.length }} booked</span></span>
             <span class="muted nowrap">{{ appeal.date }}</span>
           </li>
         } @empty {
@@ -44,9 +44,9 @@
       <ui-loading [rows]="3" />
     } @else {
       <ul class="list">
-        @for (course of courses.value() ?? []; track course.id) {
+        @for (course of courses.value() ?? []; track course.id + (course.moduleId ?? '')) {
           <li>
-            <span><strong>{{ course.name }}</strong> <span class="muted">· {{ course.degreeCourseName }}</span></span>
+            <span><strong>{{ course.name }}</strong>@if (course.moduleName) { <span class="muted">– {{ course.moduleName }}</span>} <span class="muted">· {{ course.degreeCourseName }}</span></span>
             <span i18n class="muted nowrap">Year {{ course.yearOfStudy }} · {{ course.cfu }} CFU</span>
           </li>
         } @empty {

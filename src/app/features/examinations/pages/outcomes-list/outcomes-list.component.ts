@@ -7,11 +7,13 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-outcome.model';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
+import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
+import { appealLabel } from '../../models/examination-appeal.model';
 
 /** Graded exams waiting for the student's decision. */
 @Component({
   selector: 'app-outcomes-list',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './outcomes-list.component.html',
 })
@@ -23,7 +25,7 @@ export class OutcomesListComponent {
   protected readonly rows = computed(() => {
     const q = this.query().trim().toLowerCase();
     return (this.outcomes.value() ?? [])
-      .filter((o) => !q || `${o.appeal.course} ${o.appeal.degreeCourse} ${o.appeal.date}`.toLowerCase().includes(q))
+      .filter((o) => !q || `${appealLabel(o.appeal)} ${o.appeal.degreeCourse} ${o.appeal.date}`.toLowerCase().includes(q))
       .map((o) => ({ outcome: o, result: resolveOutcomeResult(o) }));
   });
   protected readonly label = RESULT_LABEL;

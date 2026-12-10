@@ -18,7 +18,7 @@
             @for (appeal of sorted(); track appeal.id) {
               <tr>
                 <td class="nowrap">{{ appeal.date }}</td>
-                <td><strong>{{ appeal.course }}</strong><br /><span i18n class="muted">{{ appeal.degreeCourse }} · {{ appeal.courseCfu }} CFU</span></td>
+                <td><strong>{{ appeal | appealLabel }}</strong><br /><span i18n class="muted">{{ appeal.degreeCourse }} · {{ appealCfu(appeal) }} CFU</span></td>
                 <td>{{ appeal.professorFullName }}</td>
                 <td class="muted">{{ appeal.description }}</td>
                 <td class="actions">

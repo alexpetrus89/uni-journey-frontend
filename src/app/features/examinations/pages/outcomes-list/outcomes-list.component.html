@@ -21,7 +21,7 @@
             @for (row of rows(); track row.outcome.id) {
               <tr>
                 <td class="nowrap">{{ row.outcome.appeal.date }}</td>
-                <td><strong>{{ row.outcome.appeal.course }}</strong><br /><span class="muted">{{ row.outcome.appeal.degreeCourse }}</span></td>
+                <td><strong>{{ row.outcome.appeal | appealLabel }}</strong><br /><span class="muted">{{ row.outcome.appeal.degreeCourse }}</span></td>
                 <td>
                   @if (row.result === 'PASSED') {
                     <span class="badge badge--success">{{ row.outcome.grade }}{{ row.outcome.withHonors ? ' cum laude' : '' }}</span>

@@ -9,7 +9,8 @@ import { computeBookletSummary } from '../../models/examination.model';
 import { ExaminationService } from '../../services/examination.service';
 
 /**
- * The student's record of passed exams, most recent first, with the CFU-weighted averages.
+ * The student's record of passed exams, most recent first, with the CFU-weighted averages, and the
+ * integrated courses in progress (modules passed, modules missing, deadline).
  * `?register=` shows the booklet of another of the student's careers (linked from Careers).
  */
 @Component({
@@ -29,6 +30,11 @@ export class BookletComponent {
     params: () => ({ register: this.register() ?? null }),
     stream: ({ params }) => this.service.getBooklet(params.register),
   });
+  protected readonly partials = rxResource({
+    params: () => ({ register: this.register() ?? null }),
+    stream: ({ params }) => this.service.getPartialExams(params.register),
+  });
+  protected readonly inProgress = computed(() => this.partials.value() ?? []);
   protected readonly entries = computed(() => [...(this.booklet.value() ?? [])].sort((a, b) => b.date.localeCompare(a.date)));
   protected readonly summary = computed(() => computeBookletSummary(this.entries()));
 }
