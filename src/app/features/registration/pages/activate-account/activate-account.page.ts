@@ -7,6 +7,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { RegistrationService } from '../../services/registration.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** Second step of the registration: from the e-mail link the user chooses a password and the account is created. */
 @Component({
@@ -50,11 +51,8 @@ export class ActivateAccountPage {
       },
       error: (err: ApiError) => {
         this.submitting.set(false);
-        this.error.set(
-          err?.status === 503
-            ? $localize`Registration is temporarily unavailable. Try again later.`
-            : (err?.message ?? $localize`The link is invalid or has expired. Register again.`),
-        );
+        // a 503 is already on the global banner: no second message here
+        this.error.set(localErrorMessage(err, $localize`The link is invalid or has expired. Register again.`));
       },
     });
   }

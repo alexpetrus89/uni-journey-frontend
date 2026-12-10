@@ -15,6 +15,7 @@ import { ToastContainerComponent } from '../../shared/toast-container/toast-cont
 import { BrandComponent } from '../brand/brand.component';
 import { NotificationsMenuComponent } from './notifications-menu.component';
 import { NAV_BY_ROLE, ROLE_LABEL } from './nav';
+import { localErrorMessage } from '../../core/models/error/error-messages';
 
 /**
  * The only layout. Signed-in users get the sidebar of their role, the notifications and the
@@ -86,7 +87,7 @@ export class AppShellComponent {
       await this.router.navigateByUrl(this.session.home());
       this.toast.success($localize`You are now acting as ${ROLE_LABEL[role].toLowerCase()}.`);
     } catch (err) {
-      this.toast.error((err as ApiError)?.message ?? $localize`The role could not be switched.`);
+      this.toast.error(localErrorMessage(err as ApiError, $localize`The role could not be switched.`));
     } finally {
       this.switching.set(false);
     }

@@ -7,6 +7,7 @@ import { AppRole } from '../../../../core/session/session.model';
 import { SessionStore } from '../../../../core/session/session.store';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ROLE_CARDS } from '../../models/account.model';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /**
  * /choose-role: accounts with several roles pick the one to act with, at every sign-in and
@@ -38,7 +39,7 @@ export class ChooseRolePage {
       await this.session.setActiveRole(role);
       await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
     } catch (err) {
-      this.error.set((err as ApiError)?.message ?? $localize`The role could not be selected. Try again.`);
+      this.error.set(localErrorMessage(err as ApiError, $localize`The role could not be selected. Try again.`));
     } finally {
       this.choosing.set(null);
     }

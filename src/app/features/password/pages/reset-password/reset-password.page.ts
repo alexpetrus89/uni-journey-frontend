@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { PasswordService } from '../../../../core/services/password/password.service';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 @Component({
   selector: 'app-reset-password',
@@ -47,7 +48,7 @@ export class ResetPasswordPage {
         this.error.set(
           err?.code === 'PASSWORD_REUSED'
             ? $localize`You used this password recently. Choose a different one.`
-            : (err?.message ?? $localize`The link is invalid or has expired. Request a new one.`),
+            : (localErrorMessage(err, $localize`The link is invalid or has expired. Request a new one.`)),
         );
       },
     });

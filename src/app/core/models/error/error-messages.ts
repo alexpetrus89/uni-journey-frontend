@@ -1,0 +1,66 @@
+import { ApiError, ErrorCode } from './api-error.model';
+
+/**
+ * Text of each error code in the user's language. The backend writes its messages in English;
+ * when its `detail` is only the generic title of the code (always for 401, 403 and 5xx, which
+ * expose no detail) the frontend shows this text instead. A specific backend detail, such as a
+ * business rule explained in words, is kept as it comes.
+ */
+const MESSAGES: Record<ErrorCode, string> = {
+  VALIDATION_FAILED: $localize`Some fields are not valid.`,
+  MALFORMED_REQUEST: $localize`The request is not valid.`,
+  DOMAIN_VALIDATION: $localize`The data entered is not valid.`,
+  INVALID_REQUEST: $localize`The request is not valid.`,
+  INVALID_INVITATION: $localize`The invitation code is invalid or has expired.`,
+  BUSINESS_RULE_VIOLATION: $localize`This operation is not allowed.`,
+  MANDATORY_COURSE: $localize`A mandatory course cannot be replaced.`,
+  AUTHENTICATION_REQUIRED: $localize`Sign in to continue.`,
+  INVALID_CREDENTIALS: $localize`The username or password is not correct.`,
+  PASSWORD_EXPIRED: $localize`Your password has expired. Choose a new one.`,
+  ACCOUNT_LOCKED: $localize`The account is locked.`,
+  ACCESS_DENIED: $localize`You do not have permission to perform this action.`,
+  CSRF_TOKEN_INVALID: $localize`Your session has expired. Please reload the page and try again.`,
+  SELF_REGISTRATION_NOT_ALLOWED: $localize`Public registration is not allowed for this role.`,
+  ROLE_NOT_GRANTED: $localize`This account does not have the requested role.`,
+  SELF_ACTION_FORBIDDEN: $localize`Administrators cannot change their own account.`,
+  RESOURCE_NOT_FOUND: $localize`The requested item was not found.`,
+  USERNAME_TAKEN: $localize`This username is already taken.`,
+  TAX_CODE_TAKEN: $localize`This tax code is already registered.`,
+  PASSWORD_REUSED: $localize`This password was used recently. Choose a different one.`,
+  STATE_CONFLICT: $localize`This operation is not allowed in the current state.`,
+  CONCURRENT_MODIFICATION: $localize`Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.`,
+  PROFILE_EXISTS: $localize`The account already has this profile.`,
+  LAST_PROFILE: $localize`The last profile of an account cannot be removed.`,
+  CONFLICT_OF_INTEREST: $localize`A professor cannot study the courses they teach.`,
+  ACCOUNT_EXISTS: $localize`An account with these details already exists.`,
+  METHOD_NOT_ALLOWED: $localize`The request was rejected.`,
+  NOT_ACCEPTABLE: $localize`The request was rejected.`,
+  UNSUPPORTED_MEDIA_TYPE: $localize`The request was rejected.`,
+  PAYLOAD_TOO_LARGE: $localize`The data sent is too large.`,
+  REQUEST_REJECTED: $localize`The request was rejected.`,
+  TOO_MANY_REQUESTS: $localize`Too many requests. Please wait and try again.`,
+  UPSTREAM_ERROR: $localize`An external service is not responding. Try again later.`,
+  SERVICE_UNAVAILABLE: $localize`The service is temporarily unavailable. Try again in a few moments.`,
+  INTERNAL_ERROR: $localize`An unexpected error occurred.`,
+  CORRUPTED_STATE: $localize`An unexpected error occurred.`,
+  NETWORK_ERROR: $localize`Cannot reach the server.`,
+  UNKNOWN_ERROR: $localize`Unexpected error occurred`,
+};
+
+export function messageForCode(code: ErrorCode): string {
+  return MESSAGES[code];
+}
+
+/**
+ * What a page shows for an error: nothing when the error interceptor has already shown it in
+ * the global banner (or sent the user to the sign-in page), so the user never reads it twice;
+ * otherwise the page's own text for the code, the backend message, or the fallback.
+ */
+export function localErrorMessage(
+  err: ApiError | null | undefined,
+  fallback: string,
+  messages?: Partial<Record<ErrorCode, string>>,
+): string | null {
+  if (err?.shownGlobally) return null;
+  return (err?.code ? messages?.[err.code] : undefined) ?? err?.message ?? fallback;
+}

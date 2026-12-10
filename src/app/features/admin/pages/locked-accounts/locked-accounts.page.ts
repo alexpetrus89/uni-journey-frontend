@@ -12,6 +12,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AccountRels, accountIdOf, LockedAccount, PROFILE_ROLES, profileRoles } from '../../models/account.model';
 import { AccountsService } from '../../services/accounts.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /**
  * /user_admin/locked-accounts: accounts locked by too many wrong passwords, most recent first.
@@ -61,7 +62,7 @@ export class LockedAccountsPage {
         this.busyId.set(null);
         this.error.set(err?.code === 'SELF_ACTION_FORBIDDEN'
           ? $localize`You can't unlock your own account here: use "Forgot password" on the sign-in page.`
-          : (err?.message ?? $localize`The account could not be unlocked.`));
+          : (localErrorMessage(err, $localize`The account could not be unlocked.`)));
       },
     });
   }

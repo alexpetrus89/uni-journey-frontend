@@ -8,6 +8,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { StudyPlan, StudyPlanCourse } from '../../models/study-plan.model';
 import { StudyPlanService } from '../../services/study-plan.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 export interface SwapCourseDialogData {
   readonly course: StudyPlanCourse;
@@ -63,7 +64,7 @@ export class SwapCourseDialogComponent {
         next: (plan) => this.ref.close(plan),
         error: (err: ApiError) => {
           this.saving.set(false);
-          this.error.set(err?.message ?? $localize`The courses could not be swapped. Try again.`);
+          this.error.set(localErrorMessage(err, $localize`The courses could not be swapped. Try again.`));
         },
       });
   }

@@ -12,6 +12,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-outcome.model';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
 import { ExaminationService } from '../../services/examination.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** One result. The available decisions are the outcome's links (`accept`, `resolve`). */
 @Component({
@@ -89,6 +90,6 @@ export class OutcomeDetailComponent {
 
   private fail(err: ApiError, fallback: string): void {
     this.busy.set(false);
-    this.toast.error(err?.message ?? fallback);
+    this.toast.error(localErrorMessage(err, fallback));
   }
 }

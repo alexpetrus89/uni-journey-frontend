@@ -11,6 +11,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** The student's bookings; each can be cancelled until the day before the exam (link `cancel-booking`). */
 @Component({
@@ -51,7 +52,7 @@ export class AppealsBookedComponent {
       },
       error: (err: ApiError) => {
         this.busyId.set(null);
-        this.toast.error(err?.message ?? $localize`The booking could not be cancelled. Try again.`);
+        this.toast.error(localErrorMessage(err, $localize`The booking could not be cancelled. Try again.`));
       },
     });
   }

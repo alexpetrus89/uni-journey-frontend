@@ -11,6 +11,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ContactDetails, MyAccount } from '../../models/account.model';
 import { MyAccountService } from '../../services/my-account.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 type ContactField = keyof ContactDetails;
 
@@ -144,7 +145,7 @@ export class MyAccountPage {
         error: (err: ApiError) => {
           this.saving.set(false);
           this.serverErrors.set((err?.errors ?? {}) as Partial<Record<ContactField, string>>);
-          this.error.set(err?.message ?? $localize`Your contact details could not be saved.`);
+          this.error.set(localErrorMessage(err, $localize`Your contact details could not be saved.`));
         },
       });
   }

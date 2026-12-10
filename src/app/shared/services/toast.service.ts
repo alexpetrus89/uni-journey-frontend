@@ -29,8 +29,9 @@ export class ToastService {
     this.show(message, 'info');
   }
 
-  error(message: string): void {
-    this.show(message, 'error');
+  /** null: nothing to show (e.g. the global error banner already said it, see localErrorMessage). */
+  error(message: string | null): void {
+    if (message) this.show(message, 'error');
   }
 
   dismiss(id: number): void {

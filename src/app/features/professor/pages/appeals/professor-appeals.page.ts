@@ -14,6 +14,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { PagerComponent } from '../../../../shared/ui/pager.component';
 import { AppealFilter, ProfessorAppeal } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 type View = 'upcoming' | 'grade' | 'all';
 
@@ -100,7 +101,7 @@ export class ProfessorAppealsPage {
       },
       error: (err: ApiError) => {
         this.saving.set(false);
-        this.toast.error(err?.message ?? $localize`The exam could not be scheduled.`);
+        this.toast.error(localErrorMessage(err, $localize`The exam could not be scheduled.`));
       },
     });
   }
@@ -119,7 +120,7 @@ export class ProfessorAppealsPage {
         this.toast.success($localize`Exam session deleted.`);
         this.reload(this.view());
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? $localize`The session could not be deleted.`),
+      error: (err: ApiError) => this.toast.error(localErrorMessage(err, $localize`The session could not be deleted.`)),
     });
   }
 

@@ -9,6 +9,7 @@ import { PasswordRulesComponent } from '../../../../shared/password-rules/passwo
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AdminUsersService } from '../../services/admin-users.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 type StaffRole = 'PROFESSOR' | 'ADMIN';
 
@@ -82,7 +83,7 @@ export class AdminUserNewPage implements OnInit {
       error: (err: ApiError) => {
         this.saving.set(false);
         this.serverErrors.set(err?.errors ?? {});
-        this.error.set(err?.message ?? $localize`The account could not be created.`);
+        this.error.set(localErrorMessage(err, $localize`The account could not be created.`));
       },
     });
   }

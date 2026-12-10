@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ProfessorInvitation } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** Issues the single-use code a professor needs to register on the public form. */
 @Component({
@@ -61,7 +62,7 @@ export class InviteProfessorComponent {
       },
       error: (err: ApiError) => {
         this.sending.set(false);
-        this.error.set(err?.errors?.['email'] ?? err?.message ?? $localize`The invitation could not be created.`);
+        this.error.set(err?.errors?.['email'] ?? localErrorMessage(err, $localize`The invitation could not be created.`));
       },
     });
   }

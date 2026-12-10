@@ -10,6 +10,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** Editable copy of a report row. */
 interface Draft {
@@ -104,7 +105,7 @@ export class AppealResultsPage {
       },
       error: (err: ApiError) => {
         this.savingRegister.set(null);
-        this.toast.error(err?.message ?? $localize`The result could not be saved.`);
+        this.toast.error(localErrorMessage(err, $localize`The result could not be saved.`));
       },
     });
   }

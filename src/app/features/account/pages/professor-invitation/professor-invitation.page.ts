@@ -7,6 +7,7 @@ import { SessionStore } from '../../../../core/session/session.store';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { MyProfilesService } from '../../services/my-profiles.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   INVALID_INVITATION: $localize`This invitation code is not valid for your e-mail, or it was already used.`,
@@ -56,7 +57,7 @@ export class ProfessorInvitationPage {
       },
       error: (err: ApiError) => {
         this.saving.set(false);
-        this.error.set(MESSAGES[err?.code] ?? err?.message ?? $localize`The professor profile could not be created.`);
+        this.error.set(localErrorMessage(err, $localize`The professor profile could not be created.`, MESSAGES));
       },
     });
   }
@@ -68,7 +69,7 @@ export class ProfessorInvitationPage {
       await this.router.navigateByUrl(this.session.home());
     } catch (err) {
       this.switching.set(false);
-      this.toast.error((err as ApiError)?.message ?? $localize`The role could not be switched.`);
+      this.toast.error(localErrorMessage(err as ApiError, $localize`The role could not be switched.`));
     }
   }
 }

@@ -23,6 +23,7 @@ import {
   removeProfileRel,
 } from '../../models/account.model';
 import { AccountsService } from '../../services/accounts.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   LAST_PROFILE: $localize`This is the only profile of the account: delete the account from its list instead.`,
@@ -143,7 +144,7 @@ export class AccountDetailPage {
       },
       error: (err: ApiError) => {
         this.securityBusy.set(false);
-        this.securityError.set(SECURITY_MESSAGES[err?.code] ?? err?.message ?? $localize`The change could not be saved.`);
+        this.securityError.set(localErrorMessage(err, $localize`The change could not be saved.`, SECURITY_MESSAGES));
       },
     });
   }
@@ -209,7 +210,7 @@ export class AccountDetailPage {
       error: (err: ApiError) => {
         this.busy.set(false);
         // CONFLICT_OF_INTEREST and the others not mapped: the backend detail as it comes
-        this.error.set(MESSAGES[err?.code] ?? err?.message ?? $localize`The profile could not be changed.`);
+        this.error.set(localErrorMessage(err, $localize`The profile could not be changed.`, MESSAGES));
       },
     });
   }

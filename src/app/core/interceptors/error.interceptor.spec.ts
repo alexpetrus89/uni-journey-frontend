@@ -7,6 +7,8 @@ import { firstValueFrom } from 'rxjs';
 import { ApiError } from '../models/error/api-error.model';
 import { ErrorService } from '../services/error/error.service';
 import { SessionStore } from '../session/session.store';
+import { HttpContext } from '@angular/common/http';
+import { HANDLES_ERRORS_LOCALLY } from './error-context';
 import { errorInterceptor, MAX_RETRY_AFTER_MS, retryAfterMs } from './error.interceptor';
 
 describe('errorInterceptor', () => {
@@ -133,5 +135,30 @@ describe('errorInterceptor', () => {
     const errors = TestBed.inject(ErrorService);
     expect(errors.currentError()).toContain('Reload the page');
     expect(errors.currentAction()?.label).toBe('Reload');
+  });
+  it('translates the generic title of a code and marks the error as already shown', async () => {
+    const error = await fail('/api/v1/accounts/1/profiles/STUDENT', 503, {
+      status: 503, code: 'SERVICE_UNAVAILABLE', title: 'Service temporarily unavailable',
+      detail: 'Service temporarily unavailable', traceId: '6f1c2a9b0000',
+    });
+    expect(error.message).toBe('The service is temporarily unavailable. Try again in a few moments.');
+    expect(error.shownGlobally).toBe(true);
+    expect(TestBed.inject(ErrorService).currentError())
+      .toBe('The service is temporarily unavailable. Try again in a few moments. (ref: 6f1c2a9b)');
+  });
+
+  it('keeps a specific backend detail and leaves it to the page', async () => {
+    const error = await fail('/api/v1/x', 409, { status: 409, code: 'LAST_PROFILE', title: 'Last', detail: 'Remove the account instead' });
+    expect(error.message).toBe('Remove the account instead');
+    expect(error.shownGlobally).toBe(false);
+    expect(TestBed.inject(ErrorService).currentError()).toBeNull();
+  });
+
+  it('shows no banner for a request whose page handles its errors', async () => {
+    const call = firstValueFrom(client.post('/api/v1/auth/login', {}, { context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true) }))
+      .catch((e: ApiError) => e);
+    http.expectOne('/api/v1/auth/login').flush({ status: 429, code: 'TOO_MANY_REQUESTS', title: 'x' }, { status: 429, statusText: 'x' });
+    expect(((await call) as ApiError).shownGlobally).toBe(false);
+    expect(TestBed.inject(ErrorService).currentError()).toBeNull();
   });
 });

@@ -11,6 +11,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { BlockedIp, BlockedIpRels } from '../../models/blocked-ip.model';
 import { BlockedIpsService } from '../../services/blocked-ips.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /**
  * /user_admin/blocked-ips: IPs blocked by too many failed sign-ins. A block ends by itself;
@@ -52,7 +53,7 @@ export class BlockedIpsPage {
           return;
         }
         this.busyIp.set(null);
-        this.error.set(err?.message ?? $localize`The IP could not be unblocked.`);
+        this.error.set(localErrorMessage(err, $localize`The IP could not be unblocked.`));
       },
     });
   }

@@ -1,8 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, firstValueFrom, map, of } from 'rxjs';
 
 import { API } from '../config/api-endpoints';
+import { HANDLES_ERRORS_LOCALLY } from '../interceptors/error-context';
 import { ActiveRoleRequest, AppRole, landingUrl, LoginRequest, needsRoleChoice, SessionUser } from './session.model';
 
 /**
@@ -65,7 +66,7 @@ export class SessionStore {
    * (e.g. http://localhost behind nginx while the dev server runs on :4200).
    */
   async login(request: LoginRequest): Promise<SessionUser> {
-    const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.login, request));
+    const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.login, request, { context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true) }));
     this.set(user);
     return user;
   }

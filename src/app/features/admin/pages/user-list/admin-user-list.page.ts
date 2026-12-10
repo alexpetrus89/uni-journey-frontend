@@ -12,6 +12,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { accountIdOf } from '../../models/account.model';
 import { ManagedUser, USER_KINDS, UserKind, userCode } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const PAGE_SIZE = 20;
 const PROFILE_LABEL: Record<UserKind, string> = { students: 'student', professors: 'professor', admins: 'administrator' };
@@ -72,7 +73,7 @@ export class AdminUserListPage {
         this.toast.success($localize`Profile removed.`);
         this.version.update((v) => v + 1);
       },
-      error: (err: ApiError) => this.toast.error(err?.message ?? $localize`The profile could not be removed.`),
+      error: (err: ApiError) => this.toast.error(localErrorMessage(err, $localize`The profile could not be removed.`)),
     });
   }
 }

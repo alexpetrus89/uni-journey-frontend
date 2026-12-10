@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { catchError, Observable, of, retry, switchMap, throwError, timer } from 'rxjs';
 import { API } from '../config/api-endpoints';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
+import { messageForCode } from '../models/error/error-messages';
+import { HANDLES_ERRORS_LOCALLY } from './error-context';
 import { safeReturnUrl } from '../routing/safe-return-url';
 import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
 import { ErrorService } from '../services/error/error.service';
@@ -55,7 +57,7 @@ function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Obser
         );
       }
 
-      handleGlobally(apiError, req, deps);
+      apiError.shownGlobally = handleGlobally(apiError, req, deps);
 
       // Propaga sempre l'errore al componente per la gestione locale
       return throwError(() => apiError);
@@ -63,7 +65,8 @@ function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Obser
   );
 }
 
-function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Deps): void {
+/** Global reaction to the error; true when the user has already been told (banner or redirect). */
+function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Deps): boolean {
   const { errorService, router, reporter, session } = deps;
 
   // server failures and unreachable server: worth knowing even if the user doesn't tell us
@@ -76,10 +79,12 @@ function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Dep
     });
   }
 
+  if (req.context.get(HANDLES_ERRORS_LOCALLY)) return false;
+
   switch (apiError.code) {
     case 'NETWORK_ERROR':
       errorService.set($localize`Cannot reach the server. Check your connection.`);
-      break;
+      return true;
 
     // Solo la sessione mancante o scaduta porta al login: le credenziali errate
     // restano sulla pagina di login, che mostra il proprio messaggio.
@@ -90,34 +95,34 @@ function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Dep
         session.clear();
         const returnUrl = router.url === '/' ? null : safeReturnUrl(router.url);
         router.navigateByUrl(router.createUrlTree(['/login'], { queryParams: returnUrl ? { returnUrl } : {} }));
+        return true;
       }
-      break;
+      return false;
 
     // arriva qui solo se anche il tentativo con il token nuovo e' stato rifiutato
     case 'CSRF_TOKEN_INVALID':
-      errorService.set($localize`Your session has expired. Please reload the page and try again.`);
-      break;
+      errorService.set(messageForCode('CSRF_TOKEN_INVALID'));
+      return true;
 
     // someone else saved the same item first: what is on screen is stale
     case 'CONCURRENT_MODIFICATION':
-      errorService.set(
-        $localize`Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.`,
-        { label: $localize`Reload`, run: () => location.reload() },
-      );
-      break;
+      errorService.set(messageForCode('CONCURRENT_MODIFICATION'), { label: $localize`Reload`, run: () => location.reload() });
+      return true;
 
     case 'ACCESS_DENIED':
-      errorService.set($localize`You do not have permission to perform this action.`);
-      break;
+      errorService.set(messageForCode('ACCESS_DENIED'));
+      return true;
 
     case 'TOO_MANY_REQUESTS':
-      errorService.set($localize`Too many requests. Please wait and try again.`);
-      break;
+      errorService.set(messageForCode('TOO_MANY_REQUESTS'));
+      return true;
 
     default:
       if (apiError.status >= 500) {
         errorService.set(withReference(apiError.message, apiError.traceId));
+        return true;
       }
+      return false;
   }
 }
 
@@ -149,18 +154,21 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
       status: 0,
       code: 'NETWORK_ERROR',
       title: $localize`Network error`,
-      message: $localize`Cannot reach the server.`,
+      message: messageForCode('NETWORK_ERROR'),
       path: req.url
     };
   }
 
   if (isProblemDetail(err.error)) {
     const problem = err.error;
+    const code = problem.code ?? codeFromStatus(problem.status);
+    // only the generic title of the code (always for 401, 403, 5xx): the translated text instead
+    const generic = !problem.detail || problem.detail === problem.title;
     return {
       status: problem.status,
-      code: problem.code ?? codeFromStatus(problem.status),
+      code,
       title: problem.title ?? err.statusText,
-      message: problem.detail ?? problem.title ?? $localize`Unexpected error occurred`,
+      message: generic ? messageForCode(code) : problem.detail!,
       path: problem.instance ?? req.url,
       traceId: problem.traceId ?? err.headers.get('X-Request-Id') ?? undefined,
       timestamp: problem.timestamp,
@@ -169,11 +177,12 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
   }
 
   // Corpo non RFC 9457 (es. proxy o server non raggiungibile dietro un gateway)
+  const code = codeFromStatus(err.status);
   return {
     status: err.status,
-    code: codeFromStatus(err.status),
+    code,
     title: err.statusText || 'Error',
-    message: $localize`Unexpected error occurred`,
+    message: messageForCode(code),
     path: req.url,
     traceId: err.headers.get('X-Request-Id') ?? undefined
   };

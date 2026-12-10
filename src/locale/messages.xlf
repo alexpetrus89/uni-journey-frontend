@@ -90,63 +90,294 @@
     </unit>
     <unit id="6539689177401636510">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:81</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:86</note>
       </notes>
       <segment>
         <source>Cannot reach the server. Check your connection.</source>
       </segment>
     </unit>
-    <unit id="7666516081607073242">
-      <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:98</note>
-      </notes>
-      <segment>
-        <source>Your session has expired. Please reload the page and try again.</source>
-      </segment>
-    </unit>
-    <unit id="7435385792244773596">
-      <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:104</note>
-      </notes>
-      <segment>
-        <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
-      </segment>
-    </unit>
     <unit id="7967484035994732534">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:105</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:109</note>
       </notes>
       <segment>
         <source>Reload</source>
       </segment>
     </unit>
-    <unit id="7189048380135498679">
-      <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:110</note>
-      </notes>
-      <segment>
-        <source>You do not have permission to perform this action.</source>
-      </segment>
-    </unit>
-    <unit id="1740266498117735359">
-      <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:114</note>
-      </notes>
-      <segment>
-        <source>Too many requests. Please wait and try again.</source>
-      </segment>
-    </unit>
     <unit id="7781461956745622604">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:151</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:156</note>
       </notes>
       <segment>
         <source>Network error</source>
       </segment>
     </unit>
+    <unit id="653355330155551756">
+      <notes>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:215</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
+      </segment>
+    </unit>
+    <unit id="4973412444732878091">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:10</note>
+      </notes>
+      <segment>
+        <source>Some fields are not valid.</source>
+      </segment>
+    </unit>
+    <unit id="6884817830983143256">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:11</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:13</note>
+      </notes>
+      <segment>
+        <source>The request is not valid.</source>
+      </segment>
+    </unit>
+    <unit id="2106080130024023294">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:12</note>
+      </notes>
+      <segment>
+        <source>The data entered is not valid.</source>
+      </segment>
+    </unit>
+    <unit id="7802856695419880791">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:14</note>
+      </notes>
+      <segment>
+        <source>The invitation code is invalid or has expired.</source>
+      </segment>
+    </unit>
+    <unit id="7050817468778366222">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:15</note>
+      </notes>
+      <segment>
+        <source>This operation is not allowed.</source>
+      </segment>
+    </unit>
+    <unit id="5942433883335004336">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:16</note>
+      </notes>
+      <segment>
+        <source>A mandatory course cannot be replaced.</source>
+      </segment>
+    </unit>
+    <unit id="8903821095547044283">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:17</note>
+      </notes>
+      <segment>
+        <source>Sign in to continue.</source>
+      </segment>
+    </unit>
+    <unit id="6414441914676445100">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:18</note>
+        <note category="location">src/app/features/login/pages/login/login.page.ts:12</note>
+      </notes>
+      <segment>
+        <source>The username or password is not correct.</source>
+      </segment>
+    </unit>
+    <unit id="2600310240312027378">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:19</note>
+      </notes>
+      <segment>
+        <source>Your password has expired. Choose a new one.</source>
+      </segment>
+    </unit>
+    <unit id="3625483447078059057">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:20</note>
+      </notes>
+      <segment>
+        <source>The account is locked.</source>
+      </segment>
+    </unit>
+    <unit id="7189048380135498679">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:21</note>
+      </notes>
+      <segment>
+        <source>You do not have permission to perform this action.</source>
+      </segment>
+    </unit>
+    <unit id="7666516081607073242">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:22</note>
+      </notes>
+      <segment>
+        <source>Your session has expired. Please reload the page and try again.</source>
+      </segment>
+    </unit>
+    <unit id="9136786216597293981">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:23</note>
+      </notes>
+      <segment>
+        <source>Public registration is not allowed for this role.</source>
+      </segment>
+    </unit>
+    <unit id="1576372506852412910">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:24</note>
+      </notes>
+      <segment>
+        <source>This account does not have the requested role.</source>
+      </segment>
+    </unit>
+    <unit id="5327475268073579119">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:25</note>
+      </notes>
+      <segment>
+        <source>Administrators cannot change their own account.</source>
+      </segment>
+    </unit>
+    <unit id="7954154648075969172">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:26</note>
+      </notes>
+      <segment>
+        <source>The requested item was not found.</source>
+      </segment>
+    </unit>
+    <unit id="7375976616621427013">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:27</note>
+      </notes>
+      <segment>
+        <source>This username is already taken.</source>
+      </segment>
+    </unit>
+    <unit id="9062809120520599794">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:28</note>
+      </notes>
+      <segment>
+        <source>This tax code is already registered.</source>
+      </segment>
+    </unit>
+    <unit id="2390067494882249100">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:29</note>
+      </notes>
+      <segment>
+        <source>This password was used recently. Choose a different one.</source>
+      </segment>
+    </unit>
+    <unit id="5788329389086765367">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
+      </notes>
+      <segment>
+        <source>This operation is not allowed in the current state.</source>
+      </segment>
+    </unit>
+    <unit id="7435385792244773596">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+      </notes>
+      <segment>
+        <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
+      </segment>
+    </unit>
+    <unit id="381566435440767838">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:31</note>
+      </notes>
+      <segment>
+        <source>The account already has this profile.</source>
+      </segment>
+    </unit>
+    <unit id="2689773878102780512">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+      </notes>
+      <segment>
+        <source>The last profile of an account cannot be removed.</source>
+      </segment>
+    </unit>
+    <unit id="425547431685086167">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+      </notes>
+      <segment>
+        <source>A professor cannot study the courses they teach.</source>
+      </segment>
+    </unit>
+    <unit id="239834020041997233">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+      </notes>
+      <segment>
+        <source>An account with these details already exists.</source>
+      </segment>
+    </unit>
+    <unit id="5569345784317699778">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
+      </notes>
+      <segment>
+        <source>The request was rejected.</source>
+      </segment>
+    </unit>
+    <unit id="129684811650477803">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
+      </notes>
+      <segment>
+        <source>The data sent is too large.</source>
+      </segment>
+    </unit>
+    <unit id="1740266498117735359">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
+      </notes>
+      <segment>
+        <source>Too many requests. Please wait and try again.</source>
+      </segment>
+    </unit>
+    <unit id="6764166361199204217">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+      </notes>
+      <segment>
+        <source>An external service is not responding. Try again later.</source>
+      </segment>
+    </unit>
+    <unit id="6150774192577488740">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+      </notes>
+      <segment>
+        <source>The service is temporarily unavailable. Try again in a few moments.</source>
+      </segment>
+    </unit>
+    <unit id="6535843187241538775">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+      </notes>
+      <segment>
+        <source>An unexpected error occurred.</source>
+      </segment>
+    </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:152</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -154,19 +385,10 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:163</note>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:176</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
-      </segment>
-    </unit>
-    <unit id="653355330155551756">
-      <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:206</note>
-      </notes>
-      <segment>
-        <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
       </segment>
     </unit>
     <unit id="7289999896284327944">
@@ -370,8 +592,8 @@
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:33,34</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:138,139</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:145,146</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:65</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:88</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:66</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:89</note>
       </notes>
       <segment>
         <source>Required.</source>
@@ -408,7 +630,7 @@
     </unit>
     <unit id="7016599341809964017">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:15</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:16</note>
       </notes>
       <segment>
         <source>Your account already has a student profile.</source>
@@ -416,7 +638,7 @@
     </unit>
     <unit id="1697798788354001251">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:67</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:68</note>
       </notes>
       <segment>
         <source>The student profile could not be created.</source>
@@ -424,9 +646,9 @@
     </unit>
     <unit id="5504875714975081172">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:79</note>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:71</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:89</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:80</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:72</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:90</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -475,7 +697,7 @@
     </unit>
     <unit id="5528494536112925057">
       <notes>
-        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:41</note>
+        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:42</note>
       </notes>
       <segment>
         <source>The role could not be selected. Try again.</source>
@@ -726,7 +948,7 @@
     </unit>
     <unit id="3634630303076065264">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:18</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:19</note>
       </notes>
       <segment>
         <source>Enter the street and number (up to 100 characters).</source>
@@ -734,9 +956,9 @@
     </unit>
     <unit id="1408592630164582071">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:19</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:98</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:18</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:20</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:99</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:19</note>
       </notes>
       <segment>
         <source>The postcode has 5 digits.</source>
@@ -744,7 +966,7 @@
     </unit>
     <unit id="1922648115515559851">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:20</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:21</note>
       </notes>
       <segment>
         <source>Enter the city (up to 50 characters).</source>
@@ -752,7 +974,7 @@
     </unit>
     <unit id="1436687106700549202">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:21</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:22</note>
       </notes>
       <segment>
         <source>Choose a country.</source>
@@ -760,9 +982,9 @@
     </unit>
     <unit id="504872311047792758">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:22</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:97</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:19</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:23</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:98</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:20</note>
       </notes>
       <segment>
         <source>Use 7 to 15 digits, optionally starting with +.</source>
@@ -770,7 +992,7 @@
     </unit>
     <unit id="8169381455318318144">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:95</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:96</note>
       </notes>
       <segment>
         <source>Your data could not be downloaded. Try again in a moment.</source>
@@ -778,7 +1000,7 @@
     </unit>
     <unit id="4470526984055610737">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:142</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:143</note>
       </notes>
       <segment>
         <source>Contact details saved.</source>
@@ -786,7 +1008,7 @@
     </unit>
     <unit id="2263545326127367705">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:147</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:148</note>
       </notes>
       <segment>
         <source>Your contact details could not be saved.</source>
@@ -859,7 +1081,7 @@
     </unit>
     <unit id="8330302409258361317">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:12</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:13</note>
       </notes>
       <segment>
         <source>This invitation code is not valid for your e-mail, or it was already used.</source>
@@ -867,7 +1089,7 @@
     </unit>
     <unit id="2384399447510922167">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:13</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:14</note>
       </notes>
       <segment>
         <source>Your account already has a professor profile.</source>
@@ -875,7 +1097,7 @@
     </unit>
     <unit id="902895915646787593">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:59</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:60</note>
       </notes>
       <segment>
         <source>The professor profile could not be created.</source>
@@ -1243,8 +1465,8 @@
     <unit id="1920789735314866115">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:116,117</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:192</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:66</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:193</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:67</note>
       </notes>
       <segment>
         <source>Remove profile</source>
@@ -1285,7 +1507,7 @@
     </unit>
     <unit id="1401308575200267979">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:28</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:29</note>
       </notes>
       <segment>
         <source>This is the only profile of the account: delete the account from its list instead.</source>
@@ -1293,23 +1515,15 @@
     </unit>
     <unit id="6622085977766647943">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:29</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:30</note>
       </notes>
       <segment>
         <source>You can&apos;t change the profiles of your own account.</source>
       </segment>
     </unit>
-    <unit id="381566435440767838">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:30</note>
-      </notes>
-      <segment>
-        <source>The account already has this profile.</source>
-      </segment>
-    </unit>
     <unit id="5804086774528339018">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:34</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:35</note>
       </notes>
       <segment>
         <source>Change your own password from the sign-in page with &quot;Forgot password&quot;.</source>
@@ -1317,7 +1531,7 @@
     </unit>
     <unit id="781589326120513875">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:35</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:36</note>
       </notes>
       <segment>
         <source>This password was used recently on this account. Choose a different one.</source>
@@ -1325,8 +1539,8 @@
     </unit>
     <unit id="3781020984850362761">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:108</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:47</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:109</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:48</note>
       </notes>
       <segment>
         <source>Unlock this account?</source>
@@ -1334,7 +1548,7 @@
     </unit>
     <unit id="4489426012669151437">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:109</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:110</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will be able to sign in again with the current password. The failed attempts are cleared.</source>
@@ -1342,8 +1556,8 @@
     </unit>
     <unit id="2049046928032425291">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:110</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:49</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:111</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:50</note>
       </notes>
       <segment>
         <source>Unlock account</source>
@@ -1351,7 +1565,7 @@
     </unit>
     <unit id="563048577751212571">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:113</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:114</note>
       </notes>
       <segment>
         <source>Account unlocked.</source>
@@ -1359,7 +1573,7 @@
     </unit>
     <unit id="9162301888607842754">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:128</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:129</note>
       </notes>
       <segment>
         <source>New password set. The account holder has been notified by e-mail.</source>
@@ -1367,7 +1581,7 @@
     </unit>
     <unit id="6152352454802083008">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:146</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:147</note>
       </notes>
       <segment>
         <source>The change could not be saved.</source>
@@ -1375,7 +1589,7 @@
     </unit>
     <unit id="8648705433181236905">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:169</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:170</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile added.</source>
@@ -1383,7 +1597,7 @@
     </unit>
     <unit id="7495019127258466815">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:180</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:181</note>
       </notes>
       <segment>
         <source>Student profile added.</source>
@@ -1391,7 +1605,7 @@
     </unit>
     <unit id="4317806202190987042">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:190</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:191</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="label(role).toLowerCase()"/> profile?</source>
@@ -1399,7 +1613,7 @@
     </unit>
     <unit id="3430692130163600783">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:191</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:192</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will no longer be able to act as <ph id="2" equiv="PH_2" disp="label(role).toLowerCase()"/>. The account and its other profiles stay.</source>
@@ -1407,7 +1621,7 @@
     </unit>
     <unit id="8703047337846026723">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:196</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:197</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile removed.</source>
@@ -1415,7 +1629,7 @@
     </unit>
     <unit id="2488613244803431801">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:212</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:213</note>
       </notes>
       <segment>
         <source>The profile could not be changed.</source>
@@ -1735,7 +1949,7 @@
     </unit>
     <unit id="644100372669881271">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:40</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:41</note>
       </notes>
       <segment>
         <source>Unblock this IP?</source>
@@ -1743,7 +1957,7 @@
     </unit>
     <unit id="3785841665296804359">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:41</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:42</note>
       </notes>
       <segment>
         <source>Sign-ins from <ph id="0" equiv="ip" disp="item.ip"/> will be accepted again and its failed attempts start from zero.</source>
@@ -1751,7 +1965,7 @@
     </unit>
     <unit id="1452805589075542665">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:42</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:43</note>
       </notes>
       <segment>
         <source>Unblock IP</source>
@@ -1759,7 +1973,7 @@
     </unit>
     <unit id="2982358019345152311">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:48</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:49</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="ip" disp="item.ip"/> can sign in again.</source>
@@ -1767,7 +1981,7 @@
     </unit>
     <unit id="6497864726526633310">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:51</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:52</note>
       </notes>
       <segment>
         <source>The block on <ph id="0" equiv="ip" disp="item.ip"/> had already expired.</source>
@@ -1775,7 +1989,7 @@
     </unit>
     <unit id="5502928158899153537">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:55</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.ts:56</note>
       </notes>
       <segment>
         <source>The IP could not be unblocked.</source>
@@ -1783,7 +1997,7 @@
     </unit>
     <unit id="7006631676323519493">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:16,17</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:17,18</note>
       </notes>
       <segment>
         <source>Invite a professor</source>
@@ -1791,7 +2005,7 @@
     </unit>
     <unit id="6370804946630689619">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:17,18</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:18,19</note>
       </notes>
       <segment>
         <source>The professor registers with this code and the same e-mail. The code works once.</source>
@@ -1799,7 +2013,7 @@
     </unit>
     <unit id="5822923509202704718">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:21,22</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:22,23</note>
       </notes>
       <segment>
         <source>Professor&apos;s e-mail</source>
@@ -1807,7 +2021,7 @@
     </unit>
     <unit id="5554949022015540852">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:25</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:26</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:92</note>
       </notes>
       <segment>
@@ -1816,7 +2030,7 @@
     </unit>
     <unit id="2806086886404638336">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:25</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:26</note>
       </notes>
       <segment>
         <source>Create invitation</source>
@@ -1824,7 +2038,7 @@
     </unit>
     <unit id="4072448939026224684">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:30,31</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:31,32</note>
       </notes>
       <segment>
         <source>Code for <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valid until <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</source>
@@ -1832,10 +2046,10 @@
     </unit>
     <unit id="1310802062778524774">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:51</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:92</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:93</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:20,21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:89</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:90</note>
       </notes>
       <segment>
         <source>Enter a valid e-mail address.</source>
@@ -1843,7 +2057,7 @@
     </unit>
     <unit id="7674142822108599201">
       <notes>
-        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:64</note>
+        <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:65</note>
       </notes>
       <segment>
         <source>The invitation could not be created.</source>
@@ -1923,7 +2137,7 @@
     </unit>
     <unit id="8440123349833870088">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:48</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:49</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="item.firstName"/> <ph id="1" equiv="PH_1" disp="item.lastName"/> will be able to sign in again with the current password.</source>
@@ -1931,7 +2145,7 @@
     </unit>
     <unit id="1440005136644499446">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:58</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:59</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="item.firstName"/> <ph id="1" equiv="PH_1" disp="item.lastName"/> can sign in again.</source>
@@ -1939,7 +2153,7 @@
     </unit>
     <unit id="4086821127916407900">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:63</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:64</note>
       </notes>
       <segment>
         <source>You can&apos;t unlock your own account here: use &quot;Forgot password&quot; on the sign-in page.</source>
@@ -1947,7 +2161,7 @@
     </unit>
     <unit id="1547110695938267477">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:64</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:65</note>
       </notes>
       <segment>
         <source>The account could not be unlocked.</source>
@@ -2638,7 +2852,7 @@
     </unit>
     <unit id="7806081892972919894">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:64</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:65</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="profile"/> profile of <ph id="1" equiv="PH_1" disp="u.firstName"/> <ph id="2" equiv="PH_2" disp="u.lastName"/>?</source>
@@ -2646,7 +2860,7 @@
     </unit>
     <unit id="9146890608039740704">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:65</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:66</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="u.username"/> will no longer be able to act as <ph id="1" equiv="PH_1" disp="profile"/>. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.</source>
@@ -2654,7 +2868,7 @@
     </unit>
     <unit id="2159249123957562895">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:72</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:73</note>
       </notes>
       <segment>
         <source>Profile removed.</source>
@@ -2662,7 +2876,7 @@
     </unit>
     <unit id="5863637609042093675">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:75</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:76</note>
       </notes>
       <segment>
         <source>The profile could not be removed.</source>
@@ -2773,7 +2987,7 @@
     </unit>
     <unit id="2043742598221454221">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:79</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:80</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="res.username"/> created (<ph id="1" equiv="PH_1" disp="res.referenceCode"/>).</source>
@@ -2781,7 +2995,7 @@
     </unit>
     <unit id="487757532055534971">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:85</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:86</note>
       </notes>
       <segment>
         <source>The account could not be created.</source>
@@ -2789,7 +3003,7 @@
     </unit>
     <unit id="506932303715740162">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:93</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:94</note>
       </notes>
       <segment>
         <source>Follow the rules below.</source>
@@ -2797,8 +3011,8 @@
     </unit>
     <unit id="2403823253708604593">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:94</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:95</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:96</note>
       </notes>
       <segment>
         <source>At least 2 characters.</source>
@@ -2806,7 +3020,7 @@
     </unit>
     <unit id="3112949280942747708">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:96</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:97</note>
       </notes>
       <segment>
         <source>16 letters or digits.</source>
@@ -3061,7 +3275,7 @@
     <unit id="8934464491088321841">
       <notes>
         <note category="location">src/app/features/examinations/models/examination-outcome.model.ts:36</note>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:91</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:92</note>
       </notes>
       <segment>
         <source>Not passed</source>
@@ -3155,7 +3369,7 @@
     </unit>
     <unit id="723442200786592893">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:39</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:40</note>
       </notes>
       <segment>
         <source>Booked: <ph id="0" equiv="PH" disp="appeal.course"/>, <ph id="1" equiv="PH_1" disp="appeal.date"/>.</source>
@@ -3163,7 +3377,7 @@
     </unit>
     <unit id="4244340310517038736">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:43</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:44</note>
       </notes>
       <segment>
         <source>The booking failed. Try again.</source>
@@ -3204,7 +3418,7 @@
     <unit id="5919003124973103671">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:28</note>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:40</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:41</note>
       </notes>
       <segment>
         <source>Cancel booking</source>
@@ -3220,7 +3434,7 @@
     </unit>
     <unit id="630522888571364252">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:38</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:39</note>
       </notes>
       <segment>
         <source>Cancel this booking?</source>
@@ -3228,7 +3442,7 @@
     </unit>
     <unit id="134238150899494965">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:39</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:40</note>
       </notes>
       <segment>
         <source>You will no longer be on the list for <ph id="0" equiv="PH" disp="appeal.course"/> on <ph id="1" equiv="PH_1" disp="appeal.date"/>. You can book again while bookings are open.</source>
@@ -3236,7 +3450,7 @@
     </unit>
     <unit id="2548428183744005636">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:41</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:42</note>
       </notes>
       <segment>
         <source>Keep it</source>
@@ -3244,7 +3458,7 @@
     </unit>
     <unit id="5173442539678090867">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:50</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:51</note>
       </notes>
       <segment>
         <source>Booking cancelled: <ph id="0" equiv="PH" disp="appeal.course"/>.</source>
@@ -3252,7 +3466,7 @@
     </unit>
     <unit id="4732048661446584251">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:54</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:55</note>
       </notes>
       <segment>
         <source>The booking could not be cancelled. Try again.</source>
@@ -3370,7 +3584,7 @@
     <unit id="7243923624695153469">
       <notes>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:28,29</note>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:66</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:67</note>
       </notes>
       <segment>
         <source>Refuse grade</source>
@@ -3410,7 +3624,7 @@
     </unit>
     <unit id="8465891954629853713">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:53</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:54</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="value" disp="outcome.appeal.course"/>: <ph id="1" equiv="PH_1" disp="outcome.grade"/> recorded in your booklet.</source>
@@ -3418,7 +3632,7 @@
     </unit>
     <unit id="4185471815668685705">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:56</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:57</note>
       </notes>
       <segment>
         <source>The grade could not be recorded. Try again.</source>
@@ -3426,7 +3640,7 @@
     </unit>
     <unit id="4166647290555904457">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:64</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:65</note>
       </notes>
       <segment>
         <source>Refuse this grade?</source>
@@ -3434,7 +3648,7 @@
     </unit>
     <unit id="2468766414663266810">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:65</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:66</note>
       </notes>
       <segment>
         <source>The <ph id="0" equiv="PH" disp="outcome.grade"/> in <ph id="1" equiv="PH_1" disp="outcome.appeal.course"/> will not be recorded, and you&apos;ll need to take the exam again. This can&apos;t be undone.</source>
@@ -3442,7 +3656,7 @@
     </unit>
     <unit id="734934965373819800">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:67</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:68</note>
       </notes>
       <segment>
         <source>Go back</source>
@@ -3450,7 +3664,7 @@
     </unit>
     <unit id="2411586085120733664">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:70</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:71</note>
       </notes>
       <segment>
         <source>Refused by the student</source>
@@ -3458,7 +3672,7 @@
     </unit>
     <unit id="8382529246421563816">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:70</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:71</note>
       </notes>
       <segment>
         <source>Grade refused.</source>
@@ -3466,7 +3680,7 @@
     </unit>
     <unit id="2970644502124968184">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:74</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:75</note>
       </notes>
       <segment>
         <source>Acknowledged by the student</source>
@@ -3474,7 +3688,7 @@
     </unit>
     <unit id="633782507542704215">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:74</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:75</note>
       </notes>
       <segment>
         <source>Result acknowledged.</source>
@@ -3482,7 +3696,7 @@
     </unit>
     <unit id="3618165824475952264">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:86</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:87</note>
       </notes>
       <segment>
         <source>Something went wrong. Try again.</source>
@@ -3786,14 +4000,6 @@
         <source>New here? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/registration&quot;&gt;" dispEnd="&lt;/a&gt;">Create an account</pc></source>
       </segment>
     </unit>
-    <unit id="6414441914676445100">
-      <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.ts:12</note>
-      </notes>
-      <segment>
-        <source>The username or password is not correct.</source>
-      </segment>
-    </unit>
     <unit id="8776166505854126616">
       <notes>
         <note category="location">src/app/features/login/pages/login/login.page.ts:13</note>
@@ -3870,7 +4076,7 @@
     </unit>
     <unit id="853279239765637132">
       <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.ts:37</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.ts:38</note>
       </notes>
       <segment>
         <source>The e-mail could not be sent. Try again.</source>
@@ -3902,7 +4108,7 @@
     </unit>
     <unit id="6376365484950350727">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:49</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:50</note>
       </notes>
       <segment>
         <source>You used this password recently. Choose a different one.</source>
@@ -3910,7 +4116,7 @@
     </unit>
     <unit id="7114173598428002051">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:50</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:51</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Request a new one.</source>
@@ -4025,7 +4231,7 @@
     </unit>
     <unit id="2514307791858836522">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:88</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:89</note>
       </notes>
       <segment>
         <source>Closed by the student</source>
@@ -4033,7 +4239,7 @@
     </unit>
     <unit id="3784615643268558024">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:89</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:90</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:39,40</note>
       </notes>
       <segment>
@@ -4042,7 +4248,7 @@
     </unit>
     <unit id="4220907960737038478">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:90</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:91</note>
       </notes>
       <segment>
         <source>Absent</source>
@@ -4050,7 +4256,7 @@
     </unit>
     <unit id="3232068224122411643">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:92</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:93</note>
       </notes>
       <segment>
         <source>30 cum laude</source>
@@ -4058,7 +4264,7 @@
     </unit>
     <unit id="5530330668001938550">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:92</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:93</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="row.grade"/> / 30</source>
@@ -4066,7 +4272,7 @@
     </unit>
     <unit id="2262544492179981439">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:103</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:104</note>
       </notes>
       <segment>
         <source>Saved for <ph id="0" equiv="PH" disp="saved.firstName ?? &apos;&apos;"/> <ph id="1" equiv="PH_1" disp="saved.lastName ?? saved.register"/>. The student has been notified.</source>
@@ -4074,7 +4280,7 @@
     </unit>
     <unit id="3681823369613049462">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:107</note>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.ts:108</note>
       </notes>
       <segment>
         <source>The result could not be saved.</source>
@@ -4229,7 +4435,7 @@
     </unit>
     <unit id="6455751653395151326">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:90</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:91</note>
       </notes>
       <segment>
         <source>You can&apos;t schedule exams for this course.</source>
@@ -4237,7 +4443,7 @@
     </unit>
     <unit id="1018741389517384402">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:98</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:99</note>
       </notes>
       <segment>
         <source>Exam scheduled: <ph id="0" equiv="PH" disp="created.course"/>, <ph id="1" equiv="PH_1" disp="created.date"/>.</source>
@@ -4245,7 +4451,7 @@
     </unit>
     <unit id="250601213685515950">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:103</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:104</note>
       </notes>
       <segment>
         <source>The exam could not be scheduled.</source>
@@ -4253,7 +4459,7 @@
     </unit>
     <unit id="3486381440815060831">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:111</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:112</note>
       </notes>
       <segment>
         <source>Delete this exam session?</source>
@@ -4261,7 +4467,7 @@
     </unit>
     <unit id="9049881470745350669">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:112</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:113</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="a.course"/> on <ph id="1" equiv="PH_1" disp="a.date"/> will be removed. Nobody has booked it yet.</source>
@@ -4269,7 +4475,7 @@
     </unit>
     <unit id="6888499122836389837">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:113</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:114</note>
       </notes>
       <segment>
         <source>Delete session</source>
@@ -4277,7 +4483,7 @@
     </unit>
     <unit id="310599152860469342">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:119</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:120</note>
       </notes>
       <segment>
         <source>Exam session deleted.</source>
@@ -4285,7 +4491,7 @@
     </unit>
     <unit id="2565238729833685660">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:122</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:123</note>
       </notes>
       <segment>
         <source>The session could not be deleted.</source>
@@ -4436,18 +4642,9 @@
         <source>Activate account</source>
       </segment>
     </unit>
-    <unit id="1543846716604178662">
-      <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:55</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:115</note>
-      </notes>
-      <segment>
-        <source>Registration is temporarily unavailable. Try again later.</source>
-      </segment>
-    </unit>
     <unit id="1994992636424561057">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:56</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:55</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Register again.</source>
@@ -4567,7 +4764,7 @@
     </unit>
     <unit id="6002319401370573399">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:91</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:92</note>
       </notes>
       <segment>
         <source>The tax code has 16 characters.</source>
@@ -4575,7 +4772,7 @@
     </unit>
     <unit id="5467034716675865689">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:91</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:92</note>
       </notes>
       <segment>
         <source>Too long.</source>
@@ -4583,8 +4780,8 @@
     </unit>
     <unit id="791330019174254259">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:93</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:94</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:95</note>
       </notes>
       <segment>
         <source>Invalid value.</source>
@@ -4592,7 +4789,7 @@
     </unit>
     <unit id="7102332350443862363">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:100</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:101</note>
       </notes>
       <segment>
         <source>Some fields need your attention.</source>
@@ -4600,7 +4797,7 @@
     </unit>
     <unit id="5321104880516030969">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:115</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:116</note>
       </notes>
       <segment>
         <source>Registration failed. Try again.</source>
@@ -4811,7 +5008,7 @@
     </unit>
     <unit id="3868413550279912420">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.ts:66</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.ts:67</note>
       </notes>
       <segment>
         <source>The courses could not be swapped. Try again.</source>
@@ -4910,7 +5107,7 @@
     </unit>
     <unit id="6998887300160305812">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:34</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:35</note>
       </notes>
       <segment>
         <source>Switch to light theme</source>
@@ -4918,7 +5115,7 @@
     </unit>
     <unit id="182622205717568263">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:34</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:35</note>
       </notes>
       <segment>
         <source>Switch to dark theme</source>
@@ -4926,7 +5123,7 @@
     </unit>
     <unit id="5446574097494403490">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:53</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:54</note>
       </notes>
       <segment>
         <source>No role chosen</source>
@@ -4934,7 +5131,7 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:87</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:88</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>

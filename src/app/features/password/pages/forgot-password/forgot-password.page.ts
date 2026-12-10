@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { PasswordService } from '../../../../core/services/password/password.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 @Component({
   selector: 'app-forgot-password',
@@ -34,7 +35,7 @@ export class ForgotPasswordPage {
       next: () => this.sent.set(true),
       error: (err: ApiError) => {
         this.submitting.set(false);
-        this.error.set(err?.message ?? $localize`The e-mail could not be sent. Try again.`);
+        this.error.set(localErrorMessage(err, $localize`The e-mail could not be sent. Try again.`));
       },
     });
   }

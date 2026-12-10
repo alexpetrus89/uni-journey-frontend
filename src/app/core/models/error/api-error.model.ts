@@ -30,11 +30,17 @@ export interface ProblemDetail {
   traceId?: string;
   timestamp?: string;
   errors?: Record<string, string>;
+  /**
+   * The error interceptor already told the user (global banner, or redirect to the sign-in
+   * page): the page should not show it again. See localErrorMessage().
+   */
+  shownGlobally?: boolean;
 }
 
 /**
  * Errore normalizzato che i componenti ricevono dall'errorInterceptor.
- * `message` e' il `detail` del ProblemDetail, gia' pensato per essere mostrato all'utente.
+ * `message` e' il `detail` del ProblemDetail, o il testo tradotto del codice quando il backend manda
+ * solo il titolo generico (vedi error-messages.ts).
  */
 export interface ApiError {
   status: number;
@@ -45,4 +51,9 @@ export interface ApiError {
   traceId?: string;
   timestamp?: string;
   errors?: Record<string, string>;
+  /**
+   * The error interceptor already told the user (global banner, or redirect to the sign-in
+   * page): the page should not show it again. See localErrorMessage().
+   */
+  shownGlobally?: boolean;
 }

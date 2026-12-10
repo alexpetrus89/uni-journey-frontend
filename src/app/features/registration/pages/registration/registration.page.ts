@@ -10,6 +10,7 @@ import { RegistrationRequest } from '../../../../core/models/registration/regist
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationService } from '../../services/registration.service';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const DEFAULT_ORDERING = 'ORD270';
 
@@ -111,9 +112,8 @@ export class RegistrationPage {
       error: (err: ApiError) => {
         this.submitting.set(false);
         this.serverErrors.set(err?.errors ?? {});
-        this.error.set(
-          err?.status === 503 ? $localize`Registration is temporarily unavailable. Try again later.` : (err?.message ?? $localize`Registration failed. Try again.`),
-        );
+        // a 503 is already on the global banner: no second message here
+        this.error.set(localErrorMessage(err, $localize`Registration failed. Try again.`));
       },
     });
   }
