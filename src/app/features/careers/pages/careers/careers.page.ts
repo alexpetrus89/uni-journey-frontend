@@ -11,17 +11,19 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
+import { CareerDocumentsComponent } from '../../components/career-documents.component';
 import { Career, careerProgress, finalGradeLabel } from '../../models/career.model';
 import { Careers, CareersService } from '../../services/careers.service';
 
 /**
  * /user_student/careers: the student's degree courses over time (bachelor, then master), each with
  * its register and booklet. After a completed bachelor the backend offers `enroll`: the student
- * chooses a master degree course and starts a new career with a new register.
+ * chooses a master degree course and starts a new career with a new register. Each career also
+ * offers its PDF documents (booklet, transcript, certificates).
  */
 @Component({
   selector: 'app-careers',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './careers.page.html',
   styleUrl: './careers.page.scss',

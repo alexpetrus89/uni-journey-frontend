@@ -54,3 +54,35 @@ export function finalGradeLabel(career: Career): string | null {
 export function currentCareer(careers: readonly Career[]): Career | undefined {
   return careers.find((c) => c.current);
 }
+
+/**
+ * PDF documents of a career. The backend adds a `document-<type>` link (GET, application/pdf)
+ * for each document issued for the career's state: booklet and transcript always, the
+ * enrollment certificate while ACTIVE, the degree certificate once GRADUATED.
+ */
+export type CareerDocumentType = 'booklet' | 'transcript' | 'enrollment-certificate' | 'degree-certificate';
+
+export const CAREER_DOCUMENT_TYPES: readonly CareerDocumentType[] = ['booklet', 'transcript', 'enrollment-certificate', 'degree-certificate'];
+
+/** HAL relation of a document: `document-booklet`, ... */
+export function documentRel(type: CareerDocumentType): string {
+  return `document-${type}`;
+}
+
+/** The documents the backend offers for this career, in a fixed order. */
+export function careerDocuments(career: Career): CareerDocumentType[] {
+  return CAREER_DOCUMENT_TYPES.filter((type) => career._links?.[documentRel(type)] !== undefined);
+}
+
+export function documentLabel(type: CareerDocumentType): string {
+  switch (type) {
+    case 'booklet':
+      return $localize`Booklet printout`;
+    case 'transcript':
+      return $localize`Transcript of records`;
+    case 'enrollment-certificate':
+      return $localize`Enrollment certificate`;
+    case 'degree-certificate':
+      return $localize`Degree certificate`;
+  }
+}

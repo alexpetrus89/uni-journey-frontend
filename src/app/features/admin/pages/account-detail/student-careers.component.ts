@@ -8,16 +8,18 @@ import { localErrorMessage } from '../../../../core/models/error/error-messages'
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { CareerDocumentsComponent } from '../../../careers/components/career-documents.component';
 import { careerProgress, finalGradeLabel, MAX_FINAL_GRADE, MIN_FINAL_GRADE } from '../../../careers/models/career.model';
 import { Careers, CareersService } from '../../../careers/services/careers.service';
 
 /**
  * Admin, inside the account page: the student's careers and, when the backend offers `graduate`
- * (every course of the current plan in the booklet), the form that awards the degree.
+ * (every course of the current plan in the booklet), the form that awards the degree. Each career
+ * offers its PDF documents (booklet, transcript, certificates).
  */
 @Component({
   selector: 'app-student-careers',
-  imports: [ReactiveFormsModule, LoadingComponent],
+  imports: [ReactiveFormsModule, LoadingComponent, CareerDocumentsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="panel stack" aria-labelledby="careers-title">
@@ -46,6 +48,7 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
                   <span i18n class="badge badge--success">Enrolled</span>
                 }
               </span>
+              <app-career-documents class="documents" [career]="career" />
             </li>
           }
         </ul>
@@ -88,6 +91,8 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
   styles: `
     .career { display: flex; flex-direction: column; gap: var(--space-1); }
     .checkbox { display: flex; align-items: center; gap: var(--space-2); }
+    li:has(.documents) { flex-wrap: wrap; }
+    .documents { flex-basis: 100%; }
   `,
 })
 export class StudentCareersComponent {
