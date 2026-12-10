@@ -90,7 +90,7 @@
     </unit>
     <unit id="6539689177401636510">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:36</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:81</note>
       </notes>
       <segment>
         <source>Cannot reach the server. Check your connection.</source>
@@ -98,15 +98,31 @@
     </unit>
     <unit id="7666516081607073242">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:52</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:98</note>
       </notes>
       <segment>
         <source>Your session has expired. Please reload the page and try again.</source>
       </segment>
     </unit>
+    <unit id="7435385792244773596">
+      <notes>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:104</note>
+      </notes>
+      <segment>
+        <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
+      </segment>
+    </unit>
+    <unit id="7967484035994732534">
+      <notes>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:105</note>
+      </notes>
+      <segment>
+        <source>Reload</source>
+      </segment>
+    </unit>
     <unit id="7189048380135498679">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:56</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:110</note>
       </notes>
       <segment>
         <source>You do not have permission to perform this action.</source>
@@ -114,7 +130,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:60</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:114</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -122,7 +138,7 @@
     </unit>
     <unit id="7781461956745622604">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:80</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:151</note>
       </notes>
       <segment>
         <source>Network error</source>
@@ -130,7 +146,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:81</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:152</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -138,8 +154,8 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:92</note>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:105</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:163</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:176</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -147,7 +163,7 @@
     </unit>
     <unit id="653355330155551756">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:135</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:206</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
@@ -410,7 +426,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:79</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:71</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:83</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:89</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -4884,7 +4900,7 @@
     </unit>
     <unit id="1536087519743707362">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:103</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:106</note>
         <note category="location">src/app/layout/app-shell/notifications-menu.component.ts:29,30</note>
         <note category="location">src/app/shared/toast-container/toast-container.component.html:7</note>
       </notes>
@@ -4918,7 +4934,7 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:81</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:87</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>

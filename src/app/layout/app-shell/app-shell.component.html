@@ -100,6 +100,9 @@
     <div class="global-error alert alert--danger" role="alert">
       <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
       <span>{{ error }}</span>
+      @if (errors.currentAction(); as action) {
+        <button class="btn btn--primary btn--sm" type="button" (click)="action.run()">{{ action.label }}</button>
+      }
       <button i18n-aria-label class="btn btn--ghost btn--sm btn--icon" type="button" aria-label="Dismiss" (click)="errors.clear()">
         <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>

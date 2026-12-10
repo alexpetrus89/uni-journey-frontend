@@ -1,7 +1,8 @@
-import { HttpErrorResponse, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, throwError } from 'rxjs';
+import { catchError, Observable, of, retry, switchMap, throwError, timer } from 'rxjs';
+import { API } from '../config/api-endpoints';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
 import { safeReturnUrl } from '../routing/safe-return-url';
 import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
@@ -11,66 +12,136 @@ import { SessionStore } from '../session/session.store';
 /** Chiamate che gestiscono da sole il 401: niente redirect al login. */
 const SILENT_401_URLS = ['/auth/me', '/auth/login'];
 
-export const errorInterceptor: HttpInterceptorFn = (req, next) => {
-  const errorService = inject(ErrorService);
-  const router = inject(Router);
-  const reporter = inject(ClientErrorReporter);
-  const session = inject(SessionStore);
+/** Metodi che si possono ripetere senza effetti doppi: solo questi vengono ritentati su un 503. */
+const IDEMPOTENT_METHODS = ['GET', 'HEAD', 'OPTIONS'];
+/** Tetto all'attesa chiesta dal server con Retry-After: oltre, meglio mostrare l'errore. */
+export const MAX_RETRY_AFTER_MS = 10_000;
 
+/** Segna la richiesta gia' ripetuta dopo il rinnovo del token CSRF, per non andare in loop. */
+const CSRF_RETRIED = new HttpContextToken<boolean>(() => false);
+
+export const errorInterceptor: HttpInterceptorFn = (req, next) => {
+  const context: Deps = {
+    errorService: inject(ErrorService),
+    router: inject(Router),
+    reporter: inject(ClientErrorReporter),
+    session: inject(SessionStore),
+    http: inject(HttpClient),
+  };
+  return send(req, next, context);
+};
+
+interface Deps {
+  readonly errorService: ErrorService;
+  readonly router: Router;
+  readonly reporter: ClientErrorReporter;
+  readonly session: SessionStore;
+  readonly http: HttpClient;
+}
+
+function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Observable<HttpEvent<unknown>> {
   return next(req).pipe(
+    // 503 with Retry-After on a GET: the backend asked us to come back shortly, so do it once
+    retry({ count: 1, delay: (err: unknown) => retryAfter(req, err) }),
     catchError((err: HttpErrorResponse) => {
       const apiError = toApiError(err, req);
 
-      // server failures and unreachable server: worth knowing even if the user doesn't tell us
-      if (apiError.status === 0 || apiError.status >= 500) {
-        reporter.report({
-          kind: 'http',
-          message: `${req.method} ${req.url.split('?')[0]} -> ${apiError.code}`,
-          status: apiError.status,
-          traceId: apiError.traceId,
-        });
+      // token CSRF mancante o scaduto (cookie perso, sessione nuova): se ne chiede uno nuovo e si
+      // ripete la richiesta una volta sola; il cookie nuovo lo rimanda l'interceptor XSRF di Angular
+      if (apiError.code === 'CSRF_TOKEN_INVALID' && !req.context.get(CSRF_RETRIED)) {
+        return deps.http.get(API.csrf.csrf).pipe(
+          catchError(() => of(null)),
+          switchMap(() => send(req.clone({ context: copyContext(req.context).set(CSRF_RETRIED, true) }), next, deps)),
+        );
       }
 
-      switch (apiError.code) {
-        case 'NETWORK_ERROR':
-          errorService.set($localize`Cannot reach the server. Check your connection.`);
-          break;
-
-        // Solo la sessione mancante o scaduta porta al login: le credenziali errate
-        // restano sulla pagina di login, che mostra il proprio messaggio.
-        case 'AUTHENTICATION_REQUIRED':
-          if (!SILENT_401_URLS.some(url => req.url.includes(url)) && !router.url.startsWith('/login')) {
-            // the session is gone on the backend: forget the cached user too, otherwise the
-            // guest guard on /login would send the user straight back to the (stale) home
-            session.clear();
-            const returnUrl = router.url === '/' ? null : safeReturnUrl(router.url);
-            router.navigateByUrl(router.createUrlTree(['/login'], { queryParams: returnUrl ? { returnUrl } : {} }));
-          }
-          break;
-
-        case 'CSRF_TOKEN_INVALID':
-          errorService.set($localize`Your session has expired. Please reload the page and try again.`);
-          break;
-
-        case 'ACCESS_DENIED':
-          errorService.set($localize`You do not have permission to perform this action.`);
-          break;
-
-        case 'TOO_MANY_REQUESTS':
-          errorService.set($localize`Too many requests. Please wait and try again.`);
-          break;
-
-        default:
-          if (apiError.status >= 500) {
-            errorService.set(withReference(apiError.message, apiError.traceId));
-          }
-      }
+      handleGlobally(apiError, req, deps);
 
       // Propaga sempre l'errore al componente per la gestione locale
       return throwError(() => apiError);
     })
   );
-};
+}
+
+function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Deps): void {
+  const { errorService, router, reporter, session } = deps;
+
+  // server failures and unreachable server: worth knowing even if the user doesn't tell us
+  if (apiError.status === 0 || apiError.status >= 500) {
+    reporter.report({
+      kind: 'http',
+      message: `${req.method} ${req.url.split('?')[0]} -> ${apiError.code}`,
+      status: apiError.status,
+      traceId: apiError.traceId,
+    });
+  }
+
+  switch (apiError.code) {
+    case 'NETWORK_ERROR':
+      errorService.set($localize`Cannot reach the server. Check your connection.`);
+      break;
+
+    // Solo la sessione mancante o scaduta porta al login: le credenziali errate
+    // restano sulla pagina di login, che mostra il proprio messaggio.
+    case 'AUTHENTICATION_REQUIRED':
+      if (!SILENT_401_URLS.some(url => req.url.includes(url)) && !router.url.startsWith('/login')) {
+        // the session is gone on the backend: forget the cached user too, otherwise the
+        // guest guard on /login would send the user straight back to the (stale) home
+        session.clear();
+        const returnUrl = router.url === '/' ? null : safeReturnUrl(router.url);
+        router.navigateByUrl(router.createUrlTree(['/login'], { queryParams: returnUrl ? { returnUrl } : {} }));
+      }
+      break;
+
+    // arriva qui solo se anche il tentativo con il token nuovo e' stato rifiutato
+    case 'CSRF_TOKEN_INVALID':
+      errorService.set($localize`Your session has expired. Please reload the page and try again.`);
+      break;
+
+    // someone else saved the same item first: what is on screen is stale
+    case 'CONCURRENT_MODIFICATION':
+      errorService.set(
+        $localize`Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.`,
+        { label: $localize`Reload`, run: () => location.reload() },
+      );
+      break;
+
+    case 'ACCESS_DENIED':
+      errorService.set($localize`You do not have permission to perform this action.`);
+      break;
+
+    case 'TOO_MANY_REQUESTS':
+      errorService.set($localize`Too many requests. Please wait and try again.`);
+      break;
+
+    default:
+      if (apiError.status >= 500) {
+        errorService.set(withReference(apiError.message, apiError.traceId));
+      }
+  }
+}
+
+/** Ritardo del ritentativo, o l'errore stesso se la richiesta non va ritentata. */
+function retryAfter(req: HttpRequest<unknown>, err: unknown): Observable<unknown> {
+  if (!(err instanceof HttpErrorResponse) || err.status !== 503 || !IDEMPOTENT_METHODS.includes(req.method))
+    return throwError(() => err);
+  const delay = retryAfterMs(err.headers.get('Retry-After'));
+  return delay === null ? throwError(() => err) : timer(delay);
+}
+
+/** Retry-After in secondi o come data HTTP; null se manca, non e' valido o supera il tetto. */
+export function retryAfterMs(value: string | null, now = Date.now()): number | null {
+  if (!value) return null;
+  const ms = /^\d+$/.test(value.trim()) ? Number(value.trim()) * 1000 : Date.parse(value) - now;
+  if (Number.isNaN(ms) || ms > MAX_RETRY_AFTER_MS) return null;
+  return Math.max(ms, 0);
+}
+
+function copyContext(source: HttpContext): HttpContext {
+  const copy = new HttpContext();
+  for (const token of source.keys()) copy.set(token, source.get(token));
+  return copy;
+}
 
 function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError {
   if (err.status === 0) {

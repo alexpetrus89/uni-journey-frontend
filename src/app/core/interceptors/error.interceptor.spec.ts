@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiError } from '../models/error/api-error.model';
 import { ErrorService } from '../services/error/error.service';
 import { SessionStore } from '../session/session.store';
-import { errorInterceptor } from './error.interceptor';
+import { errorInterceptor, MAX_RETRY_AFTER_MS, retryAfterMs } from './error.interceptor';
 
 describe('errorInterceptor', () => {
   let client: HttpClient;
@@ -68,5 +68,70 @@ describe('errorInterceptor', () => {
     expect(clear).toHaveBeenCalled();
     expect(session.user()).toBeNull();
     expect(navigate.mock.calls[0][0].toString()).toBe('/login?returnUrl=%2Fstudy_plan%2Fread');
+  });
+  it('renews the CSRF token and repeats the request once', async () => {
+    const call = firstValueFrom(client.post('/api/v1/appeals/7/booking', {}));
+    http.expectOne('/api/v1/appeals/7/booking')
+      .flush({ status: 403, code: 'CSRF_TOKEN_INVALID', title: 'x' }, { status: 403, statusText: 'x' });
+    http.expectOne('/api/v1/csrf').flush({ token: 't' });
+    http.expectOne('/api/v1/appeals/7/booking').flush({ ok: true });
+
+    await expect(call).resolves.toEqual({ ok: true });
+    expect(TestBed.inject(ErrorService).currentError()).toBeNull();
+  });
+
+  it('asks to reload when the token is refused again after the renewal', async () => {
+    const call = firstValueFrom(client.post('/api/v1/x', {})).catch((e: ApiError) => e);
+    const refused = { status: 403, code: 'CSRF_TOKEN_INVALID', title: 'x' };
+    http.expectOne('/api/v1/x').flush(refused, { status: 403, statusText: 'x' });
+    http.expectOne('/api/v1/csrf').flush({ token: 't' });
+    http.expectOne('/api/v1/x').flush(refused, { status: 403, statusText: 'x' });
+
+    expect(((await call) as ApiError).code).toBe('CSRF_TOKEN_INVALID');
+    http.expectNone('/api/v1/csrf');
+    expect(TestBed.inject(ErrorService).currentError()).toContain('reload');
+  });
+
+  it('retries a GET once after the delay asked by Retry-After on a 503', async () => {
+    vi.useFakeTimers();
+    try {
+      const call = firstValueFrom(client.get('/api/v1/courses'));
+      http.expectOne('/api/v1/courses').flush(
+        { status: 503, code: 'SERVICE_UNAVAILABLE', title: 'x' },
+        { status: 503, statusText: 'x', headers: { 'Retry-After': '5' } },
+      );
+      http.expectNone('/api/v1/courses');
+      await vi.advanceTimersByTimeAsync(5000);
+      http.expectOne('/api/v1/courses').flush([]);
+      await expect(call).resolves.toEqual([]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('never repeats a POST on a 503', async () => {
+    const call = firstValueFrom(client.post('/api/v1/registration', {})).catch((e: ApiError) => e);
+    http.expectOne('/api/v1/registration').flush(
+      { status: 503, code: 'SERVICE_UNAVAILABLE', title: 'x' },
+      { status: 503, statusText: 'x', headers: { 'Retry-After': '1' } },
+    );
+    expect(((await call) as ApiError).code).toBe('SERVICE_UNAVAILABLE');
+    http.expectNone('/api/v1/registration');
+  });
+
+  it('reads Retry-After as seconds or as a date, and ignores long or invalid values', () => {
+    const now = Date.parse('2026-12-10T12:00:00Z');
+    expect(retryAfterMs('5', now)).toBe(5000);
+    expect(retryAfterMs('Thu, 10 Dec 2026 12:00:03 GMT', now)).toBe(3000);
+    expect(retryAfterMs(String(MAX_RETRY_AFTER_MS / 1000 + 1), now)).toBeNull();
+    expect(retryAfterMs('soon', now)).toBeNull();
+    expect(retryAfterMs(null, now)).toBeNull();
+  });
+
+  it('offers a reload when someone else changed the item first', async () => {
+    await fail('/api/v1/study-plan', 409, { status: 409, code: 'CONCURRENT_MODIFICATION', title: 'x', detail: 'Changed' });
+    const errors = TestBed.inject(ErrorService);
+    expect(errors.currentError()).toContain('Reload the page');
+    expect(errors.currentAction()?.label).toBe('Reload');
   });
 });
