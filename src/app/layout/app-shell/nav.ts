@@ -60,6 +60,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
         { label: $localize`Monitoring`, icon: 'fa-chart-line', link: '/user_admin/monitoring' },
         { label: $localize`Message broker`, icon: 'fa-tower-broadcast', link: '/user_admin/message-broker' },
         { label: $localize`Audit log`, icon: 'fa-clipboard-list', link: '/user_admin/audit' },
+        { label: $localize`Server`, icon: 'fa-power-off', link: '/user_admin/server' },
       ],
     },
     { title: $localize`University`, items: [{ label: $localize`Degree courses`, icon: 'fa-building-columns', link: '/catalog' }] },

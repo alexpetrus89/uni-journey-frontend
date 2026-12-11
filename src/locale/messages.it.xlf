@@ -1314,9 +1314,20 @@
         <target>Message broker</target>
       </segment>
     </unit>
-    <unit id="8847639182828358964">
+    <unit id="2188854519574316630">
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:38</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:63</note>
+      </notes>
+      <segment>
+        <source>Server</source>
+        <target>Server</target>
+      </segment>
+    </unit>
+    <unit id="8847639182828358964">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:43</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
         <note category="location">src/app/layout/app-shell/nav.ts:59</note>
       </notes>
@@ -1327,7 +1338,7 @@
     </unit>
     <unit id="4086606389696938932">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:43</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:18,19</note>
@@ -1339,7 +1350,7 @@
     </unit>
     <unit id="5016419499983434110">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:53</note>
         <note category="location">src/app/layout/app-shell/nav.ts:47</note>
       </notes>
       <segment>
@@ -3255,6 +3266,170 @@
         <target>Non raggiungibile</target>
       </segment>
     </unit>
+    <unit id="3814138384857618488">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>Restart or stop the backend instance this page is connected to.</source>
+        <target>Riavvia o arresta l&apos;istanza del backend a cui è collegata questa pagina.</target>
+      </segment>
+    </unit>
+    <unit id="7288073573149136516">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:13</note>
+      </notes>
+      <segment>
+        <source>The server is stopping…</source>
+        <target>Il server si sta arrestando…</target>
+      </segment>
+    </unit>
+    <unit id="2452466389718451159">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:16</note>
+      </notes>
+      <segment>
+        <source>The server is off: waiting for it to start again…</source>
+        <target>Il server è spento: in attesa che riparta…</target>
+      </segment>
+    </unit>
+    <unit id="2709449955807022693">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:19</note>
+      </notes>
+      <segment>
+        <source>The server is back. Reload the page if something looks stale.</source>
+        <target>Il server è di nuovo attivo. Ricarica la pagina se qualcosa non è aggiornato.</target>
+      </segment>
+    </unit>
+    <unit id="6904922069337956648">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>The server hasn&apos;t started again. Started with start.ps1 nothing restarts it: run start.ps1 again.</source>
+        <target>Il server non è ripartito. Se è stato avviato con start.ps1 nessuno lo riavvia: esegui di nuovo start.ps1.</target>
+      </segment>
+    </unit>
+    <unit id="7705457119501176809">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:28</note>
+      </notes>
+      <segment>
+        <source>The server is stopped. Start it again with start.ps1 (or the container).</source>
+        <target>Il server è arrestato. Riavvialo con start.ps1 (o con il container).</target>
+      </segment>
+    </unit>
+    <unit id="1236604279860679031">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:33,34</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:46</note>
+      </notes>
+      <segment>
+        <source>Restart</source>
+        <target>Riavvio</target>
+      </segment>
+    </unit>
+    <unit id="3153021772381787054">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: Docker restarts its container by itself.</source>
+        <target>Il backend completa le richieste in corso, si arresta e viene riavviato da chi lo supervisiona: Docker riavvia da solo il suo container.</target>
+      </segment>
+    </unit>
+    <unit id="7687408448685069908">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</source>
+        <target>Le sessioni sono salvate in Redis: dopo il riavvio gli utenti restano connessi. Le notifiche create nel frattempo non vanno perse.</target>
+      </segment>
+    </unit>
+    <unit id="4724857052430010724">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:38</note>
+      </notes>
+      <segment>
+        <source>Restart the server</source>
+        <target>Riavvia il server</target>
+      </segment>
+    </unit>
+    <unit id="3133539296286953705">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:44,45</note>
+      </notes>
+      <segment>
+        <source>Stop</source>
+        <target>Arresto</target>
+      </segment>
+    </unit>
+    <unit id="3607612799670155444">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>The backend stops and stays off until someone starts it again.</source>
+        <target>Il backend si arresta e resta spento finché qualcuno non lo riavvia.</target>
+      </segment>
+    </unit>
+    <unit id="8441097052561855943">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:48</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:57</note>
+      </notes>
+      <segment>
+        <source>Stop the server</source>
+        <target>Arresta il server</target>
+      </segment>
+    </unit>
+    <unit id="7912173908333550449">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:44</note>
+      </notes>
+      <segment>
+        <source>Restart the server?</source>
+        <target>Riavviare il server?</target>
+      </segment>
+    </unit>
+    <unit id="7138437980610530022">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:45</note>
+      </notes>
+      <segment>
+        <source>The backend stops for a few seconds: requests in progress are completed, then everyone is disconnected until it is back. It starts again only if something supervises it (the Docker container does). Started with start.ps1 it stays off: run start.ps1 again.</source>
+        <target>Il backend si ferma per qualche secondo: le richieste in corso vengono completate, poi tutti vengono disconnessi finché non torna. Riparte solo se qualcosa lo supervisiona (il container Docker sì). Se è stato avviato con start.ps1 resta spento: esegui di nuovo start.ps1.</target>
+      </segment>
+    </unit>
+    <unit id="7905989627663798384">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:55</note>
+      </notes>
+      <segment>
+        <source>Stop the server?</source>
+        <target>Arrestare il server?</target>
+      </segment>
+    </unit>
+    <unit id="3155857248351277762">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:56</note>
+      </notes>
+      <segment>
+        <source>The backend stops and stays off: nobody can use UniJourney until it is started again (start.ps1, or the container).</source>
+        <target>Il backend si arresta e resta spento: nessuno può usare UniJourney finché non viene riavviato (start.ps1 o il container).</target>
+      </segment>
+    </unit>
+    <unit id="2380701869371498037">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:72</note>
+      </notes>
+      <segment>
+        <source>The server didn&apos;t accept the request. Nothing was stopped.</source>
+        <target>Il server non ha accettato la richiesta. Non è stato arrestato nulla.</target>
+      </segment>
+    </unit>
     <unit id="2134740959784538537">
       <notes>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:3,4</note>
@@ -3813,7 +3988,7 @@
         <note category="location">src/app/layout/app-shell/app-shell.component.html:78,79</note>
         <note category="location">src/app/layout/app-shell/nav.ts:37</note>
         <note category="location">src/app/layout/app-shell/nav.ts:42</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:65</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
       </notes>
       <segment>
         <source>Degree courses</source>
@@ -6333,7 +6508,7 @@
       <notes>
         <note category="location">src/app/layout/app-shell/nav.ts:37</note>
         <note category="location">src/app/layout/app-shell/nav.ts:42</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:65</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
       </notes>
       <segment>
         <source>University</source>

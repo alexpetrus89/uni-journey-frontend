@@ -28,6 +28,8 @@ export const API = {
   auditEvents: `${BASE}/audit-events`,
   system: {
     websocket: `${BASE}/system/websocket`,
+    restart: `${BASE}/system/restart`,
+    shutdown: `${BASE}/system/shutdown`,
   },
   clientErrors: `${BASE}/client-errors`,
   registration: {

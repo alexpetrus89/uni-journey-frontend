@@ -1,0 +1,52 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Server"
+                  description="Restart or stop the backend instance this page is connected to." />
+
+  @if (error(); as e) {
+    <div class="alert alert--danger" role="alert">
+      <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}
+    </div>
+  }
+
+  @switch (state()) {
+    @case ('stopping') {
+      <p class="state" data-state="busy" role="status"><span class="state__dot" aria-hidden="true"></span><span i18n>The server is stopping…</span></p>
+    }
+    @case ('waiting') {
+      <p class="state" data-state="busy" role="status"><span class="state__dot" aria-hidden="true"></span><span i18n>The server is off: waiting for it to start again…</span></p>
+    }
+    @case ('back') {
+      <p class="state" data-state="up" role="status"><span class="state__dot" aria-hidden="true"></span><span i18n>The server is back. Reload the page if something looks stale.</span></p>
+    }
+    @case ('not-back') {
+      <div class="alert alert--warning" role="alert">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        <span i18n>The server hasn't started again. Started with start.ps1 nothing restarts it: run start.ps1 again.</span>
+      </div>
+    }
+    @case ('stopped') {
+      <p class="state" data-state="down" role="status"><span class="state__dot" aria-hidden="true"></span><span i18n>The server is stopped. Start it again with start.ps1 (or the container).</span></p>
+    }
+  }
+
+  <section class="panel stack" aria-labelledby="restart-title">
+    <h2 i18n id="restart-title" class="flush">Restart</h2>
+    <p i18n>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: Docker restarts its container by itself.</p>
+    <p i18n class="muted small">Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</p>
+    <div>
+      <button class="btn btn--danger" type="button" (click)="restart()" [disabled]="state() === 'stopping' || state() === 'waiting'">
+        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <ng-container i18n>Restart the server</ng-container>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel stack" aria-labelledby="shutdown-title">
+    <h2 i18n id="shutdown-title" class="flush">Stop</h2>
+    <p i18n>The backend stops and stays off until someone starts it again.</p>
+    <div>
+      <button class="btn btn--danger" type="button" (click)="shutdown()" [disabled]="state() === 'stopping' || state() === 'waiting'">
+        <i class="fa-solid fa-power-off" aria-hidden="true"></i> <ng-container i18n>Stop the server</ng-container>
+      </button>
+    </div>
+  </section>
+</div>
