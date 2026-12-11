@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+import { ApiError } from '../../../../core/models/error/api-error.model';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
@@ -14,12 +18,13 @@ export type ServerState =
   | 'stopped';     // shutdown: down, as asked
 
 /**
- * /user_admin/server: restart or stop the backend instance this page talks to. After a restart it
- * checks every POLL_MS whether the backend answers again, for at most WAIT_MS.
+ * /user_admin/server: restart or stop the backend instance this page talks to, with the 6-digit
+ * system PIN. After a restart it checks every POLL_MS whether the backend answers again, for at most
+ * WAIT_MS.
  */
 @Component({
   selector: 'app-server',
-  imports: [PageHeaderComponent],
+  imports: [PageHeaderComponent, FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './server.page.html',
   styleUrl: './server.page.scss',
@@ -34,6 +39,9 @@ export class ServerPage {
 
   protected readonly state = signal<ServerState>('idle');
   protected readonly error = signal<string | null>(null);
+  protected readonly pin = signal('');
+  protected readonly pinComplete = computed(() => /^\d{6}$/.test(this.pin()));
+  protected readonly busy = computed(() => this.state() === 'stopping' || this.state() === 'waiting');
 
   constructor() {
     inject(DestroyRef).onDestroy(() => (this.destroyed = true));
@@ -42,12 +50,12 @@ export class ServerPage {
   protected async restart(): Promise<void> {
     const ok = await this.confirm.confirm({
       title: $localize`Restart the server?`,
-      message: $localize`The backend stops for a few seconds: requests in progress are completed, then everyone is disconnected until it is back. It starts again only if something supervises it (the Docker container does). Started with start.ps1 it stays off: run start.ps1 again.`,
+      message: $localize`The backend stops: requests in progress are completed, then everyone is disconnected until it is back, usually within a minute. start.ps1 and the Docker container start it again by themselves.`,
       confirmLabel: $localize`Restart`,
       danger: true,
     });
     if (!ok) return;
-    if (await this.send(() => this.server.restart())) await this.waitForReturn();
+    if (await this.send(() => this.server.restart(this.pin()))) await this.waitForReturn();
   }
 
   protected async shutdown(): Promise<void> {
@@ -58,7 +66,7 @@ export class ServerPage {
       danger: true,
     });
     if (!ok) return;
-    if (await this.send(() => this.server.shutdown())) this.state.set('stopped');
+    if (await this.send(() => this.server.shutdown(this.pin()))) this.state.set('stopped');
   }
 
   private async send(request: () => Promise<string>): Promise<boolean> {
@@ -66,10 +74,16 @@ export class ServerPage {
     this.state.set('stopping');
     try {
       await request();
+      this.pin.set('');
       return true;
-    } catch {
+    } catch (err) {
       this.state.set('idle');
-      this.error.set($localize`The server didn't accept the request. Nothing was stopped.`);
+      this.pin.set('');
+      this.error.set(localErrorMessage(err as ApiError, $localize`The server didn't accept the request. Nothing was stopped.`, {
+        SYSTEM_PIN_INVALID: $localize`Wrong PIN. Nothing was stopped.`,
+        SYSTEM_PIN_LOCKED: $localize`Too many wrong PINs: restart and stop are refused for 15 minutes.`,
+        SYSTEM_PIN_NOT_CONFIGURED: $localize`No system PIN is configured: add SYSTEM_CONTROL_PIN (6 digits) to secret/uni-journey/backend in Vault and restart the backend.`,
+      }));
       return false;
     }
   }

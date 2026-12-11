@@ -172,8 +172,9 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
     };
   }
 
-  if (isProblemDetail(err.error)) {
-    const problem = err.error;
+  const body = parsedBody(err.error);
+  if (isProblemDetail(body)) {
+    const problem = body;
     const code = problem.code ?? codeFromStatus(problem.status);
     // only the generic title of the code (always for 401, 403, 5xx): the translated text instead
     const generic = !problem.detail || problem.detail === problem.title;
@@ -199,6 +200,19 @@ function toApiError(err: HttpErrorResponse, req: HttpRequest<unknown>): ApiError
     path: req.url,
     traceId: err.headers.get('X-Request-Id') ?? undefined
   };
+}
+
+/**
+ * A request made with responseType 'text' (or 'blob') gets its error body in that form too: the
+ * problem detail is then a JSON string, which would otherwise lose its code.
+ */
+function parsedBody(body: unknown): unknown {
+  if (typeof body !== 'string') return body;
+  try {
+    return JSON.parse(body);
+  } catch {
+    return body;
+  }
 }
 
 function isProblemDetail(body: unknown): body is ProblemDetail {

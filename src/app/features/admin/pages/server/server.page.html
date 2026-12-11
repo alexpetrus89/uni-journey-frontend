@@ -21,7 +21,7 @@
     @case ('not-back') {
       <div class="alert alert--warning" role="alert">
         <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-        <span i18n>The server hasn't started again. Started with start.ps1 nothing restarts it: run start.ps1 again.</span>
+        <span i18n>The server hasn't started again within 3 minutes. Look at the console where it runs (start.ps1) or at its container.</span>
       </div>
     }
     @case ('stopped') {
@@ -29,12 +29,23 @@
     }
   }
 
+  <section class="panel stack" aria-labelledby="pin-title">
+    <h2 i18n id="pin-title" class="flush">System PIN</h2>
+    <div class="field pin">
+      <label i18n for="system-pin">Enter the 6-digit PIN to restart or stop the server</label>
+      <input id="system-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6"
+             pattern="[0-9]{6}" [ngModel]="pin()" (ngModelChange)="pin.set($event)" [disabled]="busy()"
+             aria-describedby="pin-hint" />
+      <span i18n id="pin-hint" class="muted small">5 wrong PINs lock both actions for 15 minutes.</span>
+    </div>
+  </section>
+
   <section class="panel stack" aria-labelledby="restart-title">
     <h2 i18n id="restart-title" class="flush">Restart</h2>
-    <p i18n>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: Docker restarts its container by itself.</p>
+    <p i18n>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: start.ps1 and the Docker container do it by themselves.</p>
     <p i18n class="muted small">Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</p>
     <div>
-      <button class="btn btn--danger" type="button" (click)="restart()" [disabled]="state() === 'stopping' || state() === 'waiting'">
+      <button class="btn btn--danger" type="button" (click)="restart()" [disabled]="busy() || !pinComplete()">
         <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <ng-container i18n>Restart the server</ng-container>
       </button>
     </div>
@@ -44,7 +55,7 @@
     <h2 i18n id="shutdown-title" class="flush">Stop</h2>
     <p i18n>The backend stops and stays off until someone starts it again.</p>
     <div>
-      <button class="btn btn--danger" type="button" (click)="shutdown()" [disabled]="state() === 'stopping' || state() === 'waiting'">
+      <button class="btn btn--danger" type="button" (click)="shutdown()" [disabled]="busy() || !pinComplete()">
         <i class="fa-solid fa-power-off" aria-hidden="true"></i> <ng-container i18n>Stop the server</ng-container>
       </button>
     </div>

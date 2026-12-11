@@ -82,6 +82,18 @@ describe('errorInterceptor', () => {
     expect(TestBed.inject(ErrorService).currentError()).toBeNull();
   });
 
+  it('reads the problem detail of a request made with responseType text', async () => {
+    const call = firstValueFrom(client.post('/api/v1/system/restart', { pin: '000000' }, {
+      responseType: 'text',
+      context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true),
+    }));
+    http.expectOne('/api/v1/system/restart').flush(
+      JSON.stringify({ status: 403, code: 'SYSTEM_PIN_INVALID', title: 'Wrong system PIN' }),
+      { status: 403, statusText: 'Forbidden' });
+
+    await expect(call).rejects.toMatchObject({ status: 403, code: 'SYSTEM_PIN_INVALID' });
+  });
+
   it('sends the renewed token on the repeated request', async () => {
     // no cookie after the logout; the renewal sets it
     let cookie: string | null = null;

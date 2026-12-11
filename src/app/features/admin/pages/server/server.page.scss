@@ -27,3 +27,9 @@
 @media (prefers-reduced-motion: reduce) {
   [data-state='busy'] .state__dot { animation: none; }
 }
+
+.pin input {
+  max-width: 10rem;
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 0.4em;
+}

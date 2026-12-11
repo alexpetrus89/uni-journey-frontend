@@ -126,7 +126,7 @@
     </unit>
     <unit id="653355330155551756">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:228</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:242</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
@@ -254,9 +254,33 @@
         <source>Administrators cannot change their own account.</source>
       </segment>
     </unit>
-    <unit id="7954154648075969172">
+    <unit id="1727997170849797929">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:26</note>
+      </notes>
+      <segment>
+        <source>Wrong PIN.</source>
+      </segment>
+    </unit>
+    <unit id="2385101012918832179">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:27</note>
+      </notes>
+      <segment>
+        <source>Too many wrong PINs: try again in 15 minutes.</source>
+      </segment>
+    </unit>
+    <unit id="5328538602639823430">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:28</note>
+      </notes>
+      <segment>
+        <source>No system PIN is configured on the server.</source>
+      </segment>
+    </unit>
+    <unit id="7954154648075969172">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:29</note>
       </notes>
       <segment>
         <source>The requested item was not found.</source>
@@ -264,7 +288,7 @@
     </unit>
     <unit id="7375976616621427013">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:27</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
       </notes>
       <segment>
         <source>This username is already taken.</source>
@@ -272,7 +296,7 @@
     </unit>
     <unit id="9062809120520599794">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:28</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
       </notes>
       <segment>
         <source>This tax code is already registered.</source>
@@ -280,7 +304,7 @@
     </unit>
     <unit id="2390067494882249100">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:29</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
       </notes>
       <segment>
         <source>This password was used recently. Choose a different one.</source>
@@ -288,7 +312,7 @@
     </unit>
     <unit id="5788329389086765367">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
       </notes>
       <segment>
         <source>This operation is not allowed in the current state.</source>
@@ -296,7 +320,7 @@
     </unit>
     <unit id="7435385792244773596">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
       </notes>
       <segment>
         <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
@@ -304,7 +328,7 @@
     </unit>
     <unit id="381566435440767838">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:32</note>
       </notes>
       <segment>
@@ -313,7 +337,7 @@
     </unit>
     <unit id="2689773878102780512">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
       </notes>
       <segment>
         <source>The last profile of an account cannot be removed.</source>
@@ -321,7 +345,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -329,7 +353,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -337,10 +361,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
         <note category="location">src/app/core/models/error/error-messages.ts:40</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -348,7 +372,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -356,7 +380,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -364,7 +388,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -372,7 +396,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -380,8 +404,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -389,7 +413,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -397,7 +421,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -2954,12 +2978,12 @@
         <source>The server is back. Reload the page if something looks stale.</source>
       </segment>
     </unit>
-    <unit id="6904922069337956648">
+    <unit id="1514837303048330226">
       <notes>
         <note category="location">src/app/features/admin/pages/server/server.page.html:24,25</note>
       </notes>
       <segment>
-        <source>The server hasn&apos;t started again. Started with start.ps1 nothing restarts it: run start.ps1 again.</source>
+        <source>The server hasn&apos;t started again within 3 minutes. Look at the console where it runs (start.ps1) or at its container.</source>
       </segment>
     </unit>
     <unit id="7705457119501176809">
@@ -2970,26 +2994,50 @@
         <source>The server is stopped. Start it again with start.ps1 (or the container).</source>
       </segment>
     </unit>
-    <unit id="1236604279860679031">
+    <unit id="6740651215311071829">
       <notes>
         <note category="location">src/app/features/admin/pages/server/server.page.html:33,34</note>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:46</note>
+      </notes>
+      <segment>
+        <source>System PIN</source>
+      </segment>
+    </unit>
+    <unit id="3660254792853408007">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Enter the 6-digit PIN to restart or stop the server</source>
+      </segment>
+    </unit>
+    <unit id="471860082169026336">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>5 wrong PINs lock both actions for 15 minutes.</source>
+      </segment>
+    </unit>
+    <unit id="1236604279860679031">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:44,45</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:54</note>
       </notes>
       <segment>
         <source>Restart</source>
       </segment>
     </unit>
-    <unit id="3153021772381787054">
+    <unit id="4240058706887425693">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:34,35</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:45,46</note>
       </notes>
       <segment>
-        <source>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: Docker restarts its container by itself.</source>
+        <source>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: start.ps1 and the Docker container do it by themselves.</source>
       </segment>
     </unit>
     <unit id="7687408448685069908">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:35,36</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:46,47</note>
       </notes>
       <segment>
         <source>Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</source>
@@ -2997,7 +3045,7 @@
     </unit>
     <unit id="4724857052430010724">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:38</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:49</note>
       </notes>
       <segment>
         <source>Restart the server</source>
@@ -3005,7 +3053,7 @@
     </unit>
     <unit id="3133539296286953705">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:44,45</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:55,56</note>
       </notes>
       <segment>
         <source>Stop</source>
@@ -3013,7 +3061,7 @@
     </unit>
     <unit id="3607612799670155444">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:45,46</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:56,57</note>
       </notes>
       <segment>
         <source>The backend stops and stays off until someone starts it again.</source>
@@ -3021,8 +3069,8 @@
     </unit>
     <unit id="8441097052561855943">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:48</note>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:57</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:59</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:65</note>
       </notes>
       <segment>
         <source>Stop the server</source>
@@ -3030,23 +3078,23 @@
     </unit>
     <unit id="7912173908333550449">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:44</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:52</note>
       </notes>
       <segment>
         <source>Restart the server?</source>
       </segment>
     </unit>
-    <unit id="7138437980610530022">
+    <unit id="8091862810346301009">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:45</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:53</note>
       </notes>
       <segment>
-        <source>The backend stops for a few seconds: requests in progress are completed, then everyone is disconnected until it is back. It starts again only if something supervises it (the Docker container does). Started with start.ps1 it stays off: run start.ps1 again.</source>
+        <source>The backend stops: requests in progress are completed, then everyone is disconnected until it is back, usually within a minute. start.ps1 and the Docker container start it again by themselves.</source>
       </segment>
     </unit>
     <unit id="7905989627663798384">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:55</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:63</note>
       </notes>
       <segment>
         <source>Stop the server?</source>
@@ -3054,7 +3102,7 @@
     </unit>
     <unit id="3155857248351277762">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:56</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:64</note>
       </notes>
       <segment>
         <source>The backend stops and stays off: nobody can use UniJourney until it is started again (start.ps1, or the container).</source>
@@ -3062,10 +3110,34 @@
     </unit>
     <unit id="2380701869371498037">
       <notes>
-        <note category="location">src/app/features/admin/pages/server/server.page.ts:72</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:82</note>
       </notes>
       <segment>
         <source>The server didn&apos;t accept the request. Nothing was stopped.</source>
+      </segment>
+    </unit>
+    <unit id="1218712591048023891">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:83</note>
+      </notes>
+      <segment>
+        <source>Wrong PIN. Nothing was stopped.</source>
+      </segment>
+    </unit>
+    <unit id="7895241713347163305">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:84</note>
+      </notes>
+      <segment>
+        <source>Too many wrong PINs: restart and stop are refused for 15 minutes.</source>
+      </segment>
+    </unit>
+    <unit id="1890248593338275626">
+      <notes>
+        <note category="location">src/app/features/admin/pages/server/server.page.ts:85</note>
+      </notes>
+      <segment>
+        <source>No system PIN is configured: add SYSTEM_CONTROL_PIN (6 digits) to secret/uni-journey/backend in Vault and restart the backend.</source>
       </segment>
     </unit>
     <unit id="2134740959784538537">
