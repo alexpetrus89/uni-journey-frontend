@@ -14,6 +14,9 @@ permissions:
 
 jobs:
   analyze:
+    # CodeQL and its Security tab need code scanning: free on public repositories, GitHub Advanced
+    # Security on private ones. Set the repository variable CODE_SCANNING=true to run it.
+    if: vars.CODE_SCANNING == 'true'
     name: Analyze (TypeScript)
     runs-on: ubuntu-latest
     timeout-minutes: 20

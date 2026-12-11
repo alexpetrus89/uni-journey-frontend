@@ -1,8 +1,10 @@
 name: End-to-end
 
 # Playwright against the real backend: Postgres, Redis and Kafka as service containers, the
-# backend jar built from the same-named branch of uni-journey-backend (develop when there is
-# none), started with the dev profile (seeded accounts) and Vault disabled.
+# backend jar built from the matching branch of uni-journey-backend (develop when there is none),
+# started with the dev profile (seeded accounts) and Vault disabled.
+# The backend repository is private: the secret BACKEND_REPO_TOKEN (fine-grained personal access
+# token, Contents: read on uni-journey-backend only) lets this job read it.
 on:
   push:
   pull_request:
@@ -44,19 +46,30 @@ jobs:
 
       - name: Pick the backend branch
         id: backend
+        env:
+          TOKEN: ${{ secrets.BACKEND_REPO_TOKEN }}
         run: |
-          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
-          if git ls-remote --exit-code --heads https://github.com/alexpetrus89/uni-journey-backend "$branch" > /dev/null; then
-            echo "ref=$branch" >> "$GITHUB_OUTPUT"
-          else
-            echo "ref=develop" >> "$GITHUB_OUTPUT"
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret BACKEND_REPO_TOKEN is missing: the private backend repository cannot be read."
+            exit 1
           fi
+          branch="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          # same name, or the backend twin of a versioned branch (uni-journey-frontend-v2 -> uni-journey-backend-v2)
+          twin="${branch/uni-journey-frontend/uni-journey-backend}"
+          remote="https://x-access-token:${TOKEN}@github.com/alexpetrus89/uni-journey-backend"
+          ref=develop
+          for candidate in "$branch" "$twin"; do
+            if git ls-remote --exit-code --heads "$remote" "$candidate" > /dev/null; then ref="$candidate"; break; fi
+          done
+          echo "Backend branch: $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Checkout backend
         uses: actions/checkout@v4
         with:
           repository: alexpetrus89/uni-journey-backend
           ref: ${{ steps.backend.outputs.ref }}
+          token: ${{ secrets.BACKEND_REPO_TOKEN }}
           path: backend
 
       - uses: actions/setup-java@v4
