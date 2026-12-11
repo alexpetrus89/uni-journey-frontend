@@ -2,8 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, Page } from '@playwright/test';
 
 export const PASSWORD = 'UniJourney2026!';
-export const ADMIN = 'anacleto@gmail.com';
-export const STUDENT = 'alexpetruzzi89@gmail.com';
+export const ADMIN = 'admin@unijourney.test';
+export const STUDENT = 'brant.bjork@unijourney.test';
 
 export async function signIn(page: Page, username: string, password = PASSWORD): Promise<void> {
   await page.goto('/login');
