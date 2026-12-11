@@ -32,9 +32,11 @@ export class AdminUsersService {
     return this.hal.follow<void>(user, Rels.DELETE, 'DELETE');
   }
 
+  /** The role picks the endpoint; the body is the account data only (the backend StaffAccountRequest). */
   registerStaff(request: StaffRegistrationRequest): Observable<RegistrationResponse> {
-    const url = request.role === 'ADMIN' ? API.admin.admins : API.admin.professors;
-    return this.http.post<RegistrationResponse>(url, request);
+    const { role, ...account } = request;
+    const url = role === 'ADMIN' ? API.admin.admins : API.admin.professors;
+    return this.http.post<RegistrationResponse>(url, account);
   }
 
   /** Single-use code for a professor's public registration. */

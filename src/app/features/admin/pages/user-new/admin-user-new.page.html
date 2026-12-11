@@ -3,7 +3,7 @@
                   back="/user_admin/admin-home" backLabel="Overview" />
 
   <section class="panel">
-    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit(rules.valid())" novalidate>
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="field field--wide">
         <span i18n class="field__label" id="role-label">Role</span>
         <div class="segmented" role="group" aria-labelledby="role-label">
@@ -21,16 +21,9 @@
         <input id="username" type="email" formControlName="username" autocomplete="off" />
         @if (invalid('username'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
-      <div class="field">
-        <label i18n for="password">Temporary password</label>
-        <input id="password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="password-rules" />
-        <app-password-rules #rules id="password-rules" [value]="password()" />
-        @if (invalid('password'); as e) { <span class="field__error">{{ e }}</span> }
-      </div>
-      <div class="field">
-        <label i18n for="confirm">Repeat the password</label>
-        <input id="confirm" type="password" formControlName="confirm" autocomplete="new-password" />
-        @if (mismatch()) { <span i18n class="field__error">The two passwords are different.</span> }
+      <div class="alert alert--info field--wide" role="note">
+        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        <span i18n>No password to set here: the new user receives an e-mail with a link to choose it (valid for 72 hours).</span>
       </div>
 
       <div class="field">

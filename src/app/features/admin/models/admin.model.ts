@@ -38,11 +38,12 @@ export function userCode(u: ManagedUser): string {
   return u.register ?? u.professorCode ?? u.adminCode ?? '—';
 }
 
-/** Body of POST /professors and POST /admins (backend RegistrationRequest). */
+/**
+ * Body of POST /professors and POST /admins (backend StaffAccountRequest). No password: the new user
+ * chooses it from the link the backend sends by e-mail.
+ */
 export interface StaffRegistrationRequest {
   username: string;
-  password: string;
-  confirm: string;
   firstName: string;
   lastName: string;
   dob: string;

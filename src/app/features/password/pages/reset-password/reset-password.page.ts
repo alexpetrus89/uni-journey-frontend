@@ -20,6 +20,9 @@ export class ResetPasswordPage {
 
   /** From the e-mail link: /reset-password?token=… (bound by withComponentInputBinding). */
   readonly token = input<string | undefined>();
+  /** ?setup=1: first password of an account created by an administrator (same token, same API). */
+  readonly setup = input<string | undefined>();
+  protected readonly firstPassword = computed(() => this.setup() === '1');
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     password: ['', Validators.required],
@@ -48,7 +51,9 @@ export class ResetPasswordPage {
         this.error.set(
           err?.code === 'PASSWORD_REUSED'
             ? $localize`You used this password recently. Choose a different one.`
-            : (localErrorMessage(err, $localize`The link is invalid or has expired. Request a new one.`)),
+            : (localErrorMessage(err, this.firstPassword()
+                ? $localize`The link is invalid or has expired. Use "Forgot password" to get a new one.`
+                : $localize`The link is invalid or has expired. Request a new one.`)),
         );
       },
     });

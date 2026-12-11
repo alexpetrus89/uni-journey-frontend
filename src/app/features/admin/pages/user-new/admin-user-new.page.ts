@@ -5,7 +5,6 @@ import { Router } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CountriesService } from '../../../../shared/countries/countries.service';
-import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AdminUsersService } from '../../services/admin-users.service';
@@ -15,7 +14,7 @@ type StaffRole = 'PROFESSOR' | 'ADMIN';
 
 @Component({
   selector: 'app-admin-user-new',
-  imports: [ReactiveFormsModule, PageHeaderComponent, PasswordRulesComponent],
+  imports: [ReactiveFormsModule, PageHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-new.page.html',
 })
@@ -32,8 +31,6 @@ export class AdminUserNewPage implements OnInit {
   protected readonly form = inject(NonNullableFormBuilder).group({
     role: ['PROFESSOR' as StaffRole],
     username: ['', [Validators.required, Validators.email, Validators.maxLength(50)]],
-    password: ['', Validators.required],
-    confirm: ['', Validators.required],
     firstName: ['', [Validators.required, Validators.minLength(2)]],
     lastName: ['', [Validators.required, Validators.minLength(2)]],
     dob: ['', Validators.required],
@@ -47,8 +44,6 @@ export class AdminUserNewPage implements OnInit {
 
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
   protected readonly role = computed(() => this.value().role);
-  protected readonly password = computed(() => this.value().password ?? '');
-  protected readonly mismatch = computed(() => !!this.value().confirm && this.value().confirm !== this.value().password);
 
   protected readonly saving = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
@@ -66,10 +61,10 @@ export class AdminUserNewPage implements OnInit {
     return c.touched && c.invalid ? MESSAGES[name] ?? $localize`Required.` : null;
   }
 
-  protected submit(rulesOk: boolean): void {
+  protected submit(): void {
     this.serverErrors.set({});
     this.error.set(null);
-    if (this.form.invalid || !rulesOk || this.mismatch()) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
@@ -77,7 +72,7 @@ export class AdminUserNewPage implements OnInit {
     this.saving.set(true);
     this.users.registerStaff({ ...value, taxCode: value.taxCode.toUpperCase() }).subscribe({
       next: (res) => {
-        this.toast.success($localize`${res.username} created (${res.referenceCode}).`);
+        this.toast.success($localize`${res.username} created (${res.referenceCode}). We sent them the link to choose the password.`);
         void this.router.navigate(['/user_admin/users', value.role === 'ADMIN' ? 'admins' : 'professors']);
       },
       error: (err: ApiError) => {
@@ -91,7 +86,6 @@ export class AdminUserNewPage implements OnInit {
 
 const MESSAGES: Partial<Record<string, string>> = {
   username: $localize`Enter a valid e-mail address.`,
-  password: $localize`Follow the rules below.`,
   firstName: $localize`At least 2 characters.`,
   lastName: $localize`At least 2 characters.`,
   taxCode: $localize`16 letters or digits.`,
