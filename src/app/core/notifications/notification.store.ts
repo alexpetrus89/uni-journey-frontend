@@ -4,7 +4,7 @@ import type { Client, IMessage } from '@stomp/stompjs';
 
 import { API } from '../config/api-endpoints';
 import { WS_ENDPOINT, WS_TOPICS } from '../config/api-websockets';
-import { UserNotification } from './notification.model';
+import { NotificationDeliveryMessage, UserNotification } from './notification.model';
 
 /**
  * Unread notifications of the logged-in user: loaded once, then kept up to date over STOMP.
@@ -66,8 +66,10 @@ export class NotificationStore {
   }
 
   private receive(message: IMessage): void {
-    const notification = JSON.parse(message.body) as UserNotification;
-    this.items.update((list) => [notification, ...list]);
+    const { notification } = JSON.parse(message.body) as NotificationDeliveryMessage;
+    if (!notification?.message) return;
+    // a notification already loaded over REST (or redelivered by a retry) is shown once
+    this.items.update((list) => [notification, ...list.filter((n) => n.id !== notification.id)]);
     this.listeners.forEach((listener) => listener(notification));
   }
 }

@@ -1,0 +1,52 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import type { IMessage } from '@stomp/stompjs';
+
+import { UserNotification } from './notification.model';
+import { NotificationStore } from './notification.store';
+
+const notification: UserNotification = { id: 7, type: 'APPEAL_BOOKED', message: 'Appeal booked', read: false };
+
+/** A STOMP frame as the backend sends it: the delivery id wraps the notification. */
+function frame(body: unknown): IMessage {
+  return { body: JSON.stringify(body) } as IMessage;
+}
+
+function receive(store: NotificationStore, message: IMessage): void {
+  (store as unknown as { receive(m: IMessage): void }).receive(message);
+}
+
+describe('NotificationStore', () => {
+  let store: NotificationStore;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    store = TestBed.inject(NotificationStore);
+  });
+
+  it('unwraps the notification from the delivery message', () => {
+    const received: UserNotification[] = [];
+    store.onReceive((n) => received.push(n));
+
+    receive(store, frame({ deliveryId: 'd-1', notification }));
+
+    expect(store.items()).toEqual([notification]);
+    expect(store.unread()).toBe(1);
+    expect(received).toEqual([notification]);
+  });
+
+  it('shows a notification already loaded or redelivered only once', () => {
+    store.items.set([notification]);
+
+    receive(store, frame({ deliveryId: 'd-2', notification }));
+
+    expect(store.items()).toEqual([notification]);
+  });
+
+  it('ignores a message without a notification', () => {
+    receive(store, frame({ deliveryId: 'd-3' }));
+
+    expect(store.items()).toEqual([]);
+  });
+});

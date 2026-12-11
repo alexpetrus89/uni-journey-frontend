@@ -5,3 +5,9 @@ export interface UserNotification {
   readonly message: string;
   readonly read: boolean;
 }
+
+/** Body of a live notification on the WebSocket topics: the delivery id wraps the notification. */
+export interface NotificationDeliveryMessage {
+  readonly deliveryId: string;
+  readonly notification: UserNotification;
+}
