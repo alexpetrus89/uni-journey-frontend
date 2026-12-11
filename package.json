@@ -14,7 +14,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "e2e": "playwright test",
-    "start:en": "ng serve --configuration english",
+    "start:en": "ng serve --configuration english-subpath",
     "start:all": "concurrently -n it,en -c blue,green \"npm:start\" \"npm:start:en\""
   },
   "dependencies": {
