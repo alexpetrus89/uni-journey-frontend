@@ -28,5 +28,11 @@
     "secure": false,
     "changeOrigin": false,
     "ws": true
+  },
+  "/en": {
+    "target": "http://localhost:4201",
+    "secure": false,
+    "changeOrigin": false,
+    "ws": true
   }
 }

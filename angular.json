@@ -75,7 +75,8 @@
               ]
             },
             "english": {
-              "localize": false
+              "localize": false,
+              "baseHref": "/en/"
             }
           },
           "defaultConfiguration": "production"
@@ -90,7 +91,9 @@
               "buildTarget": "uni-journey-frontend-app:build:development"
             },
             "english": {
-              "buildTarget": "uni-journey-frontend-app:build:development,english"
+              "buildTarget": "uni-journey-frontend-app:build:development,english",
+              "port": 4201,
+              "servePath": "/en/"
             }
           },
           "defaultConfiguration": "development",

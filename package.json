@@ -13,7 +13,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "start:en": "ng serve --configuration english",
+    "start:all": "concurrently -n it,en -c blue,green \"npm:start\" \"npm:start:en\""
   },
   "dependencies": {
     "@angular/cdk": "^22.3.2",
@@ -39,6 +41,7 @@
     "@playwright/test": "^1.65.2",
     "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "^22.8.0",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
     "jsdom": "^31.0.0",
     "typescript": "~6.0.0",
