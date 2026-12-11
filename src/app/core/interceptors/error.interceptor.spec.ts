@@ -1,4 +1,4 @@
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
+import { HttpClient, HttpXsrfTokenExtractor, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -80,6 +80,36 @@ describe('errorInterceptor', () => {
 
     await expect(call).resolves.toEqual({ ok: true });
     expect(TestBed.inject(ErrorService).currentError()).toBeNull();
+  });
+
+  it('sends the renewed token on the repeated request', async () => {
+    // no cookie after the logout; the renewal sets it
+    let cookie: string | null = null;
+    vi.spyOn(TestBed.inject(HttpXsrfTokenExtractor), 'getToken').mockImplementation(() => cookie);
+    const call = firstValueFrom(client.post('/api/v1/auth/login', {}));
+    const first = http.expectOne('/api/v1/auth/login');
+    expect(first.request.headers.has('X-XSRF-TOKEN')).toBe(false);
+    cookie = 'fresh-token';
+    first.flush({ status: 403, code: 'CSRF_TOKEN_INVALID', title: 'x' }, { status: 403, statusText: 'x' });
+    http.expectOne('/api/v1/csrf').flush({ token: 'fresh-token' });
+
+    const repeated = http.expectOne('/api/v1/auth/login');
+    expect(repeated.request.headers.get('X-XSRF-TOKEN')).toBe('fresh-token');
+    repeated.flush({ ok: true });
+    await expect(call).resolves.toEqual({ ok: true });
+  });
+
+  it('falls back to the token in the renewal body when the cookie cannot be read', async () => {
+    vi.spyOn(TestBed.inject(HttpXsrfTokenExtractor), 'getToken').mockReturnValue(null);
+    const call = firstValueFrom(client.post('/api/v1/password/forgot', {}));
+    http.expectOne('/api/v1/password/forgot')
+      .flush({ status: 403, code: 'CSRF_TOKEN_INVALID', title: 'x' }, { status: 403, statusText: 'x' });
+    http.expectOne('/api/v1/csrf').flush({ token: 'body-token' });
+
+    const repeated = http.expectOne('/api/v1/password/forgot');
+    expect(repeated.request.headers.get('X-XSRF-TOKEN')).toBe('body-token');
+    repeated.flush(null, { status: 202, statusText: 'Accepted' });
+    await call;
   });
 
   it('asks to reload when the token is refused again after the renewal', async () => {

@@ -118,6 +118,8 @@ describe('SessionStore', () => {
 
     const done = store.logout();
     http.expectOne({ method: 'POST', url: '/api/v1/auth/logout' }).flush(null);
+    // the logout deleted the XSRF cookie: a new one is fetched for the next sign-in
+    (await vi.waitFor(() => http.expectOne({ method: 'GET', url: '/api/v1/csrf' }))).flush({ token: 't' });
     await done;
 
     expect(store.user()).toBeNull();

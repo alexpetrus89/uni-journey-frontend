@@ -86,6 +86,9 @@ export class SessionStore {
   async logout(): Promise<void> {
     await firstValueFrom(this.http.post<void>(API.auth.logout, null)).catch(() => undefined);
     this.set(null);
+    // the logout deletes the XSRF-TOKEN cookie: get a new one now, so the next sign-in (or
+    // password reset request) is accepted at the first attempt
+    await firstValueFrom(this.http.get(API.csrf.csrf)).catch(() => undefined);
   }
 
   /**

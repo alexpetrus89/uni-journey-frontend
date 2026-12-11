@@ -1,4 +1,4 @@
-import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest, HttpXsrfTokenExtractor } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, Observable, of, retry, switchMap, throwError, timer } from 'rxjs';
@@ -19,6 +19,9 @@ const IDEMPOTENT_METHODS = ['GET', 'HEAD', 'OPTIONS'];
 /** Tetto all'attesa chiesta dal server con Retry-After: oltre, meglio mostrare l'errore. */
 export const MAX_RETRY_AFTER_MS = 10_000;
 
+/** Header that carries the CSRF token (same as withXsrfConfiguration in app.config.ts). */
+const XSRF_HEADER = 'X-XSRF-TOKEN';
+
 /** Segna la richiesta gia' ripetuta dopo il rinnovo del token CSRF, per non andare in loop. */
 const CSRF_RETRIED = new HttpContextToken<boolean>(() => false);
 
@@ -29,6 +32,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     reporter: inject(ClientErrorReporter),
     session: inject(SessionStore),
     http: inject(HttpClient),
+    xsrf: inject(HttpXsrfTokenExtractor),
   };
   return send(req, next, context);
 };
@@ -39,6 +43,7 @@ interface Deps {
   readonly reporter: ClientErrorReporter;
   readonly session: SessionStore;
   readonly http: HttpClient;
+  readonly xsrf: HttpXsrfTokenExtractor;
 }
 
 function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Observable<HttpEvent<unknown>> {
@@ -48,12 +53,20 @@ function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Obser
     catchError((err: HttpErrorResponse) => {
       const apiError = toApiError(err, req);
 
-      // token CSRF mancante o scaduto (cookie perso, sessione nuova): se ne chiede uno nuovo e si
-      // ripete la richiesta una volta sola; il cookie nuovo lo rimanda l'interceptor XSRF di Angular
+      // token CSRF mancante o scaduto (cookie cancellato dal logout, sessione nuova): se ne chiede
+      // uno nuovo e si ripete la richiesta una volta sola. The header goes on here: Angular's XSRF
+      // interceptor runs before this one, so the repeated request (sent through next) skips it.
       if (apiError.code === 'CSRF_TOKEN_INVALID' && !req.context.get(CSRF_RETRIED)) {
-        return deps.http.get(API.csrf.csrf).pipe(
+        return deps.http.get<{ token?: string }>(API.csrf.csrf).pipe(
           catchError(() => of(null)),
-          switchMap(() => send(req.clone({ context: copyContext(req.context).set(CSRF_RETRIED, true) }), next, deps)),
+          switchMap((fresh) => {
+            const token = deps.xsrf.getToken() ?? fresh?.token;
+            const retried = req.clone({
+              context: copyContext(req.context).set(CSRF_RETRIED, true),
+              ...(token ? { setHeaders: { [XSRF_HEADER]: token } } : {}),
+            });
+            return send(retried, next, deps);
+          }),
         );
       }
 
