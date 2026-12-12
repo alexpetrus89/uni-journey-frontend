@@ -1,10 +1,29 @@
 <div class="page">
   <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null">
-    <a i18n class="btn btn--primary" routerLink="/user_admin/users/new"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> New staff account</a>
+    @if (canCreate()) {
+      <a i18n class="btn btn--primary" routerLink="/user_admin/users/new"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> New staff account</a>
+    }
   </ui-page-header>
 
+  @if (adminAccess.isSuperAdmin()) {
+    <section class="panel stack" aria-labelledby="vault-title">
+      <header class="spread">
+        <h2 i18n id="vault-title" class="flush"><i class="fa-solid fa-vault" aria-hidden="true"></i> Secrets (Vault)</h2>
+        <a class="btn btn--primary btn--sm" [href]="vaultUrl" target="_blank" rel="noopener">
+          <ng-container i18n>Open Vault</ng-container> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <span i18n class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </header>
+      <p i18n>Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</p>
+    </section>
+  } @else if (adminAccess.access(); as access) {
+    @if (access.permissions.length === 0) {
+      <div i18n class="alert alert--info" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>No panel is open to you yet: ask the super admin to grant you the ones you need.</div>
+    }
+  }
+
   <div class="figures">
-    @for (k of kinds; track k.kind) {
+    @for (k of kinds(); track k.kind) {
       <a class="figure" [routerLink]="['/user_admin/users', k.kind]">
         <span class="figure__value">{{ totals.value()?.[k.kind] ?? '–' }}</span>
         <span class="figure__label">{{ k.label }}</span>
@@ -12,5 +31,7 @@
     }
   </div>
 
-  <app-invite-professor />
+  @if (canCreate()) {
+    <app-invite-professor />
+  }
 </div>

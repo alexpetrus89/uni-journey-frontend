@@ -1,5 +1,15 @@
 import { Routes } from '@angular/router';
 
+import { adminPermissionGuard } from '../../core/guards/admin-permission.guard';
+import { AdminRequirement } from '../../core/session/admin-access.model';
+
+/** Who may list each kind of account: the admins are the super admin's. */
+const KIND_REQUIREMENT: Readonly<Record<string, AdminRequirement>> = {
+  students: 'STUDENTS',
+  professors: 'PROFESSORS',
+  admins: 'SUPER',
+};
+
 export const ADMIN_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'admin-home' },
   {
@@ -9,46 +19,61 @@ export const ADMIN_ROUTES: Routes = [
   },
   {
     path: 'audit',
+    canActivate: [adminPermissionGuard('AUDIT_LOG')],
     loadComponent: () => import('./pages/audit-log/audit-log.page').then(m => m.AuditLogPage),
     title: $localize`Audit log`,
   },
   {
     path: 'monitoring',
+    canActivate: [adminPermissionGuard('MONITORING')],
     loadComponent: () => import('./pages/monitoring/monitoring.page').then(m => m.MonitoringPage),
     title: $localize`Monitoring`,
   },
   {
     path: 'users/new',
+    canActivate: [adminPermissionGuard(() => ['ACCOUNT_CREATION', 'SUPER'])],
     loadComponent: () => import('./pages/user-new/admin-user-new.page').then(m => m.AdminUserNewPage),
     title: $localize`New staff account`,
   },
   {
     path: 'locked-accounts',
+    canActivate: [adminPermissionGuard('ACCOUNTS')],
     loadComponent: () => import('./pages/locked-accounts/locked-accounts.page').then(m => m.LockedAccountsPage),
     title: $localize`Locked accounts`,
   },
   {
     path: 'message-broker',
+    canActivate: [adminPermissionGuard('MESSAGE_BROKER')],
     loadComponent: () => import('./pages/message-broker/message-broker.page').then(m => m.MessageBrokerPage),
     title: $localize`Message broker`,
   },
   {
     path: 'server',
+    canActivate: [adminPermissionGuard('SERVER')],
     loadComponent: () => import('./pages/server/server.page').then(m => m.ServerPage),
     title: $localize`Server`,
   },
   {
     path: 'blocked-ips',
+    canActivate: [adminPermissionGuard('BLOCKED_IPS')],
     loadComponent: () => import('./pages/blocked-ips/blocked-ips.page').then(m => m.BlockedIpsPage),
     title: $localize`Blocked IPs`,
   },
   {
     path: 'accounts/:id',
+    canActivate: [adminPermissionGuard('ACCOUNTS')],
     loadComponent: () => import('./pages/account-detail/account-detail.page').then(m => m.AccountDetailPage),
     title: $localize`Account`,
   },
   {
+    path: 'admins/:id/permissions',
+    canActivate: [adminPermissionGuard('SUPER')],
+    loadComponent: () => import('./pages/admin-permissions/admin-permissions.page').then(m => m.AdminPermissionsPage),
+    title: $localize`Administrator permissions`,
+  },
+  {
     path: 'users/:kind',
+    canActivate: [adminPermissionGuard((route) => KIND_REQUIREMENT[route.paramMap.get('kind') ?? ''] ?? 'STUDENTS')],
     loadComponent: () => import('./pages/user-list/admin-user-list.page').then(m => m.AdminUserListPage),
     title: $localize`Accounts`,
   },

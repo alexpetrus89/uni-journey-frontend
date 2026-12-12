@@ -2,7 +2,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, Page } from '@playwright/test';
 
 export const PASSWORD = 'UniJourney2026!';
-export const ADMIN = 'admin@unijourney.test';
+/**
+ * An ordinary administrator (dev seed V1018): every panel but account creation and the server.
+ * The super admin (admin@unijourney.test) has a password of his own, kept out of the repositories.
+ */
+export const ADMIN = 'ops.admin@unijourney.test';
 export const STUDENT = 'brant.bjork@unijourney.test';
 
 export async function signIn(page: Page, username: string, password = PASSWORD): Promise<void> {

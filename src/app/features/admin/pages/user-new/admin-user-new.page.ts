@@ -4,6 +4,8 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { ADMIN_PANELS, AdminPermission } from '../../../../core/session/admin-access.model';
+import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
@@ -45,13 +47,33 @@ export class AdminUserNewPage implements OnInit {
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
   protected readonly role = computed(() => this.value().role);
 
+  private readonly adminAccess = inject(AdminAccessStore);
+  /** Professors: ACCOUNT_CREATION; admins: the super admin only. */
+  protected readonly canCreateProfessor = computed(() => this.adminAccess.can('ACCOUNT_CREATION'));
+  protected readonly canCreateAdmin = this.adminAccess.isSuperAdmin;
+  protected readonly panels = ADMIN_PANELS;
+  /** Panels of the new admin: none until the super admin ticks them. */
+  protected readonly permissions = signal<ReadonlySet<AdminPermission>>(new Set());
+
   protected readonly saving = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
   protected readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
-    const role = this.roleParam();
-    if (role === 'ADMIN' || role === 'PROFESSOR') this.form.controls.role.setValue(role);
+    const allowed: StaffRole[] = [
+      ...(this.canCreateProfessor() ? ['PROFESSOR' as const] : []),
+      ...(this.canCreateAdmin() ? ['ADMIN' as const] : []),
+    ];
+    const asked = this.roleParam();
+    const role = allowed.find((r) => r === asked) ?? allowed[0];
+    if (role) this.form.controls.role.setValue(role);
+  }
+
+  protected togglePermission(permission: AdminPermission, granted: boolean): void {
+    const next = new Set(this.permissions());
+    if (granted) next.add(permission);
+    else next.delete(permission);
+    this.permissions.set(next);
   }
 
   protected invalid(name: keyof typeof this.form.controls): string | null {
@@ -70,7 +92,8 @@ export class AdminUserNewPage implements OnInit {
     }
     const value = this.form.getRawValue();
     this.saving.set(true);
-    this.users.registerStaff({ ...value, taxCode: value.taxCode.toUpperCase() }).subscribe({
+    const permissions = value.role === 'ADMIN' ? this.panels.map((p) => p.permission).filter((p) => this.permissions().has(p)) : undefined;
+    this.users.registerStaff({ ...value, taxCode: value.taxCode.toUpperCase(), permissions }).subscribe({
       next: (res) => {
         this.toast.success($localize`${res.username} created (${res.referenceCode}). We sent them the link to choose the password.`);
         void this.router.navigate(['/user_admin/users', value.role === 'ADMIN' ? 'admins' : 'professors']);

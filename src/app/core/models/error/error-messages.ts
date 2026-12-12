@@ -25,6 +25,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   SELF_ACTION_FORBIDDEN: $localize`Administrators cannot change their own account.`,
   SYSTEM_PIN_INVALID: $localize`Wrong PIN.`,
   SYSTEM_PIN_LOCKED: $localize`Too many wrong PINs: try again in 15 minutes.`,
+  SUPER_ADMIN_PROTECTED: $localize`The super admin keeps every permission and cannot be removed.`,
   SYSTEM_PIN_NOT_CONFIGURED: $localize`No system PIN is configured on the server.`,
   RESOURCE_NOT_FOUND: $localize`The requested item was not found.`,
   USERNAME_TAKEN: $localize`This username is already taken.`,

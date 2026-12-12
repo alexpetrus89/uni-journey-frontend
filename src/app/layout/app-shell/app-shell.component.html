@@ -10,10 +10,17 @@
           <ul>
             @for (item of section.items; track item.link) {
               <li>
-                <a [routerLink]="item.link" [queryParams]="item.queryParams" routerLinkActive="is-active"
-                   [routerLinkActiveOptions]="{ exact: !!item.exact }" ariaCurrentWhenActive="page">
-                  <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}
-                </a>
+                @if (item.external) {
+                  <!-- served by nginx outside the app: a full page load in a new tab -->
+                  <a [href]="item.link" target="_blank" rel="noopener">
+                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}
+                  </a>
+                } @else {
+                  <a [routerLink]="item.link" [queryParams]="item.queryParams" routerLinkActive="is-active"
+                     [routerLinkActiveOptions]="{ exact: !!item.exact }" ariaCurrentWhenActive="page">
+                    <i class="fa-solid {{ item.icon }}" aria-hidden="true"></i>{{ item.label }}
+                  </a>
+                }
               </li>
             }
           </ul>

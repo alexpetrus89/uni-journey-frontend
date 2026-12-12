@@ -52,6 +52,7 @@ export const Rels = {
   CAREERS: 'careers',               // GET
   ENROLL: 'enroll',                 // POST
   GRADUATE: 'graduate',             // POST
+  UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

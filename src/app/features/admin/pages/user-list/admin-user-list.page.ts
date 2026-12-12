@@ -4,13 +4,14 @@ import { RouterLink } from '@angular/router';
 
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { accountIdOf } from '../../models/account.model';
-import { ManagedUser, USER_KINDS, UserKind, userCode } from '../../models/admin.model';
+import { ManagedAdmin, ManagedUser, USER_KINDS, userCode, UserKind } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
@@ -32,6 +33,13 @@ export class AdminUserListPage {
   readonly kindParam = input<string>('students', { alias: 'kind' });
 
   protected readonly kinds = USER_KINDS;
+  private readonly adminAccess = inject(AdminAccessStore);
+  /** The tabs: only the lists this admin may open. */
+  protected readonly visibleKinds = computed(() =>
+    USER_KINDS.filter((k) => (k.kind === 'admins' ? this.adminAccess.isSuperAdmin() : this.adminAccess.can(k.kind === 'students' ? 'STUDENTS' : 'PROFESSORS'))));
+  /** "New": professors need ACCOUNT_CREATION, administrators are the super admin's. */
+  protected readonly canCreate = computed(() =>
+    this.kind() === 'admins' ? this.adminAccess.isSuperAdmin() : this.kind() === 'professors' && this.adminAccess.can('ACCOUNT_CREATION'));
   protected readonly kind = computed<UserKind>(() => {
     const k = this.kindParam() as UserKind;
     return this.kinds.some((x) => x.kind === k) ? k : 'students';
@@ -57,6 +65,14 @@ export class AdminUserListPage {
 
   protected canDelete(u: ManagedUser): boolean {
     return hasLink(u, Rels.DELETE);
+  }
+
+  protected canEditPermissions(u: ManagedUser): boolean {
+    return hasLink(u, Rels.UPDATE_PERMISSIONS);
+  }
+
+  protected isSuperAdmin(u: ManagedUser): boolean {
+    return (u as Partial<ManagedAdmin>).superAdmin === true;
   }
 
   protected async remove(u: ManagedUser): Promise<void> {

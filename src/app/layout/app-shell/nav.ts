@@ -1,3 +1,4 @@
+import { AdminRequirement } from '../../core/session/admin-access.model';
 import { AppRole } from '../../core/session/session.model';
 
 export interface NavItem {
@@ -7,12 +8,19 @@ export interface NavItem {
   readonly queryParams?: Readonly<Record<string, string>>;
   /** Highlight only on an exact URL match (section homes). */
   readonly exact?: boolean;
+  /** Admin items: the permission (or 'SUPER') the item needs; hidden without it. */
+  readonly requires?: AdminRequirement | readonly AdminRequirement[];
+  /** A page outside the Angular app (nginx), opened with a full load. */
+  readonly external?: boolean;
 }
 
 export interface NavSection {
   readonly title: string | null;
   readonly items: readonly NavItem[];
 }
+
+/** Vault UI, served by nginx to the super admin's session only. */
+export const VAULT_UI_URL = '/vault/';
 
 /** Sidebar per role. URLs are the ones the backend redirects to after login. */
 export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
@@ -46,21 +54,22 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
     {
       title: $localize`Accounts`,
       items: [
-        { label: $localize`Students`, icon: 'fa-user-graduate', link: '/user_admin/users/students' },
-        { label: $localize`Professors`, icon: 'fa-chalkboard-user', link: '/user_admin/users/professors' },
-        { label: $localize`Administrators`, icon: 'fa-user-shield', link: '/user_admin/users/admins' },
-        { label: $localize`New staff account`, icon: 'fa-user-plus', link: '/user_admin/users/new' },
-        { label: $localize`Locked accounts`, icon: 'fa-user-lock', link: '/user_admin/locked-accounts' },
+        { label: $localize`Students`, icon: 'fa-user-graduate', link: '/user_admin/users/students', requires: 'STUDENTS' },
+        { label: $localize`Professors`, icon: 'fa-chalkboard-user', link: '/user_admin/users/professors', requires: 'PROFESSORS' },
+        { label: $localize`Administrators`, icon: 'fa-user-shield', link: '/user_admin/users/admins', requires: 'SUPER' },
+        { label: $localize`New staff account`, icon: 'fa-user-plus', link: '/user_admin/users/new', requires: ['ACCOUNT_CREATION', 'SUPER'] },
+        { label: $localize`Locked accounts`, icon: 'fa-user-lock', link: '/user_admin/locked-accounts', requires: 'ACCOUNTS' },
       ],
     },
     {
       title: $localize`System`,
       items: [
-        { label: $localize`Blocked IPs`, icon: 'fa-shield-halved', link: '/user_admin/blocked-ips' },
-        { label: $localize`Monitoring`, icon: 'fa-chart-line', link: '/user_admin/monitoring' },
-        { label: $localize`Message broker`, icon: 'fa-tower-broadcast', link: '/user_admin/message-broker' },
-        { label: $localize`Audit log`, icon: 'fa-clipboard-list', link: '/user_admin/audit' },
-        { label: $localize`Server`, icon: 'fa-power-off', link: '/user_admin/server' },
+        { label: $localize`Blocked IPs`, icon: 'fa-shield-halved', link: '/user_admin/blocked-ips', requires: 'BLOCKED_IPS' },
+        { label: $localize`Monitoring`, icon: 'fa-chart-line', link: '/user_admin/monitoring', requires: 'MONITORING' },
+        { label: $localize`Message broker`, icon: 'fa-tower-broadcast', link: '/user_admin/message-broker', requires: 'MESSAGE_BROKER' },
+        { label: $localize`Audit log`, icon: 'fa-clipboard-list', link: '/user_admin/audit', requires: 'AUDIT_LOG' },
+        { label: $localize`Server`, icon: 'fa-power-off', link: '/user_admin/server', requires: 'SERVER' },
+        { label: $localize`Secrets (Vault)`, icon: 'fa-vault', link: VAULT_UI_URL, requires: 'SUPER', external: true },
       ],
     },
     { title: $localize`University`, items: [{ label: $localize`Degree courses`, icon: 'fa-building-columns', link: '/catalog' }] },
@@ -72,3 +81,20 @@ export const ROLE_LABEL: Readonly<Record<AppRole, string>> = {
   ROLE_PROFESSOR: 'Professor',
   ROLE_ADMIN: 'Administrator',
 };
+
+/** The sections with only the items the admin's permissions open; sections left empty disappear. */
+export function visibleNav(
+  sections: readonly NavSection[],
+  can: (requirement: AdminRequirement) => boolean,
+): readonly NavSection[] {
+  return sections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter((item) => {
+        if (!item.requires) return true;
+        const anyOf: readonly AdminRequirement[] = Array.isArray(item.requires) ? item.requires : [item.requires as AdminRequirement];
+        return anyOf.some(can);
+      }),
+    }))
+    .filter((section) => section.items.length > 0);
+}

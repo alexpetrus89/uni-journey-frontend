@@ -6714,5 +6714,276 @@
         <target>Caricamento…</target>
       </segment>
     </unit>
+    <unit id="960652609173978600">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:28</note>
+      </notes>
+      <segment>
+        <source>The super admin keeps every permission and cannot be removed.</source>
+        <target>Il super admin mantiene tutti i permessi e non può essere rimosso.</target>
+      </segment>
+    </unit>
+    <unit id="7587599426062164991">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:34</note>
+      </notes>
+      <segment>
+        <source>List, careers, graduation, removal</source>
+        <target>Elenco, carriere, laurea, rimozione</target>
+      </segment>
+    </unit>
+    <unit id="4894380125958969006">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+      </notes>
+      <segment>
+        <source>List and removal</source>
+        <target>Elenco e rimozione</target>
+      </segment>
+    </unit>
+    <unit id="2954145785792528965">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>Account creation</source>
+        <target>Creazione account</target>
+      </segment>
+    </unit>
+    <unit id="4115856770215902307">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>New professors and students, invitations</source>
+        <target>Nuovi docenti e studenti, inviti</target>
+      </segment>
+    </unit>
+    <unit id="8154702383670041542">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Profiles, locked accounts, passwords</source>
+        <target>Profili, account bloccati, password</target>
+      </segment>
+    </unit>
+    <unit id="4858134556261169849">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
+      </notes>
+      <segment>
+        <source>Unblock addresses</source>
+        <target>Sblocco degli indirizzi</target>
+      </segment>
+    </unit>
+    <unit id="8147645704363874201">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+      </notes>
+      <segment>
+        <source>Who did what</source>
+        <target>Chi ha fatto cosa</target>
+      </segment>
+    </unit>
+    <unit id="9076796272960148226">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Grafana, Prometheus, RabbitMQ UI</source>
+        <target>Grafana, Prometheus, console RabbitMQ</target>
+      </segment>
+    </unit>
+    <unit id="7834144370814880910">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+      </notes>
+      <segment>
+        <source>WebSocket broker status</source>
+        <target>Stato del broker WebSocket</target>
+      </segment>
+    </unit>
+    <unit id="6962916337171592503">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
+      </notes>
+      <segment>
+        <source>Restart and shutdown (with the PIN)</source>
+        <target>Riavvio e arresto (con il PIN)</target>
+      </segment>
+    </unit>
+    <unit id="920549555985366649">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2</note>
+      </notes>
+      <segment>
+        <source>Administrator permissions</source>
+        <target>Permessi dell'amministratore</target>
+      </segment>
+    </unit>
+    <unit id="92760745034914678">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:11,12</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-vault&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Secrets (Vault)</source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-vault&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Segreti (Vault)</target>
+      </segment>
+    </unit>
+    <unit id="7793768262188457727">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:13</note>
+      </notes>
+      <segment>
+        <source>Open Vault</source>
+        <target>Apri Vault</target>
+      </segment>
+    </unit>
+    <unit id="6753792732713996301">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</source>
+        <target>Solo il super admin raggiunge la UI di Vault. Vault poi chiede il proprio accesso (un token o il tuo utente Vault).</target>
+      </segment>
+    </unit>
+    <unit id="276027294590228717">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:21,25</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-info&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>No panel is open to you yet: ask the super admin to grant you the ones you need.</source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-info&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>Non hai ancora accesso a nessun pannello: chiedi al super admin di abilitarti quelli che ti servono.</target>
+      </segment>
+    </unit>
+    <unit id="4136610592049169218">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2,3</note>
+      </notes>
+      <segment>
+        <source>The panels this administrator may use.</source>
+        <target>I pannelli che questo amministratore può usare.</target>
+      </segment>
+    </unit>
+    <unit id="4801022799359387671">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:8</note>
+      </notes>
+      <segment>
+        <source>The administrator couldn&apos;t be loaded</source>
+        <target>Impossibile caricare l&apos;amministratore</target>
+      </segment>
+    </unit>
+    <unit id="122027640960347590">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Go back to the list and try again.</source>
+        <target>Torna all'elenco e riprova.</target>
+      </segment>
+    </unit>
+    <unit id="2972621591104359509">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-crown&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>The super admin has every panel, and his permissions cannot be changed.</source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-crown&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>Il super admin ha tutti i pannelli e i suoi permessi non si possono modificare.</target>
+      </segment>
+    </unit>
+    <unit id="4610153633516285452">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Panels</source>
+        <target>Pannelli</target>
+      </segment>
+    </unit>
+    <unit id="6696767152879483946">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:32</note>
+      </notes>
+      <segment>
+        <source>Save permissions</source>
+        <target>Salva permessi</target>
+      </segment>
+    </unit>
+    <unit id="1533588939072315654">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.ts:51</note>
+      </notes>
+      <segment>
+        <source>Permissions of <ph id="0" equiv="PH" disp="saved.username"/> saved: they apply from the next request.</source>
+        <target>Permessi di <ph id="0" equiv="PH" disp="saved.username"/> salvati: valgono dalla prossima richiesta.</target>
+      </segment>
+    </unit>
+    <unit id="6867393070826340269">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.ts:56</note>
+      </notes>
+      <segment>
+        <source>The permissions could not be saved.</source>
+        <target>Impossibile salvare i permessi.</target>
+      </segment>
+    </unit>
+    <unit id="6276943416144151314">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Super admin</source>
+        <target>Super admin</target>
+      </segment>
+    </unit>
+    <unit id="8980036452077189920">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>Permissions of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
+        <target>Permessi di <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></target>
+      </segment>
+    </unit>
+    <unit id="7314814725704332646">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>Permissions</source>
+        <target>Permessi</target>
+      </segment>
+    </unit>
+    <unit id="602578552173299860">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Panels the new administrator may use</source>
+        <target>Pannelli che il nuovo amministratore può usare</target>
+      </segment>
+    </unit>
+    <unit id="40915909706804044">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Only you, as super admin, manage the administrators and Vault. You can change these panels later.</source>
+        <target>Solo tu, come super admin, gestisci gli amministratori e Vault. Puoi modificare questi pannelli in seguito.</target>
+      </segment>
+    </unit>
+    <unit id="7592058298410023217">
+      <notes>
+        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
+      </notes>
+      <segment>
+        <source>Secrets (Vault)</source>
+        <target>Segreti (Vault)</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

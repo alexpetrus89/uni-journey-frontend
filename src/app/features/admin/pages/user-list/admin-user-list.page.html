@@ -2,7 +2,7 @@
   <ui-page-header [title]="label()" [description]="total() + ' accounts'">
     <label i18n class="visually-hidden" for="filter">Filter this page</label>
     <input i18n-placeholder id="filter" class="input" type="search" placeholder="Name, e-mail or code" [value]="query()" (input)="query.set($any($event.target).value)" />
-    @if (kind() !== 'students') {
+    @if (canCreate()) {
       <a i18n class="btn btn--primary" routerLink="/user_admin/users/new" [queryParams]="{ role: kind() === 'admins' ? 'ADMIN' : 'PROFESSOR' }">
         <i class="fa-solid fa-user-plus" aria-hidden="true"></i> New
       </a>
@@ -10,7 +10,7 @@
   </ui-page-header>
 
   <nav i18n-aria-label class="segmented" aria-label="Account type">
-    @for (k of kinds; track k.kind) {
+    @for (k of visibleKinds(); track k.kind) {
       <a [routerLink]="['/user_admin/users', k.kind]" [class.is-active]="k.kind === kind()" [attr.aria-current]="k.kind === kind() ? 'page' : null">
         <i class="fa-solid {{ k.icon }}" aria-hidden="true"></i> {{ k.label }}
       </a>
@@ -36,7 +36,10 @@
             @for (u of visible(); track u.id) {
               <tr>
                 <td><span class="code">{{ code(u) }}</span></td>
-                <td><a [routerLink]="['/user_admin/accounts', accountId(u)]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a></td>
+                <td>
+                  <a [routerLink]="['/user_admin/accounts', accountId(u)]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a>
+                  @if (isSuperAdmin(u)) { <span i18n class="badge badge--primary">Super admin</span> }
+                </td>
                 <td class="muted">{{ u.username }}</td>
                 @if (kind() === 'students') { <td>{{ u.degreeCourse?.name ?? '—' }}</td> }
                 <td>{{ u.city }}</td>
@@ -44,6 +47,10 @@
                 <td class="actions">
                   <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(u)]"
                      i18n-aria-label aria-label="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
+                  @if (canEditPermissions(u)) {
+                    <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
+                       i18n-aria-label aria-label="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
+                  }
                   @if (canDelete(u)) {
                     <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
                             i18n-aria-label aria-label="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>

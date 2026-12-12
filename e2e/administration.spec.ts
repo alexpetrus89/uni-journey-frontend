@@ -22,6 +22,18 @@ test.describe('administration', () => {
     await expect(page.getByRole('row').filter({ hasText: 'Succeeded' })).toHaveCount(0);
   });
 
+  test('an ordinary admin sees only his panels: no administrators, server or Vault', async ({ page }) => {
+    const sidebar = page.getByRole('complementary', { name: 'Main navigation' });
+    await expect(sidebar.getByRole('link', { name: 'Audit log' })).toBeVisible();
+    await expect(sidebar.getByRole('link', { name: 'Administrators' })).toHaveCount(0);
+    await expect(sidebar.getByRole('link', { name: 'Server' })).toHaveCount(0);
+    await expect(sidebar.getByRole('link', { name: 'Secrets (Vault)' })).toHaveCount(0);
+
+    // typing the address is not enough: the page sends him back to the overview
+    await page.goto('/user_admin/server');
+    await expect(page).toHaveURL(/\/user_admin\/admin-home/);
+  });
+
   test('locked accounts and monitoring pages open and are accessible', async ({ page }) => {
     await page.getByRole('link', { name: 'Locked accounts' }).click();
     await expect(page.getByRole('heading', { name: 'Locked accounts' })).toBeVisible();

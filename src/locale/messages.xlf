@@ -17,7 +17,7 @@
         <note category="location">src/app/features/login/pages/login/login.page.html:28</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:20,21</note>
         <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:18,19</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:79,80</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:86,87</note>
       </notes>
       <segment>
         <source>Sign in</source>
@@ -26,8 +26,8 @@
     <unit id="5907476126990913307">
       <notes>
         <note category="location">src/app/app.routes.ts:27</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:85</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:80,81</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:100</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:87,88</note>
       </notes>
       <segment>
         <source>Create account</source>
@@ -72,9 +72,9 @@
     <unit id="2614607010577950577">
       <notes>
         <note category="location">src/app/app.routes.ts:75</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:20</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:40</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:28</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:48</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:53</note>
       </notes>
       <segment>
         <source>Overview</source>
@@ -86,7 +86,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:26,27</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:26</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:34</note>
       </notes>
       <segment>
         <source>Careers</source>
@@ -270,9 +270,17 @@
         <source>Too many wrong PINs: try again in 15 minutes.</source>
       </segment>
     </unit>
-    <unit id="5328538602639823430">
+    <unit id="960652609173978600">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:28</note>
+      </notes>
+      <segment>
+        <source>The super admin keeps every permission and cannot be removed.</source>
+      </segment>
+    </unit>
+    <unit id="5328538602639823430">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:29</note>
       </notes>
       <segment>
         <source>No system PIN is configured on the server.</source>
@@ -280,7 +288,7 @@
     </unit>
     <unit id="7954154648075969172">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:29</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
       </notes>
       <segment>
         <source>The requested item was not found.</source>
@@ -288,7 +296,7 @@
     </unit>
     <unit id="7375976616621427013">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
       </notes>
       <segment>
         <source>This username is already taken.</source>
@@ -296,7 +304,7 @@
     </unit>
     <unit id="9062809120520599794">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
       </notes>
       <segment>
         <source>This tax code is already registered.</source>
@@ -304,7 +312,7 @@
     </unit>
     <unit id="2390067494882249100">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
       </notes>
       <segment>
         <source>This password was used recently. Choose a different one.</source>
@@ -312,7 +320,7 @@
     </unit>
     <unit id="5788329389086765367">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
       </notes>
       <segment>
         <source>This operation is not allowed in the current state.</source>
@@ -320,7 +328,7 @@
     </unit>
     <unit id="7435385792244773596">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
       </notes>
       <segment>
         <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
@@ -328,8 +336,8 @@
     </unit>
     <unit id="381566435440767838">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:32</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:33</note>
       </notes>
       <segment>
         <source>The account already has this profile.</source>
@@ -337,7 +345,7 @@
     </unit>
     <unit id="2689773878102780512">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
       </notes>
       <segment>
         <source>The last profile of an account cannot be removed.</source>
@@ -345,7 +353,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -353,7 +361,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -361,10 +369,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
         <note category="location">src/app/core/models/error/error-messages.ts:40</note>
         <note category="location">src/app/core/models/error/error-messages.ts:41</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -372,7 +380,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -380,7 +388,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -388,7 +396,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -396,7 +404,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -404,8 +412,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
         <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -413,7 +421,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -421,7 +429,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -470,11 +478,178 @@
     <unit id="6431999562173160490">
       <notes>
         <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:92,93</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:99,100</note>
         <note category="location">src/app/layout/brand/brand.component.ts:16,17</note>
       </notes>
       <segment>
         <source>Uni Journey</source>
+      </segment>
+    </unit>
+    <unit id="2562531496877210322">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:34</note>
+        <note category="location">src/app/features/admin/models/admin.model.ts:8</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:44,45</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:57</note>
+      </notes>
+      <segment>
+        <source>Students</source>
+      </segment>
+    </unit>
+    <unit id="7587599426062164991">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:34</note>
+      </notes>
+      <segment>
+        <source>List, careers, graduation, removal</source>
+      </segment>
+    </unit>
+    <unit id="6598985516910432061">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+        <note category="location">src/app/features/admin/models/admin.model.ts:9</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:48,49</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:58</note>
+      </notes>
+      <segment>
+        <source>Professors</source>
+      </segment>
+    </unit>
+    <unit id="4894380125958969006">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+      </notes>
+      <segment>
+        <source>List and removal</source>
+      </segment>
+    </unit>
+    <unit id="2954145785792528965">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>Account creation</source>
+      </segment>
+    </unit>
+    <unit id="4115856770215902307">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>New professors and students, invitations</source>
+      </segment>
+    </unit>
+    <unit id="5016419499983434110">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:78</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:55</note>
+      </notes>
+      <segment>
+        <source>Accounts</source>
+      </segment>
+    </unit>
+    <unit id="8154702383670041542">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Profiles, locked accounts, passwords</source>
+      </segment>
+    </unit>
+    <unit id="8847639182828358964">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:67</note>
+      </notes>
+      <segment>
+        <source>Blocked IPs</source>
+      </segment>
+    </unit>
+    <unit id="4858134556261169849">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
+      </notes>
+      <segment>
+        <source>Unblock addresses</source>
+      </segment>
+    </unit>
+    <unit id="3071051343671085363">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:24</note>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:70</note>
+      </notes>
+      <segment>
+        <source>Audit log</source>
+      </segment>
+    </unit>
+    <unit id="8147645704363874201">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+      </notes>
+      <segment>
+        <source>Who did what</source>
+      </segment>
+    </unit>
+    <unit id="3338661424985495365">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:30</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:68</note>
+      </notes>
+      <segment>
+        <source>Monitoring</source>
+      </segment>
+    </unit>
+    <unit id="9076796272960148226">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Grafana, Prometheus, RabbitMQ UI</source>
+      </segment>
+    </unit>
+    <unit id="2930776383958129909">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:69</note>
+      </notes>
+      <segment>
+        <source>Message broker</source>
+      </segment>
+    </unit>
+    <unit id="7834144370814880910">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+      </notes>
+      <segment>
+        <source>WebSocket broker status</source>
+      </segment>
+    </unit>
+    <unit id="2188854519574316630">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:54</note>
+        <note category="location">src/app/features/admin/pages/server/server.page.html:3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:71</note>
+      </notes>
+      <segment>
+        <source>Server</source>
+      </segment>
+    </unit>
+    <unit id="6962916337171592503">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
+      </notes>
+      <segment>
+        <source>Restart and shutdown (with the PIN)</source>
       </segment>
     </unit>
     <unit id="8893390761160292681">
@@ -628,7 +803,7 @@
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:33,34</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:138,139</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:145,146</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:61</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:83</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:24,25</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:31,32</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:89</note>
@@ -687,7 +862,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:80</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:72</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:90</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:95</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -798,7 +973,7 @@
     <unit id="3179148736830644140">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:16</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:40,41</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:55,56</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:79,80</note>
       </notes>
       <segment>
@@ -809,7 +984,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:17</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:21</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:45,46</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:60,61</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:84,85</note>
       </notes>
       <segment>
@@ -884,7 +1059,7 @@
     <unit id="1940878621012578963">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:51,52</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:66,67</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:81,82</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:105,106</note>
       </notes>
       <segment>
@@ -895,7 +1070,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:57,58</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:61,62</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:76,77</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:100,101</note>
       </notes>
       <segment>
@@ -913,7 +1088,7 @@
     <unit id="3262236020277300799">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:71,72</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:50,51</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:65,66</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:89,90</note>
       </notes>
       <segment>
@@ -933,6 +1108,7 @@
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:84</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:81</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:79</note>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:32</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:37</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:50</note>
       </notes>
@@ -999,7 +1175,7 @@
     <unit id="1408592630164582071">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:20</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:93</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:116</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:19</note>
       </notes>
       <segment>
@@ -1025,7 +1201,7 @@
     <unit id="504872311047792758">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:23</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:92</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:115</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:20</note>
       </notes>
       <segment>
@@ -1147,37 +1323,17 @@
     </unit>
     <unit id="5722028577870306882">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:8</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:18</note>
       </notes>
       <segment>
         <source>Admin home</source>
       </segment>
     </unit>
-    <unit id="3071051343671085363">
-      <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:13</note>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:62</note>
-      </notes>
-      <segment>
-        <source>Audit log</source>
-      </segment>
-    </unit>
-    <unit id="3338661424985495365">
-      <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:18</note>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:60</note>
-      </notes>
-      <segment>
-        <source>Monitoring</source>
-      </segment>
-    </unit>
     <unit id="7943346275447158829">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:23</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:36</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:52</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:60</note>
       </notes>
       <segment>
         <source>New staff account</source>
@@ -1185,47 +1341,17 @@
     </unit>
     <unit id="9132728989008691532">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:28</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:42</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:53</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:61</note>
       </notes>
       <segment>
         <source>Locked accounts</source>
       </segment>
     </unit>
-    <unit id="2930776383958129909">
-      <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:33</note>
-        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:61</note>
-      </notes>
-      <segment>
-        <source>Message broker</source>
-      </segment>
-    </unit>
-    <unit id="2188854519574316630">
-      <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:38</note>
-        <note category="location">src/app/features/admin/pages/server/server.page.html:3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:63</note>
-      </notes>
-      <segment>
-        <source>Server</source>
-      </segment>
-    </unit>
-    <unit id="8847639182828358964">
-      <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:43</note>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
-      </notes>
-      <segment>
-        <source>Blocked IPs</source>
-      </segment>
-    </unit>
     <unit id="4086606389696938932">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:18,19</note>
@@ -1234,40 +1360,20 @@
         <source>Account</source>
       </segment>
     </unit>
-    <unit id="5016419499983434110">
+    <unit id="920549555985366649">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:53</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:47</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2</note>
       </notes>
       <segment>
-        <source>Accounts</source>
-      </segment>
-    </unit>
-    <unit id="2562531496877210322">
-      <notes>
-        <note category="location">src/app/features/admin/models/admin.model.ts:7</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:44,45</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:49</note>
-      </notes>
-      <segment>
-        <source>Students</source>
-      </segment>
-    </unit>
-    <unit id="6598985516910432061">
-      <notes>
-        <note category="location">src/app/features/admin/models/admin.model.ts:8</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:48,49</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:50</note>
-      </notes>
-      <segment>
-        <source>Professors</source>
+        <source>Administrator permissions</source>
       </segment>
     </unit>
     <unit id="4647067247889681213">
       <notes>
-        <note category="location">src/app/features/admin/models/admin.model.ts:9</note>
+        <note category="location">src/app/features/admin/models/admin.model.ts:10</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:52,53</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:51</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
       </notes>
       <segment>
         <source>Administrators</source>
@@ -1476,7 +1582,7 @@
     <unit id="1748972213745441743">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:94,95</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:46,47</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
       </notes>
       <segment>
         <source>Profiles</source>
@@ -1517,8 +1623,8 @@
     <unit id="1920789735314866115">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:116,117</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:194</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:67</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:197</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:83</note>
       </notes>
       <segment>
         <source>Remove profile</source>
@@ -1560,7 +1666,7 @@
     </unit>
     <unit id="1401308575200267979">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:30</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:31</note>
       </notes>
       <segment>
         <source>This is the only profile of the account: delete the account from its list instead.</source>
@@ -1568,7 +1674,7 @@
     </unit>
     <unit id="6622085977766647943">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:31</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:32</note>
       </notes>
       <segment>
         <source>You can&apos;t change the profiles of your own account.</source>
@@ -1576,7 +1682,7 @@
     </unit>
     <unit id="5804086774528339018">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:36</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:37</note>
       </notes>
       <segment>
         <source>Change your own password from the sign-in page with &quot;Forgot password&quot;.</source>
@@ -1584,7 +1690,7 @@
     </unit>
     <unit id="781589326120513875">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:37</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:38</note>
       </notes>
       <segment>
         <source>This password was used recently on this account. Choose a different one.</source>
@@ -1592,7 +1698,7 @@
     </unit>
     <unit id="3781020984850362761">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:110</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:112</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:48</note>
       </notes>
       <segment>
@@ -1601,7 +1707,7 @@
     </unit>
     <unit id="4489426012669151437">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:111</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:113</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will be able to sign in again with the current password. The failed attempts are cleared.</source>
@@ -1609,7 +1715,7 @@
     </unit>
     <unit id="2049046928032425291">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:112</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:114</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:50</note>
       </notes>
       <segment>
@@ -1618,7 +1724,7 @@
     </unit>
     <unit id="563048577751212571">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:115</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:117</note>
       </notes>
       <segment>
         <source>Account unlocked.</source>
@@ -1626,7 +1732,7 @@
     </unit>
     <unit id="9162301888607842754">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:130</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:132</note>
       </notes>
       <segment>
         <source>New password set. The account holder has been notified by e-mail.</source>
@@ -1634,7 +1740,7 @@
     </unit>
     <unit id="6152352454802083008">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:148</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:150</note>
       </notes>
       <segment>
         <source>The change could not be saved.</source>
@@ -1642,7 +1748,7 @@
     </unit>
     <unit id="8648705433181236905">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:171</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:174</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile added.</source>
@@ -1650,7 +1756,7 @@
     </unit>
     <unit id="7495019127258466815">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:182</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:185</note>
       </notes>
       <segment>
         <source>Student profile added.</source>
@@ -1658,7 +1764,7 @@
     </unit>
     <unit id="4317806202190987042">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:192</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:195</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="label(role).toLowerCase()"/> profile?</source>
@@ -1666,7 +1772,7 @@
     </unit>
     <unit id="3430692130163600783">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:193</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:196</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will no longer be able to act as <ph id="2" equiv="PH_2" disp="label(role).toLowerCase()"/>. The account and its other profiles stay.</source>
@@ -1674,7 +1780,7 @@
     </unit>
     <unit id="8703047337846026723">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:198</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:201</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile removed.</source>
@@ -1682,7 +1788,7 @@
     </unit>
     <unit id="2488613244803431801">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:214</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:217</note>
       </notes>
       <segment>
         <source>The profile could not be changed.</source>
@@ -1838,10 +1944,116 @@
     </unit>
     <unit id="583693804843980287">
       <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:3,4</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:4,6</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-user-plus&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> New staff account</source>
+      </segment>
+    </unit>
+    <unit id="92760745034914678">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:11,12</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-vault&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Secrets (Vault)</source>
+      </segment>
+    </unit>
+    <unit id="7793768262188457727">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:13</note>
+      </notes>
+      <segment>
+        <source>Open Vault</source>
+      </segment>
+    </unit>
+    <unit id="7910686896025980900">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:14,15</note>
+        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:58,59</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>(opens in a new tab)</source>
+      </segment>
+    </unit>
+    <unit id="6753792732713996301">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</source>
+      </segment>
+    </unit>
+    <unit id="276027294590228717">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:21,25</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-info&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>No panel is open to you yet: ask the super admin to grant you the ones you need.</source>
+      </segment>
+    </unit>
+    <unit id="4136610592049169218">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2,3</note>
+      </notes>
+      <segment>
+        <source>The panels this administrator may use.</source>
+      </segment>
+    </unit>
+    <unit id="4801022799359387671">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:8</note>
+      </notes>
+      <segment>
+        <source>The administrator couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="122027640960347590">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Go back to the list and try again.</source>
+      </segment>
+    </unit>
+    <unit id="2972621591104359509">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-crown&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>The super admin has every panel, and his permissions cannot be changed.</source>
+      </segment>
+    </unit>
+    <unit id="4610153633516285452">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Panels</source>
+      </segment>
+    </unit>
+    <unit id="6696767152879483946">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:32</note>
+      </notes>
+      <segment>
+        <source>Save permissions</source>
+      </segment>
+    </unit>
+    <unit id="1533588939072315654">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.ts:51</note>
+      </notes>
+      <segment>
+        <source>Permissions of <ph id="0" equiv="PH" disp="saved.username"/> saved: they apply from the next request.</source>
+      </segment>
+    </unit>
+    <unit id="6867393070826340269">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.ts:56</note>
+      </notes>
+      <segment>
+        <source>The permissions could not be saved.</source>
       </segment>
     </unit>
     <unit id="176582944453303482">
@@ -2020,7 +2232,7 @@
     <unit id="1147413164438278837">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:104,105</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:62,63</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:69,70</note>
         <note category="location">src/app/shared/ui/pager.component.ts:11,12</note>
       </notes>
       <segment>
@@ -2038,7 +2250,7 @@
     <unit id="6453098595803131790">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:108,109</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:66,67</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:73,74</note>
         <note category="location">src/app/shared/ui/pager.component.ts:15,16</note>
       </notes>
       <segment>
@@ -2224,7 +2436,7 @@
     <unit id="5554949022015540852">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:26</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:85</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:100</note>
       </notes>
       <segment>
         <source>Creating…</source>
@@ -2249,7 +2461,7 @@
     <unit id="1310802062778524774">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:88</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:111</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:20,21</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:90</note>
       </notes>
@@ -2519,15 +2731,6 @@
       </notes>
       <segment>
         <source>Open the console</source>
-      </segment>
-    </unit>
-    <unit id="7910686896025980900">
-      <notes>
-        <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:58,59</note>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:56,57</note>
-      </notes>
-      <segment>
-        <source>(opens in a new tab)</source>
       </segment>
     </unit>
     <unit id="8107874004311546608">
@@ -3196,17 +3399,41 @@
         <source>Age</source>
       </segment>
     </unit>
+    <unit id="6276943416144151314">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Super admin</source>
+      </segment>
+    </unit>
     <unit id="1685863230109096826">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:46,47</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
       </notes>
       <segment>
         <source>Profiles of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
       </segment>
     </unit>
+    <unit id="8980036452077189920">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>Permissions of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
+      </segment>
+    </unit>
+    <unit id="7314814725704332646">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+      </notes>
+      <segment>
+        <source>Permissions</source>
+      </segment>
+    </unit>
     <unit id="114829073479145320">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:56,57</note>
       </notes>
       <segment>
         <source>Remove profile of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
@@ -3214,7 +3441,7 @@
     </unit>
     <unit id="4814285799071780083">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:56,57</note>
       </notes>
       <segment>
         <source>Remove</source>
@@ -3222,7 +3449,7 @@
     </unit>
     <unit id="5723750802134486559">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:61</note>
       </notes>
       <segment>
         <source>No accounts here</source>
@@ -3230,7 +3457,7 @@
     </unit>
     <unit id="8803791203746887520">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:64,66</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:71,73</note>
         <note category="location">src/app/shared/ui/pager.component.ts:13,15</note>
       </notes>
       <segment>
@@ -3239,7 +3466,7 @@
     </unit>
     <unit id="236482512827973994">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:68,70</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:75,77</note>
         <note category="location">src/app/shared/ui/pager.component.ts:17,19</note>
       </notes>
       <segment>
@@ -3248,7 +3475,7 @@
     </unit>
     <unit id="7806081892972919894">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:65</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:81</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="profile"/> profile of <ph id="1" equiv="PH_1" disp="u.firstName"/> <ph id="2" equiv="PH_2" disp="u.lastName"/>?</source>
@@ -3256,7 +3483,7 @@
     </unit>
     <unit id="9146890608039740704">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:66</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:82</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="u.username"/> will no longer be able to act as <ph id="1" equiv="PH_1" disp="profile"/>. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.</source>
@@ -3264,7 +3491,7 @@
     </unit>
     <unit id="2159249123957562895">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:73</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:89</note>
       </notes>
       <segment>
         <source>Profile removed.</source>
@@ -3272,7 +3499,7 @@
     </unit>
     <unit id="5863637609042093675">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:76</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:92</note>
       </notes>
       <segment>
         <source>The profile could not be removed.</source>
@@ -3288,7 +3515,7 @@
     </unit>
     <unit id="4145496584631696119">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:8,9</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:9,10</note>
       </notes>
       <segment>
         <source>Role</source>
@@ -3296,7 +3523,7 @@
     </unit>
     <unit id="3040728251983518441">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:11,13</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:12,13</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:30,31</note>
       </notes>
       <segment>
@@ -3305,15 +3532,31 @@
     </unit>
     <unit id="5803890555466456348">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:14,16</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:15,16</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-user-shield&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Administrator </source>
       </segment>
     </unit>
+    <unit id="602578552173299860">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Panels the new administrator may use</source>
+      </segment>
+    </unit>
+    <unit id="40915909706804044">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Only you, as super admin, manage the administrators and Vault. You can change these panels later.</source>
+      </segment>
+    </unit>
     <unit id="1420171503020939896">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:20,21</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:35,36</note>
       </notes>
       <segment>
         <source>E-mail (used to sign in)</source>
@@ -3321,7 +3564,7 @@
     </unit>
     <unit id="6156842338072103396">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:26,27</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:41,42</note>
       </notes>
       <segment>
         <source>No password to set here: the new user receives an e-mail with a link to choose it (valid for 72 hours).</source>
@@ -3329,7 +3572,7 @@
     </unit>
     <unit id="5342432350421167093">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:30,31</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:45,46</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:69,70</note>
       </notes>
       <segment>
@@ -3338,7 +3581,7 @@
     </unit>
     <unit id="3586674587150281199">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:35,36</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:50,51</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:74,75</note>
       </notes>
       <segment>
@@ -3347,7 +3590,7 @@
     </unit>
     <unit id="1489529088540992154">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:56,57</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:71,72</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:95,96</note>
       </notes>
       <segment>
@@ -3356,7 +3599,7 @@
     </unit>
     <unit id="516176798986294299">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:71,72</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:86,87</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:110,111</note>
       </notes>
       <segment>
@@ -3365,7 +3608,7 @@
     </unit>
     <unit id="8122799995985237115">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:73,74</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:88,89</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:112,113</note>
       </notes>
       <segment>
@@ -3374,7 +3617,7 @@
     </unit>
     <unit id="2002922900740101858">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:75</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:98</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="res.username"/> created (<ph id="1" equiv="PH_1" disp="res.referenceCode"/>). We sent them the link to choose the password.</source>
@@ -3382,7 +3625,7 @@
     </unit>
     <unit id="487757532055534971">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:81</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:104</note>
       </notes>
       <segment>
         <source>The account could not be created.</source>
@@ -3390,8 +3633,8 @@
     </unit>
     <unit id="2403823253708604593">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:89</note>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:90</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:112</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:113</note>
       </notes>
       <segment>
         <source>At least 2 characters.</source>
@@ -3399,7 +3642,7 @@
     </unit>
     <unit id="3112949280942747708">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:91</note>
+        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:114</note>
       </notes>
       <segment>
         <source>16 letters or digits.</source>
@@ -3635,10 +3878,10 @@
       <notes>
         <note category="location">src/app/features/catalog/catalog.routes.ts:6</note>
         <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:2</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:78,79</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:37</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:42</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:85,86</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:50</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:75</note>
       </notes>
       <segment>
         <source>Degree courses</source>
@@ -3829,7 +4072,7 @@
         <note category="location">src/app/features/examinations/examinations.routes.ts:10</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:5</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:22,23</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:25</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:33</note>
       </notes>
       <segment>
         <source>Booklet</source>
@@ -3842,7 +4085,7 @@
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:10,11</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:15,16</note>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:42,43</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:32</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:40</note>
       </notes>
       <segment>
         <source>Book an exam</source>
@@ -3852,7 +4095,7 @@
       <notes>
         <note category="location">src/app/features/examinations/examinations.routes.ts:26</note>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:33</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:41</note>
       </notes>
       <segment>
         <source>My bookings</source>
@@ -3862,7 +4105,7 @@
       <notes>
         <note category="location">src/app/features/examinations/examinations.routes.ts:34</note>
         <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:34</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:42</note>
       </notes>
       <segment>
         <source>Results</source>
@@ -5002,7 +5245,7 @@
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:2</note>
         <note category="location">src/app/features/professor/professor.routes.ts:15</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:41</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:49</note>
       </notes>
       <segment>
         <source>Exam appeals</source>
@@ -5607,7 +5850,7 @@
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:2,3</note>
         <note category="location">src/app/features/study_plan/study_plan.routes.ts:6</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:24</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:32</note>
       </notes>
       <segment>
         <source>Study plan</source>
@@ -5753,7 +5996,7 @@
     <unit id="1187764551054003222">
       <notes>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:5,6</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:77,78</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:84,85</note>
       </notes>
       <segment>
         <source>Main navigation</source>
@@ -5761,7 +6004,7 @@
     </unit>
     <unit id="4145228049896464695">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:26,27</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:33,34</note>
       </notes>
       <segment>
         <source>Switch role</source>
@@ -5769,7 +6012,7 @@
     </unit>
     <unit id="4856047607529524048">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:35,37</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:42,44</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-id-card&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> My account </source>
@@ -5777,7 +6020,7 @@
     </unit>
     <unit id="2962166119767396180">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:39,41</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:46,48</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-user-graduate&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Become a student </source>
@@ -5785,7 +6028,7 @@
     </unit>
     <unit id="6299361521431845524">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:44,46</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:51,53</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chalkboard-user&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> I have a professor invitation </source>
@@ -5793,7 +6036,7 @@
     </unit>
     <unit id="7269217159909250479">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:48,50</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:55,57</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-from-bracket&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sign out </source>
@@ -5801,7 +6044,7 @@
     </unit>
     <unit id="2102825898069375693">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:57,58</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:64,65</note>
       </notes>
       <segment>
         <source>Menu</source>
@@ -5809,7 +6052,7 @@
     </unit>
     <unit id="1556270137829928334">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:71</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:78</note>
       </notes>
       <segment>
         <source>Close menu</source>
@@ -5817,7 +6060,7 @@
     </unit>
     <unit id="2062146125214947029">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:93,94</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:100,101</note>
       </notes>
       <segment>
         <source>info@universityapp.com</source>
@@ -5825,7 +6068,7 @@
     </unit>
     <unit id="1536087519743707362">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:106</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:113</note>
         <note category="location">src/app/layout/app-shell/notifications-menu.component.ts:29,30</note>
         <note category="location">src/app/shared/toast-container/toast-container.component.html:7</note>
       </notes>
@@ -5835,7 +6078,7 @@
     </unit>
     <unit id="6998887300160305812">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:35</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:36</note>
       </notes>
       <segment>
         <source>Switch to light theme</source>
@@ -5843,7 +6086,7 @@
     </unit>
     <unit id="182622205717568263">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:35</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:36</note>
       </notes>
       <segment>
         <source>Switch to dark theme</source>
@@ -5851,7 +6094,7 @@
     </unit>
     <unit id="5446574097494403490">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:54</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:59</note>
       </notes>
       <segment>
         <source>No role chosen</source>
@@ -5859,7 +6102,7 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:88</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:93</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>
@@ -5867,7 +6110,7 @@
     </unit>
     <unit id="8846437459005249553">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:22</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:30</note>
       </notes>
       <segment>
         <source>Studies</source>
@@ -5875,7 +6118,7 @@
     </unit>
     <unit id="3620668876378879803">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:30</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:38</note>
       </notes>
       <segment>
         <source>Exams</source>
@@ -5883,9 +6126,9 @@
     </unit>
     <unit id="4371440829475265358">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:37</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:42</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:50</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:75</note>
       </notes>
       <segment>
         <source>University</source>
@@ -5893,7 +6136,7 @@
     </unit>
     <unit id="5764079100090156871">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:41</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:49</note>
       </notes>
       <segment>
         <source>Teaching</source>
@@ -5901,10 +6144,18 @@
     </unit>
     <unit id="29832309535656200">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:57</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:65</note>
       </notes>
       <segment>
         <source>System</source>
+      </segment>
+    </unit>
+    <unit id="7592058298410023217">
+      <notes>
+        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
+      </notes>
+      <segment>
+        <source>Secrets (Vault)</source>
       </segment>
     </unit>
     <unit id="5851560788527570644">

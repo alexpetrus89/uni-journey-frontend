@@ -4,17 +4,32 @@
 
   <section class="panel">
     <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <div class="field field--wide">
-        <span i18n class="field__label" id="role-label">Role</span>
-        <div class="segmented" role="group" aria-labelledby="role-label">
-          <button i18n type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
-            <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Professor
-          </button>
-          <button i18n type="button" [attr.aria-pressed]="role() === 'ADMIN'" (click)="form.controls.role.setValue('ADMIN')">
-            <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Administrator
-          </button>
+      @if (canCreateProfessor() && canCreateAdmin()) {
+        <div class="field field--wide">
+          <span i18n class="field__label" id="role-label">Role</span>
+          <div class="segmented" role="group" aria-labelledby="role-label">
+            <button i18n type="button" [attr.aria-pressed]="role() === 'PROFESSOR'" (click)="form.controls.role.setValue('PROFESSOR')">
+              <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i> Professor
+            </button>
+            <button i18n type="button" [attr.aria-pressed]="role() === 'ADMIN'" (click)="form.controls.role.setValue('ADMIN')">
+              <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Administrator
+            </button>
+          </div>
         </div>
-      </div>
+      }
+
+      @if (role() === 'ADMIN') {
+        <fieldset class="field field--wide check-list">
+          <legend i18n class="field__label">Panels the new administrator may use</legend>
+          <p i18n class="muted">Only you, as super admin, manage the administrators and Vault. You can change these panels later.</p>
+          @for (p of panels; track p.permission) {
+            <label class="check">
+              <input type="checkbox" [checked]="permissions().has(p.permission)" (change)="togglePermission(p.permission, $any($event.target).checked)" />
+              <span><strong>{{ p.label }}</strong> <span class="muted">— {{ p.hint }}</span></span>
+            </label>
+          }
+        </fieldset>
+      }
 
       <div class="field field--wide">
         <label i18n for="username">E-mail (used to sign in)</label>

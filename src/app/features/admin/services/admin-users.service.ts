@@ -5,7 +5,9 @@ import { Observable, map } from 'rxjs';
 import { API } from '../../../core/config/api-endpoints';
 import { HalClient } from '../../../core/hal/hal-client.service';
 import { HalCollection, Rels, toPage } from '../../../core/hal/hal.model';
+import { AdminPermission } from '../../../core/session/admin-access.model';
 import {
+  ManagedAdmin,
   ManagedUser,
   PageResult,
   ProfessorInvitation,
@@ -32,11 +34,25 @@ export class AdminUsersService {
     return this.hal.follow<void>(user, Rels.DELETE, 'DELETE');
   }
 
-  /** The role picks the endpoint; the body is the account data only (the backend StaffAccountRequest). */
+  /**
+   * The role picks the endpoint: a professor gets the account data (StaffAccountRequest), an admin
+   * the account data and his panels (NewAdminRequest).
+   */
   registerStaff(request: StaffRegistrationRequest): Observable<RegistrationResponse> {
-    const { role, ...account } = request;
-    const url = role === 'ADMIN' ? API.admin.admins : API.admin.professors;
-    return this.http.post<RegistrationResponse>(url, account);
+    const { role, permissions, ...account } = request;
+    return role === 'ADMIN'
+      ? this.http.post<RegistrationResponse>(API.admin.admins, { account, permissions: permissions ?? [] })
+      : this.http.post<RegistrationResponse>(API.admin.professors, account);
+  }
+
+  /** An admin of the list, with his permissions (super admin only). */
+  admin(id: string): Observable<ManagedAdmin> {
+    return this.http.get<ManagedAdmin>(`${API.admin.admins}/${encodeURIComponent(id)}`);
+  }
+
+  /** Follows the admin's `update-permissions` link: the panels he may use from now on. */
+  updatePermissions(admin: ManagedAdmin, permissions: readonly AdminPermission[]): Observable<ManagedAdmin> {
+    return this.hal.follow<ManagedAdmin>(admin, Rels.UPDATE_PERMISSIONS, 'PUT', { permissions });
   }
 
   /** Single-use code for a professor's public registration. */

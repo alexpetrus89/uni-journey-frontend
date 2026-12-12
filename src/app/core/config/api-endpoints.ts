@@ -19,6 +19,7 @@ export const API = {
     account:          `${BASE}/me/account`,
     contact:          `${BASE}/me/account/contact`,
     dataExport:       `${BASE}/me/data-export`,
+    adminAccess:      `${BASE}/me/admin-access`,
   },
   accounts: `${BASE}/accounts`,
   /** Student careers: the logged-in student's (GET, POST to enroll in a master). */

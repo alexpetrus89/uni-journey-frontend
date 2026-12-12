@@ -1,4 +1,5 @@
 import { HalResource } from '../../../core/hal/hal.model';
+import { AdminPermission } from '../../../core/session/admin-access.model';
 
 /** Kinds of account an administrator manages; each maps to a REST collection. */
 export type UserKind = 'students' | 'professors' | 'admins';
@@ -38,8 +39,15 @@ export function userCode(u: ManagedUser): string {
   return u.register ?? u.professorCode ?? u.adminCode ?? '—';
 }
 
+/** An admin of the list (backend AdminView): the super admin has every permission. */
+export interface ManagedAdmin extends ManagedUser {
+  readonly superAdmin: boolean;
+  readonly permissions: readonly AdminPermission[];
+}
+
 /**
- * Body of POST /professors and POST /admins (backend StaffAccountRequest). No password: the new user
+ * Account data of POST /professors (backend StaffAccountRequest) and, with the permissions, of
+ * POST /admins (NewAdminRequest). No password: the new user
  * chooses it from the link the backend sends by e-mail.
  */
 export interface StaffRegistrationRequest {
@@ -54,6 +62,8 @@ export interface StaffRegistrationRequest {
   zip: string;
   phone: string;
   role: 'PROFESSOR' | 'ADMIN';
+  /** ADMIN only: the panels the new admin may use, chosen by the super admin. */
+  permissions?: readonly AdminPermission[];
 }
 
 export interface RegistrationResponse {
