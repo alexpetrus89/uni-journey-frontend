@@ -47,7 +47,7 @@
         <ul class="list">
           @for (appeal of nextBookings(); track appeal.id) {
             <li>
-              <span><strong>{{ appeal.course }}</strong><br /><span class="muted small">{{ appeal.description }}</span></span>
+              <span><strong>{{ appeal | appealLabel }}</strong><br /><span class="muted small">{{ appeal.description }}</span></span>
               <span class="date">{{ appeal.date }}</span>
             </li>
           } @empty {
@@ -68,7 +68,7 @@
         <ul class="list">
           @for (outcome of (outcomes.value() ?? []).slice(0, 4); track outcome.id) {
             <li>
-              <a [routerLink]="['/user_student/examinations/outcomes', outcome.id]">{{ outcome.appeal.course }}</a>
+              <a [routerLink]="['/user_student/examinations/outcomes', outcome.id]">{{ outcome.appeal | appealLabel }}</a>
               <span class="date">{{ outcome.appeal.date }}</span>
             </li>
           } @empty {

@@ -7,18 +7,20 @@ import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { ExaminationAppeal } from '../../models/examination-appeal.model';
+import { appealCfu, appealLabel, ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 
 /** Exam sessions of the courses in the student's plan; "Book" appears while the backend allows it. */
 @Component({
   selector: 'app-appeals-available',
-  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './appeals-available.component.html',
 })
 export class AppealsAvailableComponent {
+  protected readonly appealCfu = appealCfu;
   private readonly service = inject(ExaminationAppealService);
   private readonly toast = inject(ToastService);
 
@@ -37,7 +39,7 @@ export class AppealsAvailableComponent {
       next: () => {
         this.busyId.set(null);
         this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
-        this.toast.success($localize`Booked: ${appeal.course}, ${appeal.date}.`);
+        this.toast.success($localize`Booked: ${appealLabel(appeal)}, ${appeal.date}.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

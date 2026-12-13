@@ -20,7 +20,7 @@
             @for (appeal of sorted(); track appeal.id) {
               <tr>
                 <td class="nowrap">{{ appeal.date }}</td>
-                <td><strong>{{ appeal.course }}</strong><br /><span class="muted">{{ appeal.degreeCourse }}</span></td>
+                <td><strong>{{ appeal | appealLabel }}</strong><br /><span class="muted">{{ appeal.degreeCourse }}</span></td>
                 <td class="muted">{{ appeal.description }}</td>
                 <td class="actions">
                   @if (canCancel(appeal)) {

@@ -13,11 +13,13 @@ import { resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-out
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
 import { ExaminationService } from '../../services/examination.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
+import { appealLabel } from '../../models/examination-appeal.model';
 
 /** One result. The available decisions are the outcome's links (`accept`, `resolve`). */
 @Component({
   selector: 'app-outcome-detail',
-  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './outcome-detail.component.html',
   styleUrl: './outcome-detail.component.scss',
@@ -50,8 +52,14 @@ export class OutcomeDetailComponent {
     if (!outcome || this.busy()) return;
     this.busy.set(true);
     this.exams.acceptGrade(outcome).subscribe({
-      next: () => {
-        this.toast.success($localize`${outcome.appeal.course}:value:: ${outcome.grade} recorded in your booklet.`);
+      next: (result) => {
+        if (result.recorded) {
+          const entry = result.entry;
+          this.toast.success($localize`${entry?.courseName ?? outcome.appeal.course}:value:: ${entry?.grade ?? outcome.grade} recorded in your booklet.`);
+        } else {
+          const missing = (result.partial?.missingModules ?? []).map((m) => m.name).join(', ');
+          this.toast.success($localize`${appealLabel(outcome.appeal)}:module:: ${outcome.grade} accepted. Pass ${missing}:missing: by ${result.partial?.validUntil ?? ''}:deadline: to record the course.`);
+        }
         void this.router.navigateByUrl('/user_student/examinations/booklet');
       },
       error: (err: ApiError) => this.fail(err, $localize`The grade could not be recorded. Try again.`),
@@ -63,7 +71,7 @@ export class OutcomeDetailComponent {
     if (!outcome) return;
     const ok = await this.confirm.confirm({
       title: $localize`Refuse this grade?`,
-      message: $localize`The ${outcome.grade} in ${outcome.appeal.course} will not be recorded, and you'll need to take the exam again. This can't be undone.`,
+      message: $localize`The ${outcome.grade} in ${appealLabel(outcome.appeal)} will not be recorded, and you'll need to take the exam again. This can't be undone.`,
       confirmLabel: $localize`Refuse grade`,
       cancelLabel: $localize`Go back`,
       danger: true,

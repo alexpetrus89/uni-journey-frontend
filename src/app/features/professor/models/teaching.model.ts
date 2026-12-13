@@ -3,11 +3,17 @@ import { AppealStudent, ExaminationAppeal } from '../../examinations/models/exam
 
 export type { AppealStudent };
 
-/** Course taught by the authenticated professor (GET /teaching/courses); link `create-appeal`. */
+/**
+ * What the authenticated professor examines (GET /teaching/courses): a course, or one module of an
+ * integrated course (`moduleId`, `moduleName`; `cfu` is then the module's). Link `create-appeal`.
+ */
 export interface TeachingCourse extends HalResource {
   readonly id: string;
   readonly name: string;
   readonly cfu: number;
+  readonly moduleId?: string | null;
+  readonly moduleName?: string | null;
+  readonly courseCfu?: number;
   readonly yearOfStudy: number;
   readonly degreeCourseName: string | null;
 }
@@ -20,6 +26,8 @@ export type AppealFilter = 'UPCOMING' | 'TO_GRADE' | 'ALL';
 
 export interface CreateAppealRequest {
   readonly courseId: string;
+  /** Required for an integrated course: the module examined. */
+  readonly moduleId?: string | null;
   readonly date: string;          // yyyy-MM-dd, future
   readonly description: string | null;
 }
@@ -46,3 +54,13 @@ export interface RecordOutcomeRequest {
 
 export const MIN_PASSING_GRADE = 18;
 export const MAX_GRADE = 30;
+
+/** One choice of the "schedule an exam" form: a course, or a module of an integrated course. */
+export function teachingKey(course: Pick<TeachingCourse, 'id' | 'moduleId'>): string {
+  return course.moduleId ? `${course.id}/${course.moduleId}` : course.id;
+}
+
+/** "Course" or "Course – module". */
+export function teachingLabel(course: Pick<TeachingCourse, 'name' | 'moduleName'>): string {
+  return course.moduleName ? `${course.name} – ${course.moduleName}` : course.name;
+}

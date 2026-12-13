@@ -2,7 +2,7 @@
   @if (outcome.isLoading()) {
     <ui-loading [rows]="5" />
   } @else if (outcome.value(); as outcome) {
-    <ui-page-header [title]="outcome.appeal.course" [description]="outcome.appeal.degreeCourse + ' · exam of ' + outcome.appeal.date"
+    <ui-page-header [title]="outcome.appeal | appealLabel" [description]="outcome.appeal.degreeCourse + ' · exam of ' + outcome.appeal.date"
                     back="/user_student/examinations/outcomes" backLabel="All results" />
 
     <section class="panel result" [class.passed]="result() === 'PASSED'">
@@ -19,7 +19,11 @@
       @if (canAccept() || canResolve()) {
         <div class="decision">
           @if (result() === 'PASSED') {
-            <p i18n>Accept the grade to record it in your booklet, or refuse it to take the exam again.</p>
+            @if (outcome.appeal.module) {
+              <p i18n>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module within the same academic year (by 31 August). Refuse it to take the module again.</p>
+            } @else {
+              <p i18n>Accept the grade to record it in your booklet, or refuse it to take the exam again.</p>
+            }
             <div class="form-actions">
               @if (canAccept()) {
                 <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="accept()">Accept and record</button>

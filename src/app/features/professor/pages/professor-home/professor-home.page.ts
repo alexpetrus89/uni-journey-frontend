@@ -8,11 +8,12 @@ import { greeting } from '../../../../shared/greeting';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { TeachingService } from '../../services/teaching.service';
+import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 
 /** Where the professor lands after signing in: what's coming up, what to grade, the courses taught. */
 @Component({
   selector: 'app-professor-home',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent],
+  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-home.page.html',
 })

@@ -3493,8 +3493,8 @@
     <unit id="1764745039962678086">
       <notes>
         <note category="location">src/app/features/catalog/components/course-table.component.ts:37,38</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:29</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:32,33</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:36</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:39,40</note>
       </notes>
       <segment>
         <source>Mandatory</source>
@@ -3732,10 +3732,11 @@
     <unit id="3183551803011663698">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:21,22</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:30,31</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:27,28</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:69,70</note>
       </notes>
       <segment>
-        <source><ph id="0" equiv="INTERPOLATION" disp="{{ appeal.degreeCourse }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ appeal.courseCfu }}"/> CFU</source>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ appeal.degreeCourse }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ appealCfu(appeal) }}"/> CFU</source>
       </segment>
     </unit>
     <unit id="3301951377359057584">
@@ -3764,15 +3765,15 @@
     </unit>
     <unit id="723442200786592893">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:40</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:42</note>
       </notes>
       <segment>
-        <source>Booked: <ph id="0" equiv="PH" disp="appeal.course"/>, <ph id="1" equiv="PH_1" disp="appeal.date"/>.</source>
+        <source>Booked: <ph id="0" equiv="PH" disp="appealLabel(appeal)"/>, <ph id="1" equiv="PH_1" disp="appeal.date"/>.</source>
       </segment>
     </unit>
     <unit id="4244340310517038736">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:44</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:46</note>
       </notes>
       <segment>
         <source>The booking failed. Try again.</source>
@@ -3813,7 +3814,7 @@
     <unit id="5919003124973103671">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:28</note>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:41</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:42</note>
       </notes>
       <segment>
         <source>Cancel booking</source>
@@ -3829,7 +3830,7 @@
     </unit>
     <unit id="630522888571364252">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:39</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:40</note>
       </notes>
       <segment>
         <source>Cancel this booking?</source>
@@ -3837,15 +3838,15 @@
     </unit>
     <unit id="134238150899494965">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:40</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:41</note>
       </notes>
       <segment>
-        <source>You will no longer be on the list for <ph id="0" equiv="PH" disp="appeal.course"/> on <ph id="1" equiv="PH_1" disp="appeal.date"/>. You can book again while bookings are open.</source>
+        <source>You will no longer be on the list for <ph id="0" equiv="PH" disp="appealLabel(appeal)"/> on <ph id="1" equiv="PH_1" disp="appeal.date"/>. You can book again while bookings are open.</source>
       </segment>
     </unit>
     <unit id="2548428183744005636">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:42</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:43</note>
       </notes>
       <segment>
         <source>Keep it</source>
@@ -3853,15 +3854,15 @@
     </unit>
     <unit id="5173442539678090867">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:51</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:52</note>
       </notes>
       <segment>
-        <source>Booking cancelled: <ph id="0" equiv="PH" disp="appeal.course"/>.</source>
+        <source>Booking cancelled: <ph id="0" equiv="PH" disp="appealLabel(appeal)"/>.</source>
       </segment>
     </unit>
     <unit id="4732048661446584251">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:55</note>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:56</note>
       </notes>
       <segment>
         <source>The booking could not be cancelled. Try again.</source>
@@ -3915,9 +3916,61 @@
         <source>When you accept a passing grade, the exam is recorded here.</source>
       </segment>
     </unit>
+    <unit id="4012662621178629116">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:19,20</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Integrated courses in progress</source>
+      </segment>
+    </unit>
+    <unit id="3085862771775277128">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:21,22</note>
+      </notes>
+      <segment>
+        <source>An integrated course is recorded when you pass all its modules within the same academic year.</source>
+      </segment>
+    </unit>
+    <unit id="2150575425498505005">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:34</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:80</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
+      </notes>
+      <segment>
+        <source>cum laude</source>
+      </segment>
+    </unit>
+    <unit id="1989284035024225695">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:41,42</note>
+      </notes>
+      <segment>
+        <source>to pass</source>
+      </segment>
+    </unit>
+    <unit id="5379478999308110517">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:46,47</note>
+      </notes>
+      <segment>
+        <source>The modules passed in <ph id="0" equiv="INTERPOLATION" disp="{{ partial.academicYear }}"/> have lapsed: take them again.</source>
+      </segment>
+    </unit>
+    <unit id="3035853039376365894">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:48,49</note>
+      </notes>
+      <segment>
+        <source>Pass the missing modules by <ph id="0" equiv="INTERPOLATION" disp="{{ partial.validUntil }}"/> (academic year <ph id="1" equiv="INTERPOLATION_1" disp="{{ partial.academicYear }}"/>).</source>
+      </segment>
+    </unit>
     <unit id="3207698401711745917">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:19</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:58</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:36,37</note>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:26,27</note>
       </notes>
@@ -3927,7 +3980,7 @@
     </unit>
     <unit id="3209532129172548213">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:59</note>
       </notes>
       <segment>
         <source>Graduation base, out of 110</source>
@@ -3935,7 +3988,7 @@
     </unit>
     <unit id="581546745740736968">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:21,22</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:60,61</note>
       </notes>
       <segment>
         <source>CFU earned in <ph id="0" equiv="INTERPOLATION" disp="{{ summary().exams }}"/> exams</source>
@@ -3943,25 +3996,15 @@
     </unit>
     <unit id="8905623610544382460">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:24,25</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:63,64</note>
       </notes>
       <segment>
         <source>Recorded exams</source>
       </segment>
     </unit>
-    <unit id="2150575425498505005">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:34</note>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
-      </notes>
-      <segment>
-        <source>cum laude</source>
-      </segment>
-    </unit>
     <unit id="775231976332276728">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:35,36</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:81,82</note>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:12,13</note>
       </notes>
       <segment>
@@ -3976,9 +4019,17 @@
         <source>Grade <ph id="0" equiv="INTERPOLATION" disp="{{ outcome.grade }}"/>, the pass mark is 18</source>
       </segment>
     </unit>
+    <unit id="105706210568663519">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:23,24</note>
+      </notes>
+      <segment>
+        <source>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module within the same academic year (by 31 August). Refuse it to take the module again.</source>
+      </segment>
+    </unit>
     <unit id="4750928429858636734">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:22,23</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:25,26</note>
       </notes>
       <segment>
         <source>Accept the grade to record it in your booklet, or refuse it to take the exam again.</source>
@@ -3986,7 +4037,7 @@
     </unit>
     <unit id="7534383714885265952">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:25,26</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:29,30</note>
       </notes>
       <segment>
         <source>Accept and record</source>
@@ -3994,8 +4045,8 @@
     </unit>
     <unit id="7243923624695153469">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:28,29</note>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:67</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:32,33</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:75</note>
       </notes>
       <segment>
         <source>Refuse grade</source>
@@ -4003,7 +4054,7 @@
     </unit>
     <unit id="2928161499030183074">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:32,33</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:36,37</note>
       </notes>
       <segment>
         <source>Confirm you&apos;ve seen this result. You can book the exam again in a later session.</source>
@@ -4011,7 +4062,7 @@
     </unit>
     <unit id="9178182467454450952">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:34,35</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:38,39</note>
       </notes>
       <segment>
         <source>Confirm</source>
@@ -4019,7 +4070,7 @@
     </unit>
     <unit id="606514303002657862">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:39,40</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:43,44</note>
       </notes>
       <segment>
         <source>This result is closed: no decision is needed.</source>
@@ -4027,7 +4078,7 @@
     </unit>
     <unit id="4758343775240310936">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:43,45</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:47,49</note>
       </notes>
       <segment>
         <source>This result doesn&apos;t exist or isn&apos;t yours</source>
@@ -4035,15 +4086,23 @@
     </unit>
     <unit id="8465891954629853713">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:54</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:58</note>
       </notes>
       <segment>
-        <source><ph id="0" equiv="value" disp="outcome.appeal.course"/>: <ph id="1" equiv="PH_1" disp="outcome.grade"/> recorded in your booklet.</source>
+        <source><ph id="0" equiv="value" disp="entry?.courseName ?? outcome.appeal.course"/>: <ph id="1" equiv="PH_1" disp="entry?.grade ?? outcome.grade"/> recorded in your booklet.</source>
+      </segment>
+    </unit>
+    <unit id="3152541833791845594">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:61</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="module" disp="appealLabel(outcome.appeal)"/>: <ph id="1" equiv="PH_1" disp="outcome.grade"/> accepted. Pass <ph id="2" equiv="missing" disp="missing"/> by <ph id="3" equiv="deadline" disp="result.partial?.validUntil ?? &apos;&apos;"/> to record the course.</source>
       </segment>
     </unit>
     <unit id="4185471815668685705">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:57</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:65</note>
       </notes>
       <segment>
         <source>The grade could not be recorded. Try again.</source>
@@ -4051,7 +4110,7 @@
     </unit>
     <unit id="4166647290555904457">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:65</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:73</note>
       </notes>
       <segment>
         <source>Refuse this grade?</source>
@@ -4059,15 +4118,15 @@
     </unit>
     <unit id="2468766414663266810">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:66</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:74</note>
       </notes>
       <segment>
-        <source>The <ph id="0" equiv="PH" disp="outcome.grade"/> in <ph id="1" equiv="PH_1" disp="outcome.appeal.course"/> will not be recorded, and you&apos;ll need to take the exam again. This can&apos;t be undone.</source>
+        <source>The <ph id="0" equiv="PH" disp="outcome.grade"/> in <ph id="1" equiv="PH_1" disp="appealLabel(outcome.appeal)"/> will not be recorded, and you&apos;ll need to take the exam again. This can&apos;t be undone.</source>
       </segment>
     </unit>
     <unit id="734934965373819800">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:68</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:76</note>
       </notes>
       <segment>
         <source>Go back</source>
@@ -4075,7 +4134,7 @@
     </unit>
     <unit id="2411586085120733664">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:71</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:79</note>
       </notes>
       <segment>
         <source>Refused by the student</source>
@@ -4083,7 +4142,7 @@
     </unit>
     <unit id="8382529246421563816">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:71</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:79</note>
       </notes>
       <segment>
         <source>Grade refused.</source>
@@ -4091,7 +4150,7 @@
     </unit>
     <unit id="2970644502124968184">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:75</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:83</note>
       </notes>
       <segment>
         <source>Acknowledged by the student</source>
@@ -4099,7 +4158,7 @@
     </unit>
     <unit id="633782507542704215">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:75</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:83</note>
       </notes>
       <segment>
         <source>Result acknowledged.</source>
@@ -4107,7 +4166,7 @@
     </unit>
     <unit id="3618165824475952264">
       <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:87</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:95</note>
       </notes>
       <segment>
         <source>Something went wrong. Try again.</source>
@@ -4846,7 +4905,7 @@
     </unit>
     <unit id="6455751653395151326">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:91</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:95</note>
       </notes>
       <segment>
         <source>You can&apos;t schedule exams for this course.</source>
@@ -4854,15 +4913,15 @@
     </unit>
     <unit id="1018741389517384402">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:99</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:103</note>
       </notes>
       <segment>
-        <source>Exam scheduled: <ph id="0" equiv="PH" disp="created.course"/>, <ph id="1" equiv="PH_1" disp="created.date"/>.</source>
+        <source>Exam scheduled: <ph id="0" equiv="PH" disp="appealLabel(created)"/>, <ph id="1" equiv="PH_1" disp="created.date"/>.</source>
       </segment>
     </unit>
     <unit id="250601213685515950">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:104</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:108</note>
       </notes>
       <segment>
         <source>The exam could not be scheduled.</source>
@@ -4870,7 +4929,7 @@
     </unit>
     <unit id="3486381440815060831">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:112</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:116</note>
       </notes>
       <segment>
         <source>Delete this exam session?</source>
@@ -4878,15 +4937,15 @@
     </unit>
     <unit id="9049881470745350669">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:113</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:117</note>
       </notes>
       <segment>
-        <source><ph id="0" equiv="PH" disp="a.course"/> on <ph id="1" equiv="PH_1" disp="a.date"/> will be removed. Nobody has booked it yet.</source>
+        <source><ph id="0" equiv="PH" disp="appealLabel(a)"/> on <ph id="1" equiv="PH_1" disp="a.date"/> will be removed. Nobody has booked it yet.</source>
       </segment>
     </unit>
     <unit id="6888499122836389837">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:114</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:118</note>
       </notes>
       <segment>
         <source>Delete session</source>
@@ -4894,7 +4953,7 @@
     </unit>
     <unit id="310599152860469342">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:120</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:124</note>
       </notes>
       <segment>
         <source>Exam session deleted.</source>
@@ -4902,7 +4961,7 @@
     </unit>
     <unit id="2565238729833685660">
       <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:123</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.ts:127</note>
       </notes>
       <segment>
         <source>The session could not be deleted.</source>
@@ -5328,9 +5387,17 @@
         <source>Year <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/></source>
       </segment>
     </unit>
+    <unit id="3760156990244833937">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:29</note>
+      </notes>
+      <segment>
+        <source>Integrated course:</source>
+      </segment>
+    </unit>
     <unit id="8558852310153632223">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:38,39</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:45,46</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:1,2</note>
       </notes>
       <segment>
@@ -5339,7 +5406,7 @@
     </unit>
     <unit id="4889680780875214126">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:39,40</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:46,47</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Replace </source>

@@ -4,7 +4,7 @@ import { map, Observable } from 'rxjs';
 
 import { HalClient } from '../../../core/hal/hal-client.service';
 import { embedded, HalCollection, Rels } from '../../../core/hal/hal.model';
-import { Examination } from '../models/examination.model';
+import { Examination, GradeAcceptance, PartialExam } from '../models/examination.model';
 import { ExaminationOutcome } from '../models/examination-outcome.model';
 
 /** Student booklet endpoints (ExaminationController, HAL). */
@@ -24,8 +24,18 @@ export class ExaminationService {
       .pipe(map((c) => embedded(c, 'examinations')));
   }
 
-  /** Follows the outcome's `accept` link: the backend builds the booklet entry from it. */
-  acceptGrade(outcome: ExaminationOutcome): Observable<Examination> {
-    return this.hal.follow<Examination>(outcome, Rels.ACCEPT, 'POST');
+  /** Integrated courses in progress (some modules passed), of the current or another career. */
+  getPartialExams(register?: string | null): Observable<readonly PartialExam[]> {
+    return this.http
+      .get<HalCollection<PartialExam>>(`${this.baseUrl}/booklet/partials`, register ? { params: { register } } : {})
+      .pipe(map((c) => embedded(c, 'partialExams')));
+  }
+
+  /**
+   * Follows the outcome's `accept` link: the backend builds the booklet entry from it, or, for a
+   * module of an integrated course with modules still missing, records the module only.
+   */
+  acceptGrade(outcome: ExaminationOutcome): Observable<GradeAcceptance> {
+    return this.hal.follow<GradeAcceptance>(outcome, Rels.ACCEPT, 'POST');
   }
 }

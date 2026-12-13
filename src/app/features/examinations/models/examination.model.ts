@@ -1,5 +1,14 @@
 import { HalResource } from '../../../core/hal/hal.model';
 
+/** A module of an integrated course, passed and accepted. */
+export interface ModuleEntry {
+  readonly name: string;
+  readonly cfu: number;
+  readonly grade: number;
+  readonly withHonors: boolean;
+  readonly date: string; // ISO date
+}
+
 /** A passed exam in the student's booklet. */
 export interface Examination extends HalResource {
   readonly courseName: string;
@@ -8,6 +17,32 @@ export interface Examination extends HalResource {
   readonly withHonors: boolean;
   readonly date: string; // ISO date (yyyy-MM-dd)
   readonly degreeCourseName: string;
+  /** For an integrated course, the modules whose grades made up the entry. */
+  readonly modules?: readonly ModuleEntry[];
+}
+
+/**
+ * An integrated course in progress: some modules passed, the others still to pass by
+ * `validUntil` (31 August of the academic year of the passed modules). Once `lapsed`, the passed
+ * modules no longer count and must be taken again.
+ */
+export interface PartialExam extends HalResource {
+  readonly courseId: string;
+  readonly courseName: string;
+  readonly courseCfu: number;
+  readonly degreeCourseName: string | null;
+  readonly passedModules: readonly ModuleEntry[];
+  readonly missingModules: readonly { readonly name: string; readonly cfu: number }[];
+  readonly academicYear: string; // e.g. 2026/2027
+  readonly validUntil: string;   // ISO date
+  readonly lapsed: boolean;
+}
+
+/** Result of accepting a grade: the new booklet entry, or the integrated course still in progress. */
+export interface GradeAcceptance extends HalResource {
+  readonly recorded: boolean;
+  readonly entry?: Examination;
+  readonly partial?: PartialExam;
 }
 
 export interface BookletSummary {

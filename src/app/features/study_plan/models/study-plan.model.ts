@@ -11,6 +11,8 @@ export interface StudyPlanCourse extends HalResource {
   readonly yearOfStudy: number;
   readonly mandatoryCourse: boolean;
   readonly type: string;
+  /** The modules of an integrated course, examined one by one and recorded together. */
+  readonly modules?: readonly { readonly name: string; readonly cfu: number }[];
 }
 
 export interface StudyPlan extends HalResource {

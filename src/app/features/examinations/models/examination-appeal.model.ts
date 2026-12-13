@@ -6,6 +6,13 @@ export interface AppealStudent {
   readonly lastName: string | null;
 }
 
+/** The module an appeal examines, for an integrated course. */
+export interface AppealModule {
+  readonly id: string;
+  readonly name: string;
+  readonly cfu: number;
+}
+
 /**
  * Examination appeal (HAL). The available actions are links:
  * student `book` / `cancel-booking`; professor `self`, `delete`, `outcomes`.
@@ -16,10 +23,22 @@ export interface ExaminationAppeal extends HalResource {
   readonly degreeCourse: string;
   readonly course: string;
   readonly courseCfu: number;
+  /** Present when the course is integrated: the appeal examines only this module. */
+  readonly module?: AppealModule | null;
   readonly professorCode: string;
   readonly professorFullName: string;
   readonly description: string;
   readonly date: string; // ISO date (yyyy-MM-dd)
   /** Filled only for the professor who manages the appeal. */
   readonly students: readonly AppealStudent[];
+}
+
+/** "Course" or, for a module of an integrated course, "Course – module". */
+export function appealLabel(appeal: Pick<ExaminationAppeal, 'course' | 'module'>): string {
+  return appeal.module ? `${appeal.course} – ${appeal.module.name}` : appeal.course;
+}
+
+/** CFU the appeal is worth: the module's for an integrated course. */
+export function appealCfu(appeal: Pick<ExaminationAppeal, 'courseCfu' | 'module'>): number {
+  return appeal.module?.cfu ?? appeal.courseCfu;
 }

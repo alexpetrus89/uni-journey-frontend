@@ -25,6 +25,13 @@
                 <tr>
                   <td>
                     <span class="course">{{ course.name }}</span>
+                    @if (course.modules?.length) {
+                      <span class="muted from"><ng-container i18n>Integrated course:</ng-container>
+                        @for (module of course.modules; track module.name; let last = $last) {
+                          {{ module.name }} ({{ module.cfu }} CFU)@if (!last) {, }
+                        }
+                      </span>
+                    }
                     @if (course.degreeCourse) { <span class="muted from">{{ course.degreeCourse }}</span> }
                     <span class="muted from show-sm">@if (course.mandatoryCourse) {<ng-container i18n>Mandatory</ng-container>} @else {{{ course.type | courseType }}}</span>
                   </td>

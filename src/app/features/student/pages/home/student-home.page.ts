@@ -13,11 +13,12 @@ import { ExaminationService } from '../../../examinations/services/examination.s
 import { StudyPlanService } from '../../../study_plan/services/study-plan.service';
 import { currentCareer, finalGradeLabel } from '../../../careers/models/career.model';
 import { CareersService } from '../../../careers/services/careers.service';
+import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
   selector: 'app-student-home',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent],
+  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './student-home.page.html',
   styleUrl: './student-home.page.scss',
