@@ -606,12 +606,12 @@
         <source>Monitoring</source>
       </segment>
     </unit>
-    <unit id="9076796272960148226">
+    <unit id="5958611375434388321">
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:40</note>
       </notes>
       <segment>
-        <source>Grafana, Prometheus, RabbitMQ UI</source>
+        <source>Grafana, Prometheus, Kafka UI, RabbitMQ UI</source>
       </segment>
     </unit>
     <unit id="2930776383958129909">
@@ -2941,9 +2941,65 @@
         <source>Open Alloy</source>
       </segment>
     </unit>
-    <unit id="3161029906078441315">
+    <unit id="7275381497795773112">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:82</note>
+      </notes>
+      <segment>
+        <source>Looks inside Kafka: the topics that carry the domain events from the outbox to the notifications, and who reads them.</source>
+      </segment>
+    </unit>
+    <unit id="5758788840996467921">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:84</note>
+      </notes>
+      <segment>
+        <source>Topic unijourney.domain-events: the events published by the outbox, one message per event.</source>
+      </segment>
+    </unit>
+    <unit id="7143952943159117436">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:85</note>
+      </notes>
+      <segment>
+        <source>Topic unijourney.domain-events.dlt: events no handler could process. It should stay empty: a message here is a notification that was never delivered.</source>
+      </segment>
+    </unit>
+    <unit id="2563613974567552947">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:86</note>
+      </notes>
+      <segment>
+        <source>Consumers: the lag of unijourney-domain-events-consumer should stay near zero; if it grows, the backend is not keeping up or is not running.</source>
+      </segment>
+    </unit>
+    <unit id="1911013632538592527">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:89</note>
+      </notes>
+      <segment>
+        <source>Open Kafka UI</source>
+      </segment>
+    </unit>
+    <unit id="7741102765121622071">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:91</note>
+      </notes>
+      <segment>
+        <source>Topics</source>
+      </segment>
+    </unit>
+    <unit id="2917033251642125272">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:92</note>
+      </notes>
+      <segment>
+        <source>Consumers</source>
+      </segment>
+    </unit>
+    <unit id="3161029906078441315">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:99</note>
       </notes>
       <segment>
         <source>Stores the logs. It has no interface of its own: you search it from Grafana.</source>
@@ -2951,7 +3007,7 @@
     </unit>
     <unit id="1381935300240843772">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:84</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:101</note>
       </notes>
       <segment>
         <source>Backend logs: <ph id="0" equiv="PH" disp="LOGS_QUERY"/> in Grafana Explore.</source>
@@ -2959,7 +3015,7 @@
     </unit>
     <unit id="8955539046539967122">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:85</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:102</note>
       </notes>
       <segment>
         <source>Containers: {container=&quot;unijourney-postgres&quot;} (or kafka, redis, nginx...).</source>

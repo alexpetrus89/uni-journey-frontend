@@ -20,14 +20,19 @@ describe('MonitoringPage', () => {
     const page = await render((url) => !url.includes('/alloy/'));
 
     const states = [...page.querySelectorAll('.status__item')].map((li) => li.getAttribute('data-status'));
-    expect(states).toEqual(['up', 'up', 'down', 'up']);
+    expect(states).toEqual(['up', 'up', 'down', 'up', 'up']);
   });
 
   it('opens every tool with an interface in a new tab, never Loki', async () => {
     const page = await render(() => true);
 
     const opens = [...page.querySelectorAll<HTMLAnchorElement>('a.btn--primary')].map((a) => a.getAttribute('href'));
-    expect(opens).toEqual(['/observability/grafana/', '/observability/prometheus/', '/observability/alloy/']);
+    expect(opens).toEqual([
+      '/observability/grafana/',
+      '/observability/prometheus/',
+      '/observability/alloy/',
+      '/observability/kafka/',
+    ]);
     expect([...page.querySelectorAll('a[target="_blank"]')].every((a) => a.getAttribute('rel') === 'noopener')).toBe(true);
   });
 });

@@ -1,10 +1,11 @@
 # Dependabot reads this file from the default branch (main): it takes effect once merged there.
-# Updates open pull requests against develop, grouped to keep the noise down.
+# Updates open pull requests against uni-journey-frontend-v2 (the working branch), grouped to keep
+# the noise down. develop is gone: a target-branch that no longer exists stops every update.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: develop
+    target-branch: uni-journey-frontend-v2
     schedule:
       interval: weekly
       day: monday
@@ -19,6 +20,13 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: develop
+    target-branch: uni-journey-frontend-v2
+    schedule:
+      interval: weekly
+
+  # Dockerfile base images (node, nginx-unprivileged)
+  - package-ecosystem: docker
+    directory: /
+    target-branch: uni-journey-frontend-v2
     schedule:
       interval: weekly
