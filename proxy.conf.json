@@ -29,6 +29,21 @@
     "changeOrigin": false,
     "ws": true
   },
+  "/vault": {
+    "target": "http://localhost:80",
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/ui": {
+    "target": "http://localhost:80",
+    "secure": false,
+    "changeOrigin": false
+  },
+  "/v1": {
+    "target": "http://localhost:80",
+    "secure": false,
+    "changeOrigin": false
+  },
   "/en": {
     "target": "http://localhost:4201",
     "secure": false,
