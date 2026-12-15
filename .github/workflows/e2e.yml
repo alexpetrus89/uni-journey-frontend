@@ -1,7 +1,7 @@
 name: End-to-end
 
 # Playwright against the real backend: Postgres, Redis and Kafka as service containers, the
-# backend jar built from the matching branch of uni-journey-backend (develop when there is none),
+# backend jar built from the matching branch of uni-journey-backend (uni-journey-backend-v2, the working branch, when there is none),
 # started with the dev profile (seeded accounts) and Vault disabled.
 # The backend repository is private: the secret BACKEND_REPO_TOKEN (fine-grained personal access
 # token, Contents: read on uni-journey-backend only) lets this job read it.
@@ -57,7 +57,7 @@ jobs:
           # same name, or the backend twin of a versioned branch (uni-journey-frontend-v2 -> uni-journey-backend-v2)
           twin="${branch/uni-journey-frontend/uni-journey-backend}"
           remote="https://x-access-token:${TOKEN}@github.com/alexpetrus89/uni-journey-backend"
-          ref=develop
+          ref=uni-journey-backend-v2
           # outside the frontend checkout: its git config carries this repository's own token, which
           # would replace the one in the URL
           cd "$RUNNER_TEMP"
