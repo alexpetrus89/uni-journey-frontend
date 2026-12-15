@@ -1,5 +1,5 @@
 /** Monitoring tools of the local stack, all behind nginx at /observability/ (administrators only). */
-export type ToolId = 'grafana' | 'prometheus' | 'alloy' | 'loki';
+export type ToolId = 'grafana' | 'prometheus' | 'alloy' | 'kafka' | 'loki';
 export type ToolStatus = 'checking' | 'up' | 'down';
 
 export interface ToolLink {
@@ -74,6 +74,23 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
     health: `${BASE}/alloy/-/ready`,
     open: { label: $localize`Open Alloy`, href: `${BASE}/alloy/` },
     links: [],
+  },
+  {
+    id: 'kafka',
+    name: 'Kafka UI',
+    icon: 'fa-layer-group',
+    role: $localize`Looks inside Kafka: the topics that carry the domain events from the outbox to the notifications, and who reads them.`,
+    watch: [
+      $localize`Topic unijourney.domain-events: the events published by the outbox, one message per event.`,
+      $localize`Topic unijourney.domain-events.dlt: events no handler could process. It should stay empty: a message here is a notification that was never delivered.`,
+      $localize`Consumers: the lag of unijourney-domain-events-consumer should stay near zero; if it grows, the backend is not keeping up or is not running.`,
+    ],
+    health: `${BASE}/kafka/actuator/health`,
+    open: { label: $localize`Open Kafka UI`, href: `${BASE}/kafka/` },
+    links: [
+      { label: $localize`Topics`, href: `${BASE}/kafka/ui/clusters/unijourney/all-topics` },
+      { label: $localize`Consumers`, href: `${BASE}/kafka/ui/clusters/unijourney/consumer-groups` },
+    ],
   },
   {
     id: 'loki',

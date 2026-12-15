@@ -6786,13 +6786,13 @@
         <target>Chi ha fatto cosa</target>
       </segment>
     </unit>
-    <unit id="9076796272960148226">
+    <unit id="5958611375434388321">
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:40</note>
       </notes>
       <segment>
-        <source>Grafana, Prometheus, RabbitMQ UI</source>
-        <target>Grafana, Prometheus, console RabbitMQ</target>
+        <source>Grafana, Prometheus, Kafka UI, RabbitMQ UI</source>
+        <target>Grafana, Prometheus, Kafka UI, console RabbitMQ</target>
       </segment>
     </unit>
     <unit id="7834144370814880910">
@@ -6983,6 +6983,69 @@
       <segment>
         <source>Secrets (Vault)</source>
         <target>Segreti (Vault)</target>
+      </segment>
+    </unit>
+    <unit id="7275381497795773112">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:82</note>
+      </notes>
+      <segment>
+        <source>Looks inside Kafka: the topics that carry the domain events from the outbox to the notifications, and who reads them.</source>
+        <target>Guarda dentro Kafka: i topic che portano gli eventi di dominio dall&apos;outbox alle notifiche, e chi li legge.</target>
+      </segment>
+    </unit>
+    <unit id="5758788840996467921">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:84</note>
+      </notes>
+      <segment>
+        <source>Topic unijourney.domain-events: the events published by the outbox, one message per event.</source>
+        <target>Topic unijourney.domain-events: gli eventi pubblicati dall&apos;outbox, un messaggio per evento.</target>
+      </segment>
+    </unit>
+    <unit id="7143952943159117436">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:85</note>
+      </notes>
+      <segment>
+        <source>Topic unijourney.domain-events.dlt: events no handler could process. It should stay empty: a message here is a notification that was never delivered.</source>
+        <target>Topic unijourney.domain-events.dlt: eventi che nessun handler è riuscito a elaborare. Deve restare vuoto: un messaggio qui è una notifica mai consegnata.</target>
+      </segment>
+    </unit>
+    <unit id="2563613974567552947">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:86</note>
+      </notes>
+      <segment>
+        <source>Consumers: the lag of unijourney-domain-events-consumer should stay near zero; if it grows, the backend is not keeping up or is not running.</source>
+        <target>Consumer: il lag di unijourney-domain-events-consumer deve restare vicino a zero; se cresce, il backend non tiene il passo o non è in esecuzione.</target>
+      </segment>
+    </unit>
+    <unit id="1911013632538592527">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:89</note>
+      </notes>
+      <segment>
+        <source>Open Kafka UI</source>
+        <target>Apri Kafka UI</target>
+      </segment>
+    </unit>
+    <unit id="7741102765121622071">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:91</note>
+      </notes>
+      <segment>
+        <source>Topics</source>
+        <target>Topic</target>
+      </segment>
+    </unit>
+    <unit id="2917033251642125272">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:92</note>
+      </notes>
+      <segment>
+        <source>Consumers</source>
+        <target>Consumer</target>
       </segment>
     </unit>
   </file>

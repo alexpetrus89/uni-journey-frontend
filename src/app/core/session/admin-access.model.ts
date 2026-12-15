@@ -37,7 +37,7 @@ export const ADMIN_PANELS: readonly { readonly permission: AdminPermission; read
   { permission: 'ACCOUNTS', label: $localize`Accounts`, hint: $localize`Profiles, locked accounts, passwords` },
   { permission: 'BLOCKED_IPS', label: $localize`Blocked IPs`, hint: $localize`Unblock addresses` },
   { permission: 'AUDIT_LOG', label: $localize`Audit log`, hint: $localize`Who did what` },
-  { permission: 'MONITORING', label: $localize`Monitoring`, hint: $localize`Grafana, Prometheus, RabbitMQ UI` },
+  { permission: 'MONITORING', label: $localize`Monitoring`, hint: $localize`Grafana, Prometheus, Kafka UI, RabbitMQ UI` },
   { permission: 'MESSAGE_BROKER', label: $localize`Message broker`, hint: $localize`WebSocket broker status` },
   { permission: 'SERVER', label: $localize`Server`, hint: $localize`Restart and shutdown (with the PIN)` },
 ];

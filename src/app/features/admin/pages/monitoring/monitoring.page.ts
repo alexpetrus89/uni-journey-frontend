@@ -53,5 +53,5 @@ export class MonitoringPage implements OnInit {
 }
 
 function allChecking(): Record<ToolId, ToolStatus> {
-  return { grafana: 'checking', prometheus: 'checking', alloy: 'checking', loki: 'checking' };
+  return { grafana: 'checking', prometheus: 'checking', alloy: 'checking', kafka: 'checking', loki: 'checking' };
 }
