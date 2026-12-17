@@ -42,7 +42,7 @@ jobs:
 
     steps:
       - name: Checkout frontend
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Pick the backend branch
         id: backend
@@ -68,7 +68,7 @@ jobs:
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
 
       - name: Checkout backend
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: alexpetrus89/uni-journey-backend
           ref: ${{ steps.backend.outputs.ref }}
