@@ -17,7 +17,7 @@ RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -nam
     -exec gzip -9 -k {} +
 
 # ===== runtime: static files, unprivileged nginx on 8080 =====
-FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 # one build per locale: Italian (default) at /, English at /en/
 COPY --from=build /app/dist/uni-journey-frontend-app/browser/it /usr/share/nginx/html
