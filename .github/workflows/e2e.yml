@@ -86,10 +86,25 @@ jobs:
         working-directory: backend
         run: ./mvnw -B -ntp -q package -DskipTests -Djacoco.skip=true
 
+      - name: Throwaway TLS certificates
+        # the backend runs with profile tls like on a developer machine; a one-day CA made here
+        # signs its certificate, and Node (ng serve's proxy) trusts that CA only
+        working-directory: backend/docker/tls
+        run: |
+          openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -days 1 \
+            -subj "/CN=E2E throwaway CA" -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
+            -addext "keyUsage=critical,keyCertSign" -keyout ca.key -out ca.crt
+          openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -subj "/CN=localhost" \
+            -keyout backend.key -out backend.csr
+          printf "subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > backend.ext
+          openssl x509 -req -in backend.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 1 -sha256 \
+            -extfile backend.ext -out backend.crt
+          echo "NODE_EXTRA_CA_CERTS=$PWD/ca.crt" >> "$GITHUB_ENV"
+
       - name: Start backend
         working-directory: backend
         env:
-          SPRING_PROFILES_ACTIVE: dev
+          SPRING_PROFILES_ACTIVE: dev, tls
           DB_URL: jdbc:postgresql://localhost:5432/uni_journey
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
