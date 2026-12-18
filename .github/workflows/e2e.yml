@@ -126,7 +126,7 @@ jobs:
           # no Vault in CI: skip its config imports (like the backend's own tests do)
           nohup java -jar target/*.jar --spring.cloud.vault.enabled=false --spring.config.on-not-found=ignore > backend.log 2>&1 &
           for i in $(seq 1 90); do
-            if curl -sf http://localhost:8082/actuator/health/readiness > /dev/null; then echo "backend up"; exit 0; fi
+            if curl -sf --cacert docker/tls/ca.crt https://localhost:8082/actuator/health/readiness > /dev/null; then echo "backend up"; exit 0; fi
             sleep 2
           done
           echo "backend did not start"; tail -n 200 backend.log; exit 1

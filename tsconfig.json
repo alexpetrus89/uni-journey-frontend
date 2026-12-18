@@ -25,7 +25,6 @@
       "ES2022",
       "dom"
     ],
-    "types": ["node"],
     "paths": {
       "@core/*": ["./app/core/*"],
       "@shared/*": ["./app/shared/*"],
@@ -37,5 +36,11 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.spec.json" },
+    { "path": "./tsconfig.e2e.json" }
+  ]
 }
