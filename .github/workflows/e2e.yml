@@ -108,6 +108,8 @@ jobs:
           DB_URL: jdbc:postgresql://localhost:5432/uni_journey
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
+          # the service container above has no TLS; profile tls would otherwise demand verify-full
+          DB_SSLMODE: disable
           SPRING_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
           # no real SMTP in CI: e-mails fail fast against a closed local port and are retried
           SPRING_MAIL_HOST: localhost
