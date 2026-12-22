@@ -15,6 +15,40 @@
       <a i18n class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
     </ui-empty-state>
   } @else {
+    @if (entries().length > 0) {
+      <section class="hero" aria-labelledby="averages-title">
+        <h2 i18n id="averages-title">Your averages</h2>
+        <dl class="hero__numbers">
+          <div class="main-number">
+            <dt i18n>Weighted average</dt>
+            <dd>{{ summary().weightedAverage | number: '1.0-2' }}<small> / 30</small></dd>
+          </div>
+          <div>
+            <dt i18n>Graduation base, out of 110</dt>
+            <dd>{{ summary().graduationBase | number: '1.0-2' }}</dd>
+          </div>
+          <div>
+            <dt i18n>CFU earned in {{ summary().exams }} exams</dt>
+            <dd>{{ summary().totalCfu }}</dd>
+          </div>
+        </dl>
+        @if (timeline().length > 2) {
+          <!-- one dot per exam, oldest first; the record below holds the same grades in words -->
+          <div class="chart" aria-hidden="true">
+            <p i18n class="chart__title">Your grades over time</p>
+            <div class="plot">
+              @for (mark of marks; track mark) { <span class="mark" [style.bottom.%]="height(mark)"><span>{{ mark }}</span></span> }
+              <div class="dots">
+                @for (exam of timeline(); track exam.courseName + exam.date) {
+                  <span [title]="exam.courseName + ': ' + exam.grade"><i [class.honours]="exam.withHonors" [style.bottom.%]="height(exam.grade)"></i></span>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </section>
+    }
+
     @if (inProgress().length > 0) {
       <section i18n-aria-label class="partials" aria-label="Integrated courses in progress">
         <h2 i18n>Integrated courses in progress</h2>
@@ -23,7 +57,7 @@
           @for (partial of inProgress(); track partial.courseId) {
             <li class="partial" [class.partial--lapsed]="partial.lapsed">
               <div class="partial__head">
-                <span class="name">{{ partial.courseName }}</span>
+                <span class="name course-name">{{ partial.courseName }}</span>
                 <span i18n class="muted">{{ partial.degreeCourseName }} · {{ partial.courseCfu }} CFU</span>
               </div>
               <ul class="modules">
@@ -45,7 +79,7 @@
               @if (partial.lapsed) {
                 <p i18n class="partial__note partial__note--lapsed">The modules passed in {{ partial.academicYear }} have lapsed: take them again.</p>
               } @else {
-                <p i18n class="partial__note">Pass the missing modules by {{ partial.validUntil }} (academic year {{ partial.academicYear }}).</p>
+                <p i18n class="partial__note">Pass the missing modules by {{ partial.validUntil | date: 'longDate' }} (academic year {{ partial.academicYear }}).</p>
               }
             </li>
           }
@@ -54,18 +88,12 @@
     }
 
     @if (entries().length > 0) {
-    <div class="figures">
-      <div class="figure"><span class="figure__value">{{ summary().weightedAverage }}</span><span i18n class="figure__label">Weighted average</span></div>
-      <div class="figure figure--seal"><span class="figure__value">{{ summary().graduationBase }}</span><span i18n class="figure__label">Graduation base, out of 110</span></div>
-      <div class="figure"><span class="figure__value">{{ summary().totalCfu }}</span><span i18n class="figure__label">CFU earned in {{ summary().exams }} exams</span></div>
-    </div>
-
     <section i18n-aria-label class="record" aria-label="Recorded exams">
       <ol>
         @for (exam of entries(); track exam.courseName + exam.date) {
           <li>
             <div class="course">
-              <span class="name">{{ exam.courseName }}</span>
+              <span class="name course-name">{{ exam.courseName }}</span>
               <span i18n class="muted">{{ exam.degreeCourseName }} · {{ exam.courseCfu }} CFU</span>
               @if (exam.modules?.length) {
                 <span class="muted module-list">
@@ -75,7 +103,7 @@
                 </span>
               }
             </div>
-            <time class="date" [attr.datetime]="exam.date">{{ exam.date }}</time>
+            <time class="date" [attr.datetime]="exam.date">{{ exam.date | date: 'mediumDate' }}</time>
             <span class="grade" [class.honours]="exam.withHonors">
               {{ exam.grade }}@if (exam.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}
               <span i18n class="visually-hidden">out of 30{{ exam.withHonors ? ', cum laude' : '' }}</span>

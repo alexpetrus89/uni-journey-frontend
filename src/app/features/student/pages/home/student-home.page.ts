@@ -3,8 +3,10 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
-import { greeting } from '../../../../shared/greeting';
+import { daysUntil } from '../../../../shared/days-until';
 import { valueOf } from '../../../../shared/resource';
+import { DateTileComponent } from '../../../../shared/ui/date-tile.component';
+import { DaysLeftComponent } from '../../../../shared/ui/days-left.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { computeBookletSummary } from '../../../examinations/models/examination.model';
@@ -15,14 +17,14 @@ import { ExaminationService } from '../../../examinations/services/examination.s
 import { StudyPlanService } from '../../../study_plan/services/study-plan.service';
 import { currentCareer, finalGradeLabel } from '../../../careers/models/career.model';
 import { CareersService } from '../../../careers/services/careers.service';
-import { MyAccountService } from '../../../account/services/my-account.service';
-import { daysUntil, journey } from '../../models/journey.model';
+import { greetingByName } from '../../../account/greeting-by-name';
+import { journey } from '../../models/journey.model';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
   selector: 'app-student-home',
-  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent],
+  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './student-home.page.html',
   styleUrl: './student-home.page.scss',
@@ -40,16 +42,9 @@ export class StudentHomePage {
   private readonly careerService = inject(CareersService);
   private readonly careers = rxResource({ stream: () => this.careerService.mine() });
 
-  private readonly accounts = inject(MyAccountService);
-  private readonly account = rxResource({ stream: () => this.accounts.get() });
   private readonly career = computed(() => currentCareer(valueOf(this.careers)?.items ?? []));
 
-  private readonly hello = greeting();
-  /** The name arrives after the page: until then (or without it) the greeting stands alone. */
-  protected readonly title = computed(() => {
-    const name = valueOf(this.account)?.firstName;
-    return name ? `${this.hello}, ${name}` : this.hello;
-  });
+  protected readonly title = greetingByName();
   protected readonly enrollment = computed(() => {
     const career = this.career();
     return career?.degreeCourse ? $localize`${career.degreeCourse.name}:degree: · register ${career.register}:register:` : null;
@@ -71,9 +66,8 @@ export class StudentHomePage {
   /** The backend keeps past bookings in the list: only the exams from today on are "next". */
   protected readonly nextBookings = computed(() =>
     [...(valueOf(this.bookings) ?? [])]
-      .map((appeal) => ({ appeal, days: daysUntil(appeal.date) }))
-      .filter((booking) => booking.days >= 0)
-      .sort((a, b) => a.days - b.days)
+      .filter((appeal) => daysUntil(appeal.date) >= 0)
+      .sort((a, b) => a.date.localeCompare(b.date))
       .slice(0, 4),
   );
   protected readonly nextOutcomes = computed(() => (valueOf(this.outcomes) ?? []).slice(0, 4));

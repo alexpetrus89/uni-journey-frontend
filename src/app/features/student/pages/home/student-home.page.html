@@ -11,13 +11,13 @@
     </div>
   }
 
-  <section class="progress" aria-labelledby="progress-title">
+  <section class="hero" aria-labelledby="progress-title">
     <div class="spread">
       <h2 i18n id="progress-title">Your progress</h2>
       <a i18n routerLink="/user_student/examinations/booklet">Open the booklet</a>
     </div>
 
-    <dl class="numbers">
+    <dl class="hero__numbers">
       <div class="main-number">
         <dt i18n>CFU earned</dt>
         <dd>{{ booklet.error() ? '–' : summary().totalCfu }}<small> / {{ planCfu() || '–' }}</small></dd>
@@ -72,7 +72,7 @@
                 <span class="tile tile--failed" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
               }
               <span class="what">
-                <strong class="course" [id]="'outcome-' + outcome.id">{{ outcome.appeal | appealLabel }}</strong>
+                <strong class="course-name" [id]="'outcome-' + outcome.id">{{ outcome.appeal | appealLabel }}</strong>
                 <span class="muted small">@if (result !== 'PASSED') {{{ resultLabel[result] }} · }{{ outcome.appeal.date | date: 'longDate' }}</span>
               </span>
               <a class="btn btn--sm" [class.btn--primary]="result === 'PASSED'" [routerLink]="['/user_student/examinations/outcomes', outcome.id]"
@@ -98,16 +98,14 @@
         <p i18n class="muted">Your bookings couldn't be loaded</p>
       } @else {
         <ul class="list">
-          @for (booking of nextBookings(); track booking.appeal.id) {
+          @for (booking of nextBookings(); track booking.id) {
             <li>
-              <time class="tile tile--date" [attr.datetime]="booking.appeal.date">
-                <span class="day">{{ booking.appeal.date | date: 'd' }}</span><span class="month">{{ booking.appeal.date | date: 'MMM' }}</span>
-              </time>
+              <ui-date-tile [date]="booking.date" />
               <span class="what">
-                <strong class="course">{{ booking.appeal | appealLabel }}</strong>
-                <span class="muted small">{{ booking.appeal.description }}</span>
+                <strong class="course-name">{{ booking | appealLabel }}</strong>
+                <span class="muted small">{{ booking.description }}</span>
               </span>
-              <span i18n class="badge" [class.badge--warning]="booking.days <= 7">{booking.days, plural, =0 {today} =1 {tomorrow} other {in {{ booking.days }} days}}</span>
+              <ui-days-left [date]="booking.date" />
             </li>
           } @empty {
             <li i18n class="muted">No exam booked.</li>

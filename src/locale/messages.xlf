@@ -4248,8 +4248,8 @@
     <unit id="3183551803011663698">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:21,22</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:27,28</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:69,70</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:61,62</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:97,98</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ appeal.degreeCourse }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ appealCfu(appeal) }}"/> CFU</source>
@@ -4433,10 +4433,52 @@
         <source>When you accept a passing grade, the exam is recorded here.</source>
       </segment>
     </unit>
+    <unit id="8391419606703611883">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Your averages</source>
+      </segment>
+    </unit>
+    <unit id="3207698401711745917">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:23,24</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:36,37</note>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Weighted average</source>
+      </segment>
+    </unit>
+    <unit id="3209532129172548213">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Graduation base, out of 110</source>
+      </segment>
+    </unit>
+    <unit id="581546745740736968">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:31,32</note>
+      </notes>
+      <segment>
+        <source>CFU earned in <ph id="0" equiv="INTERPOLATION" disp="{{ summary().exams }}"/> exams</source>
+      </segment>
+    </unit>
+    <unit id="4876245850150205223">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Your grades over time</source>
+      </segment>
+    </unit>
     <unit id="4012662621178629116">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:19,20</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:53,54</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:54,55</note>
       </notes>
       <segment>
         <source>Integrated courses in progress</source>
@@ -4444,7 +4486,7 @@
     </unit>
     <unit id="3085862771775277128">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:21,22</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:55,56</note>
       </notes>
       <segment>
         <source>An integrated course is recorded when you pass all its modules within the same academic year.</source>
@@ -4452,8 +4494,8 @@
     </unit>
     <unit id="2150575425498505005">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:34</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:80</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:68</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:108</note>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:69</note>
@@ -4464,7 +4506,7 @@
     </unit>
     <unit id="1989284035024225695">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:41,42</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:75,76</note>
       </notes>
       <segment>
         <source>to pass</source>
@@ -4472,7 +4514,7 @@
     </unit>
     <unit id="5379478999308110517">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:46,47</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:80,81</note>
       </notes>
       <segment>
         <source>The modules passed in <ph id="0" equiv="INTERPOLATION" disp="{{ partial.academicYear }}"/> have lapsed: take them again.</source>
@@ -4480,41 +4522,15 @@
     </unit>
     <unit id="3035853039376365894">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:48,49</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:82,83</note>
       </notes>
       <segment>
-        <source>Pass the missing modules by <ph id="0" equiv="INTERPOLATION" disp="{{ partial.validUntil }}"/> (academic year <ph id="1" equiv="INTERPOLATION_1" disp="{{ partial.academicYear }}"/>).</source>
-      </segment>
-    </unit>
-    <unit id="3207698401711745917">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:58</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:36,37</note>
-        <note category="location">src/app/features/student/pages/home/student-home.page.html:26,27</note>
-      </notes>
-      <segment>
-        <source>Weighted average</source>
-      </segment>
-    </unit>
-    <unit id="3209532129172548213">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:59</note>
-      </notes>
-      <segment>
-        <source>Graduation base, out of 110</source>
-      </segment>
-    </unit>
-    <unit id="581546745740736968">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:60,61</note>
-      </notes>
-      <segment>
-        <source>CFU earned in <ph id="0" equiv="INTERPOLATION" disp="{{ summary().exams }}"/> exams</source>
+        <source>Pass the missing modules by <ph id="0" equiv="INTERPOLATION" disp="{{ partial.validUntil | date: &apos;longDate&apos; }}"/> (academic year <ph id="1" equiv="INTERPOLATION_1" disp="{{ partial.academicYear }}"/>).</source>
       </segment>
     </unit>
     <unit id="8905623610544382460">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:63,64</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:91,92</note>
       </notes>
       <segment>
         <source>Recorded exams</source>
@@ -4522,7 +4538,7 @@
     </unit>
     <unit id="775231976332276728">
       <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:81,82</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:109,110</note>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:12,13</note>
       </notes>
       <segment>
@@ -5155,6 +5171,7 @@
       <notes>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:2</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:73,74</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:12,13</note>
       </notes>
       <segment>
         <source>Record results</source>
@@ -5336,7 +5353,7 @@
     <unit id="8368103673319311595">
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:9,10</note>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:48,49</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:61,62</note>
       </notes>
       <segment>
         <source>Your courses couldn&apos;t be loaded</source>
@@ -5345,7 +5362,7 @@
     <unit id="6787720017168476223">
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:11,12</note>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:57,58</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:76,77</note>
       </notes>
       <segment>
         <source>No course is assigned to you yet. Ask an administrator.</source>
@@ -5442,7 +5459,7 @@
     <unit id="7660308720987012335">
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:51</note>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:28,29</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:37,38</note>
       </notes>
       <segment>
         <source>Your sessions couldn&apos;t be loaded</source>
@@ -5544,25 +5561,33 @@
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-plus&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Schedule an exam </source>
       </segment>
     </unit>
-    <unit id="3229724527376619837">
+    <unit id="8133989918968493296">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:11,12</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:10,11</note>
       </notes>
       <segment>
-        <source>Upcoming exam sessions</source>
+        <source>Your exams at a glance</source>
       </segment>
     </unit>
     <unit id="570783629288076287">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:15,16</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:17,18</note>
       </notes>
       <segment>
         <source>Sessions with results to record</source>
       </segment>
     </unit>
+    <unit id="3229724527376619837">
+      <notes>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Upcoming exam sessions</source>
+      </segment>
+    </unit>
     <unit id="4513134420816050053">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:19,20</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:25,26</note>
       </notes>
       <segment>
         <source>Courses you teach</source>
@@ -5570,7 +5595,7 @@
     </unit>
     <unit id="1981266164042545441">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:24</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:33</note>
       </notes>
       <segment>
         <source>Next exam sessions</source>
@@ -5578,23 +5603,23 @@
     </unit>
     <unit id="3033335039318193519">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:24</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:33</note>
       </notes>
       <segment>
         <source>All sessions</source>
       </segment>
     </unit>
-    <unit id="1842887563773850352">
+    <unit id="8962847736115588379">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:33,34</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:45</note>
       </notes>
       <segment>
-        <source>· <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.students.length }}"/> booked</source>
+        <source>{VAR_PLURAL, plural, =1 {1 booked} other {<ph id="0" equiv="INTERPOLATION"/> booked}}</source>
       </segment>
     </unit>
     <unit id="7310541427208214357">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:37,38</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:50,51</note>
       </notes>
       <segment>
         <source>Nothing scheduled. Schedule an exam to let students book it.</source>
@@ -5602,7 +5627,7 @@
     </unit>
     <unit id="8998353654133672356">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:44</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:57</note>
       </notes>
       <segment>
         <source>Your courses</source>
@@ -5610,7 +5635,7 @@
     </unit>
     <unit id="5131737658549183180">
       <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:54,55</note>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:70,71</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:26,27</note>
       </notes>
       <segment>
@@ -5955,17 +5980,9 @@
         <source>Your next exams</source>
       </segment>
     </unit>
-    <unit id="4537206516838118453">
-      <notes>
-        <note category="location">src/app/features/student/pages/home/student-home.page.html:110</note>
-      </notes>
-      <segment>
-        <source>{VAR_PLURAL, plural, =0 {today} =1 {tomorrow} other {in <ph id="0" equiv="INTERPOLATION"/> days}}</source>
-      </segment>
-    </unit>
     <unit id="9116455228355780661">
       <notes>
-        <note category="location">src/app/features/student/pages/home/student-home.page.html:113,114</note>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:111,112</note>
       </notes>
       <segment>
         <source>No exam booked.</source>
@@ -5973,7 +5990,7 @@
     </unit>
     <unit id="5200712534764907528">
       <notes>
-        <note category="location">src/app/features/student/pages/home/student-home.page.ts:55</note>
+        <note category="location">src/app/features/student/pages/home/student-home.page.ts:50</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="degree" disp="career.degreeCourse.name"/> · register <ph id="1" equiv="register" disp="career.register"/></source>
@@ -6402,6 +6419,14 @@
       </notes>
       <segment>
         <source>Try again</source>
+      </segment>
+    </unit>
+    <unit id="4537206516838118453">
+      <notes>
+        <note category="location">src/app/shared/ui/days-left.component.ts:9,11</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =0 {today} =1 {tomorrow} other {in <ph id="0" equiv="INTERPOLATION"/> days}}</source>
       </segment>
     </unit>
     <unit id="2369742814572661392">

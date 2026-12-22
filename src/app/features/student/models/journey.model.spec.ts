@@ -1,6 +1,6 @@
 import { Examination } from '../../examinations/models/examination.model';
 import { StudyPlanCourse } from '../../study_plan/models/study-plan.model';
-import { daysUntil, journey } from './journey.model';
+import { journey } from './journey.model';
 
 const course = (name: string, yearOfStudy: number, cfu: number) => ({ name, yearOfStudy, cfu }) as StudyPlanCourse;
 const exam = (courseName: string) => ({ courseName, grade: 28 }) as Examination;
@@ -15,13 +15,5 @@ describe('journey', () => {
 
   it('has no years without a plan', () => {
     expect(journey([], [exam('Calculus')])).toEqual([]);
-  });
-});
-
-describe('daysUntil', () => {
-  const lateEvening = new Date(2026, 11, 31, 23, 30);
-
-  it.each([['2026-12-31', 0], ['2027-01-01', 1], ['2027-01-11', 11], ['2026-12-30', -1]])('%s is %i days away', (date, days) => {
-    expect(daysUntil(date, lateEvening)).toBe(days);
   });
 });

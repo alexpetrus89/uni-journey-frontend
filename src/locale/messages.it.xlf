@@ -5884,15 +5884,6 @@
         <target>Tutti gli appelli</target>
       </segment>
     </unit>
-    <unit id="1842887563773850352">
-      <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:31,32</note>
-      </notes>
-      <segment>
-        <source>· <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.students.length }}"/> booked</source>
-        <target>· <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.students.length }}"/> prenotati</target>
-      </segment>
-    </unit>
     <unit id="7310541427208214357">
       <notes>
         <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:35,36</note>
@@ -7193,6 +7184,42 @@
       <segment>
         <source><ph id="0" equiv="degree" disp="career.degreeCourse.name"/> · register <ph id="1" equiv="register" disp="career.register"/></source>
         <target><ph id="0" equiv="degree" disp="career.degreeCourse.name"/> · matricola <ph id="1" equiv="register" disp="career.register"/></target>
+      </segment>
+    </unit>
+    <unit id="8391419606703611883">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Your averages</source>
+        <target>Le tue medie</target>
+      </segment>
+    </unit>
+    <unit id="4876245850150205223">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Your grades over time</source>
+        <target>I tuoi voti nel tempo</target>
+      </segment>
+    </unit>
+    <unit id="8133989918968493296">
+      <notes>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>Your exams at a glance</source>
+        <target>I tuoi esami in breve</target>
+      </segment>
+    </unit>
+    <unit id="8962847736115588379">
+      <notes>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:45</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 booked} other {<ph id="0" equiv="INTERPOLATION"/> booked}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 prenotato} other {<ph id="0" equiv="INTERPOLATION"/> prenotati}}</target>
       </segment>
     </unit>
   </file>
