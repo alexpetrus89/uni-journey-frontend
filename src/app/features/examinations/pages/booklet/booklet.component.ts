@@ -8,6 +8,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { computeBookletSummary } from '../../models/examination.model';
 import { ExaminationService } from '../../services/examination.service';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /**
  * The student's record of passed exams, most recent first, with the CFU-weighted averages, and the
@@ -16,7 +17,7 @@ import { ExaminationService } from '../../services/examination.service';
  */
 @Component({
   selector: 'app-booklet',
-  imports: [DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './booklet.component.html',
   styleUrl: './booklet.component.scss',

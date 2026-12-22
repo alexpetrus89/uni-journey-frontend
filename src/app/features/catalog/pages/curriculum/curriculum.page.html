@@ -1,0 +1,41 @@
+<div class="page">
+  <ui-page-header i18n-description i18n-backLabel [title]="degreeCourseName() | degreeTitle" description="Courses of the degree, year by year." back="/catalog" backLabel="All degree courses" />
+
+  @if (courses.isLoading()) {
+    <ui-loading [rows]="8" />
+  } @else if (failed()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The curriculum couldn't be loaded" text="Check your connection and reload the page." />
+  } @else {
+    <section class="hero" aria-labelledby="numbers-title">
+      <h2 i18n id="numbers-title">The degree in numbers</h2>
+      <dl class="hero__numbers">
+        <div class="main-number"><dt i18n>CFU in total</dt><dd>{{ totalCfu() }}</dd></div>
+        <div><dt i18n>Courses</dt><dd>{{ items().length }}</dd></div>
+        <div><dt i18n>Courses you can replace</dt><dd>{{ replaceable() }}</dd></div>
+      </dl>
+    </section>
+
+    @for (year of years(); track year.year) {
+      <details class="panel fold" open>
+        <summary>
+          <h2 i18n id="year-{{ year.year }}">Year {{ year.year }}</h2>
+          <span i18n class="cfu muted">{{ year.cfu }} CFU</span>
+        </summary>
+        <ul class="list" [attr.aria-labelledby]="'year-' + year.year">
+          @for (course of year.courses; track course.name) {
+            <li>
+              <span class="what">
+                <strong class="course-name">{{ course.name }}</strong>
+                <span class="muted small">
+                  {{ course.type | courseType }}@if (course.professor; as professor) { · {{ professor.firstName }} {{ professor.lastName }} }
+                </span>
+              </span>
+              @if (!course.mandatoryCourse) { <span i18n class="badge badge--primary">Elective</span> }
+              <span i18n class="credits">{{ course.cfu }} CFU</span>
+            </li>
+          }
+        </ul>
+      </details>
+    }
+  }
+</div>

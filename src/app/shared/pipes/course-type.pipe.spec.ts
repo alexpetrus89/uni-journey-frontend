@@ -4,8 +4,8 @@ describe('CourseTypePipe', () => {
   const pipe = new CourseTypePipe();
 
   it('maps known types', () => {
-    expect(pipe.transform('ELECTIVE')).toBe('Elective');
-    expect(pipe.transform('BASE')).toBe('Core');
+    expect(pipe.transform('ING_CIVILE')).toBe('Civil engineering');
+    expect(pipe.transform('fisica')).toBe('Physics');
   });
 
   it('humanizes unknown types', () => {

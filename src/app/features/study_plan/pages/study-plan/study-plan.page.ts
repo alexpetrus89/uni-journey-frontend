@@ -16,11 +16,12 @@ import { journey } from '../../models/journey.model';
 import { StudyPlan, StudyPlanCourse } from '../../models/study-plan.model';
 import { StudyPlanService } from '../../services/study-plan.service';
 import { SwapCourseDialogComponent, SwapCourseDialogData } from './swap-course-dialog.component';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /** The student's plan, year by year, with the grades already in the booklet. Elective courses carry a `replace` link and can be swapped. */
 @Component({
   selector: 'app-study-plan',
-  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent, CourseTypePipe, DatePipe, JourneyBarsComponent],
+  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent, CourseTypePipe, DatePipe, JourneyBarsComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './study-plan.page.html',
   styleUrl: './study-plan.page.scss',

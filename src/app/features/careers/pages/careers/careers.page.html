@@ -11,9 +11,9 @@
       <section class="hero" aria-labelledby="current-title">
         <div class="spread">
           <div>
-            <h2 id="current-title">{{ career.degreeCourse?.name ?? '—' }}</h2>
+            <h2 id="current-title">{{ (career.degreeCourse?.name | degreeTitle) || '—' }}</h2>
             <p class="facts">
-              @if (degreeLabel(career); as degree) { {{ degree }} · }
+              @if (career.degreeCourse?.graduationClass | degreeLevel; as degree) { {{ degree }} · }
               <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
             </p>
           </div>
@@ -105,9 +105,9 @@
                 </span>
               }
               <span class="what">
-                <strong>{{ career.degreeCourse?.name ?? '—' }}</strong>
+                <strong>{{ (career.degreeCourse?.name | degreeTitle) || '—' }}</strong>
                 <span class="muted small">
-                  @if (degreeLabel(career); as degree) { {{ degree }} · }
+                  @if (career.degreeCourse?.graduationClass | degreeLevel; as degree) { {{ degree }} · }
                   <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
                   @if (career.graduatedOn) { · <ng-container i18n>graduated on {{ career.graduatedOn | date: 'longDate' }}</ng-container> }
                 </span>

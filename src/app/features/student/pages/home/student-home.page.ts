@@ -22,11 +22,12 @@ import { currentCareer, finalGradeLabel } from '../../../careers/models/career.m
 import { CareersService } from '../../../careers/services/careers.service';
 import { greetingByName } from '../../../account/greeting-by-name';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
+import { degreeTitle, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
   selector: 'app-student-home',
-  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, JourneyBarsComponent, GradeTileComponent],
+  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, JourneyBarsComponent, GradeTileComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './student-home.page.html',
 })
@@ -48,7 +49,7 @@ export class StudentHomePage {
   protected readonly title = greetingByName();
   protected readonly enrollment = computed(() => {
     const career = this.career();
-    return career?.degreeCourse ? $localize`${career.degreeCourse.name}:degree: · register ${career.register}:register:` : null;
+    return career?.degreeCourse ? $localize`${degreeTitle(career.degreeCourse.name)}:degree: · register ${career.register}:register:` : null;
   });
 
   /** The current career when its degree has been awarded: the student can go on with a master. */

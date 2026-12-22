@@ -95,7 +95,7 @@
               @if (has(r.role)) {
                 @switch (r.role) {
                   @case ('STUDENT') {
-                    <span i18n class="muted">Register <span class="code">{{ a.student?.register ?? '—' }}</span> · {{ degreeCourse(a) ?? '—' }}</span>
+                    <span i18n class="muted">Register <span class="code">{{ a.student?.register ?? '—' }}</span> · {{ (degreeCourse(a) | degreeTitle) || '—' }}</span>
                   }
                   @case ('PROFESSOR') {
                     <span i18n class="muted">Professor code <span class="code">{{ a.professor?.professorCode ?? '—' }}</span></span>
@@ -126,9 +126,10 @@
             <select id="degreeCourseName" formControlName="degreeCourseName">
               <option i18n value="">Choose a degree course</option>
               @for (course of sortedDegreeCourses(); track course.name) {
-                <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
+                <option [value]="course.name">{{ course.name | degreeTitle }} ({{ course.graduationClass | degreeLevel }})</option>
               }
             </select>
+            @if (catalogFailed()) { <span i18n class="field__error">The degree courses couldn't be loaded. Reload the page.</span> }
             @if (studentForm.controls.degreeCourseName.touched && studentForm.controls.degreeCourseName.invalid) {
               <span i18n class="field__error">Required.</span>
             }

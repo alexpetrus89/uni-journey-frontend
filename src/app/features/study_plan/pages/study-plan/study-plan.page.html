@@ -61,7 +61,7 @@
                     }
                   </span>
                 }
-                @if (course.degreeCourse !== ownDegree()) { <span class="muted small">{{ course.degreeCourse }}</span> }
+                @if (course.degreeCourse !== ownDegree()) { <span class="muted small">{{ course.degreeCourse | degreeTitle }}</span> }
               </span>
               @if (canReplace(course)) {
                 <span class="row-end">

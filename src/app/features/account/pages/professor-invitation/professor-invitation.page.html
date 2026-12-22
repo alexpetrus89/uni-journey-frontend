@@ -1,36 +1,56 @@
-<div class="page page--narrow">
+<div class="page">
   <ui-page-header i18n-title i18n-description title="I have a professor invitation" description="Add a professor profile to your account with the code an administrator sent to your e-mail."
-                  [back]="session.home()" backLabel="Back" />
+                  [back]="session.home()" i18n-backLabel backLabel="Back" />
 
-  <section class="panel">
-    @if (done()) {
-      <div class="alert alert--success" role="status">
-        <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-        <span i18n>Your professor profile is ready.</span>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn--primary" type="button" [disabled]="switching()" (click)="switchToProfessor()">
-          @if (switching()) {<ng-container i18n>Switching…</ng-container>} @else {<ng-container i18n>Switch to professor</ng-container>}
-        </button>
-        <a i18n class="btn btn--ghost" [routerLink]="session.home()">Not now</a>
-      </div>
-    } @else {
-      <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <div class="field">
-          <label i18n for="invitationCode">Invitation code</label>
-          <input id="invitationCode" formControlName="invitationCode" autocomplete="off" class="code" [attr.aria-invalid]="invalid" />
-          <span i18n class="field__hint">It works once, with the e-mail you sign in with.</span>
-          @if (invalid) { <span i18n class="field__error">Enter the code you received.</span> }
+  <div class="columns">
+    <section class="panel">
+      @if (done()) {
+        <div class="alert alert--success" role="status">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span i18n>Your professor profile is ready.</span>
         </div>
-
-        @if (error(); as error) {
-          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
-        }
-
         <div class="form-actions">
-          <button class="btn btn--primary" type="submit" [disabled]="saving()">@if (saving()) {<ng-container i18n>Adding…</ng-container>} @else {<ng-container i18n>Add professor profile</ng-container>}</button>
+          <button class="btn btn--primary" type="button" [disabled]="switching()" (click)="switchToProfessor()">
+            @if (switching()) {<ng-container i18n>Switching…</ng-container>} @else {<ng-container i18n>Switch to professor</ng-container>}
+          </button>
+          <a i18n class="btn btn--ghost" [routerLink]="session.home()">Not now</a>
         </div>
-      </form>
-    }
-  </section>
+      } @else {
+        <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="field">
+            <label i18n for="invitationCode">Invitation code</label>
+            <input id="invitationCode" formControlName="invitationCode" autocomplete="off" class="code" [attr.aria-invalid]="invalid" />
+            <span i18n class="field__hint">It works once, with the e-mail you sign in with.</span>
+            @if (invalid) { <span i18n class="field__error">Enter the code you received.</span> }
+          </div>
+
+          @if (error(); as error) {
+            <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+          }
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit" [disabled]="saving()">@if (saving()) {<ng-container i18n>Adding…</ng-container>} @else {<ng-container i18n>Add professor profile</ng-container>}</button>
+          </div>
+        </form>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="changes-title">
+      <h2 i18n id="changes-title">What changes</h2>
+      <ul class="list">
+        <li>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-hashtag"></i></span>
+          <span i18n class="what">You get your professor code.</span>
+        </li>
+        <li>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-calendar-plus"></i></span>
+          <span i18n class="what">You can schedule exam sessions for your courses and record the results.</span>
+        </li>
+        <li>
+          <span class="tile" aria-hidden="true"><i class="fa-solid fa-repeat"></i></span>
+          <span i18n class="what">You keep the roles you have and switch between them from the menu.</span>
+        </li>
+      </ul>
+    </section>
+  </div>
 </div>

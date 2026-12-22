@@ -19,6 +19,7 @@ import { ExaminationService } from '../../services/examination.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 import { appealLabel } from '../../models/examination-appeal.model';
+import { degreeTitle } from '../../../../shared/pipes/degree.pipe';
 
 /** One result. The available decisions are the outcome's links (`accept`, `resolve`). */
 @Component({
@@ -64,7 +65,7 @@ export class OutcomeDetailComponent {
   protected readonly busy = signal(false);
 
   protected examOf({ appeal }: ExaminationOutcome): string {
-    return $localize`${appeal.degreeCourse}:degree: · exam of ${this.longDate(appeal.date)}:date:`;
+    return $localize`${degreeTitle(appeal.degreeCourse)}:degree: · exam of ${this.longDate(appeal.date)}:date:`;
   }
 
   protected accept(): void {

@@ -875,17 +875,6 @@
         <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sola lettura</target>
       </segment>
     </unit>
-    <unit id="8953033926734869941">
-      <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:15</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:19</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:30</note>
-      </notes>
-      <segment>
-        <source>Name</source>
-        <target>Nome</target>
-      </segment>
-    </unit>
     <unit id="3179148736830644140">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:16</note>
@@ -925,24 +914,6 @@
       <segment>
         <source>These data identify you and cannot be changed here. If something is wrong, contact the student office.</source>
         <target>Questi dati ti identificano e non si possono modificare qui. Se qualcosa non è corretto, contatta la segreteria studenti.</target>
-      </segment>
-    </unit>
-    <unit id="1841616280021155391">
-      <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:26,27</note>
-      </notes>
-      <segment>
-        <source>University codes</source>
-        <target>Codici universitari</target>
-      </segment>
-    </unit>
-    <unit id="5227702837781877713">
-      <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:27,28</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Assigned by the system</source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Assegnati dal sistema</target>
       </segment>
     </unit>
     <unit id="1079437065998593094">
@@ -3889,44 +3860,6 @@
         <target>Insegnamento</target>
       </segment>
     </unit>
-    <unit id="8650499415827640724">
-      <notes>
-        <note category="location">src/app/features/catalog/components/course-table.component.ts:26,27</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:21</note>
-      </notes>
-      <segment>
-        <source>Type</source>
-        <target>Tipo</target>
-      </segment>
-    </unit>
-    <unit id="86976523953579788">
-      <notes>
-        <note category="location">src/app/features/catalog/components/course-table.component.ts:28</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:21</note>
-      </notes>
-      <segment>
-        <source>CFU</source>
-        <target>CFU</target>
-      </segment>
-    </unit>
-    <unit id="4192703775272775185">
-      <notes>
-        <note category="location">src/app/features/catalog/components/course-table.component.ts:32,33</note>
-      </notes>
-      <segment>
-        <source>Year <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/> <pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;muted&quot;&gt;" dispEnd="&lt;/span&gt;">· <ph id="2" equiv="INTERPOLATION_1" disp="{{ year.cfu }}"/> CFU</pc></source>
-        <target>Anno <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/> <pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;muted&quot;&gt;" dispEnd="&lt;/span&gt;">· <ph id="2" equiv="INTERPOLATION_1" disp="{{ year.cfu }}"/> CFU</pc></target>
-      </segment>
-    </unit>
-    <unit id="547206522530656749">
-      <notes>
-        <note category="location">src/app/features/catalog/components/course-table.component.ts:37</note>
-      </notes>
-      <segment>
-        <source>Mandatory: it can&apos;t be replaced</source>
-        <target>Obbligatorio: non si può sostituire</target>
-      </segment>
-    </unit>
     <unit id="1764745039962678086">
       <notes>
         <note category="location">src/app/features/catalog/components/course-table.component.ts:37,38</note>
@@ -3936,15 +3869,6 @@
       <segment>
         <source>Mandatory</source>
         <target>Obbligatorio</target>
-      </segment>
-    </unit>
-    <unit id="3448462145758383019">
-      <notes>
-        <note category="location">src/app/features/catalog/components/course-table.component.ts:47</note>
-      </notes>
-      <segment>
-        <source>Total</source>
-        <target>Totale</target>
       </segment>
     </unit>
     <unit id="8763398056602115625">
@@ -3975,15 +3899,6 @@
         <target>Cerca corsi di laurea</target>
       </segment>
     </unit>
-    <unit id="7301212384333731244">
-      <notes>
-        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:4</note>
-      </notes>
-      <segment>
-        <source>Search by name or class</source>
-        <target>Cerca per nome o classe</target>
-      </segment>
-    </unit>
     <unit id="4035961641629959445">
       <notes>
         <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:10</note>
@@ -4001,15 +3916,6 @@
       <segment>
         <source>Check your connection and reload the page.</source>
         <target>Controlla la connessione e ricarica la pagina.</target>
-      </segment>
-    </unit>
-    <unit id="1834692725107461191">
-      <notes>
-        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:17,18</note>
-      </notes>
-      <segment>
-        <source>Class <ph id="0" equiv="INTERPOLATION" disp="{{ course.graduationClass }}"/></source>
-        <target>Classe <ph id="0" equiv="INTERPOLATION" disp="{{ course.graduationClass }}"/></target>
       </segment>
     </unit>
     <unit id="6479044529603381727">
@@ -7930,6 +7836,351 @@
       <segment>
         <source>: not met</source>
         <target>: non rispettato</target>
+      </segment>
+    </unit>
+    <unit id="8890553633144307762">
+      <notes>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:4,5</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Back</source>
+        <target>Indietro</target>
+      </segment>
+    </unit>
+    <unit id="8152129961221476728">
+      <notes>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:50,51</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>What changes</source>
+        <target>Cosa cambia</target>
+      </segment>
+    </unit>
+    <unit id="2922368267244185981">
+      <notes>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>You get a register number and the study plan of the degree course you choose.</source>
+        <target>Ricevi una matricola e il piano di studi del corso di laurea che scegli.</target>
+      </segment>
+    </unit>
+    <unit id="1546935637883545646">
+      <notes>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>You can book exams and follow your grades in the booklet.</source>
+        <target>Puoi prenotare gli esami e seguire i voti nel libretto.</target>
+      </segment>
+    </unit>
+    <unit id="7858191139492940566">
+      <notes>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:62,63</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>You keep the roles you have and switch between them from the menu.</source>
+        <target>Mantieni i ruoli che hai e passi dall'uno all'altro dal menu.</target>
+      </segment>
+    </unit>
+    <unit id="6678335344033432969">
+      <notes>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>At the university</source>
+        <target>All'università</target>
+      </segment>
+    </unit>
+    <unit id="8396227021640888164">
+      <notes>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>You get your professor code.</source>
+        <target>Ricevi il tuo codice docente.</target>
+      </segment>
+    </unit>
+    <unit id="9007207076950361969">
+      <notes>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:47,48</note>
+      </notes>
+      <segment>
+        <source>You can schedule exam sessions for your courses and record the results.</source>
+        <target>Puoi fissare gli appelli dei tuoi insegnamenti e registrare gli esiti.</target>
+      </segment>
+    </unit>
+    <unit id="127296543322906983">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>What you can study</source>
+        <target>Cosa puoi studiare</target>
+      </segment>
+    </unit>
+    <unit id="3250716232144185841">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.ts:45</note>
+      </notes>
+      <segment>
+        <source>Bachelor degrees</source>
+        <target>Lauree triennali</target>
+      </segment>
+    </unit>
+    <unit id="1931624745147858822">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.ts:47</note>
+      </notes>
+      <segment>
+        <source>Master degrees</source>
+        <target>Lauree magistrali</target>
+      </segment>
+    </unit>
+    <unit id="4950286025724216428">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>All degree courses</source>
+        <target>Tutti i corsi di laurea</target>
+      </segment>
+    </unit>
+    <unit id="8995685921234321303">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>The degree in numbers</source>
+        <target>Il corso in numeri</target>
+      </segment>
+    </unit>
+    <unit id="3381301822984501116">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:12</note>
+      </notes>
+      <segment>
+        <source>CFU in total</source>
+        <target>CFU in totale</target>
+      </segment>
+    </unit>
+    <unit id="1368388923673520351">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:13</note>
+      </notes>
+      <segment>
+        <source>Courses</source>
+        <target>Insegnamenti</target>
+      </segment>
+    </unit>
+    <unit id="9143687672511440610">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:33,34</note>
+      </notes>
+      <segment>
+        <source>Elective</source>
+        <target>A scelta</target>
+      </segment>
+    </unit>
+    <unit id="2158243688173777916">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:5</note>
+      </notes>
+      <segment>
+        <source>Mathematics</source>
+        <target>Matematica</target>
+      </segment>
+    </unit>
+    <unit id="5755453905674516429">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:6</note>
+      </notes>
+      <segment>
+        <source>Physics</source>
+        <target>Fisica</target>
+      </segment>
+    </unit>
+    <unit id="7331154781086433654">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:7</note>
+      </notes>
+      <segment>
+        <source>Chemistry</source>
+        <target>Chimica</target>
+      </segment>
+    </unit>
+    <unit id="7007767179304736274">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:8</note>
+      </notes>
+      <segment>
+        <source>Computer science</source>
+        <target>Informatica</target>
+      </segment>
+    </unit>
+    <unit id="8744150915801160795">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:9</note>
+      </notes>
+      <segment>
+        <source>Economics</source>
+        <target>Economia</target>
+      </segment>
+    </unit>
+    <unit id="111354264899262730">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:10</note>
+      </notes>
+      <segment>
+        <source>Technical drawing</source>
+        <target>Disegno tecnico</target>
+      </segment>
+    </unit>
+    <unit id="6409407196467132325">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:11</note>
+      </notes>
+      <segment>
+        <source>Hydraulics</source>
+        <target>Idraulica</target>
+      </segment>
+    </unit>
+    <unit id="2826788648324810510">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:12</note>
+      </notes>
+      <segment>
+        <source>Biology</source>
+        <target>Biologia</target>
+      </segment>
+    </unit>
+    <unit id="8715873413149486537">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:13</note>
+      </notes>
+      <segment>
+        <source>Mechanical engineering</source>
+        <target>Ingegneria meccanica</target>
+      </segment>
+    </unit>
+    <unit id="7790507144117959845">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:14</note>
+      </notes>
+      <segment>
+        <source>Management engineering</source>
+        <target>Ingegneria gestionale</target>
+      </segment>
+    </unit>
+    <unit id="20980007491188986">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:15</note>
+      </notes>
+      <segment>
+        <source>Electrical engineering</source>
+        <target>Ingegneria elettrica</target>
+      </segment>
+    </unit>
+    <unit id="2271672393292533077">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:16</note>
+      </notes>
+      <segment>
+        <source>Civil engineering</source>
+        <target>Ingegneria civile</target>
+      </segment>
+    </unit>
+    <unit id="3035201383177851954">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:17</note>
+      </notes>
+      <segment>
+        <source>Computer engineering</source>
+        <target>Ingegneria informatica</target>
+      </segment>
+    </unit>
+    <unit id="84986549391051720">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:18</note>
+      </notes>
+      <segment>
+        <source>Electronic engineering</source>
+        <target>Ingegneria elettronica</target>
+      </segment>
+    </unit>
+    <unit id="7232732965718387357">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:19</note>
+      </notes>
+      <segment>
+        <source>Environmental engineering</source>
+        <target>Ingegneria ambientale</target>
+      </segment>
+    </unit>
+    <unit id="3264268563304177044">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:20</note>
+      </notes>
+      <segment>
+        <source>Energy engineering</source>
+        <target>Ingegneria energetica</target>
+      </segment>
+    </unit>
+    <unit id="4285505702710434635">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:21</note>
+      </notes>
+      <segment>
+        <source>Systems engineering</source>
+        <target>Ingegneria dei sistemi</target>
+      </segment>
+    </unit>
+    <unit id="8702276324629291693">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:22</note>
+      </notes>
+      <segment>
+        <source>Materials engineering</source>
+        <target>Ingegneria dei materiali</target>
+      </segment>
+    </unit>
+    <unit id="8079697336879253502">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:23</note>
+      </notes>
+      <segment>
+        <source>Process engineering</source>
+        <target>Ingegneria dei processi</target>
+      </segment>
+    </unit>
+    <unit id="1098025300145869815">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:24</note>
+      </notes>
+      <segment>
+        <source>Foreign language</source>
+        <target>Lingua straniera</target>
+      </segment>
+    </unit>
+    <unit id="4712061324013242555">
+      <notes>
+        <note category="location">src/app/shared/pipes/course-type.pipe.ts:25</note>
+      </notes>
+      <segment>
+        <source>Other subjects</source>
+        <target>Altre materie</target>
+      </segment>
+    </unit>
+    <unit id="2284432668700736313">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:4</note>
+      </notes>
+      <segment>
+        <source>Search by name or level</source>
+        <target>Cerca per nome o livello</target>
       </segment>
     </unit>
   </file>

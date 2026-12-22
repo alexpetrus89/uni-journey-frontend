@@ -34,7 +34,7 @@
               </span>
               <span class="muted small"><span class="code">{{ code(u) }}</span> · {{ u.username }}</span>
               <span class="muted small">
-                @if (u.degreeCourse?.name; as degree) { {{ degree }} · }
+                @if (u.degreeCourse?.name; as degree) { {{ degree | degreeTitle }} · }
                 {{ u.city }}@if (u.age !== null) {, <ng-container i18n>{{ u.age }} years old</ng-container>}
               </span>
             </span>

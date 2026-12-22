@@ -12,11 +12,12 @@ import { greetingByName } from '../../../account/greeting-by-name';
 import { coursesByDegree, teachingLabel } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /** Where the professor lands after signing in: what's coming up, what to grade, the courses taught. */
 @Component({
   selector: 'app-professor-home',
-  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent],
+  imports: [AppealLabelPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-home.page.html',
   styleUrl: './professor-home.page.scss',

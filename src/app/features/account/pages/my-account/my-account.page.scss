@@ -12,3 +12,8 @@
 }
 
 .badge .fa-lock { margin-right: var(--space-1); }
+
+.hero {
+  .number { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+  .degree { margin: 0; color: var(--color-hero-muted); }
+}
