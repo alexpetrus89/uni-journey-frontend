@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -9,6 +9,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { PagerComponent } from '../../../../shared/ui/pager.component';
@@ -48,9 +49,10 @@ export class ProfessorAppealsPage {
     stream: ({ params }): Observable<HalPage<ProfessorAppeal>> =>
       params.from && params.rel ? this.teaching.getAppealsPage(params.from, params.rel) : this.teaching.getAppeals(FILTER[params.view]),
   });
-  protected readonly appeals = computed(() => this.page.value()?.items ?? []);
+  protected readonly appeals = computed(() => valueOf(this.page)?.items ?? []);
 
-  protected readonly courses = toSignal(this.teaching.getCourses(), { initialValue: [] });
+  protected readonly courseList = rxResource({ stream: () => this.teaching.getCourses() });
+  protected readonly courses = computed(() => valueOf(this.courseList) ?? []);
   protected readonly expanded = signal<number | null>(null);
   protected readonly saving = signal(false);
   protected readonly minDate = tomorrowIso();
@@ -68,7 +70,7 @@ export class ProfessorAppealsPage {
   }
 
   protected goTo(rel: string): void {
-    const from = this.page.value();
+    const from = valueOf(this.page);
     if (from) this.request.set({ view: this.view(), from, rel, version: this.request().version + 1 });
   }
 

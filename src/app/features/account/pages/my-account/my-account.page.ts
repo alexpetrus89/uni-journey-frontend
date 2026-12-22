@@ -7,6 +7,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ContactDetails, MyAccount } from '../../models/account.model';
@@ -59,21 +60,21 @@ export class MyAccountPage {
 
   /** The stored country may be a name from older data: keep it selectable. */
   protected readonly countries = computed(() => {
-    const stored = this.account.value()?.country;
+    const stored = valueOf(this.account)?.country;
     return stored && !this.allCountries.some((c) => c.code === stored)
       ? [{ code: stored, name: stored }, ...this.allCountries]
       : this.allCountries;
   });
 
   protected readonly countryName = computed(() => {
-    const code = this.account.value()?.country;
+    const code = valueOf(this.account)?.country;
     return this.countries().find((c) => c.code === code)?.name ?? code ?? '';
   });
 
   constructor() {
     // fill the form when the account arrives, unless the user is already typing
     effect(() => {
-      const account = this.account.value();
+      const account = valueOf(this.account);
       if (account && !this.form.dirty) untracked(() => this.reset(account));
     });
   }
@@ -98,7 +99,7 @@ export class MyAccountPage {
     });
   }
 
-  protected reset(account: MyAccount | undefined = this.account.value()): void {
+  protected reset(account: MyAccount | undefined = valueOf(this.account)): void {
     if (!account) return;
     this.form.reset({
       street: account.street,

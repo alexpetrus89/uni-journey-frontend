@@ -18,7 +18,7 @@
     </div>
     <div class="figures">
       <div class="figure">
-        <span class="figure__value">{{ summary().totalCfu }}<small class="muted"> / {{ planCfu() || '–' }}</small></span>
+        <span class="figure__value">{{ booklet.error() ? '–' : summary().totalCfu }}<small class="muted"> / {{ planCfu() || '–' }}</small></span>
         <span i18n class="figure__label">CFU earned</span>
       </div>
       <div class="figure">
@@ -43,6 +43,8 @@
       </header>
       @if (bookings.isLoading()) {
         <ui-loading [rows]="3" />
+      } @else if (bookings.error()) {
+        <p i18n class="muted">Your bookings couldn't be loaded</p>
       } @else {
         <ul class="list">
           @for (appeal of nextBookings(); track appeal.id) {
@@ -64,9 +66,11 @@
       </header>
       @if (outcomes.isLoading()) {
         <ui-loading [rows]="3" />
+      } @else if (outcomes.error()) {
+        <p i18n class="muted">Your results couldn't be loaded</p>
       } @else {
         <ul class="list">
-          @for (outcome of (outcomes.value() ?? []).slice(0, 4); track outcome.id) {
+          @for (outcome of nextOutcomes(); track outcome.id) {
             <li>
               <a [routerLink]="['/user_student/examinations/outcomes', outcome.id]">{{ outcome.appeal | appealLabel }}</a>
               <span class="date">{{ outcome.appeal.date }}</span>

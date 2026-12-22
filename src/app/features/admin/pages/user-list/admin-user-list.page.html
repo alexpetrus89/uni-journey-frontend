@@ -1,5 +1,5 @@
 <div class="page">
-  <ui-page-header [title]="label()" [description]="total() + ' accounts'">
+  <ui-page-header [title]="label()" [description]="result.error() ? null : total() + ' accounts'">
     <label i18n class="visually-hidden" for="filter">Filter this page</label>
     <input i18n-placeholder id="filter" class="input" type="search" placeholder="Name, e-mail or code" [value]="query()" (input)="query.set($any($event.target).value)" />
     @if (canCreate()) {

@@ -7,15 +7,15 @@
 
   <div class="figures">
     <a class="figure" routerLink="/user_professor/appeals">
-      <span class="figure__value">{{ upcoming.value()?.page?.totalElements ?? '–' }}</span>
+      <span class="figure__value">{{ upcomingCount() ?? '–' }}</span>
       <span i18n class="figure__label">Upcoming exam sessions</span>
     </a>
     <a class="figure figure--seal" routerLink="/user_professor/appeals" [queryParams]="{ view: 'grade' }">
-      <span class="figure__value">{{ toGrade.value() ?? '–' }}</span>
+      <span class="figure__value">{{ toGradeCount() ?? '–' }}</span>
       <span i18n class="figure__label">Sessions with results to record</span>
     </a>
     <div class="figure">
-      <span class="figure__value">{{ courses.value()?.length ?? '–' }}</span>
+      <span class="figure__value">{{ courseItems()?.length ?? '–' }}</span>
       <span i18n class="figure__label">Courses you teach</span>
     </div>
   </div>
@@ -24,6 +24,8 @@
     <header class="spread"><h2 i18n>Next exam sessions</h2><a i18n routerLink="/user_professor/appeals">All sessions</a></header>
     @if (upcoming.isLoading()) {
       <ui-loading [rows]="3" />
+    } @else if (upcoming.error()) {
+      <p i18n class="muted">Your sessions couldn't be loaded</p>
     } @else {
       <ul class="list">
         @for (appeal of upcomingItems(); track appeal.id) {
@@ -42,9 +44,11 @@
     <header><h2 i18n>Your courses</h2></header>
     @if (courses.isLoading()) {
       <ui-loading [rows]="3" />
+    } @else if (courses.error()) {
+      <p i18n class="muted">Your courses couldn't be loaded</p>
     } @else {
       <ul class="list">
-        @for (course of courses.value() ?? []; track course.id + (course.moduleId ?? '')) {
+        @for (course of courseItems() ?? []; track course.id + (course.moduleId ?? '')) {
           <li>
             <span><strong>{{ course.name }}</strong>@if (course.moduleName) { <span class="muted">– {{ course.moduleName }}</span>} <span class="muted">· {{ course.degreeCourseName }}</span></span>
             <span i18n class="muted nowrap">Year {{ course.yearOfStudy }} · {{ course.cfu }} CFU</span>

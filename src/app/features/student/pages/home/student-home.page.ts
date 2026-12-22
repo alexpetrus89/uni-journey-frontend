@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { SessionStore } from '../../../../core/session/session.store';
 import { greeting } from '../../../../shared/greeting';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { computeBookletSummary } from '../../../examinations/models/examination.model';
@@ -32,7 +33,7 @@ export class StudentHomePage {
   private readonly appeals = inject(ExaminationAppealService);
   private readonly results = inject(ExaminationOutcomeService);
 
-  private readonly booklet = rxResource({ stream: () => this.exams.getBooklet() });
+  protected readonly booklet = rxResource({ stream: () => this.exams.getBooklet() });
   private readonly plan = rxResource({ stream: () => this.plans.getStudyPlan() });
   protected readonly bookings = rxResource({ stream: () => this.appeals.getBookedAppeals() });
   protected readonly outcomes = rxResource({ stream: () => this.results.getStudentOutcomes() });
@@ -41,18 +42,19 @@ export class StudentHomePage {
 
   /** The current career when its degree has been awarded: the student can go on with a master. */
   protected readonly graduated = computed(() => {
-    const current = currentCareer(this.careers.value()?.items ?? []);
+    const current = currentCareer(valueOf(this.careers)?.items ?? []);
     return current?.status === 'GRADUATED' ? current : null;
   });
   protected readonly finalGrade = finalGradeLabel;
 
-  protected readonly summary = computed(() => computeBookletSummary(this.booklet.value() ?? []));
-  protected readonly planCfu = computed(() => (this.plan.value()?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
+  protected readonly summary = computed(() => computeBookletSummary(valueOf(this.booklet) ?? []));
+  protected readonly planCfu = computed(() => (valueOf(this.plan)?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
   protected readonly progress = computed(() => {
     const total = this.planCfu();
     return total ? Math.min(100, Math.round((this.summary().totalCfu / total) * 100)) : 0;
   });
   protected readonly nextBookings = computed(() =>
-    [...(this.bookings.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4),
+    [...(valueOf(this.bookings) ?? [])].sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4),
   );
+  protected readonly nextOutcomes = computed(() => (valueOf(this.outcomes) ?? []).slice(0, 4));
 }

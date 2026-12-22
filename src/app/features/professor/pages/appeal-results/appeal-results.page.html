@@ -4,6 +4,8 @@
 
   @if (report.isLoading()) {
     <ui-loading [rows]="6" />
+  } @else if (serverFailed()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The booked students couldn't be loaded" text="Reload the page in a moment." />
   } @else if (report.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-lock" title="Results can't be recorded for this session"
                     text="Results open on the exam day, for sessions with booked students." />

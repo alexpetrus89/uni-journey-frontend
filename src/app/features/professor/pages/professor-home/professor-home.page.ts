@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 
 import { SessionStore } from '../../../../core/session/session.store';
 import { greeting } from '../../../../shared/greeting';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { TeachingService } from '../../services/teaching.service';
@@ -26,5 +27,8 @@ export class ProfessorHomePage {
   /** Only the totals of the backend's filtered pages are needed. */
   protected readonly upcoming = rxResource({ stream: () => this.teaching.getAppeals('UPCOMING', 0, 5) });
   protected readonly toGrade = rxResource({ stream: () => this.teaching.getAppeals('TO_GRADE', 0, 1).pipe(map((p) => p.page.totalElements)) });
-  protected readonly upcomingItems = computed(() => this.upcoming.value()?.items ?? []);
+  protected readonly upcomingItems = computed(() => valueOf(this.upcoming)?.items ?? []);
+  protected readonly upcomingCount = computed(() => valueOf(this.upcoming)?.page.totalElements);
+  protected readonly toGradeCount = computed(() => valueOf(this.toGrade));
+  protected readonly courseItems = computed(() => valueOf(this.courses));
 }
