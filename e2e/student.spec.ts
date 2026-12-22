@@ -20,4 +20,15 @@ test.describe('student', () => {
     const file = await download;
     expect(file.suggestedFilename()).toMatch(/^unijourney-my-data-.*\.json$/);
   });
+
+  test('the study plan shows the passed courses and opens the replacement of an elective', async ({ page }) => {
+    await page.goto('/study_plan/read');
+    await expect(page.getByRole('region', { name: 'Your progress' })).toBeVisible();
+    await expect(page.getByRole('listitem').filter({ hasText: 'passed on' }).first()).toBeAttached();
+    await expectAccessible(page);
+
+    await page.getByRole('button', { name: /^Replace / }).first().click();
+    await expect(page.getByRole('dialog', { name: /^Replace / })).toBeVisible();
+    await expectAccessible(page);
+  });
 });
