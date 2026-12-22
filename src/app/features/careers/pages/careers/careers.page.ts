@@ -1,5 +1,6 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -7,12 +8,13 @@ import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { serverFailed, valueOf } from '../../../../shared/resource';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { CareerDocumentsComponent } from '../../components/career-documents.component';
-import { Career, careerProgress, finalGradeLabel } from '../../models/career.model';
+import { Career, careerDocuments, careerProgress, currentCareer } from '../../models/career.model';
 import { Careers, CareersService } from '../../services/careers.service';
 
 /**
@@ -23,7 +25,7 @@ import { Careers, CareersService } from '../../services/careers.service';
  */
 @Component({
   selector: 'app-careers',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './careers.page.html',
   styleUrl: './careers.page.scss',
@@ -33,14 +35,19 @@ export class CareersPage {
   private readonly toast = inject(ToastService);
 
   protected readonly careers = rxResource({ stream: () => this.service.mine() });
-  protected readonly items = computed(() => this.careers.value()?.items ?? []);
-  protected readonly canEnroll = computed(() => hasLink(this.careers.value(), Rels.ENROLL));
+  protected readonly loaded = computed(() => valueOf(this.careers));
+  private readonly items = computed(() => this.loaded()?.items ?? []);
+  protected readonly current = computed(() => currentCareer(this.items()));
+  protected readonly previous = computed(() => this.items().filter((career) => !career.current));
+  protected readonly canEnroll = computed(() => hasLink(this.loaded(), Rels.ENROLL));
 
-  private readonly catalog = toSignal(inject(CatalogService).getCatalog(), { initialValue: [] });
+  private readonly catalogService = inject(CatalogService);
+  private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
+  protected readonly catalogFailed = computed(() => serverFailed(this.catalog));
   /** Master degree courses the student has never been enrolled in. */
   protected readonly masters = computed(() => {
     const taken = new Set(this.items().map((c) => c.degreeCourse?.name));
-    return this.catalog()
+    return (valueOf(this.catalog) ?? [])
       .filter((dc) => dc.graduationClass === 'MASTER' && !taken.has(dc.name))
       .sort((a, b) => a.name.localeCompare(b.name));
   });
@@ -53,11 +60,20 @@ export class CareersPage {
   });
 
   protected readonly progress = careerProgress;
-  protected readonly finalGrade = finalGradeLabel;
 
-  /** Booklet link of a career: the current one is the default booklet, the others by register. */
-  protected bookletQuery(career: Career): Record<string, string> | null {
-    return career.current ? null : { register: career.register };
+  protected degreeLabel(career: Career): string | null {
+    switch (career.degreeCourse?.graduationClass) {
+      case 'BACHELOR':
+        return $localize`Bachelor degree`;
+      case 'MASTER':
+        return $localize`Master degree`;
+      default:
+        return career.degreeCourse?.graduationClass ?? null;
+    }
+  }
+
+  protected hasDocuments(career: Career): boolean {
+    return careerDocuments(career).length > 0;
   }
 
   protected hasBooklet(career: Career): boolean {

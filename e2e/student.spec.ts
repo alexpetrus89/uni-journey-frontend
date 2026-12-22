@@ -31,4 +31,14 @@ test.describe('student', () => {
     await expect(page.getByRole('dialog', { name: /^Replace / })).toBeVisible();
     await expectAccessible(page);
   });
+
+  test('the careers page opens with the current career and downloads its documents', async ({ page }) => {
+    await page.goto('/user_student/careers');
+    await expect(page.getByText('CFU earned')).toBeVisible();
+    await expectAccessible(page);
+
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Enrollment certificate' }).click();
+    expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
+  });
 });
