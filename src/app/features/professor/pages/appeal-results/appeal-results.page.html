@@ -1,6 +1,6 @@
 <div class="page">
-  <ui-page-header i18n-title title="Record results" back="/user_professor/appeals" backLabel="Exam appeals"
-                  [description]="appeal() ? appeal()!.course + ' · ' + appeal()!.degreeCourse + ' · ' + appeal()!.date : null" />
+  <ui-page-header i18n-title title="Record results" i18n-backLabel back="/user_professor/appeals" backLabel="Exam appeals"
+                  [description]="session()" />
 
   @if (report.isLoading()) {
     <ui-loading [rows]="6" />
@@ -10,56 +10,49 @@
     <ui-empty-state i18n-title i18n-text icon="fa-lock" title="Results can't be recorded for this session"
                     text="Results open on the exam day, for sessions with booked students." />
   } @else {
-    <section class="panel panel--flush">
-      <header class="spread">
-        <h2 i18n>Booked students</h2>
-        <span i18n class="muted">{{ gradedCount() }} of {{ rows().length }} graded</span>
-      </header>
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th i18n scope="col">Student</th><th i18n scope="col">Present</th><th i18n scope="col">Grade</th><th i18n scope="col">Cum laude</th>
-              <th i18n scope="col">Status</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (r of rows(); track r.register) {
-              @let d = draft(r.register);
-              @let editable = canRecord(r);
-              <tr>
-                <td><strong>{{ r.firstName }} {{ r.lastName }}</strong><br /><span class="code muted">{{ r.register }}</span></td>
-                <td>
-                  <label class="check"><input type="checkbox" [checked]="d.present" [disabled]="!editable"
-                         (change)="setPresent(r.register, $any($event.target).checked)" /><span i18n class="visually-hidden">Present</span></label>
-                </td>
-                <td>
-                  <input class="input grade" type="number" min="0" [max]="maxGrade" placeholder="–" [value]="r.graded || d.grade ? d.grade : ''"
-                         [disabled]="!editable || !d.present" i18n-ariaLabel ariaLabel="Grade for {{ r.register }}"
-                         (change)="setGrade(r.register, $any($event.target).value)" />
-                </td>
-                <td>
-                  <label class="check"><input type="checkbox" [checked]="d.withHonors" [disabled]="!editable || d.grade !== maxGrade"
-                         (change)="setHonours(r.register, $any($event.target).checked)" /><span i18n class="visually-hidden">Cum laude</span></label>
-                </td>
-                <td>
-                  @let s = status(r);
-                  <span class="badge {{ s.tone }}" [title]="r.message ?? ''">{{ s.label }}</span>
-                </td>
-                <td class="actions">
-                  @if (editable) {
-                    <button class="btn btn--primary btn--sm" type="button" [disabled]="savingRegister() === r.register || !isDirty(r)" (click)="save(r)">
-                      @if (savingRegister() === r.register) {<ng-container i18n>Saving…</ng-container>} @else if (r.graded) {<ng-container i18n>Update</ng-container>} @else {<ng-container i18n>Save</ng-container>}
-                    </button>
-                  }
-                </td>
-              </tr>
-            } @empty {
-              <tr><td i18n colspan="6" class="muted">Nobody booked this session.</td></tr>
+    <section class="hero" aria-labelledby="figures-title">
+      <h2 i18n id="figures-title">Results so far</h2>
+      <dl class="hero__numbers">
+        <div class="main-number">
+          <dt i18n>Students graded</dt>
+          <dd>{{ figures().graded }}<small> / {{ rows().length }}</small></dd>
+        </div>
+        <div><dt i18n>Students passed</dt><dd>{{ figures().passed }}</dd></div>
+        <div><dt i18n>Average of the passing grades</dt><dd>{{ figures().average === null ? '–' : (figures().average | number: '1.0-1') }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="students-title">
+      <header><h2 i18n id="students-title">Booked students</h2></header>
+      <ul class="list">
+        @for (r of rows(); track r.register) {
+          @let d = draft(r.register);
+          @let editable = canRecord(r);
+          @let s = status(r);
+          <li>
+            <span class="what">
+              <strong [id]="'student-' + r.register">{{ r.firstName }} {{ r.lastName }}</strong>
+              <span class="code muted small">{{ r.register }}</span>
+            </span>
+            <span class="status badge {{ s.tone }}" [title]="r.message ?? ''">{{ s.label }}</span>
+            @if (editable) {
+              <span class="controls" role="group" [attr.aria-labelledby]="'student-' + r.register">
+                <label class="check"><input type="checkbox" [checked]="d.present" (change)="setPresent(r.register, $any($event.target).checked)" /><span i18n>Present</span></label>
+                <input class="input grade" type="number" inputmode="numeric" min="0" [max]="maxGrade" placeholder="–" [value]="r.graded || d.grade ? d.grade : ''"
+                       [disabled]="!d.present" i18n-ariaLabel ariaLabel="Grade for {{ r.register }}"
+                       (change)="setGrade(r.register, $any($event.target).value)" />
+                <label class="check"><input type="checkbox" [checked]="d.withHonors" [disabled]="d.grade !== maxGrade"
+                       (change)="setHonours(r.register, $any($event.target).checked)" /><span i18n>Cum laude</span></label>
+                <button class="btn btn--primary btn--sm" type="button" [disabled]="savingRegister() === r.register || !isDirty(r)" (click)="save(r)">
+                  @if (savingRegister() === r.register) {<ng-container i18n>Saving…</ng-container>} @else if (r.graded) {<ng-container i18n>Update</ng-container>} @else {<ng-container i18n>Save</ng-container>}
+                </button>
+              </span>
             }
-          </tbody>
-        </table>
-      </div>
+          </li>
+        } @empty {
+          <li i18n class="muted">Nobody booked this session.</li>
+        }
+      </ul>
     </section>
     <p i18n class="muted">The pass mark is {{ passMark }}. Students are notified when you save a result; once they accept or refuse it, it can't be changed.</p>
   }
