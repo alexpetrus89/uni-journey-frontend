@@ -37,6 +37,13 @@
   --color-sidebar-ink: #d6e8e9;
   --color-sidebar-active: #0e5e67;
 
+  // the one dark field of a page (a dashboard's main figure)
+  --color-hero: #0a474e;
+  --color-hero-ink: #ffffff;
+  --color-hero-muted: #b5d3d5;
+  --color-hero-empty: rgb(255 255 255 / 16%);
+  --color-hero-seal: #eab455;
+
   --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
 
   // type
@@ -113,6 +120,12 @@
   --color-sidebar: #0b1517;
   --color-sidebar-ink: #b9cfd1;
   --color-sidebar-active: #183a3e;
+
+  --color-hero: #12353a;
+  --color-hero-ink: #e4f2f2;
+  --color-hero-muted: #9dbfc2;
+  --color-hero-empty: rgb(255 255 255 / 12%);
+  --color-hero-seal: #e0a84a;
 
   --shadow-raised: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
   --shadow-overlay: 0 12px 40px rgb(0 0 0 / 45%);

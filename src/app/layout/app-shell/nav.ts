@@ -77,9 +77,9 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
 };
 
 export const ROLE_LABEL: Readonly<Record<AppRole, string>> = {
-  ROLE_STUDENT: 'Student',
-  ROLE_PROFESSOR: 'Professor',
-  ROLE_ADMIN: 'Administrator',
+  ROLE_STUDENT: $localize`Student`,
+  ROLE_PROFESSOR: $localize`Professor`,
+  ROLE_ADMIN: $localize`Administrator`,
 };
 
 /** The sections with only the items the admin's permissions open; sections left empty disappear. */

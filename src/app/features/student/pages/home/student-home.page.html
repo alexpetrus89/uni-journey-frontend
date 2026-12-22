@@ -1,5 +1,5 @@
 <div class="page">
-  <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null" />
+  <ui-page-header [title]="title()" [description]="enrollment()" />
 
   @if (graduated(); as career) {
     <div class="alert alert--success" role="status">
@@ -11,54 +11,45 @@
     </div>
   }
 
-  <section class="progress panel" aria-labelledby="progress-title">
+  <section class="progress" aria-labelledby="progress-title">
     <div class="spread">
       <h2 i18n id="progress-title">Your progress</h2>
       <a i18n routerLink="/user_student/examinations/booklet">Open the booklet</a>
     </div>
-    <div class="figures">
-      <div class="figure">
-        <span class="figure__value">{{ booklet.error() ? '–' : summary().totalCfu }}<small class="muted"> / {{ planCfu() || '–' }}</small></span>
-        <span i18n class="figure__label">CFU earned</span>
+
+    <dl class="numbers">
+      <div class="main-number">
+        <dt i18n>CFU earned</dt>
+        <dd>{{ booklet.error() ? '–' : summary().totalCfu }}<small> / {{ planCfu() || '–' }}</small></dd>
       </div>
-      <div class="figure">
-        <span class="figure__value">{{ summary().exams ? summary().weightedAverage : '–' }}</span>
-        <span i18n class="figure__label">Weighted average</span>
+      <div>
+        <dt i18n>Weighted average</dt>
+        <dd>{{ summary().exams ? (summary().weightedAverage | number: '1.0-2') : '–' }}</dd>
       </div>
-      <div class="figure figure--seal">
-        <span class="figure__value">{{ summary().exams ? summary().graduationBase : '–' }}</span>
-        <span i18n class="figure__label">Graduation base (out of 110)</span>
+      <div>
+        <dt i18n>Graduation base (out of 110)</dt>
+        <dd>{{ summary().exams ? (summary().graduationBase | number: '1.0-2') : '–' }}</dd>
       </div>
-    </div>
-    <div i18n-aria-label class="meter" role="progressbar" aria-label="CFU earned out of the study plan" [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
-      <span [style.width.%]="progress()"></span>
-    </div>
+    </dl>
+
+    @if (years().length > 0) {
+      <ol class="journey">
+        @for (year of years(); track year.year) {
+          <li>
+            <p class="year"><span i18n>Year {{ year.year }}</span> <span i18n>{{ year.earnedCfu }} of {{ year.totalCfu }} CFU</span></p>
+            <!-- one block per course, as wide as its CFU; the line above says the same in words -->
+            <div class="steps" aria-hidden="true">
+              @for (step of year.steps; track step.name) {
+                <span [style.flex-grow]="step.cfu" [class.passed]="step.exam" [class.honours]="step.exam?.withHonors" [title]="step.name"></span>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+    }
   </section>
 
   <div class="columns">
-    <section class="panel" aria-labelledby="exams-title">
-      <header class="spread">
-        <h2 i18n id="exams-title">Your next exams</h2>
-        <a i18n routerLink="/user_student/examinations/appeals/available">Book an exam</a>
-      </header>
-      @if (bookings.isLoading()) {
-        <ui-loading [rows]="3" />
-      } @else if (bookings.error()) {
-        <p i18n class="muted">Your bookings couldn't be loaded</p>
-      } @else {
-        <ul class="list">
-          @for (appeal of nextBookings(); track appeal.id) {
-            <li>
-              <span><strong>{{ appeal | appealLabel }}</strong><br /><span class="muted small">{{ appeal.description }}</span></span>
-              <span class="date">{{ appeal.date }}</span>
-            </li>
-          } @empty {
-            <li i18n class="muted">No exam booked.</li>
-          }
-        </ul>
-      }
-    </section>
-
     <section class="panel" aria-labelledby="results-title">
       <header class="spread">
         <h2 i18n id="results-title">Results to decide on</h2>
@@ -71,12 +62,55 @@
       } @else {
         <ul class="list">
           @for (outcome of nextOutcomes(); track outcome.id) {
+            @let result = resultOf(outcome);
             <li>
-              <a [routerLink]="['/user_student/examinations/outcomes', outcome.id]">{{ outcome.appeal | appealLabel }}</a>
-              <span class="date">{{ outcome.appeal.date }}</span>
+              @if (result === 'PASSED') {
+                <span class="tile tile--grade" [class.honours]="outcome.withHonors">
+                  {{ outcome.grade }}@if (outcome.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}
+                </span>
+              } @else {
+                <span class="tile tile--failed" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
+              }
+              <span class="what">
+                <strong class="course" [id]="'outcome-' + outcome.id">{{ outcome.appeal | appealLabel }}</strong>
+                <span class="muted small">@if (result !== 'PASSED') {{{ resultLabel[result] }} · }{{ outcome.appeal.date | date: 'longDate' }}</span>
+              </span>
+              <a class="btn btn--sm" [class.btn--primary]="result === 'PASSED'" [routerLink]="['/user_student/examinations/outcomes', outcome.id]"
+                 [attr.aria-describedby]="'outcome-' + outcome.id">
+                @if (result === 'PASSED') {<ng-container i18n>Decide</ng-container>} @else {<ng-container i18n>View</ng-container>}
+              </a>
             </li>
           } @empty {
             <li i18n class="muted">No result is waiting for you.</li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="exams-title">
+      <header class="spread">
+        <h2 i18n id="exams-title">Your next exams</h2>
+        <a i18n routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+      </header>
+      @if (bookings.isLoading()) {
+        <ui-loading [rows]="3" />
+      } @else if (bookings.error()) {
+        <p i18n class="muted">Your bookings couldn't be loaded</p>
+      } @else {
+        <ul class="list">
+          @for (booking of nextBookings(); track booking.appeal.id) {
+            <li>
+              <time class="tile tile--date" [attr.datetime]="booking.appeal.date">
+                <span class="day">{{ booking.appeal.date | date: 'd' }}</span><span class="month">{{ booking.appeal.date | date: 'MMM' }}</span>
+              </time>
+              <span class="what">
+                <strong class="course">{{ booking.appeal | appealLabel }}</strong>
+                <span class="muted small">{{ booking.appeal.description }}</span>
+              </span>
+              <span i18n class="badge" [class.badge--warning]="booking.days <= 7">{booking.days, plural, =0 {today} =1 {tomorrow} other {in {{ booking.days }} days}}</span>
+            </li>
+          } @empty {
+            <li i18n class="muted">No exam booked.</li>
           }
         </ul>
       }
