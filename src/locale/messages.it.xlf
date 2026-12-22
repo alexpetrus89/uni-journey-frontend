@@ -3961,33 +3961,6 @@
         <target>Laurea triennale</target>
       </segment>
     </unit>
-    <unit id="451167721437197473">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:60,61</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Graduated</source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Laureato</target>
-      </segment>
-    </unit>
-    <unit id="5941693139329380583">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:68</note>
-      </notes>
-      <segment>
-        <source>Enrolled on</source>
-        <target>Iscritto il</target>
-      </segment>
-    </unit>
-    <unit id="7324145068338831248">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:70</note>
-      </notes>
-      <segment>
-        <source>Graduated on</source>
-        <target>Laureato il</target>
-      </segment>
-    </unit>
     <unit id="4771165758828028463">
       <notes>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:71</note>
@@ -4005,16 +3978,6 @@
       <segment>
         <source>CFU earned</source>
         <target>CFU acquisiti</target>
-      </segment>
-    </unit>
-    <unit id="951271759068911929">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:78,79</note>
-        <note category="location">src/app/features/student/pages/home/student-home.page.html:33</note>
-      </notes>
-      <segment>
-        <source>CFU earned out of the study plan</source>
-        <target>CFU acquisiti sul totale del piano di studi</target>
       </segment>
     </unit>
     <unit id="7672921161537720332">
@@ -7308,6 +7271,70 @@
       <segment>
         <source>Your grades couldn&apos;t be loaded: the courses you passed aren&apos;t marked.</source>
         <target>Non è stato possibile caricare i tuoi voti: i corsi superati non sono indicati.</target>
+      </segment>
+    </unit>
+    <unit id="7927804512011688777">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>of the study plan</source>
+        <target>del piano di studi</target>
+      </segment>
+    </unit>
+    <unit id="7713480207626588651">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:44</note>
+      </notes>
+      <segment>
+        <source>Enrolled on <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn | date: &apos;longDate&apos; }}"/></source>
+        <target>Immatricolazione: <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="6022409485085668757">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:44,45</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:110</note>
+      </notes>
+      <segment>
+        <source>graduated on <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn | date: &apos;longDate&apos; }}"/></source>
+        <target>laurea: <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4733307402565258070">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>Documents</source>
+        <target>Documenti</target>
+      </segment>
+    </unit>
+    <unit id="2928406572614466672">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>The degree courses couldn&apos;t be loaded. Reload the page.</source>
+        <target>Non è stato possibile caricare i corsi di laurea. Ricarica la pagina.</target>
+      </segment>
+    </unit>
+    <unit id="6674834476775306230">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:95,96</note>
+      </notes>
+      <segment>
+        <source>Previous careers</source>
+        <target>Carriere precedenti</target>
+      </segment>
+    </unit>
+    <unit id="4836631095208056202">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:102,103</note>
+      </notes>
+      <segment>
+        <source>out of 110</source>
+        <target>su 110</target>
       </segment>
     </unit>
   </file>

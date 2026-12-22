@@ -14,6 +14,7 @@ import { AppealResultsPage } from './professor/pages/appeal-results/appeal-resul
 import { ProfessorAppealsPage } from './professor/pages/appeals/professor-appeals.page';
 import { ProfessorHomePage } from './professor/pages/professor-home/professor-home.page';
 import { StudentHomePage } from './student/pages/home/student-home.page';
+import { CareersPage } from './careers/pages/careers/careers.page';
 import { StudyPlanPage } from './study_plan/pages/study-plan/study-plan.page';
 import { SwapCourseDialogComponent } from './study_plan/pages/study-plan/swap-course-dialog.component';
 
@@ -60,6 +61,7 @@ describe('pages whose data cannot be loaded', () => {
   it.each<[string, Type<unknown>, Record<string, unknown>, string[]]>([
     ['student home', StudentHomePage, {}, ["Your bookings couldn't be loaded", "Your results couldn't be loaded"]],
     ['study plan', StudyPlanPage, {}, ["Your study plan couldn't be loaded"]],
+    ['careers', CareersPage, {}, ["Your careers couldn't be loaded"]],
     ['outcome detail', OutcomeDetailComponent, { id: '1' }, ["This result couldn't be loaded"]],
     ['professor home', ProfessorHomePage, {}, ["Your sessions couldn't be loaded", "Your courses couldn't be loaded"]],
     ['professor appeals', ProfessorAppealsPage, {}, ["Your sessions couldn't be loaded", "Your courses couldn't be loaded"]],
@@ -91,6 +93,20 @@ describe('pages whose data cannot be loaded', () => {
     expect(shown).toContain('algebra');
     expect(shown).toContain("Your grades couldn't be loaded");
     expect(shown).not.toMatch(/0 \/ 6/);
+    expect(errors).toEqual([]);
+  });
+
+  it('careers: a graduate is told when the master degree courses cannot be loaded', async () => {
+    const career = {
+      careerId: 'c1', register: '100013', degreeCourse: { id: 'd1', name: 'Informatics', graduationClass: 'BACHELOR', duration: 3 }, status: 'GRADUATED',
+      current: true, enrolledOn: '2023-09-01', graduatedOn: '2026-07-20', finalGrade: 104, finalHonors: false, earnedCfu: 180, totalCfu: 180,
+    };
+    const careers = { _embedded: { careers: [career] }, _links: { enroll: { href: '/api/v1/student/careers' } } };
+    const shown = await render(CareersPage, {}, 500, (url) => (url.endsWith('/student/careers') ? careers : undefined));
+
+    expect(shown).toContain('104 / 110');
+    expect(shown).toContain('Continue with a master degree');
+    expect(shown).toContain("The degree courses couldn't be loaded");
     expect(errors).toEqual([]);
   });
 

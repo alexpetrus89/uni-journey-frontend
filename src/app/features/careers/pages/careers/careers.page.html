@@ -2,11 +2,52 @@
   <ui-page-header i18n-title i18n-description title="Careers"
                   description="Your degree courses over time. Each one has its own register, study plan and booklet." />
 
-  @if (careers.isLoading() && !careers.value()) {
+  @if (careers.isLoading() && !loaded()) {
     <ui-loading [rows]="4" />
   } @else if (careers.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your careers couldn't be loaded" text="Reload the page in a moment." />
-  } @else if (careers.value(); as list) {
+  } @else if (loaded(); as list) {
+    @if (current(); as career) {
+      <section class="hero" aria-labelledby="current-title">
+        <div class="spread">
+          <div>
+            <h2 id="current-title">{{ career.degreeCourse?.name ?? '—' }}</h2>
+            <p class="facts">
+              @if (degreeLabel(career); as degree) { {{ degree }} · }
+              <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
+            </p>
+          </div>
+          @if (hasBooklet(career)) { <a i18n routerLink="/user_student/examinations/booklet">Open the booklet</a> }
+        </div>
+        <dl class="hero__numbers">
+          @if (career.status === 'GRADUATED') {
+            <div class="main-number">
+              <dt i18n>Final grade</dt>
+              <dd [class.honours]="career.finalHonors">{{ career.finalGrade }}@if (career.finalHonors) {<abbr i18n-title title="cum laude">L</abbr>}<small> / 110</small></dd>
+            </div>
+          }
+          @if (career.totalCfu) {
+            <div [class.main-number]="career.status !== 'GRADUATED'">
+              <dt i18n>CFU earned</dt>
+              <dd>{{ career.earnedCfu }}<small> / {{ career.totalCfu }}</small></dd>
+            </div>
+            @if (career.status !== 'GRADUATED') {
+              <div>
+                <dt i18n>of the study plan</dt>
+                <dd>{{ progress(career) }}<small>%</small></dd>
+              </div>
+            }
+          }
+        </dl>
+        @if (career.totalCfu) { <div class="bar" aria-hidden="true"><span [style.width.%]="progress(career)"></span></div> }
+        <p class="facts">
+          <ng-container i18n>Enrolled on {{ career.enrolledOn | date: 'longDate' }}</ng-container>@if (career.graduatedOn) { · <ng-container i18n>graduated on {{ career.graduatedOn | date: 'longDate' }}</ng-container>}
+        </p>
+      </section>
+    } @else {
+      <ui-empty-state i18n-title i18n-text icon="fa-user-graduate" title="No careers yet" text="Your enrollment appears here." />
+    }
+
     @if (canEnroll()) {
       <section class="panel stack enroll" aria-labelledby="enroll-title">
         <h2 i18n id="enroll-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Continue with a master degree</h2>
@@ -20,6 +61,7 @@
                 <option [value]="course.name">{{ course.name }}</option>
               }
             </select>
+            @if (catalogFailed()) { <span i18n class="field__error">The degree courses couldn't be loaded. Reload the page.</span> }
             @if (form.controls.degreeCourseName.touched && form.controls.degreeCourseName.invalid) {
               <span i18n class="field__error">Required.</span>
             }
@@ -41,58 +83,47 @@
       </section>
     }
 
-    <ol class="careers">
-      @for (career of items(); track career.careerId) {
-        <li class="panel stack career" [class.career--current]="career.current">
-          <header class="spread">
-            <div>
-              <h2 class="career__name">{{ career.degreeCourse?.name ?? '—' }}</h2>
-              <span class="muted">
-                @if (career.degreeCourse?.graduationClass === 'MASTER') {<ng-container i18n>Master degree</ng-container>}
-                @else if (career.degreeCourse?.graduationClass === 'BACHELOR') {<ng-container i18n>Bachelor degree</ng-container>}
-                @else { {{ career.degreeCourse?.graduationClass }} }
-                · <ng-container i18n>Register</ng-container> <span class="code">{{ career.register }}</span>
-              </span>
-            </div>
-            <span class="cluster">
-              @if (career.current) { <span i18n class="badge badge--primary">Current</span> }
-              @if (career.status === 'GRADUATED') {
-                <span i18n class="badge badge--seal"><i class="fa-solid fa-award" aria-hidden="true"></i> Graduated</span>
-              } @else {
-                <span i18n class="badge badge--success">Enrolled</span>
-              }
-            </span>
-          </header>
-
-          <ul class="list">
-            <li><span i18n class="muted">Enrolled on</span><span>{{ career.enrolledOn }}</span></li>
-            @if (career.graduatedOn) {
-              <li><span i18n class="muted">Graduated on</span><span>{{ career.graduatedOn }}</span></li>
-              <li><span i18n class="muted">Final grade</span><strong>{{ finalGrade(career) }}</strong></li>
-            }
-            @if (career.totalCfu) {
-              <li><span i18n class="muted">CFU earned</span><span>{{ career.earnedCfu }} / {{ career.totalCfu }}</span></li>
-            }
-          </ul>
-          @if (career.totalCfu) {
-            <div i18n-aria-label class="meter" role="progressbar" aria-label="CFU earned out of the study plan"
-                 [attr.aria-valuenow]="progress(career)" aria-valuemin="0" aria-valuemax="100">
-              <span [style.width.%]="progress(career)"></span>
-            </div>
-          }
-
-          @if (hasBooklet(career)) {
-            <div class="cluster">
-              <a i18n class="btn btn--sm" routerLink="/user_student/examinations/booklet" [queryParams]="bookletQuery(career)">
-                <i class="fa-solid fa-book" aria-hidden="true"></i> Open the booklet
-              </a>
-            </div>
-          }
+    @if (current(); as career) {
+      @if (hasDocuments(career)) {
+        <section class="panel stack" aria-labelledby="documents-title">
+          <h2 i18n id="documents-title">Documents</h2>
           <app-career-documents [career]="career" />
-        </li>
-      } @empty {
-        <li><ui-empty-state i18n-title i18n-text icon="fa-user-graduate" title="No careers yet" text="Your enrollment appears here." /></li>
+        </section>
       }
-    </ol>
+    }
+
+    @if (previous().length > 0) {
+      <section class="panel" aria-labelledby="previous-title">
+        <h2 i18n id="previous-title">Previous careers</h2>
+        <ul class="list list--wrap">
+          @for (career of previous(); track career.careerId) {
+            <li>
+              @if (career.finalGrade !== null) {
+                <span class="tile tile--grade" [class.honours]="career.finalHonors">
+                  {{ career.finalGrade }}@if (career.finalHonors) {<abbr i18n-title title="cum laude">L</abbr>}
+                  <span i18n class="visually-hidden">out of 110</span>
+                </span>
+              }
+              <span class="what">
+                <strong>{{ career.degreeCourse?.name ?? '—' }}</strong>
+                <span class="muted small">
+                  @if (degreeLabel(career); as degree) { {{ degree }} · }
+                  <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
+                  @if (career.graduatedOn) { · <ng-container i18n>graduated on {{ career.graduatedOn | date: 'longDate' }}</ng-container> }
+                </span>
+              </span>
+              @if (hasBooklet(career)) {
+                <span class="row-end">
+                  <a i18n class="btn btn--sm" routerLink="/user_student/examinations/booklet" [queryParams]="{ register: career.register }">
+                    <i class="fa-solid fa-book" aria-hidden="true"></i> Open the booklet
+                  </a>
+                </span>
+              }
+              <app-career-documents class="documents" [career]="career" />
+            </li>
+          }
+        </ul>
+      </section>
+    }
   }
 </div>

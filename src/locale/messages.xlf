@@ -821,8 +821,8 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:138,139</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:145,146</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:83</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:24,25</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:31,32</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:66,67</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:73,74</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:89</note>
       </notes>
       <segment>
@@ -833,7 +833,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:30,31</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:142,143</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:28,29</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:70,71</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:48,49</note>
       </notes>
       <segment>
@@ -897,7 +897,6 @@
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:15,16</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:44,45</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:58,59</note>
       </notes>
       <segment>
         <source>Current</source>
@@ -1674,7 +1673,7 @@
     <unit id="8443541047078234370">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:132,133</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:18,19</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:59,60</note>
       </notes>
       <segment>
         <source>Choose a degree course</source>
@@ -1821,7 +1820,8 @@
     <unit id="3301086086650990787">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:38</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:54</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:17</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:111</note>
       </notes>
       <segment>
         <source>Register</source>
@@ -1854,7 +1854,6 @@
     <unit id="532207452900928798">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:48,49</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:62,63</note>
       </notes>
       <segment>
         <source>Enrolled</source>
@@ -3750,105 +3749,41 @@
         <source>Your careers couldn&apos;t be loaded</source>
       </segment>
     </unit>
-    <unit id="133127440655982894">
+    <unit id="4006093905096633885">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:12,13</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:20,21</note>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:17,18</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Continue with a master degree</source>
-      </segment>
-    </unit>
-    <unit id="4074457340661468773">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:13,14</note>
-      </notes>
-      <segment>
-        <source>You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</source>
-      </segment>
-    </unit>
-    <unit id="9207854388174425103">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Enroll in a master degree course</source>
-      </segment>
-    </unit>
-    <unit id="3277057956671820">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:16,17</note>
-      </notes>
-      <segment>
-        <source>Master degree course</source>
-      </segment>
-    </unit>
-    <unit id="5680175011793547528">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:35</note>
-      </notes>
-      <segment>
-        <source>Enrolling…</source>
-      </segment>
-    </unit>
-    <unit id="5409908137253431046">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:35</note>
-      </notes>
-      <segment>
-        <source>Enroll</source>
-      </segment>
-    </unit>
-    <unit id="228547371196384047">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:51</note>
-      </notes>
-      <segment>
-        <source>Master degree</source>
-      </segment>
-    </unit>
-    <unit id="2245082334155323244">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:52</note>
-      </notes>
-      <segment>
-        <source>Bachelor degree</source>
-      </segment>
-    </unit>
-    <unit id="451167721437197473">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:60,61</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-award&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Graduated</source>
-      </segment>
-    </unit>
-    <unit id="5941693139329380583">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:68</note>
-      </notes>
-      <segment>
-        <source>Enrolled on</source>
-      </segment>
-    </unit>
-    <unit id="7324145068338831248">
-      <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:70</note>
-      </notes>
-      <segment>
-        <source>Graduated on</source>
+        <source>Open the booklet</source>
       </segment>
     </unit>
     <unit id="4771165758828028463">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:71</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:25,26</note>
       </notes>
       <segment>
         <source>Final grade</source>
       </segment>
     </unit>
+    <unit id="2150575425498505005">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:26</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:103</note>
+        <note category="location">src/app/features/examinations/grade-tile.component.ts:12</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:68</note>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:108</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:46</note>
+      </notes>
+      <segment>
+        <source>cum laude</source>
+      </segment>
+    </unit>
     <unit id="5619964266498692113">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:74</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:31,32</note>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:22,23</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:14,15</note>
       </notes>
@@ -3856,25 +3791,34 @@
         <source>CFU earned</source>
       </segment>
     </unit>
-    <unit id="951271759068911929">
+    <unit id="7927804512011688777">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:78,79</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:36,37</note>
       </notes>
       <segment>
-        <source>CFU earned out of the study plan</source>
+        <source>of the study plan</source>
       </segment>
     </unit>
-    <unit id="7672921161537720332">
+    <unit id="7713480207626588651">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:87,89</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:44</note>
       </notes>
       <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-book&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Open the booklet </source>
+        <source>Enrolled on <ph id="0" equiv="INTERPOLATION" disp="{{ career.enrolledOn | date: &apos;longDate&apos; }}"/></source>
+      </segment>
+    </unit>
+    <unit id="6022409485085668757">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:44,45</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:112</note>
+      </notes>
+      <segment>
+        <source>graduated on <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn | date: &apos;longDate&apos; }}"/></source>
       </segment>
     </unit>
     <unit id="3312460175460614394">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:94</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:48</note>
       </notes>
       <segment>
         <source>No careers yet</source>
@@ -3882,15 +3826,119 @@
     </unit>
     <unit id="4988032037684880296">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:94,95</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:48,50</note>
       </notes>
       <segment>
         <source>Your enrollment appears here.</source>
       </segment>
     </unit>
+    <unit id="133127440655982894">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:53,54</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Continue with a master degree</source>
+      </segment>
+    </unit>
+    <unit id="4074457340661468773">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</source>
+      </segment>
+    </unit>
+    <unit id="9207854388174425103">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:55,56</note>
+      </notes>
+      <segment>
+        <source>Enroll in a master degree course</source>
+      </segment>
+    </unit>
+    <unit id="3277057956671820">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:57,58</note>
+      </notes>
+      <segment>
+        <source>Master degree course</source>
+      </segment>
+    </unit>
+    <unit id="2928406572614466672">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>The degree courses couldn&apos;t be loaded. Reload the page.</source>
+      </segment>
+    </unit>
+    <unit id="5680175011793547528">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:77</note>
+      </notes>
+      <segment>
+        <source>Enrolling…</source>
+      </segment>
+    </unit>
+    <unit id="5409908137253431046">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:77</note>
+      </notes>
+      <segment>
+        <source>Enroll</source>
+      </segment>
+    </unit>
+    <unit id="4733307402565258070">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:89,90</note>
+      </notes>
+      <segment>
+        <source>Documents</source>
+      </segment>
+    </unit>
+    <unit id="6674834476775306230">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:97,98</note>
+      </notes>
+      <segment>
+        <source>Previous careers</source>
+      </segment>
+    </unit>
+    <unit id="4836631095208056202">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:104,105</note>
+      </notes>
+      <segment>
+        <source>out of 110</source>
+      </segment>
+    </unit>
+    <unit id="7672921161537720332">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:118,119</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-book&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Open the booklet </source>
+      </segment>
+    </unit>
+    <unit id="2245082334155323244">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:67</note>
+      </notes>
+      <segment>
+        <source>Bachelor degree</source>
+      </segment>
+    </unit>
+    <unit id="228547371196384047">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:69</note>
+      </notes>
+      <segment>
+        <source>Master degree</source>
+      </segment>
+    </unit>
     <unit id="7173444563262157871">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:79</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:95</note>
       </notes>
       <segment>
         <source>You are enrolled in <ph id="0" equiv="PH" disp="career.degreeCourse?.name ?? v.degreeCourseName"/>. Your new register is <ph id="1" equiv="PH_1" disp="career.register"/>.</source>
@@ -3898,7 +3946,7 @@
     </unit>
     <unit id="1816965777079061836">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:84</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:100</note>
       </notes>
       <segment>
         <source>The enrollment could not be completed.</source>
@@ -4142,19 +4190,6 @@
       </notes>
       <segment>
         <source>Result</source>
-      </segment>
-    </unit>
-    <unit id="2150575425498505005">
-      <notes>
-        <note category="location">src/app/features/examinations/grade-tile.component.ts:12</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:68</note>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:108</note>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:46</note>
-      </notes>
-      <segment>
-        <source>cum laude</source>
       </segment>
     </unit>
     <unit id="4220907960737038478">
@@ -5966,14 +6001,6 @@
       </notes>
       <segment>
         <source>Your progress</source>
-      </segment>
-    </unit>
-    <unit id="4006093905096633885">
-      <notes>
-        <note category="location">src/app/features/student/pages/home/student-home.page.html:17,18</note>
-      </notes>
-      <segment>
-        <source>Open the booklet</source>
       </segment>
     </unit>
     <unit id="896149431548575612">
