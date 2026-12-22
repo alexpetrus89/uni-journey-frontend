@@ -2,16 +2,16 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationPage } from './registration.page';
 
 describe('RegistrationPage', () => {
-  async function render() {
+  async function render(catalog: Observable<unknown> = of([{ name: 'INGEGNERIA INFORMATICA', graduationClass: 'L-8' }])) {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
-        { provide: CatalogService, useValue: { getCatalog: () => of([{ name: 'INGEGNERIA INFORMATICA', graduationClass: 'L-8' }]) } }],
+        { provide: CatalogService, useValue: { getCatalog: () => catalog } }],
     });
     const fixture = TestBed.createComponent(RegistrationPage);
     fixture.detectChanges();
@@ -25,6 +25,19 @@ describe('RegistrationPage', () => {
     el.value = value;
     el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? 'change' : 'input'));
   }
+
+  it('says so when the degree courses cannot be loaded', async () => {
+    const { page } = await render(throwError(() => ({ status: 500, code: 'INTERNAL_ERROR' })));
+
+    expect(page.textContent).toContain("The degree courses couldn't be loaded.");
+    expect(page.querySelector('form')).not.toBeNull();
+  });
+
+  it('shows which step the registration is at', async () => {
+    const { page } = await render();
+
+    expect(page.querySelector('[aria-current="step"]')!.textContent).toContain('Your details');
+  });
 
   it('asks for no password: it is chosen from the e-mail link', async () => {
     const { page } = await render();

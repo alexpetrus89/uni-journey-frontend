@@ -1,20 +1,30 @@
 // Shared by the sign-in, registration and password pages (imported with @use).
 :host { display: block; }
 
+// what the page is for on the left, the form on the right; one above the other on a phone
 .auth {
-  max-width: 28rem;
-  margin: var(--space-7) auto;
+  max-width: 60rem;
+  margin: var(--space-6) auto;
   padding: 0 var(--space-4);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: var(--space-5);
+
+  @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); margin-block: var(--space-4) var(--space-6); gap: var(--space-4); }
 }
 
-.auth--wide { max-width: 46rem; }
+// a long form: the introduction goes above it
+.auth--wide { max-width: 46rem; grid-template-columns: minmax(0, 1fr); }
 
-.auth h1 { font-size: var(--text-3xl); }
+.auth .hero {
+  h1 { font-size: var(--text-3xl); }
+  p { color: var(--color-hero-muted); }
+  @media (max-width: 760px) { gap: var(--space-3); h1 { font-size: var(--text-2xl); } }
+}
 
-.auth .panel { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
+.form-side { display: flex; flex-direction: column; justify-content: center; gap: var(--space-5); }
+
+.auth .panel { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); @media (max-width: 640px) { padding: var(--space-5); } }
 
 .divider {
   display: flex; align-items: center; gap: var(--space-3);
@@ -22,6 +32,6 @@
   &::before, &::after { content: ''; flex: 1; height: 1px; background: var(--color-line); }
 }
 
-.providers { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.providers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--space-3); }
 
 .foot { text-align: center; font-size: var(--text-sm); color: var(--color-ink-muted); }

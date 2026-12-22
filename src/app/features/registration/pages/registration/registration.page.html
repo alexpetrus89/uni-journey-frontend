@@ -1,5 +1,8 @@
 <div class="auth auth--wide">
-  <h1 i18n>Create your account</h1>
+  <section class="hero">
+    <h1 i18n>Create your account</h1>
+    <app-registration-steps [current]="requestedFor() ? 2 : 1" />
+  </section>
 
   @if (requestedFor(); as email) {
     <section class="panel">
@@ -20,6 +23,7 @@
       <p i18n class="divider">or fill in your details</p>
 
       <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h2 i18n class="field--wide">Studies or teaching</h2>
         <div class="field field--wide">
           <span i18n class="field__label" id="role-label">I am a</span>
           <div class="segmented" role="group" aria-labelledby="role-label">
@@ -42,6 +46,7 @@
                 <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
               }
             </select>
+            @if (catalogFailed()) { <span i18n class="field__error">The degree courses couldn't be loaded. Reload the page.</span> }
             @if (fieldError('degreeCourse'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
           <div class="field">
@@ -59,6 +64,7 @@
           </div>
         }
 
+        <h2 i18n class="field--wide">Personal data</h2>
         <div class="field field--wide">
           <label i18n for="username">E-mail (you'll sign in with it)</label>
           <input id="username" type="email" formControlName="username" autocomplete="username" />
@@ -91,6 +97,7 @@
           @if (fieldError('phone'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
 
+        <h2 i18n class="field--wide">Address</h2>
         <div class="field field--wide">
           <label i18n for="street">Street address</label>
           <input id="street" formControlName="street" autocomplete="street-address" />

@@ -1,3 +1,4 @@
 @use '../../../auth-shared/auth-card';
 
+.providers { grid-template-columns: 1fr 1fr; }
 .small { font-size: var(--text-xs); }

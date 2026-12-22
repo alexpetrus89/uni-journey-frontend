@@ -13,10 +13,10 @@
       <notes>
         <note category="location">src/app/app.routes.ts:23</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:13,14</note>
-        <note category="location">src/app/features/login/pages/login/login.page.html:2,4</note>
-        <note category="location">src/app/features/login/pages/login/login.page.html:28</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:20,21</note>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:18,19</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:3,4</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:32</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:24,25</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:23,24</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:86,87</note>
       </notes>
       <segment>
@@ -36,7 +36,7 @@
     <unit id="2682190146249786745">
       <notes>
         <note category="location">src/app/app.routes.ts:38</note>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:2,4</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:3,4</note>
       </notes>
       <segment>
         <source>Activate your account</source>
@@ -45,7 +45,7 @@
     <unit id="4371680625121499898">
       <notes>
         <note category="location">src/app/app.routes.ts:44</note>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:2,4</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:3,4</note>
       </notes>
       <segment>
         <source>Reset your password</source>
@@ -54,7 +54,7 @@
     <unit id="4200328509857455180">
       <notes>
         <note category="location">src/app/app.routes.ts:50</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:6,9</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:7,8</note>
       </notes>
       <segment>
         <source>Choose a new password</source>
@@ -484,6 +484,14 @@
         <source>A number</source>
       </segment>
     </unit>
+    <unit id="3394949791025108931">
+      <notes>
+        <note category="location">src/app/core/password-policy/password-policy.store.ts:32</note>
+      </notes>
+      <segment>
+        <source>A special character: <ph id="0" equiv="PH" disp="specials.join(&apos; &apos;)"/></source>
+      </segment>
+    </unit>
     <unit id="8842961993937567054">
       <notes>
         <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
@@ -495,7 +503,7 @@
     <unit id="6431999562173160490">
       <notes>
         <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:99,100</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:101,102</note>
         <note category="location">src/app/layout/brand/brand.component.ts:16,17</note>
       </notes>
       <segment>
@@ -506,7 +514,7 @@
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:34</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:8</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:44,45</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:45,46</note>
         <note category="location">src/app/layout/app-shell/nav.ts:57</note>
       </notes>
       <segment>
@@ -525,7 +533,7 @@
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:35</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:9</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:48,49</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:50,51</note>
         <note category="location">src/app/layout/app-shell/nav.ts:58</note>
       </notes>
       <segment>
@@ -803,7 +811,7 @@
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:32</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:125,126</note>
         <note category="location">src/app/features/catalog/components/course-table.component.ts:25,26</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:38,39</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:42,43</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:5,6</note>
       </notes>
       <segment>
@@ -813,7 +821,7 @@
     <unit id="8969302153088129063">
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:22,23</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:40,41</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:44,45</note>
       </notes>
       <segment>
         <source>Choose your degree course</source>
@@ -828,7 +836,7 @@
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:83</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:66,67</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:73,74</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:89</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:93</note>
       </notes>
       <segment>
         <source>Required.</source>
@@ -839,7 +847,7 @@
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:30,31</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:137,138</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:70,71</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:48,49</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:53,54</note>
       </notes>
       <segment>
         <source>Study plan regulation</source>
@@ -848,7 +856,7 @@
     <unit id="4942861631888817866">
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:32,33</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:50,51</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:55,56</note>
       </notes>
       <segment>
         <source>Leave <ph id="0" equiv="INTERPOLATION" disp="{{ defaultOrdering }}"/> unless your faculty says otherwise.</source>
@@ -926,7 +934,7 @@
     <unit id="6962699013778688473">
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:125</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:132</note>
       </notes>
       <segment>
         <source>Continue</source>
@@ -969,6 +977,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:11,12</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:44,45</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:67,68</note>
       </notes>
       <segment>
         <source>Personal data</source>
@@ -994,7 +1003,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:16</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:56,57</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:79,80</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:85,86</note>
       </notes>
       <segment>
         <source>Date of birth</source>
@@ -1004,7 +1013,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:17</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:61,62</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:84,85</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:90,91</note>
       </notes>
       <segment>
         <source>Tax code</source>
@@ -1071,6 +1080,7 @@
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:45,46</note>
         <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:30</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:71,72</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:100,101</note>
       </notes>
       <segment>
         <source>Address</source>
@@ -1080,7 +1090,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:51,52</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:83,84</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:105,106</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:112,113</note>
       </notes>
       <segment>
         <source>Postcode</source>
@@ -1090,7 +1100,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:57,58</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:78,79</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:100,101</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:107,108</note>
       </notes>
       <segment>
         <source>City</source>
@@ -1108,7 +1118,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:71,72</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:66,67</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:89,90</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:95,96</note>
       </notes>
       <segment>
         <source>Phone</source>
@@ -1128,7 +1138,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:75</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:80</note>
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:38</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:37</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:41</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:47</note>
       </notes>
       <segment>
@@ -1195,7 +1205,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:21</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:116</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:19</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:21</note>
       </notes>
       <segment>
         <source>The postcode has 5 digits.</source>
@@ -1221,7 +1231,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:24</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:115</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:20</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:22</note>
       </notes>
       <segment>
         <source>Use 7 to 15 digits, optionally starting with +.</source>
@@ -1286,7 +1296,7 @@
     <unit id="3162618503659948317">
       <notes>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:20,21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:55,56</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:60,61</note>
       </notes>
       <segment>
         <source>Invitation code</source>
@@ -1393,7 +1403,7 @@
       <notes>
         <note category="location">src/app/features/admin/models/admin.model.ts:10</note>
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:3,5</note>
-        <note category="location">src/app/features/home/pages/home/home.page.html:52,53</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:55,56</note>
         <note category="location">src/app/layout/app-shell/nav.ts:59</note>
       </notes>
       <segment>
@@ -1889,7 +1899,7 @@
     <unit id="3588415639242079458">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:64,65</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:27,28</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:31,32</note>
       </notes>
       <segment>
         <source>New password</source>
@@ -1898,7 +1908,7 @@
     <unit id="4090397809938511956">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:69,70</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:32,33</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:36,37</note>
       </notes>
       <segment>
         <source>Repeat the new password</source>
@@ -1907,8 +1917,8 @@
     <unit id="3560118364036586684">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:71,72</note>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:34,35</note>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:33,34</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:38,39</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:37,38</note>
       </notes>
       <segment>
         <source>The two passwords are different.</source>
@@ -2580,8 +2590,8 @@
     <unit id="1890300073702152532">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:10</note>
-        <note category="location">src/app/features/login/pages/login/login.page.html:17,18</note>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:17,18</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:21,22</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:20,21</note>
       </notes>
       <segment>
         <source>E-mail</source>
@@ -2924,8 +2934,8 @@
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:111</note>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:20,21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:90</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:23,24</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:94</note>
       </notes>
       <segment>
         <source>Enter a valid e-mail address.</source>
@@ -4056,7 +4066,7 @@
     <unit id="3040728251983518441">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:12,13</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:30,31</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:34,35</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chalkboard-user&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Professor </source>
@@ -4105,7 +4115,7 @@
     <unit id="5342432350421167093">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:46,47</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:69,70</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:75,76</note>
       </notes>
       <segment>
         <source>First name</source>
@@ -4114,7 +4124,7 @@
     <unit id="3586674587150281199">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:51,52</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:74,75</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:80,81</note>
       </notes>
       <segment>
         <source>Last name</source>
@@ -4123,7 +4133,7 @@
     <unit id="1489529088540992154">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:73,74</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:95,96</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:102,103</note>
       </notes>
       <segment>
         <source>Street address</source>
@@ -4132,7 +4142,7 @@
     <unit id="516176798986294299">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:88,89</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:110,111</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:117,118</note>
       </notes>
       <segment>
         <source>Country</source>
@@ -4141,7 +4151,7 @@
     <unit id="8122799995985237115">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:90,91</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:112,113</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:119,120</note>
       </notes>
       <segment>
         <source>Choose a country</source>
@@ -4370,6 +4380,7 @@
     <unit id="2928406572614466672">
       <notes>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:64,65</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:49,50</note>
       </notes>
       <segment>
         <source>The degree courses couldn&apos;t be loaded. Reload the page.</source>
@@ -5442,7 +5453,7 @@
     </unit>
     <unit id="6732612016070584110">
       <notes>
-        <note category="location">src/app/features/home/pages/home/home.page.html:45,46</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:46,47</note>
       </notes>
       <segment>
         <source>See your study plan, swap elective courses, book exams and accept or refuse each grade.</source>
@@ -5450,7 +5461,7 @@
     </unit>
     <unit id="7789169728188266405">
       <notes>
-        <note category="location">src/app/features/home/pages/home/home.page.html:49,50</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:51,52</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:2,4</note>
       </notes>
       <segment>
@@ -5459,7 +5470,7 @@
     </unit>
     <unit id="1385565586623848181">
       <notes>
-        <note category="location">src/app/features/home/pages/home/home.page.html:53,54</note>
+        <note category="location">src/app/features/home/pages/home/home.page.html:56,57</note>
       </notes>
       <segment>
         <source>Manage student and staff accounts and invite new professors.</source>
@@ -5529,9 +5540,17 @@
         <source>2 Jul</source>
       </segment>
     </unit>
+    <unit id="7351296317791577978">
+      <notes>
+        <note category="location">src/app/features/login/pages/login/login.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Your study plan, exams and booklet in one place.</source>
+      </segment>
+    </unit>
     <unit id="7028826171776264569">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:8,9</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:12,13</note>
       </notes>
       <segment>
         <source>Your password has expired. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/forgot-password&quot;&gt;" dispEnd="&lt;/a&gt;">Choose a new one</pc> with the link we send by e-mail, then sign in.</source>
@@ -5539,8 +5558,8 @@
     </unit>
     <unit id="1431416938026210429">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:22,23</note>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:26,27</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:26,27</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:30,31</note>
       </notes>
       <segment>
         <source>Password</source>
@@ -5548,7 +5567,7 @@
     </unit>
     <unit id="2012659005494284050">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:23,24</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:27,28</note>
       </notes>
       <segment>
         <source>Forgot your password?</source>
@@ -5556,7 +5575,7 @@
     </unit>
     <unit id="1041104936823929398">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:28</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:32</note>
       </notes>
       <segment>
         <source>Signing in…</source>
@@ -5564,7 +5583,7 @@
     </unit>
     <unit id="475077506966252387">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:32,33</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:36,37</note>
       </notes>
       <segment>
         <source>or continue with</source>
@@ -5572,7 +5591,7 @@
     </unit>
     <unit id="1229177627448949723">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:34,35</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:38,39</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-brands fa-google&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Google</source>
@@ -5580,7 +5599,7 @@
     </unit>
     <unit id="2705746330039802078">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:35,37</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:39,41</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-brands fa-github&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> GitHub</source>
@@ -5588,7 +5607,7 @@
     </unit>
     <unit id="5994331396624807015">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.html:39,41</note>
+        <note category="location">src/app/features/login/pages/login/login.page.html:43,45</note>
       </notes>
       <segment>
         <source>New here? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/registration&quot;&gt;" dispEnd="&lt;/a&gt;">Create an account</pc></source>
@@ -5626,26 +5645,26 @@
         <source>Sign-in failed. Try again.</source>
       </segment>
     </unit>
-    <unit id="4223493066702392849">
-      <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:8,9</note>
-      </notes>
-      <segment>
-        <source>If an account exists for that address, it will receive a link to choose a new password. The link expires after a short time.</source>
-      </segment>
-    </unit>
     <unit id="347600916238841022">
       <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:11,12</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:4,5</note>
       </notes>
       <segment>
         <source>Enter the e-mail you sign in with. We&apos;ll send you a link to choose a new password.</source>
       </segment>
     </unit>
+    <unit id="4223493066702392849">
+      <notes>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:12,13</note>
+      </notes>
+      <segment>
+        <source>If an account exists for that address, it will receive a link to choose a new password. The link expires after a short time.</source>
+      </segment>
+    </unit>
     <unit id="7606672167560356784">
       <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:24</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:125</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:27</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:132</note>
       </notes>
       <segment>
         <source>Sending…</source>
@@ -5653,7 +5672,7 @@
     </unit>
     <unit id="5111842031822965750">
       <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:24</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:27</note>
       </notes>
       <segment>
         <source>Send reset link</source>
@@ -5661,8 +5680,8 @@
     </unit>
     <unit id="4939428286618017421">
       <notes>
-        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:30,31</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:12,13</note>
+        <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:33,34</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:15,16</note>
       </notes>
       <segment>
         <source>Back to sign in</source>
@@ -5678,7 +5697,7 @@
     </unit>
     <unit id="8610901124282440513">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:3,4</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:4,5</note>
       </notes>
       <segment>
         <source>Choose your password</source>
@@ -5686,15 +5705,23 @@
     </unit>
     <unit id="3327761427909917831">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:4,5</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:5,6</note>
       </notes>
       <segment>
         <source>Your UniJourney account is ready: choose the password you will sign in with.</source>
       </segment>
     </unit>
+    <unit id="383680840700508250">
+      <notes>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:8,10</note>
+      </notes>
+      <segment>
+        <source>Once it is saved, you&apos;ll have to sign in again on every device.</source>
+      </segment>
+    </unit>
     <unit id="3031178146602308131">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:13,14</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:17,18</note>
       </notes>
       <segment>
         <source>This link is incomplete. Open the link from the e-mail again, or <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/forgot-password&quot;&gt;" dispEnd="&lt;/a&gt;">request a new one</pc>.</source>
@@ -5702,7 +5729,7 @@
     </unit>
     <unit id="6636303735153338634">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:18</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:22</note>
       </notes>
       <segment>
         <source>Your password is set: you can sign in.</source>
@@ -5710,7 +5737,7 @@
     </unit>
     <unit id="9146510295912883664">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:18,19</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:22,23</note>
       </notes>
       <segment>
         <source>Your password has been changed.</source>
@@ -5718,7 +5745,7 @@
     </unit>
     <unit id="4591169383100169155">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:37</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:41</note>
       </notes>
       <segment>
         <source>Save new password</source>
@@ -6256,9 +6283,49 @@
         <source>Appeal report</source>
       </segment>
     </unit>
+    <unit id="5355914751109344171">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>(done)</source>
+      </segment>
+    </unit>
+    <unit id="4858012274384654218">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Your details</source>
+      </segment>
+    </unit>
+    <unit id="1217173710312406122">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Confirm your e-mail</source>
+      </segment>
+    </unit>
+    <unit id="3511844626327406263">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Choose the password</source>
+      </segment>
+    </unit>
+    <unit id="1712766838030994570">
+      <notes>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Choose the password you&apos;ll sign in with.</source>
+      </segment>
+    </unit>
     <unit id="495749779520810742">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:8,9</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:13,14</note>
       </notes>
       <segment>
         <source>This link is incomplete. Open the link from the e-mail again, or <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/registration&quot;&gt;" dispEnd="&lt;/a&gt;">register again</pc>.</source>
@@ -6266,7 +6333,7 @@
     </unit>
     <unit id="924756965199827162">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:12,13</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:17,18</note>
       </notes>
       <segment>
         <source>Your account is active.</source>
@@ -6274,23 +6341,15 @@
     </unit>
     <unit id="7784663666826716785">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:15,18</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:20,23</note>
       </notes>
       <segment>
         <source>Your <pc id="0" equivStart="START_BLOCK_IF" equivEnd="CLOSE_BLOCK_IF" type="other" dispStart="@if (created.role === &apos;STUDENT&apos;) {" dispEnd="}">student register number</pc><pc id="1" equivStart="START_BLOCK_ELSE" equivEnd="CLOSE_BLOCK_ELSE" type="other" dispStart="@else {" dispEnd="}">professor code</pc> is <pc id="2" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;badge badge--primary code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="3" equiv="INTERPOLATION" disp="{{ created.referenceCode }}"/></pc>. Keep it: you&apos;ll need it at exams.</source>
       </segment>
     </unit>
-    <unit id="1712766838030994570">
-      <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:20,21</note>
-      </notes>
-      <segment>
-        <source>Choose the password you&apos;ll sign in with.</source>
-      </segment>
-    </unit>
     <unit id="702100299903372480">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:31,32</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:35,36</note>
       </notes>
       <segment>
         <source>Repeat the password</source>
@@ -6298,7 +6357,7 @@
     </unit>
     <unit id="2037539283265259139">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:36</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:40</note>
       </notes>
       <segment>
         <source>Activating…</source>
@@ -6306,7 +6365,7 @@
     </unit>
     <unit id="8035236875410017721">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:36</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:40</note>
       </notes>
       <segment>
         <source>Activate account</source>
@@ -6314,7 +6373,7 @@
     </unit>
     <unit id="1994992636424561057">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:55</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:56</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Register again.</source>
@@ -6322,7 +6381,7 @@
     </unit>
     <unit id="2224947564116830026">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:2,4</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:3,4</note>
       </notes>
       <segment>
         <source>Create your account</source>
@@ -6330,7 +6389,7 @@
     </unit>
     <unit id="6781072732106736456">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:8,9</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:11,12</note>
       </notes>
       <segment>
         <source>Check your e-mail: we sent the next step to <pc id="0" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong&gt;" dispEnd="&lt;/strong&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ email }}"/></pc>.</source>
@@ -6338,7 +6397,7 @@
     </unit>
     <unit id="4112906908184108874">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:10,11</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:13,14</note>
       </notes>
       <segment>
         <source>Open the link in the e-mail within 24 hours to choose your password and activate the account. If you don&apos;t see it, look in the spam folder.</source>
@@ -6346,7 +6405,7 @@
     </unit>
     <unit id="423394666138499797">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:11,12</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:14,15</note>
       </notes>
       <segment>
         <source>If this address already has an account, the e-mail tells you how to add the profile to it instead.</source>
@@ -6354,7 +6413,7 @@
     </unit>
     <unit id="3635609411430302335">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:17,18</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:20,21</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-brands fa-google&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sign up with Google</source>
@@ -6362,7 +6421,7 @@
     </unit>
     <unit id="6835125619962168552">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:18,20</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:21,23</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-brands fa-github&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sign up with GitHub</source>
@@ -6370,15 +6429,23 @@
     </unit>
     <unit id="7478388476168261924">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:20,22</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:23,25</note>
       </notes>
       <segment>
         <source>or fill in your details</source>
       </segment>
     </unit>
+    <unit id="4942682230917981623">
+      <notes>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Studies or teaching</source>
+      </segment>
+    </unit>
     <unit id="8954852860530283826">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:24,25</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:28,29</note>
       </notes>
       <segment>
         <source>I am a</source>
@@ -6386,7 +6453,7 @@
     </unit>
     <unit id="8226820042437584090">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:27,28</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:31,32</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-user-graduate&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Student </source>
@@ -6394,7 +6461,7 @@
     </unit>
     <unit id="3496109727668777069">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:33,34</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:37,38</note>
       </notes>
       <segment>
         <source>Administrator accounts are created by another administrator.</source>
@@ -6402,7 +6469,7 @@
     </unit>
     <unit id="6697769531979349096">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:57,58</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:62,63</note>
       </notes>
       <segment>
         <source>An administrator sends it to you. It works once, with the e-mail it was issued for.</source>
@@ -6410,7 +6477,7 @@
     </unit>
     <unit id="5217039073228924923">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:63,64</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:69,70</note>
       </notes>
       <segment>
         <source>E-mail (you&apos;ll sign in with it)</source>
@@ -6418,7 +6485,7 @@
     </unit>
     <unit id="4806835648552379794">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:65,66</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:71,72</note>
       </notes>
       <segment>
         <source>We&apos;ll send you a link to confirm it and choose your password.</source>
@@ -6426,7 +6493,7 @@
     </unit>
     <unit id="4155606867351787079">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:132,134</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:139,141</note>
       </notes>
       <segment>
         <source>Already registered? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/login&quot;&gt;" dispEnd="&lt;/a&gt;">Sign in</pc></source>
@@ -6434,7 +6501,7 @@
     </unit>
     <unit id="6002319401370573399">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:92</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:96</note>
       </notes>
       <segment>
         <source>The tax code has 16 characters.</source>
@@ -6442,7 +6509,7 @@
     </unit>
     <unit id="5467034716675865689">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:92</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:96</note>
       </notes>
       <segment>
         <source>Too long.</source>
@@ -6450,8 +6517,8 @@
     </unit>
     <unit id="791330019174254259">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:94</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:95</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:98</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:99</note>
       </notes>
       <segment>
         <source>Invalid value.</source>
@@ -6459,7 +6526,7 @@
     </unit>
     <unit id="7102332350443862363">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:101</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:105</note>
       </notes>
       <segment>
         <source>Some fields need your attention.</source>
@@ -6467,7 +6534,7 @@
     </unit>
     <unit id="5321104880516030969">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:116</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:120</note>
       </notes>
       <segment>
         <source>Registration failed. Try again.</source>
@@ -6801,7 +6868,7 @@
     </unit>
     <unit id="2062146125214947029">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:100,101</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:102,103</note>
       </notes>
       <segment>
         <source>info@universityapp.com</source>
@@ -6809,7 +6876,7 @@
     </unit>
     <unit id="1536087519743707362">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:113</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.html:115</note>
         <note category="location">src/app/layout/app-shell/notifications-menu.component.ts:29,30</note>
         <note category="location">src/app/shared/toast-container/toast-container.component.html:7</note>
       </notes>
@@ -6986,6 +7053,22 @@
       </notes>
       <segment>
         <source>Password requirements</source>
+      </segment>
+    </unit>
+    <unit id="3450012256153369330">
+      <notes>
+        <note category="location">src/app/shared/password-rules/password-rules.component.html:5</note>
+      </notes>
+      <segment>
+        <source>: met</source>
+      </segment>
+    </unit>
+    <unit id="2738094574485789115">
+      <notes>
+        <note category="location">src/app/shared/password-rules/password-rules.component.html:5</note>
+      </notes>
+      <segment>
+        <source>: not met</source>
       </segment>
     </unit>
     <unit id="8074581363972631263">

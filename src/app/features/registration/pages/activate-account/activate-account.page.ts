@@ -6,13 +6,14 @@ import { RouterLink } from '@angular/router';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
+import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /** Second step of the registration: from the e-mail link the user chooses a password and the account is created. */
 @Component({
   selector: 'app-activate-account',
-  imports: [ReactiveFormsModule, RouterLink, PasswordRulesComponent],
+  imports: [ReactiveFormsModule, RouterLink, PasswordRulesComponent, RegistrationStepsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './activate-account.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',

@@ -1,40 +1,45 @@
 <div class="auth">
-  <h1 i18n>Sign in</h1>
-
-  <section class="panel">
-    @if (passwordExpired()) {
-      <div class="alert alert--warning" role="alert">
-        <i class="fa-solid fa-hourglass-end" aria-hidden="true"></i>
-        <span i18n>Your password has expired. <a routerLink="/forgot-password">Choose a new one</a> with the link we send by e-mail, then sign in.</span>
-      </div>
-    }
-    @if (error(); as error) {
-      <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
-    }
-
-    <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-      <div class="field">
-        <label i18n for="username">E-mail</label>
-        <input id="username" type="email" formControlName="username" autocomplete="username" required />
-      </div>
-      <div class="field">
-        <div class="spread">
-          <label i18n for="password">Password</label>
-          <a i18n routerLink="/forgot-password" class="small">Forgot your password?</a>
-        </div>
-        <input id="password" type="password" formControlName="password" autocomplete="current-password" required />
-      </div>
-      <button class="btn btn--primary btn--block" type="submit" [disabled]="submitting()">
-        @if (submitting()) {<ng-container i18n>Signing in…</ng-container>} @else {<ng-container i18n>Sign in</ng-container>}
-      </button>
-    </form>
-
-    <p i18n class="divider">or continue with</p>
-    <div class="providers">
-      <a i18n class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</a>
-      <a i18n class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-    </div>
+  <section class="hero">
+    <h1 i18n>Sign in</h1>
+    <p i18n>Your study plan, exams and booklet in one place.</p>
   </section>
 
-  <p i18n class="foot">New here? <a routerLink="/registration">Create an account</a></p>
+  <div class="form-side">
+    <section class="panel">
+      @if (passwordExpired()) {
+        <div class="alert alert--warning" role="alert">
+          <i class="fa-solid fa-hourglass-end" aria-hidden="true"></i>
+          <span i18n>Your password has expired. <a routerLink="/forgot-password">Choose a new one</a> with the link we send by e-mail, then sign in.</span>
+        </div>
+      }
+      @if (error(); as error) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+      }
+
+      <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label i18n for="username">E-mail</label>
+          <input id="username" type="email" formControlName="username" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <div class="spread">
+            <label i18n for="password">Password</label>
+            <a i18n routerLink="/forgot-password" class="small">Forgot your password?</a>
+          </div>
+          <input id="password" type="password" formControlName="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" [disabled]="submitting()">
+          @if (submitting()) {<ng-container i18n>Signing in…</ng-container>} @else {<ng-container i18n>Sign in</ng-container>}
+        </button>
+      </form>
+
+      <p i18n class="divider">or continue with</p>
+      <div class="providers">
+        <a i18n class="btn" [href]="providers.google"><i class="fa-brands fa-google" aria-hidden="true"></i> Google</a>
+        <a i18n class="btn" [href]="providers.github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+      </div>
+    </section>
+
+    <p i18n class="foot">New here? <a routerLink="/registration">Create an account</a></p>
+  </div>
 </div>
