@@ -1,13 +1,10 @@
-.result { display: flex; flex-direction: column; gap: var(--space-5); border-top: 3px solid var(--color-danger); }
-.result.passed { border-top-color: var(--color-success); }
-
 .score { display: flex; align-items: baseline; gap: var(--space-3); flex-wrap: wrap; }
 
 .grade {
-  font-family: var(--font-serif); font-size: 4.5rem; font-weight: 600; line-height: 1;
-  &.honours { color: var(--color-seal); }
+  font-family: var(--font-serif); font-size: clamp(4.5rem, 12vw, 6.5rem); font-weight: 600; line-height: 1;
+  &.honours { color: var(--color-hero-seal); }
   &.fail { font-size: var(--text-3xl); color: var(--color-danger); }
   abbr { text-decoration: none; font-size: 0.45em; vertical-align: super; }
 }
 
-.decision { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--color-line); }
+.decision { display: flex; flex-direction: column; gap: var(--space-3); }

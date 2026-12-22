@@ -4,6 +4,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { longDateFormatter } from '../../../../shared/long-date';
+import { DateTileComponent } from '../../../../shared/ui/date-tile.component';
+import { DaysLeftComponent } from '../../../../shared/ui/days-left.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
@@ -15,7 +18,7 @@ import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 /** Exam sessions of the courses in the student's plan; "Book" appears while the backend allows it. */
 @Component({
   selector: 'app-appeals-available',
-  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DateTileComponent, DaysLeftComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './appeals-available.component.html',
 })
@@ -23,6 +26,7 @@ export class AppealsAvailableComponent {
   protected readonly appealCfu = appealCfu;
   private readonly service = inject(ExaminationAppealService);
   private readonly toast = inject(ToastService);
+  private readonly longDate = longDateFormatter();
 
   protected readonly appeals = rxResource({ stream: () => this.service.getAvailableAppeals() });
   protected readonly sorted = computed(() => [...(this.appeals.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)));
@@ -39,7 +43,7 @@ export class AppealsAvailableComponent {
       next: () => {
         this.busyId.set(null);
         this.appeals.update((list) => list?.filter((a) => a.id !== appeal.id));
-        this.toast.success($localize`Booked: ${appealLabel(appeal)}, ${appeal.date}.`);
+        this.toast.success($localize`Booked: ${appealLabel(appeal)}, ${this.longDate(appeal.date)}.`);
       },
       error: (err: ApiError) => {
         this.busyId.set(null);

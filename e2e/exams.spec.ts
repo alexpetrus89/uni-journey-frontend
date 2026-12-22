@@ -14,6 +14,11 @@ const STUDENT = 'alessio.deluca@unijourney.test';
 const REGISTER = '100007';
 const PROFESSOR = 'davide.ricci@unijourney.test';
 
+/** A row of a student's list; the professor's pages have tables. */
+function item(page: Page, course: RegExp): Locator {
+  return page.getByRole('listitem').filter({ hasText: course });
+}
+
 function row(page: Page, course: RegExp): Locator {
   return page.getByRole('row').filter({ hasText: course });
 }
@@ -24,20 +29,20 @@ test.describe('exams', () => {
     await signIn(page, STUDENT);
 
     await page.goto('/user_student/examinations/appeals/available');
-    await expect(row(page, course)).toBeVisible();
+    await expect(item(page, course)).toBeVisible();
     await expectAccessible(page);
-    await row(page, course).getByRole('button', { name: 'Book', exact: true }).click();
+    await item(page, course).getByRole('button', { name: 'Book', exact: true }).click();
     await expect(page.getByText(/^Booked: circuiti elettronici 2/i)).toBeVisible();
-    await expect(row(page, course)).toHaveCount(0);
+    await expect(item(page, course)).toHaveCount(0);
 
     await page.goto('/user_student/examinations/appeals/booked');
-    await row(page, course).getByRole('button', { name: 'Cancel booking' }).click();
+    await item(page, course).getByRole('button', { name: 'Cancel booking' }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel booking' }).click();
-    await expect(row(page, course)).toHaveCount(0);
+    await expect(item(page, course)).toHaveCount(0);
 
     // the place is free again
     await page.goto('/user_student/examinations/appeals/available');
-    await expect(row(page, course).getByRole('button', { name: 'Book', exact: true })).toBeVisible();
+    await expect(item(page, course).getByRole('button', { name: 'Book', exact: true })).toBeVisible();
   });
 
   test('a professor records a grade and the student receives it', async ({ page, browser }) => {
@@ -61,7 +66,7 @@ test.describe('exams', () => {
       const studentPage = await studentContext.newPage();
       await signIn(studentPage, STUDENT);
       await studentPage.goto('/user_student/examinations/outcomes');
-      await expect(row(studentPage, course).getByText('27', { exact: true })).toBeVisible();
+      await expect(item(studentPage, course).getByText('27', { exact: true })).toBeVisible();
     } finally {
       await studentContext.close();
     }
@@ -77,7 +82,7 @@ test.describe('exams', () => {
     await expect(record.filter({ hasText: course })).toHaveCount(0);
 
     await page.goto('/user_student/examinations/outcomes');
-    await row(page, course).getByRole('link', { name: 'Review' }).click();
+    await item(page, course).getByRole('link', { name: 'Decide' }).click();
     await expect(page.getByRole('button', { name: 'Accept and record' })).toBeVisible();
     await expectAccessible(page);
     await page.getByRole('button', { name: 'Accept and record' }).click();
@@ -88,6 +93,6 @@ test.describe('exams', () => {
     // the decision is taken: the result no longer waits for one
     await page.goto('/user_student/examinations/outcomes');
     await expect(page.getByRole('heading', { name: 'Results' })).toBeVisible();
-    await expect(row(page, course)).toHaveCount(0);
+    await expect(item(page, course)).toHaveCount(0);
   });
 });

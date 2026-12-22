@@ -10,32 +10,50 @@
       <a i18n class="btn btn--primary" routerLink="/user_student/examinations/appeals/available">Book an exam</a>
     </ui-empty-state>
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
-          </thead>
-          <tbody>
-            @for (appeal of sorted(); track appeal.id) {
-              <tr>
-                <td class="nowrap">{{ appeal.date }}</td>
-                <td><strong>{{ appeal | appealLabel }}</strong><br /><span class="muted">{{ appeal.degreeCourse }}</span></td>
-                <td class="muted">{{ appeal.description }}</td>
-                <td class="actions">
-                  @if (canCancel(appeal)) {
-                    <button class="btn btn--danger btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="cancel(appeal)">
-                      @if (busyId() === appeal.id) {<ng-container i18n>Cancelling…</ng-container>} @else {<ng-container i18n>Cancel booking</ng-container>}
-                    </button>
-                  } @else {
-                    <span i18n class="badge">Exam day reached</span>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    <section class="panel" aria-labelledby="upcoming-title">
+      <header class="spread">
+        <h2 i18n id="upcoming-title">Your next exams</h2>
+        <a i18n routerLink="/user_student/examinations/appeals/available">Book an exam</a>
+      </header>
+      <ul class="list list--wrap">
+        @for (appeal of upcoming(); track appeal.id) {
+          <li>
+            <ui-date-tile [date]="appeal.date" />
+            <span class="what">
+              <strong class="course-name" [id]="'appeal-' + appeal.id">{{ appeal | appealLabel }}</strong>
+              @if (appeal.description) { <span class="muted small">{{ appeal.description }}</span> }
+            </span>
+            <span class="row-end">
+              <ui-days-left [date]="appeal.date" />
+              @if (canCancel(appeal)) {
+                <button class="btn btn--danger btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="cancel(appeal)"
+                        [attr.aria-describedby]="'appeal-' + appeal.id">
+                  @if (busyId() === appeal.id) {<ng-container i18n>Cancelling…</ng-container>} @else {<ng-container i18n>Cancel booking</ng-container>}
+                </button>
+              }
+            </span>
+          </li>
+        } @empty {
+          <li i18n class="muted">No exam booked.</li>
+        }
+      </ul>
     </section>
+
+    @if (past().length > 0) {
+      <details class="panel past fold">
+        <summary><h2 i18n>Past exam sessions</h2> <span class="badge">{{ past().length }}</span></summary>
+        <ul class="list">
+          @for (appeal of past(); track appeal.id) {
+            <li>
+              <span class="what">
+                <strong class="course-name">{{ appeal | appealLabel }}</strong>
+                @if (appeal.description) { <span class="muted small">{{ appeal.description }}</span> }
+              </span>
+              <time class="muted small nowrap" [attr.datetime]="appeal.date">{{ appeal.date | date: 'mediumDate' }}</time>
+            </li>
+          }
+        </ul>
+      </details>
+    }
   }
 </div>

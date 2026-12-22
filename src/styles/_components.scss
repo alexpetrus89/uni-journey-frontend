@@ -294,6 +294,14 @@ a.figure:hover .figure__label { color: var(--color-primary); }
   }
 }
 
+// ---------- fold (a <details> with its arrow) -------------------------------
+.fold {
+  > summary { display: flex; align-items: center; gap: var(--space-3); cursor: pointer; list-style: none; }
+  > summary::-webkit-details-marker { display: none; }
+  > summary::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border: solid var(--color-ink-muted); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--duration-fast); }
+  &[open] > summary::before { transform: rotate(45deg); }
+}
+
 // ---------- progress ------------------------------------------------------
 .meter {
   height: 0.5rem;
@@ -353,6 +361,14 @@ a.figure:hover .figure__label { color: var(--color-primary); }
 .tile--grade abbr { text-decoration: none; font-size: 0.75em; }
 .tile--failed { background: var(--color-danger-soft); color: var(--color-danger); }
 .what { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.row-end { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+// phone: what can be done goes on a line of its own, under the name
+.list--wrap > li {
+  @media (max-width: 640px) {
+    flex-wrap: wrap;
+    .row-end { flex-basis: 100%; padding-inline-start: calc(3.25rem + var(--space-3)); justify-content: space-between; }
+  }
+}
 // the catalogue stores course names in lower case
 .course-name { display: block; &::first-letter { text-transform: uppercase; } }
 .list .small { font-size: var(--text-xs); }

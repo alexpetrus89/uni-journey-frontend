@@ -61,7 +61,7 @@
         <p i18n class="muted">Your courses couldn't be loaded</p>
       } @else {
         @for (degree of coursesByDegree(); track degree.name) {
-          <details class="degree" [open]="fewCourses()">
+          <details class="degree fold" [open]="fewCourses()">
             <summary><span class="degree__name">{{ degree.name }}</span> <span class="badge">{{ degree.courses.length }}</span></summary>
             <ul class="list">
               @for (course of degree.courses; track course.id + (course.moduleId ?? '')) {

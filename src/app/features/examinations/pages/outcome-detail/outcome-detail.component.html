@@ -2,20 +2,29 @@
   @if (outcome.isLoading()) {
     <ui-loading [rows]="5" />
   } @else if (current(); as outcome) {
-    <ui-page-header [title]="outcome.appeal | appealLabel" [description]="outcome.appeal.degreeCourse + ' · exam of ' + outcome.appeal.date"
-                    back="/user_student/examinations/outcomes" backLabel="All results" />
+    <ui-page-header [title]="outcome.appeal | appealLabel" [description]="examOf(outcome)"
+                    back="/user_student/examinations/outcomes" i18n-backLabel backLabel="All results" />
 
-    <section class="panel result" [class.passed]="result() === 'PASSED'">
+    <section class="result" [class.hero]="result() === 'PASSED'" [class.panel]="result() !== 'PASSED'" i18n-aria-label aria-label="Result">
       <div class="score">
         @if (result() === 'PASSED') {
           <span class="grade" [class.honours]="outcome.withHonors">{{ outcome.grade }}@if (outcome.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}</span>
-          <span i18n class="muted">out of 30{{ outcome.withHonors ? ', cum laude' : '' }}</span>
+          <span i18n>out of 30{{ outcome.withHonors ? ', cum laude' : '' }}</span>
         } @else {
           <span class="grade fail">{{ label[result()!] }}</span>
           @if (result() === 'INSUFFICIENT') { <span i18n class="muted">Grade {{ outcome.grade }}, the pass mark is 18</span> }
         }
       </div>
 
+      @if (averages(); as average) {
+        <dl class="hero__numbers">
+          <div><dt i18n>Your average now</dt><dd>{{ average.now | number: '1.0-2' }}</dd></div>
+          <div><dt i18n>If you accept</dt><dd>{{ average.accepting | number: '1.0-2' }}</dd></div>
+        </dl>
+      }
+    </section>
+
+    <section class="panel" i18n-aria-label aria-label="Your decision">
       @if (canAccept() || canResolve()) {
         <div class="decision">
           @if (result() === 'PASSED') {
