@@ -64,13 +64,7 @@
           @for (outcome of nextOutcomes(); track outcome.id) {
             @let result = resultOf(outcome);
             <li>
-              @if (result === 'PASSED') {
-                <span class="tile tile--grade" [class.honours]="outcome.withHonors">
-                  {{ outcome.grade }}@if (outcome.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}
-                </span>
-              } @else {
-                <span class="tile tile--failed" aria-hidden="true"><i class="fa-solid fa-xmark"></i></span>
-              }
+              <app-grade-tile [outcome]="outcome" />
               <span class="what">
                 <strong class="course-name" [id]="'outcome-' + outcome.id">{{ outcome.appeal | appealLabel }}</strong>
                 <span class="muted small">@if (result !== 'PASSED') {{{ resultLabel[result] }} · }{{ outcome.appeal.date | date: 'longDate' }}</span>

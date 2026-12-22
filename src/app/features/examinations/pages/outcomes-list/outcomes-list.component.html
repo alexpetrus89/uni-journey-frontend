@@ -1,7 +1,9 @@
 <div class="page">
   <ui-page-header i18n-title i18n-description title="Results" description="Grades from your exams. Accept a passing grade to record it in your booklet, or refuse it and retake the exam.">
-    <label i18n class="visually-hidden" for="search">Search results</label>
-    <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by course or date" [value]="query()" (input)="query.set($any($event.target).value)" />
+    @if (searchable()) {
+      <label i18n class="visually-hidden" for="search">Search results</label>
+      <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by course or date" [value]="query()" (input)="query.set($any($event.target).value)" />
+    }
   </ui-page-header>
 
   @if (outcomes.isLoading()) {
@@ -11,32 +13,25 @@
   } @else if ((outcomes.value() ?? []).length === 0) {
     <ui-empty-state i18n-title i18n-text icon="fa-square-poll-vertical" title="No result is waiting for you" text="You'll get a notification when a professor records a grade." />
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr><th i18n scope="col">Exam date</th><th i18n scope="col">Course</th><th i18n scope="col">Result</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
-          </thead>
-          <tbody>
-            @for (row of rows(); track row.outcome.id) {
-              <tr>
-                <td class="nowrap">{{ row.outcome.appeal.date }}</td>
-                <td><strong>{{ row.outcome.appeal | appealLabel }}</strong><br /><span class="muted">{{ row.outcome.appeal.degreeCourse }}</span></td>
-                <td>
-                  @if (row.result === 'PASSED') {
-                    <span class="badge badge--success">{{ row.outcome.grade }}{{ row.outcome.withHonors ? ' cum laude' : '' }}</span>
-                  } @else {
-                    <span class="badge badge--danger">{{ label[row.result] }}</span>
-                  }
-                </td>
-                <td class="actions"><a i18n class="btn btn--sm" [routerLink]="[row.outcome.id]">Review</a></td>
-              </tr>
-            } @empty {
-              <tr><td i18n colspan="4" class="muted">Nothing matches “{{ query() }}”.</td></tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    <section i18n-aria-label class="panel" aria-label="Results waiting for you">
+      <ul class="list">
+        @for (row of rows(); track row.outcome.id) {
+          <li>
+            <app-grade-tile [outcome]="row.outcome" />
+            <span class="what">
+              <strong class="course-name" [id]="'outcome-' + row.outcome.id">{{ row.outcome.appeal | appealLabel }}</strong>
+              <span class="muted small">{{ label[row.result] }} · {{ row.outcome.appeal.date | date: 'longDate' }}</span>
+            </span>
+            <span class="row-end">
+              <a class="btn btn--sm" [class.btn--primary]="row.result === 'PASSED'" [routerLink]="[row.outcome.id]" [attr.aria-describedby]="'outcome-' + row.outcome.id">
+                @if (row.result === 'PASSED') {<ng-container i18n>Decide</ng-container>} @else {<ng-container i18n>View</ng-container>}
+              </a>
+            </span>
+          </li>
+        } @empty {
+          <li i18n class="muted">Nothing matches “{{ query() }}”.</li>
+        }
+      </ul>
     </section>
   }
 </div>

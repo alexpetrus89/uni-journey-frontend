@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -7,10 +8,12 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { longDateFormatter } from '../../../../shared/long-date';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-outcome.model';
+import { averageWith, computeBookletSummary } from '../../models/examination.model';
+import { ExaminationOutcome, resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-outcome.model';
 import { ExaminationOutcomeService } from '../../services/examination-outcome.service';
 import { ExaminationService } from '../../services/examination.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
@@ -20,7 +23,7 @@ import { appealLabel } from '../../models/examination-appeal.model';
 /** One result. The available decisions are the outcome's links (`accept`, `resolve`). */
 @Component({
   selector: 'app-outcome-detail',
-  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [AppealLabelPipe, DecimalPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './outcome-detail.component.html',
   styleUrl: './outcome-detail.component.scss',
@@ -31,6 +34,8 @@ export class OutcomeDetailComponent {
   private readonly toast = inject(ToastService);
   private readonly confirm = inject(ConfirmService);
   private readonly router = inject(Router);
+
+  private readonly longDate = longDateFormatter();
 
   /** Route parameter. */
   readonly id = input.required<string>();
@@ -45,10 +50,22 @@ export class OutcomeDetailComponent {
     const outcome = valueOf(this.outcome);
     return outcome ? resolveOutcomeResult(outcome) : null;
   });
+  private readonly booklet = rxResource({ stream: () => this.exams.getBooklet() });
+  /** What the decision changes; not for a module, whose grade enters the average with its course. */
+  protected readonly averages = computed(() => {
+    const outcome = this.current();
+    const booklet = valueOf(this.booklet);
+    if (!outcome || !booklet?.length || outcome.appeal.module || !this.canAccept()) return null;
+    return { now: computeBookletSummary(booklet).weightedAverage, accepting: averageWith(booklet, outcome.grade, outcome.appeal.courseCfu) };
+  });
   protected readonly canAccept = computed(() => hasLink(valueOf(this.outcome), Rels.ACCEPT));
   protected readonly canResolve = computed(() => hasLink(valueOf(this.outcome), Rels.RESOLVE));
   protected readonly label = RESULT_LABEL;
   protected readonly busy = signal(false);
+
+  protected examOf({ appeal }: ExaminationOutcome): string {
+    return $localize`${appeal.degreeCourse}:degree: · exam of ${this.longDate(appeal.date)}:date:`;
+  }
 
   protected accept(): void {
     const outcome = valueOf(this.outcome);

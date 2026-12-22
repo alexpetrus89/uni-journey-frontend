@@ -11,6 +11,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { computeBookletSummary } from '../../../examinations/models/examination.model';
 import { ExaminationOutcome, resolveOutcomeResult, RESULT_LABEL } from '../../../examinations/models/examination-outcome.model';
+import { GradeTileComponent } from '../../../examinations/grade-tile.component';
 import { ExaminationAppealService } from '../../../examinations/services/examination-appeal.service';
 import { ExaminationOutcomeService } from '../../../examinations/services/examination-outcome.service';
 import { ExaminationService } from '../../../examinations/services/examination.service';
@@ -24,7 +25,7 @@ import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
   selector: 'app-student-home',
-  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent],
+  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, GradeTileComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './student-home.page.html',
   styleUrl: './student-home.page.scss',

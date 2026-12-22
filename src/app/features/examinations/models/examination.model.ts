@@ -69,3 +69,8 @@ export function computeBookletSummary(examinations: readonly Examination[]): Boo
     honours: examinations.filter((e) => e.withHonors).length,
   };
 }
+
+/** The weighted average the booklet would have with one more grade. */
+export function averageWith(examinations: readonly Examination[], grade: number, cfu: number): number {
+  return computeBookletSummary([...examinations, { grade, courseCfu: cfu } as Examination]).weightedAverage;
+}

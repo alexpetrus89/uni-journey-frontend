@@ -8,33 +8,30 @@
   } @else if (sorted().length === 0) {
     <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="No exam session open right now" text="Sessions appear here as soon as your professors schedule them." />
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Professor</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
-          </thead>
-          <tbody>
-            @for (appeal of sorted(); track appeal.id) {
-              <tr>
-                <td class="nowrap">{{ appeal.date }}</td>
-                <td><strong>{{ appeal | appealLabel }}</strong><br /><span i18n class="muted">{{ appeal.degreeCourse }} · {{ appealCfu(appeal) }} CFU</span></td>
-                <td>{{ appeal.professorFullName }}</td>
-                <td class="muted">{{ appeal.description }}</td>
-                <td class="actions">
-                  @if (canBook(appeal)) {
-                    <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="book(appeal)">
-                      @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
-                    </button>
-                  } @else {
-                    <span i18n class="badge">Bookings closed</span>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    <section i18n-aria-label class="panel" aria-label="Open exam sessions">
+      <ul class="list list--wrap">
+        @for (appeal of sorted(); track appeal.id) {
+          <li>
+            <ui-date-tile [date]="appeal.date" />
+            <span class="what">
+              <strong class="course-name" [id]="'appeal-' + appeal.id">{{ appeal | appealLabel }}</strong>
+              <span i18n class="muted small">{{ appealCfu(appeal) }} CFU · {{ appeal.professorFullName }}</span>
+              @if (appeal.description) { <span class="muted small">{{ appeal.description }}</span> }
+            </span>
+            <span class="row-end">
+              @if (canBook(appeal)) {
+                <ui-days-left [date]="appeal.date" />
+                <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="book(appeal)"
+                        [attr.aria-describedby]="'appeal-' + appeal.id">
+                  @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
+                </button>
+              } @else {
+                <span i18n class="badge">Bookings closed</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
     </section>
   }
 </div>

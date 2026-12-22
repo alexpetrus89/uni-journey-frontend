@@ -4506,15 +4506,6 @@
         <target>Annulla prenotazione</target>
       </segment>
     </unit>
-    <unit id="1835228120516500373">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:31,32</note>
-      </notes>
-      <segment>
-        <source>Exam day reached</source>
-        <target>Giorno dell&apos;esame raggiunto</target>
-      </segment>
-    </unit>
     <unit id="630522888571364252">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.ts:40</note>
@@ -4953,24 +4944,6 @@
       <segment>
         <source>You&apos;ll get a notification when a professor records a grade.</source>
         <target>Riceverai una notifica quando un docente registra un voto.</target>
-      </segment>
-    </unit>
-    <unit id="1255860851861553780">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:18</note>
-      </notes>
-      <segment>
-        <source>Exam date</source>
-        <target>Data dell&apos;esame</target>
-      </segment>
-    </unit>
-    <unit id="7430680760319628492">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:32,33</note>
-      </notes>
-      <segment>
-        <source>Review</source>
-        <target>Rivedi</target>
       </segment>
     </unit>
     <unit id="7175334010878043826">
@@ -7220,6 +7193,69 @@
       <segment>
         <source>{VAR_PLURAL, plural, =1 {1 booked} other {<ph id="0" equiv="INTERPOLATION"/> booked}}</source>
         <target>{VAR_PLURAL, plural, =1 {1 prenotato} other {<ph id="0" equiv="INTERPOLATION"/> prenotati}}</target>
+      </segment>
+    </unit>
+    <unit id="3023539508345848226">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Open exam sessions</source>
+        <target>Appelli aperti</target>
+      </segment>
+    </unit>
+    <unit id="5745827515300692443">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:44</note>
+      </notes>
+      <segment>
+        <source>Past exam sessions</source>
+        <target>Appelli passati</target>
+      </segment>
+    </unit>
+    <unit id="8800937105049666777">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:21</note>
+      </notes>
+      <segment>
+        <source>Your average now</source>
+        <target>La tua media oggi</target>
+      </segment>
+    </unit>
+    <unit id="2352668784590027587">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:22</note>
+      </notes>
+      <segment>
+        <source>If you accept</source>
+        <target>Se accetti</target>
+      </segment>
+    </unit>
+    <unit id="4510842317986900987">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Your decision</source>
+        <target>La tua decisione</target>
+      </segment>
+    </unit>
+    <unit id="2525020597727203056">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.ts:67</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="degree" disp="appeal.degreeCourse"/> · exam of <ph id="1" equiv="date" disp="this.longDate(appeal.date)"/></source>
+        <target><ph id="0" equiv="degree" disp="appeal.degreeCourse"/> · esame del <ph id="1" equiv="date" disp="this.longDate(appeal.date)"/></target>
+      </segment>
+    </unit>
+    <unit id="5352330161818178671">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Results waiting for you</source>
+        <target>Esiti che aspettano una tua decisione</target>
       </segment>
     </unit>
   </file>
