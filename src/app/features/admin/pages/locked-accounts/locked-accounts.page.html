@@ -31,10 +31,10 @@
                 <td>{{ item.lastFailedLogin ? (item.lastFailedLogin | date: 'medium') : '—' }}</td>
                 <td class="actions">
                   <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', item.id]"
-                     i18n-aria-label aria-label="Open the account of {{ item.firstName }} {{ item.lastName }}">Open</a>
+                     i18n-ariaLabel ariaLabel="Open the account of {{ item.firstName }} {{ item.lastName }}">Open</a>
                   @if (canUnlock(item)) {
                     <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === item.id" (click)="unlock(item)"
-                            i18n-aria-label aria-label="Unlock the account of {{ item.firstName }} {{ item.lastName }}">Unlock</button>
+                            i18n-ariaLabel ariaLabel="Unlock the account of {{ item.firstName }} {{ item.lastName }}">Unlock</button>
                   }
                 </td>
               </tr>

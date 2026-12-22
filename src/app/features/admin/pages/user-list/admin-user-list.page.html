@@ -46,14 +46,14 @@
                 <td class="num">{{ u.age }}</td>
                 <td class="actions">
                   <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', u.id]"
-                     i18n-aria-label aria-label="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
+                     i18n-ariaLabel ariaLabel="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
                   @if (canEditPermissions(u)) {
                     <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
-                       i18n-aria-label aria-label="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
+                       i18n-ariaLabel ariaLabel="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
                   }
                   @if (canDelete(u)) {
                     <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
-                            i18n-aria-label aria-label="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
+                            i18n-ariaLabel ariaLabel="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
                   }
                 </td>
               </tr>

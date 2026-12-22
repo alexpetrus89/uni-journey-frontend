@@ -42,7 +42,7 @@
                   <td class="num">{{ course.cfu }}</td>
                   <td class="actions">
                     @if (canReplace(course)) {
-                      <button i18n class="btn btn--sm" type="button" (click)="replace(course)" i18n-aria-label aria-label="Replace {{ course.name }}">
+                      <button i18n class="btn btn--sm" type="button" (click)="replace(course)" i18n-ariaLabel ariaLabel="Replace {{ course.name }}">
                         <i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace
                       </button>
                     }

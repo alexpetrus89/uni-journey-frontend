@@ -113,11 +113,11 @@
             <span class="cluster">
               @if (canRemove(a, r.role)) {
                 <button i18n class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="remove(a, r.role)"
-                        i18n-aria-label aria-label="Remove {{ r.label.toLowerCase() }} profile">Remove profile</button>
+                        i18n-ariaLabel ariaLabel="Remove {{ r.label.toLowerCase() }} profile">Remove profile</button>
               }
               @if (canAdd(a, r.role)) {
                 <button i18n class="btn btn--sm" type="button" [disabled]="busy() || (r.role === 'STUDENT' && addingStudent())"
-                        (click)="add(a, r.role)" i18n-aria-label aria-label="Add {{ r.label.toLowerCase() }} profile">Add profile</button>
+                        (click)="add(a, r.role)" i18n-ariaLabel ariaLabel="Add {{ r.label.toLowerCase() }} profile">Add profile</button>
               }
             </span>
           </li>

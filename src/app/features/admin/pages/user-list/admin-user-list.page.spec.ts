@@ -65,4 +65,12 @@ describe('AdminUserListPage', () => {
     const { page } = await render();
     expect(page.querySelector('a[href="/user_admin/accounts/u-1"]')).not.toBeNull();
   });
+
+  // an interpolated aria-label marked for translation must be written ariaLabel: Angular's i18n
+  // sets it as a DOM property, and `aria-label` is not one
+  it('names whose profile each action is about', async () => {
+    const { page } = await render();
+    expect([...page.querySelectorAll('td [aria-label]')].map((e) => e.getAttribute('aria-label')))
+      .toContain('Remove profile of Anna Rossi');
+  });
 });
