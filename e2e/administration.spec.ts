@@ -8,7 +8,7 @@ test.describe('administration', () => {
   test('the audit log shows the sign-in that just happened', async ({ page }) => {
     await page.getByRole('link', { name: 'Audit log' }).click();
 
-    const row = page.getByRole('row').filter({ hasText: 'Sign in' }).filter({ hasText: ADMIN }).first();
+    const row = page.getByRole('region', { name: 'Records' }).getByRole('listitem').filter({ hasText: 'Sign in' }).filter({ hasText: ADMIN }).first();
     await expect(row).toBeVisible();
     await expect(row).toContainText('Succeeded');
     await expectAccessible(page);
@@ -16,10 +16,12 @@ test.describe('administration', () => {
 
   test('the audit log filters by outcome', async ({ page }) => {
     await page.goto('/user_admin/audit');
+    await page.getByText('Filters', { exact: true }).click();
     await page.getByLabel('Outcome').selectOption('FAILURE');
     await page.getByRole('button', { name: 'Search' }).click();
 
-    await expect(page.getByRole('row').filter({ hasText: 'Succeeded' })).toHaveCount(0);
+    await expect(page.getByText('Active', { exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Records' }).getByRole('listitem').filter({ hasText: 'Succeeded' })).toHaveCount(0);
   });
 
   test('an ordinary admin sees only his panels: no administrators, server or Vault', async ({ page }) => {

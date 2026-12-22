@@ -1,4 +1,5 @@
 import { HalResource } from '../../../core/hal/hal.model';
+import { PROFILE_ROLES } from './account.model';
 
 /** One record of the audit trail (GET /api/v1/audit-events, `_embedded.auditEvents`). */
 export interface AuditEvent extends HalResource {
@@ -28,8 +29,72 @@ export interface AuditFilters {
 
 export const NO_AUDIT_FILTERS: AuditFilters = { actor: '', action: '', outcome: '', from: '', to: '' };
 
-/** UNLOCK_ACCOUNT -> "Unlock account". */
+/** The actions the backend records: its audited commands, the sign-ins and the locks. */
+const ACTION_LABEL: Readonly<Record<string, string>> = {
+  SIGN_IN: $localize`:audit action|:Sign in`,
+  ACCOUNT_LOCKED: $localize`Account locked`,
+  ACCEPT_GRADE: $localize`Accept grade`,
+  ADD_ACCOUNT_PROFILE: $localize`Add account profile`,
+  ADD_MY_PROFESSOR_PROFILE: $localize`Add my professor profile`,
+  ADD_MY_STUDENT_PROFILE: $localize`Add my student profile`,
+  BOOK_APPEAL: $localize`Book exam`,
+  CANCEL_APPEAL_BOOKING: $localize`Cancel exam booking`,
+  CREATE_APPEAL: $localize`Schedule exam`,
+  CREATE_PROFESSOR_ACCOUNT: $localize`Create professor account`,
+  CREATE_PROFESSOR_INVITATION: $localize`Invite professor`,
+  DELETE_ADMIN: $localize`Remove administrator`,
+  DELETE_APPEAL: $localize`Delete exam session`,
+  DELETE_PROFESSOR: $localize`Remove professor`,
+  DELETE_STUDENT: $localize`Remove student`,
+  ENROLL_IN_DEGREE_COURSE: $localize`Enroll in degree course`,
+  GRADUATE_STUDENT: $localize`Award degree`,
+  RECORD_OUTCOME: $localize`Record exam result`,
+  REGISTER_ADMIN: $localize`Create administrator account`,
+  REGISTER_INVITED_PROFESSOR: $localize`Register invited professor`,
+  REGISTER_STUDENT: $localize`Register student`,
+  REMOVE_ACCOUNT_PROFILE: $localize`Remove account profile`,
+  RESET_PASSWORD: $localize`Reset password`,
+  RESOLVE_OUTCOME: $localize`Accept or refuse grade`,
+  RESTART_APPLICATION: $localize`Restart server`,
+  SEND_PASSWORD_RESET: $localize`Request password reset`,
+  SET_ACCOUNT_PASSWORD: $localize`Set account password`,
+  SHUTDOWN_APPLICATION: $localize`Stop server`,
+  SWAP_COURSE: $localize`Replace course`,
+  UNBLOCK_IP: $localize`:audit action|:Unblock IP`,
+  UNLOCK_ACCOUNT: $localize`:audit action|:Unlock account`,
+  UPDATE_ADMIN_PERMISSIONS: $localize`Change administrator permissions`,
+  UPDATE_MY_CONTACT_DETAILS: $localize`Change contact details`,
+};
+
+const TARGET_LABEL: Readonly<Record<string, string>> = {
+  ACCOUNT: $localize`account`,
+  APPEAL: $localize`exam session`,
+  APPLICATION: $localize`server`,
+  COURSE: $localize`course`,
+  INVITATION: $localize`invitation`,
+  IP: $localize`IP address`,
+  OUTCOME: $localize`exam result`,
+  PASSWORD_RESET: $localize`password reset`,
+  STUDENT: $localize`student`,
+  STUDY_PLAN: $localize`study plan`,
+};
+
+/** An action in words; one this version doesn't know is spelled out: NEW_ACTION -> "New action". */
 export function actionLabel(action: string): string {
-  const words = action.toLowerCase().split('_');
-  return words.length ? [words[0].charAt(0).toUpperCase() + words[0].slice(1), ...words.slice(1)].join(' ') : action;
+  return ACTION_LABEL[action] ?? sentence(action);
+}
+
+/** What the action was done on. */
+export function targetLabel(type: string): string {
+  return TARGET_LABEL[type] ?? type.toLowerCase().replaceAll('_', ' ');
+}
+
+/** The role the actor was using. */
+export function actorRoleLabel(role: string): string {
+  return PROFILE_ROLES.find((r) => r.role === role)?.label ?? role.toLowerCase();
+}
+
+function sentence(code: string): string {
+  const words = code.toLowerCase().replaceAll('_', ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

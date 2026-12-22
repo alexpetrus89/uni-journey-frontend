@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -19,7 +20,7 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
  */
 @Component({
   selector: 'app-student-careers',
-  imports: [ReactiveFormsModule, LoadingComponent, CareerDocumentsComponent],
+  imports: [DatePipe, ReactiveFormsModule, LoadingComponent, CareerDocumentsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="panel stack" aria-labelledby="careers-title">
@@ -29,21 +30,21 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
       } @else if (careers.error()) {
         <p i18n class="muted">The careers couldn't be loaded.</p>
       } @else if (careers.value(); as list) {
-        <ul class="list">
+        <ul class="list list--wrap">
           @for (career of list.items; track career.careerId) {
             <li>
-              <span class="career">
+              <span class="what">
                 <strong>{{ career.degreeCourse?.name ?? '—' }}</strong>
-                <span class="muted">
-                  <ng-container i18n>Register</ng-container> <span class="code">{{ career.register }}</span>
-                  · <ng-container i18n>enrolled on {{ career.enrolledOn }}</ng-container>
+                <span class="muted small">
+                  <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
+                  · <ng-container i18n>enrolled on {{ career.enrolledOn | date: 'longDate' }}</ng-container>
                   @if (career.totalCfu) { · {{ career.earnedCfu }}/{{ career.totalCfu }} CFU ({{ progress(career) }}%) }
                 </span>
               </span>
-              <span class="cluster">
+              <span class="row-end">
                 @if (career.current) { <span i18n class="badge badge--primary">Current</span> }
                 @if (career.status === 'GRADUATED') {
-                  <span i18n class="badge badge--seal" i18n-title title="Graduated on {{ career.graduatedOn }}">Graduated · {{ finalGrade(career) }}</span>
+                  <span i18n class="badge badge--seal" i18n-title title="Graduated on {{ career.graduatedOn | date: 'longDate' }}">Graduated · {{ finalGrade(career) }}</span>
                 } @else {
                   <span i18n class="badge badge--success">Enrolled</span>
                 }
@@ -89,7 +90,6 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
     </section>
   `,
   styles: `
-    .career { display: flex; flex-direction: column; gap: var(--space-1); }
     .checkbox { display: flex; align-items: center; gap: var(--space-2); }
     li:has(.documents) { flex-wrap: wrap; }
     .documents { flex-basis: 100%; }

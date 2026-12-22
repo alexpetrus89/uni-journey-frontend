@@ -13,29 +13,26 @@
       <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>The broker status couldn't be read. Check that the backend is running, then refresh.
     </div>
   } @else if (status.value(); as s) {
-    <section class="panel stack" aria-labelledby="state-title">
-      <h2 i18n id="state-title" class="visually-hidden">Current state</h2>
-      @let state = s.broker === 'simple' ? 'memory' : s.brokerAvailable ? 'up' : 'down';
+    @let state = s.broker === 'simple' ? 'memory' : s.brokerAvailable ? 'up' : 'down';
+    <section class="hero" aria-labelledby="state-title">
+      <h2 i18n id="state-title">Current state</h2>
       <p class="state" [attr.data-state]="state" role="status">
-        <span class="state__dot" aria-hidden="true"></span>
         @switch (state) {
           @case ('up') { <span i18n>Connected to RabbitMQ</span> }
           @case ('down') { <span i18n>RabbitMQ can't be reached: notifications don't arrive in real time</span> }
           @default { <span i18n>In-memory broker: RabbitMQ is not used</span> }
         }
       </p>
-      <dl class="facts">
-        @if (s.relayAddress; as address) {
-          <div><dt i18n>Address</dt><dd class="code">{{ address }}</dd></div>
-          <div><dt i18n>Connections from this instance</dt><dd>{{ s.stompConnections }}</dd></div>
-        }
-        <div><dt i18n>Users online</dt><dd>{{ s.connectedUsers }}</dd></div>
+      <dl class="hero__numbers">
+        <div class="main-number"><dt i18n>Users online</dt><dd>{{ s.connectedUsers }}</dd></div>
+        @if (s.relayAddress) { <div><dt i18n>Connections from this instance</dt><dd>{{ s.stompConnections }}</dd></div> }
       </dl>
+      @if (s.relayAddress; as address) { <p class="note"><ng-container i18n>Address</ng-container>: <span class="code">{{ address }}</span></p> }
       @if (state === 'down') {
-        <p i18n class="muted small">Nothing is lost: notifications are saved and show up when the page is reloaded. The backend reconnects by itself as soon as RabbitMQ is back.</p>
+        <p i18n class="note">Nothing is lost: notifications are saved and show up when the page is reloaded. The backend reconnects by itself as soon as RabbitMQ is back.</p>
       }
       @if (state === 'memory') {
-        <p i18n class="muted small">This backend runs Spring's in-memory broker (WEBSOCKET_BROKER=simple), which is correct for a single instance only.</p>
+        <p i18n class="note">This backend runs Spring's in-memory broker (WEBSOCKET_BROKER=simple), which is correct for a single instance only.</p>
       }
     </section>
 

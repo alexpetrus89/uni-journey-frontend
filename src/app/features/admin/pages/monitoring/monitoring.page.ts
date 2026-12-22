@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, OnInit, signal } from '@angular/core';
 
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { LOGS_QUERY, MONITORING_TOOLS, ToolId, ToolStatus } from './monitoring.model';
@@ -18,6 +18,12 @@ export class MonitoringPage implements OnInit {
   protected readonly logsQuery = LOGS_QUERY;
   protected readonly statusLabel = STATUS_LABEL;
   protected readonly status = signal<Readonly<Record<ToolId, ToolStatus>>>(allChecking());
+  protected readonly running = computed(() => Object.values(this.status()).filter((s) => s === 'up').length);
+  protected readonly checking = computed(() => Object.values(this.status()).includes('checking'));
+  protected readonly stateText = computed(() => {
+    if (this.checking()) return STATUS_LABEL.checking;
+    return this.running() === this.tools.length ? $localize`Everything answers` : $localize`Some tools don't answer`;
+  });
   protected readonly copied = signal(false);
 
   ngOnInit(): void {

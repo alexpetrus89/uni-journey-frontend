@@ -1,12 +1,12 @@
 <div class="page page--narrow">
   @if (account.isLoading() && !account.value()) {
-    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" i18n-backLabel backLabel="Accounts" />
     <ui-loading [rows]="6" />
   } @else if (account.error()) {
-    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" backLabel="Accounts" />
+    <ui-page-header i18n-title title="Account" back="/user_admin/users/students" i18n-backLabel backLabel="Accounts" />
     <ui-empty-state i18n-title i18n-text icon="fa-user-slash" title="This account couldn't be loaded" text="It may have been deleted. Go back to the list and try again." />
   } @else if (account.value(); as a) {
-    <ui-page-header [title]="a.firstName + ' ' + a.lastName" [description]="a.username" back="/user_admin/users/students" backLabel="Accounts">
+    <ui-page-header [title]="a.firstName + ' ' + a.lastName" [description]="a.username" back="/user_admin/users/students" i18n-backLabel backLabel="Accounts">
       <span i18n-aria-label class="cluster" aria-label="Roles">
         @for (r of profileRoles; track r.role) {
           @if (has(r.role)) { <span class="badge badge--primary">{{ r.label }}</span> }
@@ -14,34 +14,28 @@
       </span>
     </ui-page-header>
 
-    <section class="panel stack">
-      <h2 i18n>Account</h2>
-      <ul class="list">
-        <li><span i18n class="muted">E-mail</span><span>{{ a.username }}</span></li>
-        <li><span i18n class="muted">Tax code</span><span class="code">{{ a.taxCode }}</span></li>
-      </ul>
-    </section>
-
     @if (a.security; as s) {
+      <section class="hero" aria-labelledby="state-title">
+        <h2 i18n id="state-title">Sign-in</h2>
+        <dl class="hero__numbers">
+          <div class="main-number">
+            <dt i18n>Tax code <span class="code">{{ a.taxCode }}</span></dt>
+            <dd class="words">
+              @if (s.locked) {<ng-container i18n>Locked</ng-container>}
+              @else if (s.passwordExpired) {<ng-container i18n>Password expired</ng-container>}
+              @else {<ng-container i18n>Can sign in</ng-container>}
+            </dd>
+          </div>
+          <div><dt i18n>Password valid until</dt><dd class="date">{{ s.passwordExpiresOn ? (s.passwordExpiresOn | date: 'mediumDate') : '–' }}</dd></div>
+        </dl>
+      </section>
+
       <section class="panel stack" aria-labelledby="security-title">
-        <h2 i18n id="security-title">Sign-in</h2>
-        <ul class="list">
-          <li>
-            <span i18n class="muted">Status</span>
-            <span class="security__state">
-              @if (s.locked) {
-                <span i18n class="badge badge--danger"><i class="fa-solid fa-lock" aria-hidden="true"></i> Locked</span>
-              } @else if (s.passwordExpired) {
-                <span i18n class="badge badge--warning"><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> Password expired</span>
-              } @else {
-                <span i18n class="badge badge--success"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Can sign in</span>
-              }
-            </span>
-          </li>
-          <li><span i18n class="muted">Failed attempts in a row</span><span>{{ s.failedLoginAttempts }}</span></li>
-          <li><span i18n class="muted">Last failed sign-in</span><span>{{ s.lastFailedLogin ? (s.lastFailedLogin | date: 'medium') : '—' }}</span></li>
-          <li><span i18n class="muted">Password valid until</span><span>{{ s.passwordExpiresOn ? (s.passwordExpiresOn | date: 'longDate') : '—' }}</span></li>
-        </ul>
+        <h2 i18n id="security-title">Password and lock</h2>
+        <p class="muted">
+          <ng-container i18n>Failed attempts in a row</ng-container>: {{ s.failedLoginAttempts }}
+          @if (s.lastFailedLogin) { · <ng-container i18n>the last one on {{ s.lastFailedLogin | date: 'medium' }}</ng-container> }
+        </p>
 
         @if (s.locked) {
           <p i18n class="muted">Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</p>
@@ -92,11 +86,12 @@
 
     <section class="panel stack" aria-labelledby="profiles-title">
       <h2 i18n id="profiles-title">Profiles</h2>
-      <ul class="list">
+      <ul class="list list--wrap">
         @for (r of profileRoles; track r.role) {
           <li>
-            <span class="profile">
-              <strong><i class="fa-solid {{ r.icon }}" aria-hidden="true"></i> {{ r.label }}</strong>
+            <span class="tile" [class.tile--on]="has(r.role)" aria-hidden="true"><i class="fa-solid {{ r.icon }}"></i></span>
+            <span class="what">
+              <strong>{{ r.label }}</strong>
               @if (has(r.role)) {
                 @switch (r.role) {
                   @case ('STUDENT') {
@@ -110,7 +105,7 @@
                 <span i18n class="muted">No profile</span>
               }
             </span>
-            <span class="cluster">
+            <span class="row-end">
               @if (canRemove(a, r.role)) {
                 <button i18n class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="remove(a, r.role)"
                         i18n-ariaLabel ariaLabel="Remove {{ r.label.toLowerCase() }} profile">Remove profile</button>

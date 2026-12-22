@@ -1,6 +1,6 @@
 <div class="page page--narrow">
   <ui-page-header i18n-title i18n-description title="Administrator permissions" description="The panels this administrator may use."
-                  back="/user_admin/users/admins" backLabel="Administrators" />
+                  i18n-backLabel back="/user_admin/users/admins" backLabel="Administrators" />
 
   @if (admin.isLoading() && !admin.value()) {
     <ui-loading [rows]="6" />
@@ -8,7 +8,13 @@
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The administrator couldn't be loaded" text="Go back to the list and try again." />
   } @else if (admin.value(); as a) {
     <section class="panel stack">
-      <p><strong>{{ a.firstName }} {{ a.lastName }}</strong> <span class="muted">{{ a.username }}</span></p>
+      <header class="spread">
+        <div>
+          <h2>{{ a.firstName }} {{ a.lastName }}</h2>
+          <p class="muted">{{ a.username }}</p>
+        </div>
+        @if (!a.superAdmin) { <span i18n class="badge badge--primary">{{ selected().size }} of {{ panels.length }} panels</span> }
+      </header>
 
       @if (a.superAdmin) {
         <div i18n class="alert alert--info" role="note"><i class="fa-solid fa-crown" aria-hidden="true"></i>The super admin has every panel, and his permissions cannot be changed.</div>
@@ -18,7 +24,7 @@
           @for (p of panels; track p.permission) {
             <label class="check">
               <input type="checkbox" [checked]="selected().has(p.permission)" (change)="toggle(p.permission, $any($event.target).checked)" />
-              <span><strong>{{ p.label }}</strong> <span class="muted">— {{ p.hint }}</span></span>
+              <span><strong>{{ p.label }}</strong> <span class="muted">{{ p.hint }}</span></span>
             </label>
           }
         </fieldset>

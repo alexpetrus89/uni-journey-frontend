@@ -1469,43 +1469,6 @@
         <target>Accesso</target>
       </segment>
     </unit>
-    <unit id="5611592591303869712">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:30,31</note>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:21</note>
-      </notes>
-      <segment>
-        <source>Status</source>
-        <target>Stato</target>
-      </segment>
-    </unit>
-    <unit id="4422646525718008171">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:33,34</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Locked</source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Bloccato</target>
-      </segment>
-    </unit>
-    <unit id="4963666493599028173">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:35,36</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-hourglass-end&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Password expired</source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-hourglass-end&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Password scaduta</target>
-      </segment>
-    </unit>
-    <unit id="5315294654904944351">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:37,38</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock-open&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Can sign in</source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock-open&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Può accedere</target>
-      </segment>
-    </unit>
     <unit id="1495638756186848789">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:41</note>
@@ -1513,16 +1476,6 @@
       <segment>
         <source>Failed attempts in a row</source>
         <target>Tentativi falliti consecutivi</target>
-      </segment>
-    </unit>
-    <unit id="870134820742333261">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:42</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:20,21</note>
-      </notes>
-      <segment>
-        <source>Last failed sign-in</source>
-        <target>Ultimo accesso fallito</target>
       </segment>
     </unit>
     <unit id="7123644139676153879">
@@ -1684,7 +1637,7 @@
       </notes>
       <segment>
         <source>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/> profile</source>
-        <target>Rimuovi il profilo <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/></target>
+        <target>Rimuovi profilo <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/></target>
       </segment>
     </unit>
     <unit id="1920789735314866115">
@@ -1704,7 +1657,7 @@
       </notes>
       <segment>
         <source>Add <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/> profile</source>
-        <target>Aggiungi il profilo <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/></target>
+        <target>Aggiungi profilo <ph id="0" equiv="INTERPOLATION" disp="{{ r.label.toLowerCase() }}"/></target>
       </segment>
     </unit>
     <unit id="5322082311999943289">
@@ -2196,33 +2149,6 @@
         <target>Ricarica la pagina tra un momento.</target>
       </segment>
     </unit>
-    <unit id="3198123723060667787">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:53</note>
-      </notes>
-      <segment>
-        <source>When</source>
-        <target>Quando</target>
-      </segment>
-    </unit>
-    <unit id="8990769651805334695">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:54</note>
-      </notes>
-      <segment>
-        <source>On</source>
-        <target>Su</target>
-      </segment>
-    </unit>
-    <unit id="7163908894137972012">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:54,55</note>
-      </notes>
-      <segment>
-        <source>From IP</source>
-        <target>Da IP</target>
-      </segment>
-    </unit>
     <unit id="2758602534251378233">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:66,67</note>
@@ -2261,15 +2187,6 @@
         <target>Paginazione</target>
       </segment>
     </unit>
-    <unit id="4866093818773641199">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:106,108</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Newer </source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Più recenti </target>
-      </segment>
-    </unit>
     <unit id="6453098595803131790">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:108,109</note>
@@ -2279,15 +2196,6 @@
       <segment>
         <source>Page <ph id="0" equiv="INTERPOLATION" disp="{{ page() + 1 }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ lastPage() + 1 }}"/></source>
         <target>Pagina <ph id="0" equiv="INTERPOLATION" disp="{{ page() + 1 }}"/> di <ph id="1" equiv="INTERPOLATION_1" disp="{{ lastPage() + 1 }}"/></target>
-      </segment>
-    </unit>
-    <unit id="1813435854046121387">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:110,112</note>
-      </notes>
-      <segment>
-        <source> Older <pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-right&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc></source>
-        <target> Meno recenti <pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-right&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc></target>
       </segment>
     </unit>
     <unit id="4574970912815212502">
@@ -3548,26 +3456,6 @@
         <target>Nessun account qui</target>
       </segment>
     </unit>
-    <unit id="8803791203746887520">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:64,66</note>
-        <note category="location">src/app/shared/ui/pager.component.ts:13,15</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Previous </source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Precedente </target>
-      </segment>
-    </unit>
-    <unit id="236482512827973994">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:68,70</note>
-        <note category="location">src/app/shared/ui/pager.component.ts:17,19</note>
-      </notes>
-      <segment>
-        <source> Next <pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-right&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc></source>
-        <target> Successiva <pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-chevron-right&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc></target>
-      </segment>
-    </unit>
     <unit id="7806081892972919894">
       <notes>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:65</note>
@@ -3656,7 +3544,7 @@
       </notes>
       <segment>
         <source>No password to set here: the new user receives an e-mail with a link to choose it (valid for 72 hours).</source>
-        <target>Qui non serve impostare la password: il nuovo utente riceve une-mail con il link per sceglierla (valido 72 ore).</target>
+        <target>Qui non serve impostare la password: il nuovo utente riceve un'e-mail con il link per sceglierla (valido 72 ore).</target>
       </segment>
     </unit>
     <unit id="5342432350421167093">
@@ -7436,6 +7324,522 @@
       <segment>
         <source>All activity</source>
         <target>Tutte le attività</target>
+      </segment>
+    </unit>
+    <unit id="639206843783038455">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:35</note>
+      </notes>
+      <segment>
+        <source>Account locked</source>
+        <target>Account bloccato</target>
+      </segment>
+    </unit>
+    <unit id="7498303347524131929">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>Accept grade</source>
+        <target>Accettazione del voto</target>
+      </segment>
+    </unit>
+    <unit id="7888970772217999015">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Add account profile</source>
+        <target>Aggiunta di un profilo</target>
+      </segment>
+    </unit>
+    <unit id="924113806486159724">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:38</note>
+      </notes>
+      <segment>
+        <source>Add my professor profile</source>
+        <target>Aggiunta del proprio profilo docente</target>
+      </segment>
+    </unit>
+    <unit id="2594161020220721123">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:39</note>
+      </notes>
+      <segment>
+        <source>Add my student profile</source>
+        <target>Aggiunta del proprio profilo studente</target>
+      </segment>
+    </unit>
+    <unit id="6512415530027499581">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Book exam</source>
+        <target>Prenotazione di un esame</target>
+      </segment>
+    </unit>
+    <unit id="3896565596656876178">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:41</note>
+      </notes>
+      <segment>
+        <source>Cancel exam booking</source>
+        <target>Annullamento di una prenotazione</target>
+      </segment>
+    </unit>
+    <unit id="5732117048932629650">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:43</note>
+      </notes>
+      <segment>
+        <source>Create professor account</source>
+        <target>Creazione di un account docente</target>
+      </segment>
+    </unit>
+    <unit id="559769334775464977">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:44</note>
+      </notes>
+      <segment>
+        <source>Invite professor</source>
+        <target>Invito di un docente</target>
+      </segment>
+    </unit>
+    <unit id="2084070885602458501">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:45</note>
+      </notes>
+      <segment>
+        <source>Remove administrator</source>
+        <target>Rimozione di un amministratore</target>
+      </segment>
+    </unit>
+    <unit id="7441463518826172280">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:46</note>
+      </notes>
+      <segment>
+        <source>Delete exam session</source>
+        <target>Eliminazione di un appello</target>
+      </segment>
+    </unit>
+    <unit id="1110603493946695580">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:47</note>
+      </notes>
+      <segment>
+        <source>Remove professor</source>
+        <target>Rimozione di un docente</target>
+      </segment>
+    </unit>
+    <unit id="8191326862170373493">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:48</note>
+      </notes>
+      <segment>
+        <source>Remove student</source>
+        <target>Rimozione di uno studente</target>
+      </segment>
+    </unit>
+    <unit id="3210330282675107119">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
+      </notes>
+      <segment>
+        <source>Enroll in degree course</source>
+        <target>Iscrizione a un corso di laurea</target>
+      </segment>
+    </unit>
+    <unit id="894198440234880495">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
+      </notes>
+      <segment>
+        <source>Award degree</source>
+        <target>Conferimento della laurea</target>
+      </segment>
+    </unit>
+    <unit id="2500344994466201794">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:51</note>
+      </notes>
+      <segment>
+        <source>Record exam result</source>
+        <target>Registrazione di un esito</target>
+      </segment>
+    </unit>
+    <unit id="7600933398195258194">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
+      </notes>
+      <segment>
+        <source>Create administrator account</source>
+        <target>Creazione di un account amministratore</target>
+      </segment>
+    </unit>
+    <unit id="4088051516084572595">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
+      </notes>
+      <segment>
+        <source>Register invited professor</source>
+        <target>Registrazione di un docente invitato</target>
+      </segment>
+    </unit>
+    <unit id="1034041527811898238">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:54</note>
+      </notes>
+      <segment>
+        <source>Register student</source>
+        <target>Registrazione di uno studente</target>
+      </segment>
+    </unit>
+    <unit id="6987391277674468010">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:55</note>
+      </notes>
+      <segment>
+        <source>Remove account profile</source>
+        <target>Rimozione di un profilo</target>
+      </segment>
+    </unit>
+    <unit id="1636934520301910285">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
+      </notes>
+      <segment>
+        <source>Reset password</source>
+        <target>Reimpostazione della password</target>
+      </segment>
+    </unit>
+    <unit id="6866423192623634164">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+      </notes>
+      <segment>
+        <source>Accept or refuse grade</source>
+        <target>Accettazione o rifiuto del voto</target>
+      </segment>
+    </unit>
+    <unit id="7636156584522234144">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+      </notes>
+      <segment>
+        <source>Restart server</source>
+        <target>Riavvio del server</target>
+      </segment>
+    </unit>
+    <unit id="7472549091655371200">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+      </notes>
+      <segment>
+        <source>Request password reset</source>
+        <target>Richiesta di reimpostare la password</target>
+      </segment>
+    </unit>
+    <unit id="3084110849979170661">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
+      </notes>
+      <segment>
+        <source>Set account password</source>
+        <target>Nuova password per un account</target>
+      </segment>
+    </unit>
+    <unit id="6982471675827355014">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+      </notes>
+      <segment>
+        <source>Stop server</source>
+        <target>Arresto del server</target>
+      </segment>
+    </unit>
+    <unit id="3247352361344476888">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
+      </notes>
+      <segment>
+        <source>Replace course</source>
+        <target>Sostituzione di un insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="750612024781799280">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+      </notes>
+      <segment>
+        <source>Change administrator permissions</source>
+        <target>Modifica dei permessi di un amministratore</target>
+      </segment>
+    </unit>
+    <unit id="2498035177009081897">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
+      </notes>
+      <segment>
+        <source>Change contact details</source>
+        <target>Modifica dei contatti</target>
+      </segment>
+    </unit>
+    <unit id="8733230138899795898">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
+      </notes>
+      <segment>
+        <source>account</source>
+        <target>account</target>
+      </segment>
+    </unit>
+    <unit id="6421595198118190639">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
+      </notes>
+      <segment>
+        <source>exam session</source>
+        <target>appello</target>
+      </segment>
+    </unit>
+    <unit id="8119945996939128298">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:72</note>
+      </notes>
+      <segment>
+        <source>server</source>
+        <target>server</target>
+      </segment>
+    </unit>
+    <unit id="2762019826978432378">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
+      </notes>
+      <segment>
+        <source>course</source>
+        <target>insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="6036496861941227405">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:74</note>
+      </notes>
+      <segment>
+        <source>invitation</source>
+        <target>invito</target>
+      </segment>
+    </unit>
+    <unit id="2483018961011868950">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
+      </notes>
+      <segment>
+        <source>IP address</source>
+        <target>indirizzo IP</target>
+      </segment>
+    </unit>
+    <unit id="4272082065754507467">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
+      </notes>
+      <segment>
+        <source>exam result</source>
+        <target>esito</target>
+      </segment>
+    </unit>
+    <unit id="4992971168963925364">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
+      </notes>
+      <segment>
+        <source>password reset</source>
+        <target>reimpostazione password</target>
+      </segment>
+    </unit>
+    <unit id="9018235549290671750">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
+      </notes>
+      <segment>
+        <source>study plan</source>
+        <target>piano di studi</target>
+      </segment>
+    </unit>
+    <unit id="4359537746177578956">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Tax code <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ a.taxCode }}"/></pc></source>
+        <target>Codice fiscale <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ a.taxCode }}"/></pc></target>
+      </segment>
+    </unit>
+    <unit id="7870689051450450957">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:24</note>
+      </notes>
+      <segment>
+        <source>Locked</source>
+        <target>Bloccato</target>
+      </segment>
+    </unit>
+    <unit id="15539543903423792">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:25</note>
+      </notes>
+      <segment>
+        <source>Password expired</source>
+        <target>Password scaduta</target>
+      </segment>
+    </unit>
+    <unit id="7268771557047311269">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:26</note>
+      </notes>
+      <segment>
+        <source>Can sign in</source>
+        <target>Può accedere</target>
+      </segment>
+    </unit>
+    <unit id="6473888263199478549">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Password and lock</source>
+        <target>Password e blocco</target>
+      </segment>
+    </unit>
+    <unit id="4658344107899278308">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ selected().size }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ panels.length }}"/> panels</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ selected().size }}"/> pannelli su <ph id="1" equiv="INTERPOLATION_1" disp="{{.length }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4163272119298020373">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:6</note>
+      </notes>
+      <segment>
+        <source>Filters</source>
+        <target>Filtri</target>
+      </segment>
+    </unit>
+    <unit id="8204176479746810612">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:6</note>
+      </notes>
+      <segment>
+        <source>Active</source>
+        <target>Attivi</target>
+      </segment>
+    </unit>
+    <unit id="3917644028160931566">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Records</source>
+        <target>Attività registrate</target>
+      </segment>
+    </unit>
+    <unit id="4053259099705431011">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>from <ph id="0" equiv="INTERPOLATION" disp="{{ e.clientIp }}"/></source>
+        <target>da <ph id="0" equiv="INTERPOLATION" disp="{{ e.clientIp }}"/></target>
+      </segment>
+    </unit>
+    <unit id="7805897970297822810">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:66</note>
+      </notes>
+      <segment>
+        <source>On:</source>
+        <target>Su:</target>
+      </segment>
+    </unit>
+    <unit id="6886843140218760508">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.ts:66</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="this.total()"/> matching records · who did what, on what, when and from where</source>
+        <target><ph id="0" equiv="count" disp="this.total()"/> attività trovate · chi ha fatto cosa, su cosa, quando e da dove</target>
+      </segment>
+    </unit>
+    <unit id="3558460948217812873">
+      <notes>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.ts:67</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="this.total()"/> records · who did what, on what, when and from where</source>
+        <target><ph id="0" equiv="count" disp="this.total()"/> attività · chi ha fatto cosa, su cosa, quando e da dove</target>
+      </segment>
+    </unit>
+    <unit id="7885150690085875233">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>Tools running</source>
+        <target>Strumenti attivi</target>
+      </segment>
+    </unit>
+    <unit id="1435254499486222561">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:25</note>
+      </notes>
+      <segment>
+        <source>Everything answers</source>
+        <target>Tutti rispondono</target>
+      </segment>
+    </unit>
+    <unit id="4901259517620449074">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:25</note>
+      </notes>
+      <segment>
+        <source>Some tools don&apos;t answer</source>
+        <target>Alcuni strumenti non rispondono</target>
+      </segment>
+    </unit>
+    <unit id="5425126078898185253">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:34</note>
+        <note category="meaning">audit action</note>
+      </notes>
+      <segment>
+        <source>Sign in</source>
+        <target>Accesso</target>
+      </segment>
+    </unit>
+    <unit id="7138837809896967506">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
+        <note category="meaning">audit action</note>
+      </notes>
+      <segment>
+        <source>Unblock IP</source>
+        <target>Sblocco di un indirizzo IP</target>
+      </segment>
+    </unit>
+    <unit id="8331320487810732757">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
+        <note category="meaning">audit action</note>
+      </notes>
+      <segment>
+        <source>Unlock account</source>
+        <target>Sblocco di un account</target>
       </segment>
     </unit>
   </file>
