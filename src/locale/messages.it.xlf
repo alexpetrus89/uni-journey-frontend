@@ -2326,41 +2326,6 @@
         <target>Impossibile caricare gli IP bloccati</target>
       </segment>
     </unit>
-    <unit id="2483018961011868950">
-      <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:19</note>
-      </notes>
-      <segment>
-        <source>IP address</source>
-        <target>Indirizzo IP</target>
-      </segment>
-    </unit>
-    <unit id="5490315184415589290">
-      <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:19,20</note>
-      </notes>
-      <segment>
-        <source>Blocked until</source>
-        <target>Bloccato fino a</target>
-      </segment>
-    </unit>
-    <unit id="3193976279273491157">
-      <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:20</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:21</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:15</note>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:17</note>
-        <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:18</note>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:21</note>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:54</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:21</note>
-      </notes>
-      <segment>
-        <source>Actions</source>
-        <target>Azioni</target>
-      </segment>
-    </unit>
     <unit id="7280426734531725121">
       <notes>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:31</note>
@@ -2543,15 +2508,6 @@
       <segment>
         <source>Locked accounts couldn&apos;t be loaded</source>
         <target>Non è stato possibile caricare gli account bloccati</target>
-      </segment>
-    </unit>
-    <unit id="3712913048402381579">
-      <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:20</note>
-      </notes>
-      <segment>
-        <source>Failed attempts</source>
-        <target>Tentativi falliti</target>
       </segment>
     </unit>
     <unit id="5016716372918830637">
@@ -3554,24 +3510,6 @@
       <segment>
         <source>Accounts couldn&apos;t be loaded</source>
         <target>Non è stato possibile caricare gli account</target>
-      </segment>
-    </unit>
-    <unit id="8186013988289067040">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:30</note>
-      </notes>
-      <segment>
-        <source>Code</source>
-        <target>Codice</target>
-      </segment>
-    </unit>
-    <unit id="1130652265542107236">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
-      </notes>
-      <segment>
-        <source>Age</source>
-        <target>Età</target>
       </segment>
     </unit>
     <unit id="1685863230109096826">
@@ -7335,6 +7273,169 @@
       <segment>
         <source>out of 110</source>
         <target>su 110</target>
+      </segment>
+    </unit>
+    <unit id="4939254211589666447">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source>People in the university</source>
+        <target>Le persone dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="7673645852929007654">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:29</note>
+      </notes>
+      <segment>
+        <source>To check</source>
+        <target>Da controllare</target>
+      </segment>
+    </unit>
+    <unit id="8379147869312997815">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:37</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:50</note>
+      </notes>
+      <segment>
+        <source>The number couldn&apos;t be loaded</source>
+        <target>Non è stato possibile caricare il numero</target>
+      </segment>
+    </unit>
+    <unit id="8263878412919971805">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:38</note>
+      </notes>
+      <segment>
+        <source>After 5 wrong passwords in a row</source>
+        <target>Dopo 5 password errate di fila</target>
+      </segment>
+    </unit>
+    <unit id="706529128479240512">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Open the locked accounts</source>
+        <target>Apri gli account bloccati</target>
+      </segment>
+    </unit>
+    <unit id="485596657707342719">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:51</note>
+      </notes>
+      <segment>
+        <source>For 30 minutes, after 5 failed sign-ins</source>
+        <target>Per 30 minuti, dopo 5 accessi falliti</target>
+      </segment>
+    </unit>
+    <unit id="7471775906097911358">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>Open the blocked IPs</source>
+        <target>Apri gli IP bloccati</target>
+      </segment>
+    </unit>
+    <unit id="5338231862998220113">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Latest activity</source>
+        <target>Ultime attività</target>
+      </segment>
+    </unit>
+    <unit id="3999562962643486208">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:70,71</note>
+      </notes>
+      <segment>
+        <source>The latest activity couldn&apos;t be loaded</source>
+        <target>Non è stato possibile caricare le ultime attività</target>
+      </segment>
+    </unit>
+    <unit id="2225822510786605723">
+      <notes>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>Blocked until <ph id="0" equiv="INTERPOLATION" disp="{{ item.blockedUntil | date: &apos;medium&apos; }}"/></source>
+        <target>Bloccato fino al <ph id="0" equiv="INTERPOLATION" disp="{{ item.blockedUntil | date: &apos;medium&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3789672447260813369">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:23</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 failed attempt} other {<ph id="0" equiv="INTERPOLATION"/> failed attempts}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 tentativo fallito} other {<ph id="0" equiv="INTERPOLATION"/> tentativi falliti}}</target>
+      </segment>
+    </unit>
+    <unit id="3776272623350178307">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>the last one on <ph id="0" equiv="INTERPOLATION" disp="{{ item.lastFailedLogin | date: &apos;medium&apos; }}"/></source>
+        <target>l'ultimo il <ph id="0" equiv="INTERPOLATION" disp="{{ item.lastFailedLogin | date: &apos;medium&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3412288601771554802">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ u.age }}"/> years old</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ u.age }}"/> anni</target>
+      </segment>
+    </unit>
+    <unit id="8190452665503397905">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:67</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="this.total()"/> in total</source>
+        <target><ph id="0" equiv="count" disp="this.total()"/> in totale</target>
+      </segment>
+    </unit>
+    <unit id="8066562879192184833">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:21</note>
+      </notes>
+      <segment>
+        <source>student</source>
+        <target>studente</target>
+      </segment>
+    </unit>
+    <unit id="1058615208835472844">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:22</note>
+      </notes>
+      <segment>
+        <source>professor</source>
+        <target>docente</target>
+      </segment>
+    </unit>
+    <unit id="8307427334498878455">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:23</note>
+      </notes>
+      <segment>
+        <source>administrator</source>
+        <target>amministratore</target>
+      </segment>
+    </unit>
+    <unit id="1901706115505233423">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:65,66</note>
+      </notes>
+      <segment>
+        <source>All activity</source>
+        <target>Tutte le attività</target>
       </segment>
     </unit>
   </file>

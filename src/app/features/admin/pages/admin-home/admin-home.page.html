@@ -1,37 +1,109 @@
 <div class="page">
-  <ui-page-header [title]="greeting" [description]="session.user()?.username ?? null">
+  <ui-page-header [title]="greeting()">
     @if (canCreate()) {
       <a i18n class="btn btn--primary" routerLink="/user_admin/users/new"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> New staff account</a>
     }
   </ui-page-header>
 
-  @if (adminAccess.isSuperAdmin()) {
-    <section class="panel stack" aria-labelledby="vault-title">
-      <header class="spread">
-        <h2 i18n id="vault-title" class="flush"><i class="fa-solid fa-vault" aria-hidden="true"></i> Secrets (Vault)</h2>
-        <a class="btn btn--primary btn--sm" [href]="vaultUrl" target="_blank" rel="noopener">
-          <ng-container i18n>Open Vault</ng-container> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          <span i18n class="visually-hidden">(opens in a new tab)</span>
-        </a>
-      </header>
-      <p i18n>Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</p>
-    </section>
-  } @else if (adminAccess.access(); as access) {
-    @if (access.permissions.length === 0) {
-      <div i18n class="alert alert--info" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>No panel is open to you yet: ask the super admin to grant you the ones you need.</div>
-    }
+  @if (noPanels()) {
+    <div i18n class="alert alert--info" role="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>No panel is open to you yet: ask the super admin to grant you the ones you need.</div>
   }
 
-  <div class="figures">
-    @for (k of kinds(); track k.kind) {
-      <a class="figure" [routerLink]="['/user_admin/users', k.kind]">
-        <span class="figure__value">{{ totals.value()?.[k.kind] ?? '–' }}</span>
-        <span class="figure__label">{{ k.label }}</span>
-      </a>
+  @if (kinds().length > 0) {
+    <section class="hero" aria-labelledby="people-title">
+      <h2 i18n id="people-title">People in the university</h2>
+      <dl class="hero__numbers">
+        @for (k of kinds(); track k.kind; let first = $first) {
+          <div [class.main-number]="first">
+            <dt><a [routerLink]="['/user_admin/users', k.kind]">{{ k.label }}</a></dt>
+            <dd>{{ valueOf(totals)?.[k.kind] ?? '–' }}</dd>
+          </div>
+        }
+      </dl>
+    </section>
+  }
+
+  <div class="columns">
+    @if (seesLocked() || seesBlocked()) {
+      <section class="panel" aria-labelledby="check-title">
+        <header><h2 i18n id="check-title">To check</h2></header>
+        <ul class="list">
+          @if (seesLocked()) {
+            <li>
+              <span class="tile count" [class.tile--failed]="lockedCount()">{{ lockedCount() ?? '–' }}</span>
+              <span class="what">
+                <strong i18n>Locked accounts</strong>
+                <span class="muted small">
+                  @if (locked.error()) {<ng-container i18n>The number couldn't be loaded</ng-container>}
+                  @else {<ng-container i18n>After 5 wrong passwords in a row</ng-container>}
+                </span>
+              </span>
+              <a i18n class="btn btn--sm" routerLink="/user_admin/locked-accounts" i18n-aria-label aria-label="Open the locked accounts">Open</a>
+            </li>
+          }
+          @if (seesBlocked()) {
+            <li>
+              <span class="tile count" [class.tile--failed]="blockedCount()">{{ blockedCount() ?? '–' }}</span>
+              <span class="what">
+                <strong i18n>Blocked IPs</strong>
+                <span class="muted small">
+                  @if (blocked.error()) {<ng-container i18n>The number couldn't be loaded</ng-container>}
+                  @else {<ng-container i18n>For 30 minutes, after 5 failed sign-ins</ng-container>}
+                </span>
+              </span>
+              <a i18n class="btn btn--sm" routerLink="/user_admin/blocked-ips" i18n-aria-label aria-label="Open the blocked IPs">Open</a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (seesAudit()) {
+      <section class="panel" aria-labelledby="activity-title">
+        <header class="spread">
+          <h2 i18n id="activity-title">Latest activity</h2>
+          <a i18n routerLink="/user_admin/audit">All activity</a>
+        </header>
+        @if (activity.isLoading()) {
+          <ui-loading [rows]="4" />
+        } @else if (activity.error()) {
+          <p i18n class="muted">The latest activity couldn't be loaded</p>
+        } @else {
+          <ul class="list">
+            @for (event of valueOf(activity)?.items; track event.id) {
+              <li>
+                <span class="what">
+                  <strong>{{ actionLabel(event.action) }}</strong>
+                  <span class="muted small">
+                    @if (event.actor) { {{ event.actor }} } @else {<ng-container i18n>System or not signed in</ng-container>}
+                    · {{ event.occurredAt | date: 'short' }}
+                  </span>
+                </span>
+                @if (event.outcome === 'FAILURE') { <span i18n class="badge badge--danger">Refused</span> }
+              </li>
+            } @empty {
+              <li i18n class="muted">Nothing recorded</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    @if (adminAccess.isSuperAdmin()) {
+      <section class="panel stack" aria-labelledby="vault-title">
+        <header class="spread">
+          <h2 i18n id="vault-title" class="flush"><i class="fa-solid fa-vault" aria-hidden="true"></i> Secrets (Vault)</h2>
+          <a class="btn btn--sm" [href]="vaultUrl" target="_blank" rel="noopener">
+            <ng-container i18n>Open Vault</ng-container> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span i18n class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </header>
+        <p i18n class="muted">Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</p>
+      </section>
+    }
+
+    @if (canCreate()) {
+      <app-invite-professor />
     }
   </div>
-
-  @if (canCreate()) {
-    <app-invite-professor />
-  }
 </div>

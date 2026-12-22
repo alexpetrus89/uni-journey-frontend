@@ -11,39 +11,32 @@
   } @else if (locked.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Locked accounts couldn't be loaded" text="Reload the page in a moment." />
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th i18n scope="col">Name</th><th i18n scope="col">E-mail</th><th i18n scope="col">Roles</th>
-              <th i18n scope="col" class="num">Failed attempts</th><th i18n scope="col">Last failed sign-in</th>
-              <th scope="col"><span i18n class="visually-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of locked.value(); track item.id) {
-              <tr>
-                <td><a [routerLink]="['/user_admin/accounts', item.id]"><strong>{{ item.firstName }} {{ item.lastName }}</strong></a></td>
-                <td class="muted">{{ item.username }}</td>
-                <td>{{ roleLabels(item) }}</td>
-                <td class="num">{{ item.failedLoginAttempts }}</td>
-                <td>{{ item.lastFailedLogin ? (item.lastFailedLogin | date: 'medium') : '—' }}</td>
-                <td class="actions">
-                  <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', item.id]"
-                     i18n-ariaLabel ariaLabel="Open the account of {{ item.firstName }} {{ item.lastName }}">Open</a>
-                  @if (canUnlock(item)) {
-                    <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === item.id" (click)="unlock(item)"
-                            i18n-ariaLabel ariaLabel="Unlock the account of {{ item.firstName }} {{ item.lastName }}">Unlock</button>
-                  }
-                </td>
-              </tr>
-            } @empty {
-              <tr><td colspan="6"><ui-empty-state i18n-title i18n-text icon="fa-lock-open" title="No locked accounts" text="Everyone can sign in." /></td></tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    <section i18n-aria-label class="panel" aria-label="Locked accounts">
+      <ul class="list list--wrap">
+        @for (item of locked.value(); track item.id) {
+          <li>
+            <span class="tile tile--failed" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+            <span class="what">
+              <a [routerLink]="['/user_admin/accounts', item.id]"><strong>{{ item.firstName }} {{ item.lastName }}</strong></a>
+              <span class="muted small">{{ roleLabels(item) }} · {{ item.username }}</span>
+              <span class="muted small">
+                <ng-container i18n>{item.failedLoginAttempts, plural, =1 {1 failed attempt} other {{{ item.failedLoginAttempts }} failed attempts}}</ng-container>
+                @if (item.lastFailedLogin) {, <ng-container i18n>the last one on {{ item.lastFailedLogin | date: 'medium' }}</ng-container>}
+              </span>
+            </span>
+            <span class="row-end">
+              <a i18n class="btn btn--sm" [routerLink]="['/user_admin/accounts', item.id]"
+                 i18n-ariaLabel ariaLabel="Open the account of {{ item.firstName }} {{ item.lastName }}">Open</a>
+              @if (canUnlock(item)) {
+                <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === item.id" (click)="unlock(item)"
+                        i18n-ariaLabel ariaLabel="Unlock the account of {{ item.firstName }} {{ item.lastName }}">Unlock</button>
+              }
+            </span>
+          </li>
+        } @empty {
+          <li><ui-empty-state i18n-title i18n-text icon="fa-lock-open" title="No locked accounts" text="Everyone can sign in." /></li>
+        }
+      </ul>
     </section>
   }
 </div>

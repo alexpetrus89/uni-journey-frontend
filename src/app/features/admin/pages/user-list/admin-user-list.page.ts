@@ -17,13 +17,21 @@ import { AdminUsersService } from '../../services/admin-users.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 const PAGE_SIZE = 20;
-const PROFILE_LABEL: Record<UserKind, string> = { students: 'student', professors: 'professor', admins: 'administrator' };
+const PROFILE_LABEL: Record<UserKind, string> = {
+  students: $localize`student`,
+  professors: $localize`professor`,
+  admins: $localize`administrator`,
+};
 
 @Component({
   selector: 'app-admin-user-list',
   imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-list.page.html',
+  styles: `
+    .initials { font-weight: 650; color: var(--color-ink-muted); }
+    .small { overflow-wrap: anywhere; }
+  `,
 })
 export class AdminUserListPage {
   private readonly users = inject(AdminUsersService);
@@ -56,6 +64,7 @@ export class AdminUserListPage {
   });
   protected readonly current = computed(() => valueOf(this.result));
   protected readonly total = computed(() => this.current()?.page.totalElements ?? 0);
+  protected readonly summary = computed(() => $localize`${this.total()}:count: in total`);
   protected readonly query = linkedSignal({ source: this.kind, computation: () => '' });
   protected readonly visible = computed(() => {
     const q = this.query().trim().toLowerCase();

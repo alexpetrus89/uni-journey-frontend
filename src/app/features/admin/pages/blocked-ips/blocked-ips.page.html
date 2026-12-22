@@ -11,33 +11,26 @@
   } @else if (blocked.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Blocked IPs couldn't be loaded" text="Reload the page in a moment." />
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th i18n scope="col">IP address</th><th i18n scope="col">Blocked until</th>
-              <th scope="col"><span i18n class="visually-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of blocked.value(); track item.ip) {
-              <tr>
-                <td><code>{{ item.ip }}</code></td>
-                <td>{{ item.blockedUntil | date: 'medium' }}</td>
-                <td class="actions">
-                  @if (canUnblock(item)) {
-                    <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyIp() === item.ip" (click)="unblock(item)"
-                            i18n-ariaLabel ariaLabel="Unblock {{ item.ip }}">Unblock</button>
-                  }
-                </td>
-              </tr>
-            } @empty {
-              <tr><td colspan="3"><ui-empty-state i18n-title i18n-text icon="fa-shield-halved" title="No blocked IPs" text="Nobody is shut out by failed sign-ins right now." /></td></tr>
+    <section i18n-aria-label class="panel" aria-label="Blocked IPs">
+      <ul class="list list--wrap">
+        @for (item of blocked.value(); track item.ip) {
+          <li>
+            <span class="tile tile--failed" aria-hidden="true"><i class="fa-solid fa-ban"></i></span>
+            <span class="what">
+              <strong class="code">{{ item.ip }}</strong>
+              <span i18n class="muted small">Blocked until {{ item.blockedUntil | date: 'medium' }}</span>
+            </span>
+            @if (canUnblock(item)) {
+              <span class="row-end">
+                <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyIp() === item.ip" (click)="unblock(item)"
+                        i18n-ariaLabel ariaLabel="Unblock {{ item.ip }}">Unblock</button>
+              </span>
             }
-          </tbody>
-        </table>
-      </div>
+          </li>
+        } @empty {
+          <li><ui-empty-state i18n-title i18n-text icon="fa-shield-halved" title="No blocked IPs" text="Nobody is shut out by failed sign-ins right now." /></li>
+        }
+      </ul>
     </section>
   }
 </div>

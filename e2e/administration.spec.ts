@@ -35,11 +35,24 @@ test.describe('administration', () => {
   });
 
   test('locked accounts and monitoring pages open and are accessible', async ({ page }) => {
-    await page.getByRole('link', { name: 'Locked accounts' }).click();
+    await page.getByRole('link', { name: 'Locked accounts', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Locked accounts' })).toBeVisible();
     await expectAccessible(page);
 
     await page.getByRole('link', { name: 'Monitoring' }).click();
     await expect(page.getByRole('heading', { name: /monitoring/i })).toBeVisible();
+  });
+
+  test('the overview shows the figures and what to check, the student list opens an account', async ({ page }) => {
+    await expect(page.getByRole('region', { name: 'People in the university' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'To check' }).getByText('Locked accounts')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Latest activity' }).getByRole('listitem').filter({ hasText: 'Sign in' }).first()).toBeVisible();
+    await expectAccessible(page);
+
+    await page.goto('/user_admin/users/students');
+    const student = page.getByRole('listitem').filter({ hasText: '100007' });
+    await expectAccessible(page);
+    await student.getByRole('link', { name: /^Profiles of / }).click();
+    await expect(page).toHaveURL(/\/user_admin\/accounts\//);
   });
 });

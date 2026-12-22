@@ -577,7 +577,9 @@
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:38</note>
         <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:48,49</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:14,15</note>
         <note category="location">src/app/layout/app-shell/nav.ts:67</note>
       </notes>
       <segment>
@@ -796,7 +798,6 @@
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:20,21</note>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:32</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:130,131</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:31,32</note>
         <note category="location">src/app/features/catalog/components/course-table.component.ts:25,26</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:38,39</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:5,6</note>
@@ -979,8 +980,6 @@
     <unit id="8953033926734869941">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:15</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:19</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:30</note>
       </notes>
       <segment>
         <source>Name</source>
@@ -1085,7 +1084,6 @@
     <unit id="2314075913167237221">
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:57,58</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:76,77</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:100,101</note>
       </notes>
@@ -1358,7 +1356,9 @@
     <unit id="9132728989008691532">
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:42</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:35,36</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:2,3</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:14,15</note>
         <note category="location">src/app/layout/app-shell/nav.ts:61</note>
       </notes>
       <segment>
@@ -1414,7 +1414,6 @@
     <unit id="795890916060309463">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:11</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:19,20</note>
       </notes>
       <segment>
         <source>Roles</source>
@@ -1424,8 +1423,6 @@
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:20</note>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:8</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:19</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:30,31</note>
         <note category="location">src/app/features/login/pages/login/login.page.html:17,18</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:17,18</note>
       </notes>
@@ -1484,7 +1481,6 @@
     <unit id="870134820742333261">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:42</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:20,21</note>
       </notes>
       <segment>
         <source>Last failed sign-in</source>
@@ -1597,7 +1593,7 @@
     <unit id="1748972213745441743">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:94,95</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:43,44</note>
       </notes>
       <segment>
         <source>Profiles</source>
@@ -1639,7 +1635,7 @@
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:116,117</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:194</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:89</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:98</note>
       </notes>
       <segment>
         <source>Remove profile</source>
@@ -1965,9 +1961,135 @@
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-user-plus&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> New staff account</source>
       </segment>
     </unit>
+    <unit id="276027294590228717">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:9,12</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-info&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>No panel is open to you yet: ask the super admin to grant you the ones you need.</source>
+      </segment>
+    </unit>
+    <unit id="4939254211589666447">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source>People in the university</source>
+      </segment>
+    </unit>
+    <unit id="7673645852929007654">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:29</note>
+      </notes>
+      <segment>
+        <source>To check</source>
+      </segment>
+    </unit>
+    <unit id="8379147869312997815">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:37</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:50</note>
+      </notes>
+      <segment>
+        <source>The number couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="8263878412919971805">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:38</note>
+      </notes>
+      <segment>
+        <source>After 5 wrong passwords in a row</source>
+      </segment>
+    </unit>
+    <unit id="706529128479240512">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Open the locked accounts</source>
+      </segment>
+    </unit>
+    <unit id="7593555694782789615">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:42</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:55</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Open</source>
+      </segment>
+    </unit>
+    <unit id="485596657707342719">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:51</note>
+      </notes>
+      <segment>
+        <source>For 30 minutes, after 5 failed sign-ins</source>
+      </segment>
+    </unit>
+    <unit id="7471775906097911358">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>Open the blocked IPs</source>
+      </segment>
+    </unit>
+    <unit id="5338231862998220113">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Latest activity</source>
+      </segment>
+    </unit>
+    <unit id="1901706115505233423">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:65,66</note>
+      </notes>
+      <segment>
+        <source>All activity</source>
+      </segment>
+    </unit>
+    <unit id="3999562962643486208">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:70,71</note>
+      </notes>
+      <segment>
+        <source>The latest activity couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="2758602534251378233">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:78</note>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>System or not signed in</source>
+      </segment>
+    </unit>
+    <unit id="6459496991878633918">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:82,83</note>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:88,89</note>
+      </notes>
+      <segment>
+        <source>Refused</source>
+      </segment>
+    </unit>
+    <unit id="4872793697186962663">
+      <notes>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:85,86</note>
+        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:95,96</note>
+      </notes>
+      <segment>
+        <source>Nothing recorded</source>
+      </segment>
+    </unit>
     <unit id="92760745034914678">
       <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:11,12</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:95,96</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-vault&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Secrets (Vault)</source>
@@ -1975,7 +2097,7 @@
     </unit>
     <unit id="7793768262188457727">
       <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:13</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:97</note>
       </notes>
       <segment>
         <source>Open Vault</source>
@@ -1983,7 +2105,7 @@
     </unit>
     <unit id="7910686896025980900">
       <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:14,15</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:98,99</note>
         <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:58,59</note>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:56,57</note>
       </notes>
@@ -1993,18 +2115,10 @@
     </unit>
     <unit id="6753792732713996301">
       <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:17,18</note>
+        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:101,102</note>
       </notes>
       <segment>
         <source>Only the super admin reaches the Vault UI. Vault then asks for its own login (a token or your Vault user).</source>
-      </segment>
-    </unit>
-    <unit id="276027294590228717">
-      <notes>
-        <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:21,25</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-circle-info&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc>No panel is open to you yet: ask the super admin to grant you the ones you need.</source>
       </segment>
     </unit>
     <unit id="4136610592049169218">
@@ -2222,30 +2336,6 @@
         <source>From IP</source>
       </segment>
     </unit>
-    <unit id="2758602534251378233">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:66,67</note>
-      </notes>
-      <segment>
-        <source>System or not signed in</source>
-      </segment>
-    </unit>
-    <unit id="6459496991878633918">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:88,89</note>
-      </notes>
-      <segment>
-        <source>Refused</source>
-      </segment>
-    </unit>
-    <unit id="4872793697186962663">
-      <notes>
-        <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:95,96</note>
-      </notes>
-      <segment>
-        <source>Nothing recorded</source>
-      </segment>
-    </unit>
     <unit id="8314700931837210100">
       <notes>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:103</note>
@@ -2294,35 +2384,17 @@
         <source>Blocked IPs couldn&apos;t be loaded</source>
       </segment>
     </unit>
-    <unit id="2483018961011868950">
+    <unit id="2225822510786605723">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:19</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:21,22</note>
       </notes>
       <segment>
-        <source>IP address</source>
-      </segment>
-    </unit>
-    <unit id="5490315184415589290">
-      <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:19,20</note>
-      </notes>
-      <segment>
-        <source>Blocked until</source>
-      </segment>
-    </unit>
-    <unit id="3193976279273491157">
-      <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:20</note>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:21</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
-      </notes>
-      <segment>
-        <source>Actions</source>
+        <source>Blocked until <ph id="0" equiv="INTERPOLATION" disp="{{ item.blockedUntil | date: &apos;medium&apos; }}"/></source>
       </segment>
     </unit>
     <unit id="7280426734531725121">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:31</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:26</note>
       </notes>
       <segment>
         <source>Unblock <ph id="0" equiv="INTERPOLATION" disp="{{ item.ip }}"/></source>
@@ -2330,7 +2402,7 @@
     </unit>
     <unit id="4859202148272511129">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:31,32</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:26,27</note>
       </notes>
       <segment>
         <source>Unblock</source>
@@ -2338,7 +2410,7 @@
     </unit>
     <unit id="2514376642099415583">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:36</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:31</note>
       </notes>
       <segment>
         <source>No blocked IPs</source>
@@ -2346,7 +2418,7 @@
     </unit>
     <unit id="5284335286351036115">
       <notes>
-        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:36</note>
+        <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:31,32</note>
       </notes>
       <segment>
         <source>Nobody is shut out by failed sign-ins right now.</source>
@@ -2484,33 +2556,33 @@
         <source>Locked accounts couldn&apos;t be loaded</source>
       </segment>
     </unit>
-    <unit id="3712913048402381579">
+    <unit id="3789672447260813369">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:20</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:23</note>
       </notes>
       <segment>
-        <source>Failed attempts</source>
+        <source>{VAR_PLURAL, plural, =1 {1 failed attempt} other {<ph id="0" equiv="INTERPOLATION"/> failed attempts}}</source>
+      </segment>
+    </unit>
+    <unit id="3776272623350178307">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>the last one on <ph id="0" equiv="INTERPOLATION" disp="{{ item.lastFailedLogin | date: &apos;medium&apos; }}"/></source>
       </segment>
     </unit>
     <unit id="5016716372918830637">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:34,35</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:29,30</note>
       </notes>
       <segment>
         <source>Open the account of <ph id="0" equiv="INTERPOLATION" disp="{{ item.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.lastName }}"/></source>
       </segment>
     </unit>
-    <unit id="7593555694782789615">
-      <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:35</note>
-      </notes>
-      <segment>
-        <source>Open</source>
-      </segment>
-    </unit>
     <unit id="1647350113219479151">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:37,38</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:32,33</note>
       </notes>
       <segment>
         <source>Unlock the account of <ph id="0" equiv="INTERPOLATION" disp="{{ item.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.lastName }}"/></source>
@@ -2518,7 +2590,7 @@
     </unit>
     <unit id="4545041448523656285">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:37,38</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:32,33</note>
       </notes>
       <segment>
         <source>Unlock</source>
@@ -2526,7 +2598,7 @@
     </unit>
     <unit id="8276193285902636186">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:42</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:37</note>
       </notes>
       <segment>
         <source>No locked accounts</source>
@@ -2534,7 +2606,7 @@
     </unit>
     <unit id="8307716882340586730">
       <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:42</note>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:37,38</note>
       </notes>
       <segment>
         <source>Everyone can sign in.</source>
@@ -3430,33 +3502,25 @@
         <source>Accounts couldn&apos;t be loaded</source>
       </segment>
     </unit>
-    <unit id="8186013988289067040">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:30</note>
-      </notes>
-      <segment>
-        <source>Code</source>
-      </segment>
-    </unit>
-    <unit id="1130652265542107236">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:32</note>
-      </notes>
-      <segment>
-        <source>Age</source>
-      </segment>
-    </unit>
     <unit id="6276943416144151314">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:41,42</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:33,34</note>
       </notes>
       <segment>
         <source>Super admin</source>
       </segment>
     </unit>
+    <unit id="3412288601771554802">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ u.age }}"/> years old</source>
+      </segment>
+    </unit>
     <unit id="1685863230109096826">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:49,50</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:43,44</note>
       </notes>
       <segment>
         <source>Profiles of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
@@ -3464,7 +3528,7 @@
     </unit>
     <unit id="8980036452077189920">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:46,47</note>
       </notes>
       <segment>
         <source>Permissions of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
@@ -3472,7 +3536,7 @@
     </unit>
     <unit id="7314814725704332646">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:52,53</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:46,47</note>
       </notes>
       <segment>
         <source>Permissions</source>
@@ -3480,7 +3544,7 @@
     </unit>
     <unit id="114829073479145320">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:56,57</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50,51</note>
       </notes>
       <segment>
         <source>Remove profile of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
@@ -3488,7 +3552,7 @@
     </unit>
     <unit id="4814285799071780083">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:56,57</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50,51</note>
       </notes>
       <segment>
         <source>Remove</source>
@@ -3496,15 +3560,47 @@
     </unit>
     <unit id="5723750802134486559">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:61</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:55,56</note>
       </notes>
       <segment>
         <source>No accounts here</source>
       </segment>
     </unit>
+    <unit id="8066562879192184833">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:21</note>
+      </notes>
+      <segment>
+        <source>student</source>
+      </segment>
+    </unit>
+    <unit id="1058615208835472844">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:22</note>
+      </notes>
+      <segment>
+        <source>professor</source>
+      </segment>
+    </unit>
+    <unit id="8307427334498878455">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:23</note>
+      </notes>
+      <segment>
+        <source>administrator</source>
+      </segment>
+    </unit>
+    <unit id="8190452665503397905">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:67</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="count" disp="this.total()"/> in total</source>
+      </segment>
+    </unit>
     <unit id="7806081892972919894">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:87</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:96</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="profile"/> profile of <ph id="1" equiv="PH_1" disp="u.firstName"/> <ph id="2" equiv="PH_2" disp="u.lastName"/>?</source>
@@ -3512,7 +3608,7 @@
     </unit>
     <unit id="9146890608039740704">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:88</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:97</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="u.username"/> will no longer be able to act as <ph id="1" equiv="PH_1" disp="profile"/>. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.</source>
@@ -3520,7 +3616,7 @@
     </unit>
     <unit id="2159249123957562895">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:95</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:104</note>
       </notes>
       <segment>
         <source>Profile removed.</source>
@@ -3528,7 +3624,7 @@
     </unit>
     <unit id="5863637609042093675">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:98</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:107</note>
       </notes>
       <segment>
         <source>The profile could not be removed.</source>

@@ -55,7 +55,7 @@ export class AppealResultsPage {
   protected readonly appeal = computed(() => valueOf(this.report)?.appeal ?? null);
   protected readonly session = computed(() => {
     const appeal = this.appeal();
-    return appeal ? `${appealLabel(appeal)} · ${appeal.degreeCourse} · ${this.longDate(appeal.date)}` : null;
+    return appeal ? `${capitalized(appealLabel(appeal))} · ${appeal.degreeCourse} · ${this.longDate(appeal.date)}` : null;
   });
   protected readonly rows = signal<AppealOutcome[]>([]);
   protected readonly drafts = signal<Record<string, Draft>>({});
@@ -128,4 +128,9 @@ export class AppealResultsPage {
 
 function toDraft(r: AppealOutcome): Draft {
   return { present: r.graded ? r.present : true, grade: r.grade, withHonors: r.withHonors };
+}
+
+/** The catalogue stores course names in lower case. */
+function capitalized(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
