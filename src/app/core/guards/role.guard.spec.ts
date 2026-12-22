@@ -6,8 +6,8 @@ import { SessionStore } from '../session/session.store';
 import { roleGuard } from './role.guard';
 
 describe('roleGuard', () => {
-  function run(user: SessionUser | null): Promise<unknown> {
-    const store = { load: () => Promise.resolve(user), home: () => landingUrl(user) };
+  function run(user: SessionUser | null, unknown = false): Promise<unknown> {
+    const store = { load: () => Promise.resolve(user), unknown: () => unknown, home: () => landingUrl(user) };
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({ providers: [provideRouter([]), { provide: SessionStore, useValue: store }] });
     const guard = roleGuard('ROLE_STUDENT');

@@ -1,7 +1,7 @@
 <div class="page page--narrow">
   @if (outcome.isLoading()) {
     <ui-loading [rows]="5" />
-  } @else if (outcome.value(); as outcome) {
+  } @else if (current(); as outcome) {
     <ui-page-header [title]="outcome.appeal | appealLabel" [description]="outcome.appeal.degreeCourse + ' · exam of ' + outcome.appeal.date"
                     back="/user_student/examinations/outcomes" backLabel="All results" />
 
@@ -43,6 +43,8 @@
         <p i18n class="muted">This result is closed: no decision is needed.</p>
       }
     </section>
+  } @else if (serverFailed()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="This result couldn't be loaded" text="Reload the page in a moment." />
   } @else {
     <ui-empty-state i18n-title icon="fa-magnifying-glass" title="This result doesn't exist or isn't yours" />
   }

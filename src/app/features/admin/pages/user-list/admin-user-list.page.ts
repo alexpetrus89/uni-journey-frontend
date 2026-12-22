@@ -8,6 +8,7 @@ import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { accountIdOf } from '../../models/account.model';
@@ -52,12 +53,12 @@ export class AdminUserListPage {
     params: () => ({ kind: this.kind(), page: this.page(), version: this.version() }),
     stream: ({ params }) => this.users.list(params.kind, params.page, PAGE_SIZE),
   });
-  protected readonly total = computed(() => this.result.value()?.totalElements ?? 0);
+  protected readonly total = computed(() => valueOf(this.result)?.totalElements ?? 0);
   protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
   protected readonly query = linkedSignal({ source: this.kind, computation: () => '' });
   protected readonly visible = computed(() => {
     const q = this.query().trim().toLowerCase();
-    const rows = this.result.value()?.content ?? [];
+    const rows = valueOf(this.result)?.content ?? [];
     return q ? rows.filter((u) => `${u.firstName} ${u.lastName} ${u.username} ${userCode(u)}`.toLowerCase().includes(q)) : rows;
   });
   protected readonly code = userCode;

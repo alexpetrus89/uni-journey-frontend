@@ -3,7 +3,11 @@
 
   <section class="panel" id="new-appeal" aria-labelledby="new-title">
     <header><h2 i18n id="new-title">Schedule an exam</h2></header>
-    @if (courses().length === 0) {
+    @if (courseList.isLoading()) {
+      <ui-loading [rows]="2" />
+    } @else if (courseList.error()) {
+      <p i18n class="muted">Your courses couldn't be loaded</p>
+    } @else if (courses().length === 0) {
       <p i18n class="muted">No course is assigned to you yet. Ask an administrator.</p>
     } @else {
       <form class="form-grid" [formGroup]="form" (ngSubmit)="create()" novalidate>

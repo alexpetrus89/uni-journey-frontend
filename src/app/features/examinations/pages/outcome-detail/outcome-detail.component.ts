@@ -7,6 +7,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { serverFailed, valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { resolveOutcomeResult, RESULT_LABEL } from '../../models/examination-outcome.model';
@@ -38,17 +39,19 @@ export class OutcomeDetailComponent {
     params: () => Number(this.id()),
     stream: ({ params }) => this.outcomes.getOutcomeById(params),
   });
+  protected readonly serverFailed = computed(() => serverFailed(this.outcome));
+  protected readonly current = computed(() => valueOf(this.outcome));
   protected readonly result = computed(() => {
-    const outcome = this.outcome.value();
+    const outcome = valueOf(this.outcome);
     return outcome ? resolveOutcomeResult(outcome) : null;
   });
-  protected readonly canAccept = computed(() => hasLink(this.outcome.value(), Rels.ACCEPT));
-  protected readonly canResolve = computed(() => hasLink(this.outcome.value(), Rels.RESOLVE));
+  protected readonly canAccept = computed(() => hasLink(valueOf(this.outcome), Rels.ACCEPT));
+  protected readonly canResolve = computed(() => hasLink(valueOf(this.outcome), Rels.RESOLVE));
   protected readonly label = RESULT_LABEL;
   protected readonly busy = signal(false);
 
   protected accept(): void {
-    const outcome = this.outcome.value();
+    const outcome = valueOf(this.outcome);
     if (!outcome || this.busy()) return;
     this.busy.set(true);
     this.exams.acceptGrade(outcome).subscribe({
@@ -67,7 +70,7 @@ export class OutcomeDetailComponent {
   }
 
   protected async refuse(): Promise<void> {
-    const outcome = this.outcome.value();
+    const outcome = valueOf(this.outcome);
     if (!outcome) return;
     const ok = await this.confirm.confirm({
       title: $localize`Refuse this grade?`,
@@ -84,7 +87,7 @@ export class OutcomeDetailComponent {
   }
 
   private resolve(message: string, done: string): void {
-    const outcome = this.outcome.value();
+    const outcome = valueOf(this.outcome);
     if (!outcome || this.busy()) return;
     this.busy.set(true);
     this.outcomes.resolveOutcome(outcome, message).subscribe({

@@ -1,6 +1,6 @@
 <div class="page">
   <ui-page-header i18n-title title="Audit log"
-                  [description]="total() + (filtered() ? ' matching records' : ' records') + ' · who did what, on what, when and from where'" />
+                  [description]="result.error() ? null : total() + (filtered() ? ' matching records' : ' records') + ' · who did what, on what, when and from where'" />
 
   <form i18n-aria-label class="panel filters" (submit)="$event.preventDefault(); search()" aria-label="Filter the audit log">
     <div class="field">
@@ -11,7 +11,7 @@
       <label i18n for="action">Action</label>
       <select id="action" [value]="draft().action" (change)="edit('action', $any($event.target).value)">
         <option i18n value="">All actions</option>
-        @for (a of actions.value() ?? []; track a) {
+        @for (a of actionNames(); track a) {
           <option [value]="a" [selected]="a === draft().action">{{ label(a) }}</option>
         }
       </select>

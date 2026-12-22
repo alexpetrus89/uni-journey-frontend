@@ -4,7 +4,7 @@
 <div class="field">
   <label i18n for="degree">Degree course</label>
   <select id="degree" [value]="degreeCourse()" (change)="degreeCourse.set($any($event.target).value)">
-    @for (dc of degreeCourses(); track dc.name) { <option [value]="dc.name">{{ dc.name }}</option> }
+    @for (name of degreeCourses(); track name) { <option [value]="name" [selected]="name === degreeCourse()">{{ name }}</option> }
   </select>
 </div>
 
@@ -12,6 +12,8 @@
   <legend i18n class="field__label">Course to add</legend>
   @if (candidates.isLoading()) {
     <p i18n class="muted">Loading courses…</p>
+  } @else if (candidates.error()) {
+    <p i18n class="muted">The courses of this degree couldn't be loaded. Choose another degree course or try again later.</p>
   } @else if (swappable().length === 0) {
     <p i18n class="muted">No course of this degree can replace {{ course.name }}. Try another degree course.</p>
   } @else {

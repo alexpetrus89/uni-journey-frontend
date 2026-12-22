@@ -11,6 +11,7 @@ import { ThemeService } from '../../core/services/theme/theme.service';
 import { AppRole } from '../../core/session/session.model';
 import { AdminAccessStore } from '../../core/session/admin-access.store';
 import { SessionStore } from '../../core/session/session.store';
+import { SessionSync } from '../../core/session/session-sync.service';
 import { ToastService } from '../../shared/services/toast.service';
 import { ToastContainerComponent } from '../../shared/toast-container/toast-container.component';
 import { BrandComponent } from '../brand/brand.component';
@@ -65,6 +66,7 @@ export class AppShellComponent {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    inject(SessionSync).start();
 
     // live notifications only while signed in and acting with a role
     effect(() => (this.session.activeRole() ? this.notifications.connect() : this.notifications.disconnect()));
@@ -99,7 +101,12 @@ export class AppShellComponent {
   }
 
   protected async logout(): Promise<void> {
-    await this.session.logout();
+    try {
+      await this.session.logout();
+    } catch {
+      this.toast.error($localize`You could not be signed out: your session may still be open. Try again.`);
+      return;
+    }
     await this.router.navigateByUrl('/home');
   }
 

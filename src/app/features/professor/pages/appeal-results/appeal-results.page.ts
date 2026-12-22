@@ -6,6 +6,7 @@ import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { serverFailed, valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE } from '../../models/teaching.model';
@@ -45,7 +46,8 @@ export class AppealResultsPage {
         switchMap((appeal) => this.teaching.getOutcomes(appeal).pipe(map((rows) => ({ appeal, rows: [...rows] })))),
       ),
   });
-  protected readonly appeal = computed(() => this.report.value()?.appeal ?? null);
+  protected readonly serverFailed = computed(() => serverFailed(this.report));
+  protected readonly appeal = computed(() => valueOf(this.report)?.appeal ?? null);
   protected readonly rows = signal<AppealOutcome[]>([]);
   protected readonly drafts = signal<Record<string, Draft>>({});
   protected readonly savingRegister = signal<string | null>(null);
@@ -53,7 +55,7 @@ export class AppealResultsPage {
 
   constructor() {
     effect(() => {
-      const rows = this.report.value()?.rows ?? [];
+      const rows = valueOf(this.report)?.rows ?? [];
       this.rows.set(rows);
       this.drafts.set(Object.fromEntries(rows.map((r) => [r.register, toDraft(r)])));
     });

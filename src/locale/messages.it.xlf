@@ -7048,5 +7048,59 @@
         <target>Consumer</target>
       </segment>
     </unit>
+    <unit id="2026855219585716002">
+      <segment>
+        <source>This result couldn&apos;t be loaded</source>
+        <target>Impossibile caricare questo esito</target>
+      </segment>
+    </unit>
+    <unit id="5869570653872947021">
+      <segment>
+        <source>The booked students couldn&apos;t be loaded</source>
+        <target>Impossibile caricare gli studenti prenotati</target>
+      </segment>
+    </unit>
+    <unit id="8368103673319311595">
+      <segment>
+        <source>Your courses couldn&apos;t be loaded</source>
+        <target>Impossibile caricare i tuoi corsi</target>
+      </segment>
+    </unit>
+    <unit id="1876787255975506267">
+      <segment>
+        <source>The courses of this degree couldn&apos;t be loaded. Choose another degree course or try again later.</source>
+        <target>Impossibile caricare gli insegnamenti di questo corso di laurea. Scegli un altro corso di laurea o riprova più tardi.</target>
+      </segment>
+    </unit>
+    <unit id="8174463512245200543">
+      <segment>
+        <source>Session not available</source>
+        <target>Sessione non disponibile</target>
+      </segment>
+    </unit>
+    <unit id="5131957192309504453">
+      <segment>
+        <source>You could not be signed out: your session may still be open. Try again.</source>
+        <target>Non è stato possibile uscire: la sessione potrebbe essere ancora aperta. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="8074581363972631263">
+      <segment>
+        <source>We couldn&apos;t check your session</source>
+        <target>Non è stato possibile verificare la tua sessione</target>
+      </segment>
+    </unit>
+    <unit id="6149869425630646851">
+      <segment>
+        <source>The server didn&apos;t answer as expected: you may still be signed in. Try again in a moment.</source>
+        <target>Il server non ha risposto come previsto: la tua sessione potrebbe essere ancora aperta. Riprova tra un momento.</target>
+      </segment>
+    </unit>
+    <unit id="6650633628037596693">
+      <segment>
+        <source>Try again</source>
+        <target>Riprova</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

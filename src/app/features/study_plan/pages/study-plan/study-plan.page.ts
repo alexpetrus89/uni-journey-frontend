@@ -5,6 +5,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CourseTypePipe } from '../../../../shared/pipes/course-type.pipe';
@@ -27,14 +28,14 @@ export class StudyPlanPage {
 
   protected readonly plan = rxResource({ stream: () => this.service.getStudyPlan() });
 
-  protected readonly totalCfu = computed(() => (this.plan.value()?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
+  protected readonly totalCfu = computed(() => (valueOf(this.plan)?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
   protected readonly summary = computed(() => {
-    const plan = this.plan.value();
+    const plan = valueOf(this.plan);
     return plan ? $localize`Regulation ${plan.ordering}:ordering: · ${this.totalCfu()}:cfu: CFU in total` : null;
   });
   protected readonly years = computed(() => {
     const byYear = new Map<number, StudyPlanCourse[]>();
-    for (const course of this.plan.value()?.courses ?? []) {
+    for (const course of valueOf(this.plan)?.courses ?? []) {
       byYear.set(course.yearOfStudy, [...(byYear.get(course.yearOfStudy) ?? []), course]);
     }
     return [...byYear.entries()].sort(([a], [b]) => a - b).map(([year, courses]) => ({

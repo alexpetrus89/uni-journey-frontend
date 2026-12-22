@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { rxResource } from '@angular/core/rxjs-interop';
 
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { actionLabel, AuditFilters, NO_AUDIT_FILTERS } from '../../models/audit.model';
@@ -34,11 +35,13 @@ export class AuditLogPage {
   protected readonly page = signal(0);
 
   protected readonly actions = rxResource({ stream: () => this.audit.actions() });
+  /** The filter still works without the list of actions, so its failure is not shown. */
+  protected readonly actionNames = computed(() => valueOf(this.actions) ?? []);
   protected readonly result = rxResource({
     params: () => ({ filters: this.filters(), page: this.page() }),
     stream: ({ params }) => this.audit.search(params.filters, params.page, PAGE_SIZE),
   });
-  protected readonly total = computed(() => this.result.value()?.totalElements ?? 0);
+  protected readonly total = computed(() => valueOf(this.result)?.totalElements ?? 0);
   protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
   protected readonly filtered = computed(() => JSON.stringify(this.filters()) !== JSON.stringify(NO_AUDIT_FILTERS));
   protected readonly label = actionLabel;
