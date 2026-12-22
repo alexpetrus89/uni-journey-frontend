@@ -40,7 +40,7 @@
     </div>
   </form>
 
-  @if (result.isLoading() && !result.value()) {
+  @if (result.isLoading() && !current()) {
     <ui-loading [rows]="10" />
   } @else if (result.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The audit log couldn't be loaded" text="Reload the page in a moment." />
@@ -55,7 +55,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (e of result.value()?.content ?? []; track e.id) {
+            @for (e of current()?.items ?? []; track e.id) {
               <tr>
                 <td class="nowrap">{{ e.occurredAt | date: 'medium' }}</td>
                 <td>
@@ -100,16 +100,6 @@
       </div>
     </section>
 
-    @if (lastPage() > 0) {
-      <nav i18n-aria-label class="spread" aria-label="Pagination">
-        <button i18n class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
-          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Newer
-        </button>
-        <span i18n class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
-        <button i18n class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
-          Older <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        </button>
-      </nav>
-    }
+    @if (current(); as p) { <ui-pager [page]="p.page" [links]="p.links" i18n-prevLabel i18n-nextLabel prevLabel="Newer" nextLabel="Older" (navigate)="goTo($event)" /> }
   }
 </div>

@@ -79,4 +79,12 @@ describe('AccountDetailPage sign-in panel', () => {
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual({ password: 'N3w!Password-2026' });
   });
+
+  it('offers the profile actions the backend links, ADMIN included', async () => {
+    const base = account(false);
+    const { page } = await render({ ...base, _links: { ...base._links, 'add-profile-admin': { href: `${BASE}/profiles/ADMIN` } } });
+    const actions = () => [...page.querySelectorAll('button')].filter((b) => b.textContent.includes('Add'));
+
+    expect(actions()).toHaveLength(1);
+  });
 });

@@ -4,7 +4,6 @@ import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { hasLink } from '../../../../core/hal/hal.model';
-import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { ToastService } from '../../../../shared/services/toast.service';
@@ -69,7 +68,6 @@ export class AccountDetailPage {
     const account = this.account.value();
     return account ? profileRoles(account) : [];
   });
-  private readonly adminAccess = inject(AdminAccessStore);
   protected readonly profileRoles = PROFILE_ROLES;
   protected readonly degreeCourse = degreeCourseName;
 
@@ -152,13 +150,12 @@ export class AccountDetailPage {
     });
   }
 
-  /** The ADMIN profile is the super admin's to grant or remove (the backend refuses the others). */
   protected canAdd(account: AccountView, role: ProfileRole): boolean {
-    return hasLink(account, addProfileRel(role)) && (role !== 'ADMIN' || this.adminAccess.isSuperAdmin());
+    return hasLink(account, addProfileRel(role));
   }
 
   protected canRemove(account: AccountView, role: ProfileRole): boolean {
-    return hasLink(account, removeProfileRel(role)) && (role !== 'ADMIN' || this.adminAccess.isSuperAdmin());
+    return hasLink(account, removeProfileRel(role));
   }
 
   protected has(role: ProfileRole): boolean {

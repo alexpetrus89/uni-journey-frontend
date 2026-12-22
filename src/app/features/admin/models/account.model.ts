@@ -1,4 +1,4 @@
-import { HalResource, linkPath } from '../../../core/hal/hal.model';
+import { HalResource } from '../../../core/hal/hal.model';
 
 /** Profile kinds as written in /accounts/{id}/profiles/{ROLE}. */
 export type ProfileRole = 'STUDENT' | 'PROFESSOR' | 'ADMIN';
@@ -75,11 +75,4 @@ export function removeProfileRel(role: ProfileRole): string {
 export function degreeCourseName(account: AccountView): string | null {
   const course = account.student?.degreeCourse;
   return typeof course === 'string' ? course : (course?.name ?? null);
-}
-
-/** Account id of a profile listed by /students, /professors, /admins: from its `account` link, else its own id. */
-export function accountIdOf(item: HalResource & { readonly id: string }): string {
-  const path = linkPath(item, 'account');
-  const last = path?.split('?')[0].split('/').filter(Boolean).pop();
-  return last ? decodeURIComponent(last) : item.id;
 }

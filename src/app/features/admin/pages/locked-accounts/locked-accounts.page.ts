@@ -10,7 +10,7 @@ import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { AccountRels, accountIdOf, LockedAccount, PROFILE_ROLES, profileRoles } from '../../models/account.model';
+import { AccountRels, LockedAccount, PROFILE_ROLES, profileRoles } from '../../models/account.model';
 import { AccountsService } from '../../services/accounts.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
@@ -32,7 +32,6 @@ export class LockedAccountsPage {
   protected readonly locked = rxResource({ stream: () => this.accounts.locked() });
   protected readonly busyId = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
-  protected readonly accountId = accountIdOf;
 
   protected canUnlock(item: LockedAccount): boolean {
     return hasLink(item, AccountRels.UNLOCK);

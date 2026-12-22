@@ -43,7 +43,7 @@ export class AdminHomePage {
   protected readonly totals = rxResource({
     params: () => ({ kinds: this.kinds().map((k) => k.kind) }),
     stream: ({ params }) => {
-      const count = (kind: UserKind) => this.users.list(kind, 0, 1).pipe(map((p) => p.totalElements), catchError(() => of(null)));
+      const count = (kind: UserKind) => this.users.list(kind, 1).pipe(map((p) => p.page.totalElements), catchError(() => of(null)));
       if (params.kinds.length === 0) return of({} as Partial<Record<UserKind, number | null>>);
       const requests = Object.fromEntries(params.kinds.map((k) => [k, count(k)]));
       return forkJoin(requests) as unknown as Observable<Partial<Record<UserKind, number | null>>>;

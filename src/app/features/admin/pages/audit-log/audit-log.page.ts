@@ -2,11 +2,13 @@ import { DatePipe, KeyValuePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 
+import { HalPage } from '../../../../core/hal/hal.model';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { actionLabel, AuditFilters, NO_AUDIT_FILTERS } from '../../models/audit.model';
+import { PagerComponent } from '../../../../shared/ui/pager.component';
+import { actionLabel, AuditEvent, AuditFilters, NO_AUDIT_FILTERS } from '../../models/audit.model';
 import { AuditService } from '../../services/audit.service';
 
 const PAGE_SIZE = 25;
@@ -17,7 +19,7 @@ const PAGE_SIZE = 25;
  */
 @Component({
   selector: 'app-audit-log',
-  imports: [DatePipe, KeyValuePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [DatePipe, KeyValuePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './audit-log.page.html',
   styles: `
@@ -32,17 +34,19 @@ export class AuditLogPage {
   /** The filters being edited in the form, applied by "Search". */
   protected readonly draft = signal<AuditFilters>(NO_AUDIT_FILTERS);
   protected readonly filters = signal<AuditFilters>(NO_AUDIT_FILTERS);
-  protected readonly page = signal(0);
+  /** The first page of a search, or a paging link (`rel`) of the page `from`. */
+  private readonly request = signal<{ filters: AuditFilters; from?: HalPage<AuditEvent>; rel?: string }>({ filters: NO_AUDIT_FILTERS });
 
   protected readonly actions = rxResource({ stream: () => this.audit.actions() });
   /** The filter still works without the list of actions, so its failure is not shown. */
   protected readonly actionNames = computed(() => valueOf(this.actions) ?? []);
   protected readonly result = rxResource({
-    params: () => ({ filters: this.filters(), page: this.page() }),
-    stream: ({ params }) => this.audit.search(params.filters, params.page, PAGE_SIZE),
+    params: () => this.request(),
+    stream: ({ params }) =>
+      params.from && params.rel ? this.audit.searchPage(params.from, params.rel) : this.audit.search(params.filters, PAGE_SIZE),
   });
-  protected readonly total = computed(() => valueOf(this.result)?.totalElements ?? 0);
-  protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
+  protected readonly current = computed(() => valueOf(this.result));
+  protected readonly total = computed(() => this.current()?.page.totalElements ?? 0);
   protected readonly filtered = computed(() => JSON.stringify(this.filters()) !== JSON.stringify(NO_AUDIT_FILTERS));
   protected readonly label = actionLabel;
   protected readonly emptyText = computed(() =>
@@ -54,7 +58,12 @@ export class AuditLogPage {
 
   protected search(): void {
     this.filters.set(this.draft());
-    this.page.set(0);
+    this.request.set({ filters: this.draft() });
+  }
+
+  protected goTo(rel: string): void {
+    const from = this.current();
+    if (from) this.request.set({ filters: this.filters(), from, rel });
   }
 
   protected clear(): void {
