@@ -1,5 +1,5 @@
 <div class="page">
-  <ui-page-header [title]="label()" [description]="result.error() ? null : total() + ' accounts'">
+  <ui-page-header [title]="label()" [description]="result.error() ? null : summary()">
     <label i18n class="visually-hidden" for="filter">Filter this page</label>
     <input i18n-placeholder id="filter" class="input" type="search" placeholder="Name, e-mail or code" [value]="query()" (input)="query.set($any($event.target).value)" />
     @if (canCreate()) {
@@ -22,47 +22,39 @@
   } @else if (result.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Accounts couldn't be loaded" text="Reload the page in a moment." />
   } @else {
-    <section class="panel panel--flush">
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr>
-              <th i18n scope="col">Code</th><th i18n scope="col">Name</th><th i18n scope="col">E-mail</th>
-              @if (kind() === 'students') { <th i18n scope="col">Degree course</th> }
-              <th i18n scope="col">City</th><th i18n scope="col" class="num">Age</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (u of visible(); track u.id) {
-              <tr>
-                <td><span class="code">{{ code(u) }}</span></td>
-                <td>
-                  <a [routerLink]="['/user_admin/accounts', u.id]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a>
-                  @if (isSuperAdmin(u)) { <span i18n class="badge badge--primary">Super admin</span> }
-                </td>
-                <td class="muted">{{ u.username }}</td>
-                @if (kind() === 'students') { <td>{{ u.degreeCourse?.name ?? '—' }}</td> }
-                <td>{{ u.city }}</td>
-                <td class="num">{{ u.age }}</td>
-                <td class="actions">
-                  <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', u.id]"
-                     i18n-ariaLabel ariaLabel="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
-                  @if (canEditPermissions(u)) {
-                    <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
-                       i18n-ariaLabel ariaLabel="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
-                  }
-                  @if (canDelete(u)) {
-                    <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
-                            i18n-ariaLabel ariaLabel="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
-                  }
-                </td>
-              </tr>
-            } @empty {
-              <tr><td colspan="7"><ui-empty-state i18n-title title="No accounts here" /></td></tr>
-            }
-          </tbody>
-        </table>
-      </div>
+    <section class="panel" [attr.aria-label]="label()">
+      <ul class="list list--wrap">
+        @for (u of visible(); track u.id) {
+          <li>
+            <span class="tile initials" aria-hidden="true">{{ u.firstName.charAt(0) }}{{ u.lastName.charAt(0) }}</span>
+            <span class="what">
+              <span class="cluster">
+                <a [routerLink]="['/user_admin/accounts', u.id]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a>
+                @if (isSuperAdmin(u)) { <span i18n class="badge badge--primary">Super admin</span> }
+              </span>
+              <span class="muted small"><span class="code">{{ code(u) }}</span> · {{ u.username }}</span>
+              <span class="muted small">
+                @if (u.degreeCourse?.name; as degree) { {{ degree }} · }
+                {{ u.city }}@if (u.age !== null) {, <ng-container i18n>{{ u.age }} years old</ng-container>}
+              </span>
+            </span>
+            <span class="row-end">
+              <a i18n class="btn btn--sm" [routerLink]="['/user_admin/accounts', u.id]"
+                 i18n-ariaLabel ariaLabel="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
+              @if (canEditPermissions(u)) {
+                <a i18n class="btn btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
+                   i18n-ariaLabel ariaLabel="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
+              }
+              @if (canDelete(u)) {
+                <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
+                        i18n-ariaLabel ariaLabel="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
+              }
+            </span>
+          </li>
+        } @empty {
+          <li><ui-empty-state i18n-title title="No accounts here" /></li>
+        }
+      </ul>
     </section>
 
     @if (current(); as p) { <ui-pager [page]="p.page" [links]="p.links" (navigate)="goTo($event)" /> }

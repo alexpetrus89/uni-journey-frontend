@@ -70,7 +70,7 @@ describe('AdminUserListPage', () => {
   // sets it as a DOM property, and `aria-label` is not one
   it('names whose profile each action is about', async () => {
     const { page } = await render();
-    expect([...page.querySelectorAll('td [aria-label]')].map((e) => e.getAttribute('aria-label')))
+    expect([...page.querySelectorAll('li [aria-label]')].map((e) => e.getAttribute('aria-label')))
       .toContain('Remove profile of Anna Rossi');
   });
 });
