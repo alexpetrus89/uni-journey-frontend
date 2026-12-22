@@ -17,7 +17,7 @@
     }
   </nav>
 
-  @if (result.isLoading() && !result.value()) {
+  @if (result.isLoading() && !current()) {
     <ui-loading [rows]="8" />
   } @else if (result.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Accounts couldn't be loaded" text="Reload the page in a moment." />
@@ -37,7 +37,7 @@
               <tr>
                 <td><span class="code">{{ code(u) }}</span></td>
                 <td>
-                  <a [routerLink]="['/user_admin/accounts', accountId(u)]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a>
+                  <a [routerLink]="['/user_admin/accounts', u.id]"><strong>{{ u.firstName }} {{ u.lastName }}</strong></a>
                   @if (isSuperAdmin(u)) { <span i18n class="badge badge--primary">Super admin</span> }
                 </td>
                 <td class="muted">{{ u.username }}</td>
@@ -45,15 +45,15 @@
                 <td>{{ u.city }}</td>
                 <td class="num">{{ u.age }}</td>
                 <td class="actions">
-                  <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', accountId(u)]"
-                     i18n-aria-label aria-label="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
+                  <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/accounts', u.id]"
+                     i18n-ariaLabel ariaLabel="Profiles of {{ u.firstName }} {{ u.lastName }}">Profiles</a>
                   @if (canEditPermissions(u)) {
                     <a i18n class="btn btn--ghost btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
-                       i18n-aria-label aria-label="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
+                       i18n-ariaLabel ariaLabel="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
                   }
                   @if (canDelete(u)) {
                     <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
-                            i18n-aria-label aria-label="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
+                            i18n-ariaLabel ariaLabel="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>
                   }
                 </td>
               </tr>
@@ -65,16 +65,6 @@
       </div>
     </section>
 
-    @if (lastPage() > 0) {
-      <nav i18n-aria-label class="spread" aria-label="Pagination">
-        <button i18n class="btn btn--sm" type="button" [disabled]="page() === 0" (click)="page.set(page() - 1)">
-          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
-        </button>
-        <span i18n class="muted">Page {{ page() + 1 }} of {{ lastPage() + 1 }}</span>
-        <button i18n class="btn btn--sm" type="button" [disabled]="page() >= lastPage()" (click)="page.set(page() + 1)">
-          Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-        </button>
-      </nav>
-    }
+    @if (current(); as p) { <ui-pager [page]="p.page" [links]="p.links" (navigate)="goTo($event)" /> }
   }
 </div>

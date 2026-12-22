@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 
-import { hasLink, Rels } from '../../../../core/hal/hal.model';
+import { hasLink, HalPage, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { ToastService } from '../../../../shared/services/toast.service';
@@ -11,7 +11,7 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component
 import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { accountIdOf } from '../../models/account.model';
+import { PagerComponent } from '../../../../shared/ui/pager.component';
 import { ManagedAdmin, ManagedUser, USER_KINDS, userCode, UserKind } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
@@ -21,7 +21,7 @@ const PROFILE_LABEL: Record<UserKind, string> = { students: 'student', professor
 
 @Component({
   selector: 'app-admin-user-list',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-list.page.html',
 })
@@ -46,23 +46,28 @@ export class AdminUserListPage {
     return this.kinds.some((x) => x.kind === k) ? k : 'students';
   });
   protected readonly label = computed(() => this.kinds.find((k) => k.kind === this.kind())?.label ?? '');
-  protected readonly page = linkedSignal({ source: this.kind, computation: () => 0 });
-  private readonly version = signal(0);
+  /** The first page of the kind on screen, or a paging link (`rel`) of the page `from`. */
+  private readonly request = linkedSignal<{ kind: UserKind; from?: HalPage<ManagedUser>; rel?: string }>(() => ({ kind: this.kind() }));
 
   protected readonly result = rxResource({
-    params: () => ({ kind: this.kind(), page: this.page(), version: this.version() }),
-    stream: ({ params }) => this.users.list(params.kind, params.page, PAGE_SIZE),
+    params: () => this.request(),
+    stream: ({ params }) =>
+      params.from && params.rel ? this.users.listPage(params.kind, params.from, params.rel) : this.users.list(params.kind, PAGE_SIZE),
   });
-  protected readonly total = computed(() => valueOf(this.result)?.totalElements ?? 0);
-  protected readonly lastPage = computed(() => Math.max(0, Math.ceil(this.total() / PAGE_SIZE) - 1));
+  protected readonly current = computed(() => valueOf(this.result));
+  protected readonly total = computed(() => this.current()?.page.totalElements ?? 0);
   protected readonly query = linkedSignal({ source: this.kind, computation: () => '' });
   protected readonly visible = computed(() => {
     const q = this.query().trim().toLowerCase();
-    const rows = valueOf(this.result)?.content ?? [];
+    const rows = this.current()?.items ?? [];
     return q ? rows.filter((u) => `${u.firstName} ${u.lastName} ${u.username} ${userCode(u)}`.toLowerCase().includes(q)) : rows;
   });
   protected readonly code = userCode;
-  protected readonly accountId = accountIdOf;
+
+  protected goTo(rel: string): void {
+    const from = this.current();
+    if (from) this.request.set({ kind: this.kind(), from, rel });
+  }
 
   protected canDelete(u: ManagedUser): boolean {
     return hasLink(u, Rels.DELETE);
@@ -88,7 +93,7 @@ export class AdminUserListPage {
     this.users.delete(u).subscribe({
       next: () => {
         this.toast.success($localize`Profile removed.`);
-        this.version.update((v) => v + 1);
+        this.goTo(Rels.SELF);
       },
       error: (err: ApiError) => this.toast.error(localErrorMessage(err, $localize`The profile could not be removed.`)),
     });

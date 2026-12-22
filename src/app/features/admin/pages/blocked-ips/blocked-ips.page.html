@@ -28,7 +28,7 @@
                 <td class="actions">
                   @if (canUnblock(item)) {
                     <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busyIp() === item.ip" (click)="unblock(item)"
-                            i18n-aria-label aria-label="Unblock {{ item.ip }}">Unblock</button>
+                            i18n-ariaLabel ariaLabel="Unblock {{ item.ip }}">Unblock</button>
                   }
                 </td>
               </tr>

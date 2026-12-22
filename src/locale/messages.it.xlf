@@ -7102,5 +7102,35 @@
         <target>Riprova</target>
       </segment>
     </unit>
+    <unit id="7095356518422774310">
+      <segment>
+        <source>This action is no longer available. Reload the page to see the current state.</source>
+        <target>Questa azione non è più disponibile. Ricarica la pagina per vedere lo stato attuale.</target>
+      </segment>
+    </unit>
+    <unit id="8314700931837210100">
+      <segment>
+        <source>Newer</source>
+        <target>Più recenti</target>
+      </segment>
+    </unit>
+    <unit id="7473676707373218484">
+      <segment>
+        <source>Older</source>
+        <target>Meno recenti</target>
+      </segment>
+    </unit>
+    <unit id="4452427314943113135">
+      <segment>
+        <source>Previous</source>
+        <target>Precedente</target>
+      </segment>
+    </unit>
+    <unit id="3885497195825665706">
+      <segment>
+        <source>Next</source>
+        <target>Successiva</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map, throwError } from 'rxjs';
 
 import { API } from '../../../core/config/api-endpoints';
-import { HalClient } from '../../../core/hal/hal-client.service';
+import { actionUnavailable, HalClient } from '../../../core/hal/hal-client.service';
 import { embedded, HalCollection, linkPath, Rels } from '../../../core/hal/hal.model';
 import { StudyPlanCourse, StudyPlan, SwapCourseRequest } from '../models/study-plan.model';
 
@@ -24,7 +24,7 @@ export class StudyPlanService {
   getCandidates(toReplace: StudyPlanCourse, degreeCourse: string): Observable<StudyPlanCourse[]> {
     const path = linkPath(toReplace, Rels.REPLACE);
     if (!path) {
-      return throwError(() => new Error(`"${toReplace.name}" cannot be replaced.`));
+      return throwError(() => actionUnavailable(Rels.REPLACE));
     }
     const url = new URL(path, globalThis.location.origin);
     url.searchParams.set('degreeCourse', degreeCourse);

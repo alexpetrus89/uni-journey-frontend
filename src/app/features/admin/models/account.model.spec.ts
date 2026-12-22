@@ -1,4 +1,4 @@
-import { accountIdOf, addProfileRel, AccountView, degreeCourseName, profileRoles, removeProfileRel } from './account.model';
+import { addProfileRel, AccountView, degreeCourseName, profileRoles, removeProfileRel } from './account.model';
 
 describe('account model', () => {
   it('reads roles with or without the ROLE_ prefix', () => {
@@ -8,12 +8,6 @@ describe('account model', () => {
   it('names the profile relations like the backend', () => {
     expect(addProfileRel('STUDENT')).toBe('add-profile-student');
     expect(removeProfileRel('ADMIN')).toBe('remove-profile-admin');
-  });
-
-  it('takes the account id from the account link, falling back to the item id', () => {
-    const linked = { id: 'p-1', _links: { account: { href: 'http://localhost:8080/api/v1/accounts/u-42' } } };
-    expect(accountIdOf(linked)).toBe('u-42');
-    expect(accountIdOf({ id: 'u-7' })).toBe('u-7');
   });
 
   it('reads the degree course as a name or an object', () => {

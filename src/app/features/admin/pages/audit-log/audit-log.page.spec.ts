@@ -11,14 +11,14 @@ const EVENT = {
 };
 
 describe('AuditLogPage', () => {
-  async function render() {
+  async function render(links: Record<string, unknown> = {}) {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     const fixture = TestBed.createComponent(AuditLogPage);
     const http = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
     http.expectOne('/api/v1/audit-events/actions').flush(['SIGN_IN', 'UNLOCK_ACCOUNT']);
     http.expectOne((r) => r.url === '/api/v1/audit-events').flush({
-      _embedded: { auditEvents: [EVENT] }, page: { size: 25, totalElements: 1, totalPages: 1, number: 0 },
+      _embedded: { auditEvents: [EVENT] }, page: { size: 25, totalElements: 26, totalPages: 2, number: 0 }, _links: links,
     });
     await fixture.whenStable();
     fixture.detectChanges();
@@ -54,5 +54,14 @@ describe('AuditLogPage', () => {
     expect(req.request.params.get('actor')).toBe('admin');
     expect(req.request.params.get('outcome')).toBe('FAILURE');
     expect(req.request.params.get('page')).toBe('0');
+  });
+
+  it('turns the page through the templated link of the backend', async () => {
+    const { fixture, http, page } = await render({ next: { href: 'http://h/api/v1/audit-events?page=1&size=25{&actor,action}', templated: true } });
+
+    [...page.querySelectorAll('button')].find((b) => b.textContent.includes('Older'))!.click();
+    fixture.detectChanges();
+
+    http.expectOne('/api/v1/audit-events?page=1&size=25');
   });
 });

@@ -10,14 +10,9 @@ export const USER_KINDS: readonly { kind: UserKind; label: string; icon: string 
   { kind: 'admins', label: $localize`Administrators`, icon: 'fa-user-shield' },
 ];
 
-export interface PageResult<T> {
-  readonly content: readonly T[];
-  readonly totalElements: number;
-}
-
 /**
  * Fields shared by StudentView, ProfessorView and AdminView: one profile of an account
- * (HAL: links `self`, `delete`, `account` → /accounts/{userId}).
+ * (`id` is the account's id; HAL: links `self`, `delete`, `account` → /accounts/{userId}).
  */
 export interface ManagedUser extends HalResource {
   readonly id: string;

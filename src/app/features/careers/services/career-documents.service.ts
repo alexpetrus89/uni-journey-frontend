@@ -2,6 +2,7 @@ import { HttpClient, HttpResponse } from '@angular/common/http';
 import { inject, Injectable, LOCALE_ID } from '@angular/core';
 import { map, Observable, throwError } from 'rxjs';
 
+import { actionUnavailable } from '../../../core/hal/hal-client.service';
 import { linkPath } from '../../../core/hal/hal.model';
 import { Career, CareerDocumentType, documentRel } from '../models/career.model';
 
@@ -23,7 +24,7 @@ export class CareerDocumentsService {
 
   fetch(career: Career, type: CareerDocumentType): Observable<CareerDocumentFile> {
     const path = linkPath(career, documentRel(type));
-    if (!path) return throwError(() => new Error(`Document "${type}" is not available for this career.`));
+    if (!path) return throwError(() => actionUnavailable(documentRel(type)));
     return this.http
       .get(path, { params: { lang: this.lang, download: 'true' }, responseType: 'blob', observe: 'response' })
       .pipe(map((response) => ({ blob: response.body ?? new Blob(), fileName: fileName(response, `${type}-${career.register}.pdf`) })));

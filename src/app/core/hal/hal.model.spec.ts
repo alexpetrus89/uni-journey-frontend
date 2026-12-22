@@ -25,4 +25,15 @@ describe('hal.model', () => {
     const page = { _links: { next: { href: 'http://h/api/v1/teaching/appeals?filter=ALL&page=1&size=20' } } };
     expect(linkPath(page, 'next')).toBe('/api/v1/teaching/appeals?filter=ALL&page=1&size=20');
   });
+
+  it('drops the optional variables of a templated link', () => {
+    const resource = {
+      _links: {
+        booklet: { href: 'http://h/api/v1/examination/booklet{?register}', templated: true },
+        next: { href: 'http://h/api/v1/audit-events?page=1&size=25{&actor,action}', templated: true },
+      },
+    };
+    expect(linkPath(resource, 'booklet')).toBe('/api/v1/examination/booklet');
+    expect(linkPath(resource, 'next')).toBe('/api/v1/audit-events?page=1&size=25');
+  });
 });

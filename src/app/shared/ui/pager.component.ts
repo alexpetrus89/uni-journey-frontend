@@ -9,12 +9,12 @@ import { hasLink, HalLinks, PageMetadata, Rels } from '../../core/hal/hal.model'
   template: `
     @if (page().totalPages > 1) {
       <nav i18n-aria-label class="spread" aria-label="Pagination">
-        <button i18n class="btn btn--sm" type="button" [disabled]="!hasPrev()" (click)="navigate.emit(rels.PREV)">
-          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
+        <button class="btn btn--sm" type="button" [disabled]="!hasPrev()" (click)="navigate.emit(rels.PREV)">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> {{ prevLabel() }}
         </button>
         <span i18n class="muted">Page {{ page().number + 1 }} of {{ page().totalPages }}</span>
-        <button i18n class="btn btn--sm" type="button" [disabled]="!hasNext()" (click)="navigate.emit(rels.NEXT)">
-          Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <button class="btn btn--sm" type="button" [disabled]="!hasNext()" (click)="navigate.emit(rels.NEXT)">
+          {{ nextLabel() }} <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
         </button>
       </nav>
     }
@@ -24,6 +24,8 @@ import { hasLink, HalLinks, PageMetadata, Rels } from '../../core/hal/hal.model'
 export class PagerComponent {
   readonly page = input.required<PageMetadata>();
   readonly links = input.required<HalLinks>();
+  readonly prevLabel = input($localize`Previous`);
+  readonly nextLabel = input($localize`Next`);
   readonly navigate = output<string>();
 
   protected readonly rels = Rels;

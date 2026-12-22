@@ -78,7 +78,10 @@ export function hasLink(resource: HalResource | null | undefined, rel: string): 
 export function linkPath(resource: HalResource | null | undefined, rel: string): string | undefined {
   const target = link(resource, rel);
   if (!target) return undefined;
-  const url = new URL(target.href, globalThis.location?.origin ?? 'http://localhost');
+  // RFC 6570: a templated link leaves its optional variables ({?lang}, {&page,size}) to the client;
+  // the ones not given expand to nothing
+  const href = target.templated ? target.href.replace(/\{[^}]*\}/g, '') : target.href;
+  const url = new URL(href, globalThis.location?.origin ?? 'http://localhost');
   return url.pathname + url.search;
 }
 

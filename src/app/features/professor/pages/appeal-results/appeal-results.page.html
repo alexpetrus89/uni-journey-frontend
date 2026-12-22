@@ -35,7 +35,7 @@
                 </td>
                 <td>
                   <input class="input grade" type="number" min="0" [max]="maxGrade" placeholder="–" [value]="r.graded || d.grade ? d.grade : ''"
-                         [disabled]="!editable || !d.present" i18n-aria-label aria-label="Grade for {{ r.register }}"
+                         [disabled]="!editable || !d.present" i18n-ariaLabel ariaLabel="Grade for {{ r.register }}"
                          (change)="setGrade(r.register, $any($event.target).value)" />
                 </td>
                 <td>

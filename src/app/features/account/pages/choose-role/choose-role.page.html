@@ -17,7 +17,7 @@
           <p class="muted">{{ cards[role].text }}</p>
         </div>
         <button class="btn btn--primary" type="button" [disabled]="choosing() !== null" (click)="choose(role)"
-                i18n-aria-label aria-label="Continue as {{ cards[role].label.toLowerCase() }}">
+                i18n-ariaLabel ariaLabel="Continue as {{ cards[role].label.toLowerCase() }}">
           @if (choosing() === role) {<ng-container i18n>Opening…</ng-container>} @else {<ng-container i18n>Continue</ng-container>}
         </button>
       </li>

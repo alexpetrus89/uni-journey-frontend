@@ -4,12 +4,11 @@ import { Observable, map } from 'rxjs';
 
 import { API } from '../../../core/config/api-endpoints';
 import { HalClient } from '../../../core/hal/hal-client.service';
-import { HalCollection, Rels, toPage } from '../../../core/hal/hal.model';
+import { HalCollection, HalPage, Rels, toPage } from '../../../core/hal/hal.model';
 import { AdminPermission } from '../../../core/session/admin-access.model';
 import {
   ManagedAdmin,
   ManagedUser,
-  PageResult,
   ProfessorInvitation,
   RegistrationResponse,
   StaffRegistrationRequest,
@@ -21,12 +20,16 @@ export class AdminUsersService {
   private readonly http = inject(HttpClient);
   private readonly hal = inject(HalClient);
 
-  list(kind: UserKind, page: number, size: number): Observable<PageResult<ManagedUser>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  list(kind: UserKind, size: number): Observable<HalPage<ManagedUser>> {
+    const params = new HttpParams().set('page', 0).set('size', size);
     return this.http.get<HalCollection<ManagedUser>>(API.admin[kind], { params }).pipe(
       map((c) => toPage(c, kind)), // the embedded relation is named like the collection
-      map((p) => ({ content: p.items, totalElements: p.page.totalElements })),
     );
+  }
+
+  /** Follows a paging link (`self`, `prev`, `next`) of a page already loaded. */
+  listPage(kind: UserKind, current: HalPage<ManagedUser>, rel: string): Observable<HalPage<ManagedUser>> {
+    return this.hal.follow<HalCollection<ManagedUser>>({ _links: current.links }, rel).pipe(map((c) => toPage(c, kind)));
   }
 
   /** Follows the user's `delete` link. */
