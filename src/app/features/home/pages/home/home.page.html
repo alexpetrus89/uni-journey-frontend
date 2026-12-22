@@ -1,12 +1,12 @@
 <div class="page">
-  <section class="welcome">
+  <section class="hero welcome">
     <div class="intro">
       <h1 i18n>Your degree, from study plan to final grade.</h1>
       <p i18n class="lead">
         Plan your courses, book exams and follow every grade in your booklet.
         Professors schedule exam sessions and record results in the same place.
       </p>
-      <div class="cluster">
+      <div class="cluster actions">
         @if (session.isAuthenticated()) {
           <a i18n class="btn btn--primary" [routerLink]="session.home()">Go to your overview</a>
         } @else {
@@ -40,15 +40,18 @@
   </section>
 
   <section i18n-aria-label class="roles" aria-label="Who it is for">
-    <div>
+    <div class="panel">
+      <span class="tile" aria-hidden="true"><i class="fa-solid fa-user-graduate"></i></span>
       <h2 i18n>Students</h2>
       <p i18n class="muted">See your study plan, swap elective courses, book exams and accept or refuse each grade.</p>
     </div>
-    <div>
+    <div class="panel">
+      <span class="tile" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>
       <h2 i18n>Professors</h2>
       <p i18n class="muted">Schedule exam sessions for your courses, see who booked and record the results.</p>
     </div>
-    <div>
+    <div class="panel">
+      <span class="tile" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
       <h2 i18n>Administrators</h2>
       <p i18n class="muted">Manage student and staff accounts and invite new professors.</p>
     </div>

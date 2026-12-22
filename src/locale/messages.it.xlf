@@ -7842,5 +7842,95 @@
         <target>Sblocco di un account</target>
       </segment>
     </unit>
+    <unit id="3394949791025108931">
+      <notes>
+        <note category="location">src/app/core/password-policy/password-policy.store.ts:32</note>
+      </notes>
+      <segment>
+        <source>A special character: <ph id="0" equiv="PH" disp="specials.join(&apos; &apos;)"/></source>
+        <target>Un carattere speciale: <ph id="0" equiv="PH" disp="specials.join(&apos; &apos;)"/></target>
+      </segment>
+    </unit>
+    <unit id="7351296317791577978">
+      <notes>
+        <note category="location">src/app/features/login/pages/login/login.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Your study plan, exams and booklet in one place.</source>
+        <target>Piano di studi, esami e libretto in un solo posto.</target>
+      </segment>
+    </unit>
+    <unit id="383680840700508250">
+      <notes>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:8,10</note>
+      </notes>
+      <segment>
+        <source>Once it is saved, you&apos;ll have to sign in again on every device.</source>
+        <target>Dopo averla salvata dovrai accedere di nuovo su ogni dispositivo.</target>
+      </segment>
+    </unit>
+    <unit id="5355914751109344171">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>(done)</source>
+        <target>(fatto)</target>
+      </segment>
+    </unit>
+    <unit id="4858012274384654218">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Your details</source>
+        <target>I tuoi dati</target>
+      </segment>
+    </unit>
+    <unit id="1217173710312406122">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Confirm your e-mail</source>
+        <target>Conferma dell'e-mail</target>
+      </segment>
+    </unit>
+    <unit id="3511844626327406263">
+      <notes>
+        <note category="location">src/app/features/registration/components/registration-steps.component.ts:35</note>
+      </notes>
+      <segment>
+        <source>Choose the password</source>
+        <target>Scelta della password</target>
+      </segment>
+    </unit>
+    <unit id="4942682230917981623">
+      <notes>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Studies or teaching</source>
+        <target>Studi o insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="3450012256153369330">
+      <notes>
+        <note category="location">src/app/shared/password-rules/password-rules.component.html:5</note>
+      </notes>
+      <segment>
+        <source>: met</source>
+        <target>: rispettato</target>
+      </segment>
+    </unit>
+    <unit id="2738094574485789115">
+      <notes>
+        <note category="location">src/app/shared/password-rules/password-rules.component.html:5</note>
+      </notes>
+      <segment>
+        <source>: not met</source>
+        <target>: non rispettato</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

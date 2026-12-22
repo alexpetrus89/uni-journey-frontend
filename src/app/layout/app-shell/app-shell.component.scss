@@ -70,8 +70,16 @@ main:focus { outline: none; }
   padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-line);
 
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  nav { margin-inline-start: auto; }
+  .tools { display: flex; align-items: center; gap: var(--space-1); }
   nav a:not(.btn) { color: var(--color-ink); text-decoration: none; font-weight: 600; font-size: var(--text-sm); }
   nav a.is-active:not(.btn) { color: var(--color-primary); }
+
+  // phone: language and theme beside the name, the links on the second row
+  @media (max-width: 640px) {
+    padding-inline: var(--space-4);
+    nav { order: 1; width: 100%; justify-content: space-between; }
+  }
 }
 
 .public-footer {

@@ -1,23 +1,35 @@
 .welcome {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: var(--space-8);
+  gap: var(--space-7);
   align-items: center;
-  padding: var(--space-7) 0 var(--space-6);
+  padding: var(--space-7);
 
-  @media (max-width: 860px) { grid-template-columns: 1fr; gap: var(--space-6); padding-top: var(--space-5); }
+  @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-5); }
 }
 
 .intro { display: flex; flex-direction: column; gap: var(--space-5); }
 
 h1 { font-size: var(--text-display); line-height: 1.05; letter-spacing: -0.02em; max-width: 14ch; }
 
-.lead { font-size: var(--text-lg); color: var(--color-ink-muted); max-width: 34rem; }
+.lead { font-size: var(--text-lg); color: var(--color-hero-muted); max-width: 34rem; }
+
+// buttons on the dark background
+.actions .btn {
+  --btn-bg: transparent; --btn-ink: var(--color-hero-ink); --btn-line: var(--color-hero-muted);
+  color: var(--btn-ink);
+  &:hover { background: var(--color-hero-empty); border-color: var(--btn-line); }
+}
+.actions .btn--primary {
+  --btn-bg: var(--color-hero-ink); --btn-ink: var(--color-hero); --btn-line: var(--color-hero-ink);
+  &:hover { background: var(--color-hero-muted); }
+}
+.actions .btn--ghost { --btn-line: transparent; }
 
 .booklet {
   margin: 0;
   padding: var(--space-5) var(--space-5) var(--space-4);
-  background: var(--color-surface);
+  background: var(--color-surface); color: var(--color-ink);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-raised);
@@ -49,9 +61,8 @@ h1 { font-size: var(--text-display); line-height: 1.05; letter-spacing: -0.02em;
 .roles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: var(--space-6);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-line);
+  gap: var(--space-5);
+  margin-top: var(--space-5);
 
-  h2 { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+  .panel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 }

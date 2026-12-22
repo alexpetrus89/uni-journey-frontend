@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { startWith } from 'rxjs';
@@ -7,8 +7,10 @@ import { startWith } from 'rxjs';
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationRequest } from '../../../../core/models/registration/registration-request.model';
+import { serverFailed, valueOf } from '../../../../shared/resource';
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { CatalogService } from '../../../catalog/services/catalog.service';
+import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
@@ -22,7 +24,7 @@ const PATTERN_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
@@ -33,8 +35,10 @@ export class RegistrationPage {
 
   protected readonly providers = API.auth;
   protected readonly countries = this.countriesService.getCountries();
-  protected readonly degreeCourses = toSignal(inject(CatalogService).getCatalog(), { initialValue: [] });
-  protected readonly sortedDegreeCourses = computed(() => [...this.degreeCourses()].sort((a, b) => a.name.localeCompare(b.name)));
+  private readonly catalogService = inject(CatalogService);
+  private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
+  protected readonly catalogFailed = computed(() => serverFailed(this.catalog));
+  protected readonly sortedDegreeCourses = computed(() => [...(valueOf(this.catalog) ?? [])].sort((a, b) => a.name.localeCompare(b.name)));
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     role: this.roleControl(),

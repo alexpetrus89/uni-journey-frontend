@@ -85,13 +85,15 @@
         <a i18n routerLink="/catalog" routerLinkActive="is-active">Degree courses</a>
         <a i18n routerLink="/login" routerLinkActive="is-active">Sign in</a>
         <a i18n class="btn btn--primary btn--sm" routerLink="/registration">Create account</a>
+      </nav>
+      <div class="tools">
         <a class="btn btn--ghost btn--sm" [attr.href]="otherLanguage.base + '/'" [attr.hreflang]="otherLanguage.lang"
            [attr.lang]="otherLanguage.lang" (click)="switchLanguage($event)">{{ otherLanguage.name }}</a>
         <button class="btn btn--ghost btn--icon" type="button" (click)="theme.toggle()"
                 [attr.aria-label]="themeLabel()">
           <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() !== 'dark'" aria-hidden="true"></i>
         </button>
-      </nav>
+      </div>
     </header>
     <ng-container *ngTemplateOutlet="errorBanner" />
     <main id="main" tabindex="-1"><router-outlet /></main>
