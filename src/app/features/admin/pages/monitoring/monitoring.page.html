@@ -6,32 +6,21 @@
     </button>
   </ui-page-header>
 
-  <!-- status of the tools -->
-  <ul i18n-aria-label class="status" aria-label="Status of the monitoring tools">
-    @for (tool of tools; track tool.id) {
-      @let s = status()[tool.id];
-      <li class="status__item" [attr.data-status]="s">
-        <span class="status__dot" aria-hidden="true"></span>
-        <span class="status__name">{{ tool.name }}</span>
-        <span class="status__text">{{ statusLabel[s] }}</span>
-      </li>
-    }
-  </ul>
-
-  <!-- how the pieces fit together -->
-  <section class="panel" aria-labelledby="flow-title">
-    <h2 i18n id="flow-title">How it fits together</h2>
-    <ol i18n-aria-label class="flow" aria-label="Logs">
-      <li i18n>Backend and containers <small>write logs</small></li>
-      <li i18n>Alloy <small>collects them</small></li>
-      <li i18n>Loki <small>stores them</small></li>
-      <li i18n class="flow__end">Grafana <small>you search them</small></li>
-    </ol>
-    <ol i18n-aria-label class="flow" aria-label="Metrics">
-      <li i18n>Backend, containers, Redis, RabbitMQ <small>expose numbers</small></li>
-      <li i18n>Prometheus <small>reads them every 15 s</small></li>
-      <li i18n class="flow__end">Grafana <small>you chart them</small></li>
-    </ol>
+  <section class="hero" aria-labelledby="state-title">
+    <h2 i18n id="state-title">Tools running</h2>
+    <dl class="hero__numbers">
+      <div class="main-number"><dt>{{ stateText() }}</dt><dd>{{ checking() ? '–' : running() }}<small> / {{ tools.length }}</small></dd></div>
+    </dl>
+    <ul i18n-aria-label class="status" aria-label="Status of the monitoring tools">
+      @for (tool of tools; track tool.id) {
+        @let s = status()[tool.id];
+        <li class="status__item" [attr.data-status]="s">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__name">{{ tool.name }}</span>
+          <span class="status__text">{{ statusLabel[s] }}</span>
+        </li>
+      }
+    </ul>
   </section>
 
   <!-- one card per tool -->
@@ -66,9 +55,25 @@
     }
   </div>
 
+  <!-- how the pieces fit together -->
+  <details class="panel fold">
+    <summary><h2 i18n>How it fits together</h2></summary>
+    <ol i18n-aria-label class="flow" aria-label="Logs">
+      <li i18n>Backend and containers <small>write logs</small></li>
+      <li i18n>Alloy <small>collects them</small></li>
+      <li i18n>Loki <small>stores them</small></li>
+      <li i18n class="flow__end">Grafana <small>you search them</small></li>
+    </ol>
+    <ol i18n-aria-label class="flow" aria-label="Metrics">
+      <li i18n>Backend, containers, Redis, RabbitMQ <small>expose numbers</small></li>
+      <li i18n>Prometheus <small>reads them every 15 s</small></li>
+      <li i18n class="flow__end">Grafana <small>you chart them</small></li>
+    </ol>
+  </details>
+
   <!-- following one request -->
-  <section class="panel stack" aria-labelledby="trace-title">
-    <h2 i18n id="trace-title" class="flush">Following one request</h2>
+  <details class="panel fold">
+    <summary><h2 i18n>Following one request</h2></summary>
     <p i18n>
       When the app shows an error with a reference such as <span class="code">(ref: 3f9a1c2e)</span>, that is the start of
       the request's trace id. In Grafana open Explore, pick Loki and search:
@@ -85,5 +90,5 @@
       If a tool shows "Not reachable", start the stack with the observability profile (<span class="code">.\start.ps1</span> without
       <span class="code">-SkipObservability</span>).
     </p>
-  </section>
+  </details>
 </div>

@@ -40,24 +40,26 @@
     </div>
   </section>
 
-  <section class="panel stack" aria-labelledby="restart-title">
-    <h2 i18n id="restart-title" class="flush">Restart</h2>
-    <p i18n>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: start.ps1 and the Docker container do it by themselves.</p>
-    <p i18n class="muted small">Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</p>
-    <div>
-      <button class="btn btn--danger" type="button" (click)="restart()" [disabled]="busy() || !pinComplete()">
-        <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <ng-container i18n>Restart the server</ng-container>
-      </button>
-    </div>
-  </section>
+  <div class="columns">
+    <section class="panel stack" aria-labelledby="restart-title">
+      <h2 i18n id="restart-title" class="flush">Restart</h2>
+      <p i18n>The backend finishes the requests in progress, stops, and is started again by whatever supervises it: start.ps1 and the Docker container do it by themselves.</p>
+      <p i18n class="muted small">Sessions are kept in Redis: after the restart users are still signed in. Notifications created meanwhile are not lost.</p>
+      <div>
+        <button class="btn btn--danger" type="button" (click)="restart()" [disabled]="busy() || !pinComplete()">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <ng-container i18n>Restart the server</ng-container>
+        </button>
+      </div>
+    </section>
 
-  <section class="panel stack" aria-labelledby="shutdown-title">
-    <h2 i18n id="shutdown-title" class="flush">Stop</h2>
-    <p i18n>The backend stops and stays off until someone starts it again.</p>
-    <div>
-      <button class="btn btn--danger" type="button" (click)="shutdown()" [disabled]="busy() || !pinComplete()">
-        <i class="fa-solid fa-power-off" aria-hidden="true"></i> <ng-container i18n>Stop the server</ng-container>
-      </button>
-    </div>
-  </section>
+    <section class="panel stack" aria-labelledby="shutdown-title">
+      <h2 i18n id="shutdown-title" class="flush">Stop</h2>
+      <p i18n>The backend stops and stays off until someone starts it again.</p>
+      <div>
+        <button class="btn btn--danger" type="button" (click)="shutdown()" [disabled]="busy() || !pinComplete()">
+          <i class="fa-solid fa-power-off" aria-hidden="true"></i> <ng-container i18n>Stop the server</ng-container>
+        </button>
+      </div>
+    </section>
+  </div>
 </div>

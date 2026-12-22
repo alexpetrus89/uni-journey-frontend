@@ -47,9 +47,9 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
-    .profile { display: flex; flex-direction: column; gap: var(--space-1); }
-    .profile i { width: 1.25rem; color: var(--color-primary); }
-    .security__state { display: flex; align-items: center; gap: var(--space-2); }
+    .tile--on { background: var(--color-primary-soft); color: var(--color-primary); }
+    .what .muted { font-size: var(--text-sm); }
+    .hero__numbers .code { color: inherit; }
   `,
 })
 export class AccountDetailPage {

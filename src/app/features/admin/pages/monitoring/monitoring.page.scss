@@ -1,88 +1,15 @@
-.status {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.status__item {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  --dot: var(--color-ink-muted);
-
-  &[data-status='up'] { --dot: var(--color-success); }
-  &[data-status='down'] { --dot: var(--color-danger); }
-}
-
-.status__dot {
-  grid-row: span 2;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-radius: 50%;
-  background: var(--dot);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 18%, transparent);
-}
-
+// the tools, inside the hero: a filled dot answers, a ring does not
+.status { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0; padding: 0; list-style: none; }
+.status__item { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-2); }
+.status__dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--color-hero-muted); }
+[data-status='up'] .status__dot { background: var(--color-hero-ink); border-color: var(--color-hero-ink); }
+[data-status='down'] .status__dot { border-color: var(--color-hero-seal); }
 .status__name { font-weight: 600; }
-.status__text { font-size: var(--text-sm); color: var(--color-ink-muted); }
+.status__text { grid-column: 2; font-size: var(--text-sm); color: var(--color-hero-muted); }
 
-.flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-md);
-    background: var(--color-surface-sunken);
-    font-weight: 600;
-  }
-
-  // arrow in the gap between two steps
-  li:not(:last-child)::after {
-    content: '→';
-    position: absolute;
-    top: 50%;
-    right: calc(-1 * var(--space-6) / 2 - 0.4em);
-    transform: translateY(-50%);
-    color: var(--color-ink-muted);
-    font-weight: 400;
-  }
-
-  small { font-weight: 400; color: var(--color-ink-muted); }
-
-  // phones: one step per line, arrows pointing down
-  @media (max-width: 640px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-5);
-
-    li:not(:last-child)::after {
-      content: '↓';
-      top: auto;
-      right: auto;
-      bottom: calc(-1 * var(--space-5) + 0.1rem);
-      left: var(--space-3);
-      transform: none;
-    }
-  }
-}
-
-.flow__end { background: var(--color-primary-soft) !important; color: var(--color-primary); }
+.fold h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 650; }
+.fold[open] > summary { margin-bottom: var(--space-4); }
+.fold > * + * + * { margin-top: var(--space-3); }
 
 .tools {
   display: grid;

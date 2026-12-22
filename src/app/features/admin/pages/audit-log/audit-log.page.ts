@@ -8,7 +8,7 @@ import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { PagerComponent } from '../../../../shared/ui/pager.component';
-import { actionLabel, AuditEvent, AuditFilters, NO_AUDIT_FILTERS } from '../../models/audit.model';
+import { actionLabel, actorRoleLabel, AuditEvent, AuditFilters, NO_AUDIT_FILTERS, targetLabel } from '../../models/audit.model';
 import { AuditService } from '../../services/audit.service';
 
 const PAGE_SIZE = 25;
@@ -24,8 +24,17 @@ const PAGE_SIZE = 25;
   templateUrl: './audit-log.page.html',
   styles: `
     .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-3); align-items: end; }
-    .details { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-    .nowrap { white-space: nowrap; }
+    .fold h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 650; }
+    .fold[open] > summary { margin-bottom: var(--space-4); }
+    .list > li { align-items: flex-start; }
+    .target { overflow-wrap: anywhere; }
+    .details { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+    .outcome { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); }
+    /* phone: the outcome goes below, a long error code would squeeze the text */
+    @media (max-width: 640px) {
+      .list > li { flex-wrap: wrap; }
+      .outcome { flex-basis: 100%; flex-direction: row; align-items: center; padding-inline-start: calc(3.25rem + var(--space-3)); }
+    }
   `,
 })
 export class AuditLogPage {
@@ -49,6 +58,14 @@ export class AuditLogPage {
   protected readonly total = computed(() => this.current()?.page.totalElements ?? 0);
   protected readonly filtered = computed(() => JSON.stringify(this.filters()) !== JSON.stringify(NO_AUDIT_FILTERS));
   protected readonly label = actionLabel;
+  protected readonly roleLabel = actorRoleLabel;
+  protected readonly targetLabel = targetLabel;
+  protected readonly summary = computed(() => {
+    if (!this.current()) return null;
+    return this.filtered()
+      ? $localize`${this.total()}:count: matching records · who did what, on what, when and from where`
+      : $localize`${this.total()}:count: records · who did what, on what, when and from where`;
+  });
   protected readonly emptyText = computed(() =>
     this.filtered() ? $localize`No record matches these filters.` : $localize`Actions appear here as people use the application.`);
 

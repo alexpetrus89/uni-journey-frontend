@@ -1,6 +1,6 @@
 <div class="page page--narrow">
   <ui-page-header i18n-title i18n-description title="New staff account" description="Create the account of a professor or of another administrator."
-                  back="/user_admin/admin-home" backLabel="Overview" />
+                  i18n-backLabel back="/user_admin/admin-home" backLabel="Overview" />
 
   <section class="panel">
     <form class="form-grid" [formGroup]="form" (ngSubmit)="submit()" novalidate>
@@ -25,7 +25,7 @@
           @for (p of panels; track p.permission) {
             <label class="check">
               <input type="checkbox" [checked]="permissions().has(p.permission)" (change)="togglePermission(p.permission, $any($event.target).checked)" />
-              <span><strong>{{ p.label }}</strong> <span class="muted">— {{ p.hint }}</span></span>
+              <span><strong>{{ p.label }}</strong> <span class="muted">{{ p.hint }}</span></span>
             </label>
           }
         </fieldset>
@@ -41,6 +41,7 @@
         <span i18n>No password to set here: the new user receives an e-mail with a link to choose it (valid for 72 hours).</span>
       </div>
 
+      <h2 i18n class="field--wide">Personal data</h2>
       <div class="field">
         <label i18n for="firstName">First name</label>
         <input id="firstName" formControlName="firstName" />
@@ -67,6 +68,7 @@
         @if (invalid('phone'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
 
+      <h2 i18n class="field--wide">Address</h2>
       <div class="field field--wide">
         <label i18n for="street">Street address</label>
         <input id="street" formControlName="street" />

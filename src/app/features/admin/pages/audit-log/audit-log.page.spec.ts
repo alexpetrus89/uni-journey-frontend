@@ -28,7 +28,7 @@ describe('AuditLogPage', () => {
   it('shows who did what, on what, the outcome and the error code', async () => {
     const { page } = await render();
 
-    const row = page.querySelector('tbody tr')!.textContent!;
+    const row = page.querySelector('.list > li')!.textContent!;
     expect(row).toContain('admin@example.com');
     expect(row).toContain('Unlock account');
     expect(row).toContain('u-1');
