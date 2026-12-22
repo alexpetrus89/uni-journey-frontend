@@ -1,19 +1,22 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
-import { Observable } from 'rxjs';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { map, Observable } from 'rxjs';
 
 import { HalPage, hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { longDateFormatter } from '../../../../shared/long-date';
+import { DateTileComponent } from '../../../../shared/ui/date-tile.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { PagerComponent } from '../../../../shared/ui/pager.component';
-import { AppealFilter, ProfessorAppeal, teachingKey, teachingLabel } from '../../models/teaching.model';
+import { AppealFilter, coursesByDegree, ProfessorAppeal, teachingKey, teachingLabel } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
@@ -28,7 +31,7 @@ type PageRequest = { view: View; from?: HalPage<ProfessorAppeal>; rel?: string; 
 
 @Component({
   selector: 'app-professor-appeals',
-  imports: [AppealLabelPipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
+  imports: [AppealLabelPipe, DatePipe, DateTileComponent, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-appeals.page.html',
   styleUrl: './professor-appeals.page.scss',
@@ -37,6 +40,7 @@ export class ProfessorAppealsPage {
   private readonly teaching = inject(TeachingService);
   private readonly toast = inject(ToastService);
   private readonly confirm = inject(ConfirmService);
+  private readonly longDate = longDateFormatter();
 
   /** ?view=grade from the overview (withComponentInputBinding). */
   readonly viewParam = input<string | undefined>(undefined, { alias: 'view' });
@@ -53,6 +57,9 @@ export class ProfessorAppealsPage {
 
   protected readonly courseList = rxResource({ stream: () => this.teaching.getCourses() });
   protected readonly courses = computed(() => valueOf(this.courseList) ?? []);
+  protected readonly coursesByDegree = computed(() => coursesByDegree(this.courses()));
+  /** "Schedule an exam" of the overview leads to #new-appeal: the form is then open. */
+  protected readonly scheduling = toSignal(inject(ActivatedRoute).fragment.pipe(map((fragment) => fragment === 'new-appeal')), { initialValue: false });
   protected readonly expanded = signal<number | null>(null);
   protected readonly saving = signal(false);
   protected readonly minDate = tomorrowIso();
@@ -102,7 +109,7 @@ export class ProfessorAppealsPage {
       next: (created) => {
         this.saving.set(false);
         this.form.reset({ courseId: key, date: '', description: '' });
-        this.toast.success($localize`Exam scheduled: ${appealLabel(created)}, ${created.date}.`);
+        this.toast.success($localize`Exam scheduled: ${appealLabel(created)}, ${this.longDate(created.date)}.`);
         this.reload('upcoming');
       },
       error: (err: ApiError) => {
@@ -116,7 +123,7 @@ export class ProfessorAppealsPage {
     if (!this.canDelete(a)) return;
     const ok = await this.confirm.confirm({
       title: $localize`Delete this exam session?`,
-      message: $localize`${appealLabel(a)} on ${a.date} will be removed. Nobody has booked it yet.`,
+      message: $localize`${appealLabel(a)} on ${this.longDate(a.date)} will be removed. Nobody has booked it yet.`,
       confirmLabel: $localize`Delete session`,
       danger: true,
     });

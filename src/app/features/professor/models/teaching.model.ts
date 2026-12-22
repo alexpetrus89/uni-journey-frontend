@@ -81,3 +81,20 @@ export function coursesByDegree(courses: readonly TeachingCourse[]): DegreeTeach
     .map(([name, list]) => ({ name, courses: list.sort((a, b) => a.yearOfStudy - b.yearOfStudy || a.name.localeCompare(b.name)) }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
+
+export interface ResultFigures {
+  readonly graded: number;
+  readonly passed: number;
+  /** Mean of the passing grades; null while there is none. */
+  readonly average: number | null;
+}
+
+/** How an exam session is going: absent and failed students are graded, not passed. */
+export function resultFigures(rows: readonly AppealOutcome[]): ResultFigures {
+  const passing = rows.filter((r) => r.graded && r.present && r.grade >= MIN_PASSING_GRADE);
+  return {
+    graded: rows.filter((r) => r.graded).length,
+    passed: passing.length,
+    average: passing.length === 0 ? null : passing.reduce((sum, r) => sum + r.grade, 0) / passing.length,
+  };
+}

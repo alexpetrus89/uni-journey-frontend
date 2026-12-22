@@ -14,13 +14,8 @@ const STUDENT = 'alessio.deluca@unijourney.test';
 const REGISTER = '100007';
 const PROFESSOR = 'davide.ricci@unijourney.test';
 
-/** A row of a student's list; the professor's pages have tables. */
-function item(page: Page, course: RegExp): Locator {
-  return page.getByRole('listitem').filter({ hasText: course });
-}
-
-function row(page: Page, course: RegExp): Locator {
-  return page.getByRole('row').filter({ hasText: course });
+function item(page: Page, text: RegExp): Locator {
+  return page.getByRole('listitem').filter({ hasText: text });
 }
 
 test.describe('exams', () => {
@@ -45,15 +40,29 @@ test.describe('exams', () => {
     await expect(item(page, course).getByRole('button', { name: 'Book', exact: true })).toBeVisible();
   });
 
+  test('the scheduling form is closed until the professor asks for it', async ({ page }) => {
+    await signIn(page, PROFESSOR);
+
+    await page.goto('/user_professor/appeals');
+    const submit = page.getByRole('button', { name: 'Schedule exam' });
+    await expect(page.getByRole('heading', { name: 'Schedule an exam' })).toBeVisible();
+    await expect(submit).toBeHidden();
+
+    await page.goto('/user_professor');
+    await page.getByRole('link', { name: 'Schedule an exam' }).first().click();
+    await expect(submit).toBeVisible();
+    await expectAccessible(page);
+  });
+
   test('a professor records a grade and the student receives it', async ({ page, browser }) => {
     const course = /elettronica digitale/i;
     await signIn(page, PROFESSOR);
 
     await page.goto('/user_professor/appeals');
     await page.getByRole('button', { name: 'To grade' }).click();
-    await row(page, course).getByRole('link', { name: 'Record results' }).click();
+    await item(page, course).getByRole('link', { name: 'Record results' }).click();
 
-    const student = row(page, new RegExp(REGISTER));
+    const student = item(page, new RegExp(REGISTER));
     await expect(student.getByText('To grade')).toBeVisible();
     await expectAccessible(page);
     await student.getByRole('spinbutton', { name: `Grade for ${REGISTER}` }).fill('27');

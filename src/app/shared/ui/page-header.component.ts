@@ -25,7 +25,7 @@ import { RouterLink } from '@angular/router';
     .row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
     .text { display: flex; flex-direction: column; gap: var(--space-1); max-width: 46rem; }
     h1 { font-size: var(--text-3xl); }
-    h1::first-letter { text-transform: uppercase; } /* course names are stored in lower case */
+    h1::first-letter, p::first-letter { text-transform: uppercase; } /* course names are stored in lower case */
     .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .actions:empty { display: none; }
     .back { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 600; text-decoration: none; width: fit-content; }

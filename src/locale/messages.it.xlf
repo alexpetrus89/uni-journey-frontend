@@ -4393,17 +4393,6 @@
         <target>Data</target>
       </segment>
     </unit>
-    <unit id="5028777105388019087">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:15</note>
-        <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:17</note>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:54</note>
-      </notes>
-      <segment>
-        <source>Details</source>
-        <target>Dettagli</target>
-      </segment>
-    </unit>
     <unit id="3183551803011663698">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:21,22</note>
@@ -5419,15 +5408,6 @@
         <target>Studenti prenotati</target>
       </segment>
     </unit>
-    <unit id="9138192388781784066">
-      <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:14,15</note>
-      </notes>
-      <segment>
-        <source><ph id="0" equiv="INTERPOLATION" disp="{{ gradedCount() }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ rows().length }}"/> graded</source>
-        <target><ph id="0" equiv="INTERPOLATION" disp="{{ gradedCount() }}"/> su <ph id="1" equiv="INTERPOLATION_1" disp="{{ rows().length }}"/> valutati</target>
-      </segment>
-    </unit>
     <unit id="6522877977962061564">
       <notes>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:20</note>
@@ -5436,15 +5416,6 @@
       <segment>
         <source>Present</source>
         <target>Presente</target>
-      </segment>
-    </unit>
-    <unit id="6346357924377938019">
-      <notes>
-        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:20</note>
-      </notes>
-      <segment>
-        <source>Grade</source>
-        <target>Voto</target>
       </segment>
     </unit>
     <unit id="8165186864618571654">
@@ -5711,15 +5682,6 @@
       <segment>
         <source>No session in this view</source>
         <target>Nessun appello in questa vista</target>
-      </segment>
-    </unit>
-    <unit id="702805796649798080">
-      <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:54</note>
-      </notes>
-      <segment>
-        <source>Booked</source>
-        <target>Prenotati</target>
       </segment>
     </unit>
     <unit id="7022070615528435141">
@@ -7256,6 +7218,51 @@
       <segment>
         <source>Results waiting for you</source>
         <target>Esiti che aspettano una tua decisione</target>
+      </segment>
+    </unit>
+    <unit id="7998857989675480280">
+      <notes>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:14,15</note>
+      </notes>
+      <segment>
+        <source>Results so far</source>
+        <target>Risultati finora</target>
+      </segment>
+    </unit>
+    <unit id="2356458899635946838">
+      <notes>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Students graded</source>
+        <target>Studenti valutati</target>
+      </segment>
+    </unit>
+    <unit id="8711184799137266458">
+      <notes>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:21</note>
+      </notes>
+      <segment>
+        <source>Average of the passing grades</source>
+        <target>Media dei voti sufficienti</target>
+      </segment>
+    </unit>
+    <unit id="4949191046018911884">
+      <notes>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:75,76</note>
+      </notes>
+      <segment>
+        <source>Nobody booked</source>
+        <target>Nessun prenotato</target>
+      </segment>
+    </unit>
+    <unit id="1193869991411895928">
+      <notes>
+        <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:20</note>
+      </notes>
+      <segment>
+        <source>Students passed</source>
+        <target>Promossi</target>
       </segment>
     </unit>
   </file>

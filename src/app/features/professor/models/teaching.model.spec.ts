@@ -1,4 +1,4 @@
-import { coursesByDegree, TeachingCourse } from './teaching.model';
+import { AppealOutcome, coursesByDegree, resultFigures, TeachingCourse } from './teaching.model';
 
 const course = (name: string, degreeCourseName: string, yearOfStudy: number) => ({ id: name, name, degreeCourseName, yearOfStudy }) as TeachingCourse;
 
@@ -10,5 +10,17 @@ describe('coursesByDegree', () => {
       ['Informatics', ['logic']],
       ['Physics', ['waves', 'algebra', 'optics']],
     ]);
+  });
+});
+
+describe('resultFigures', () => {
+  const row = (grade: number, change: Partial<AppealOutcome> = {}) => ({ graded: true, present: true, grade, ...change }) as AppealOutcome;
+
+  it('counts absent and failed students as graded, and averages the passing grades only', () => {
+    expect(resultFigures([row(30), row(24), row(14), row(0, { present: false }), row(0, { graded: false })])).toEqual({ graded: 4, passed: 2, average: 27 });
+  });
+
+  it('has no average before the first passing grade', () => {
+    expect(resultFigures([row(14)]).average).toBeNull();
   });
 });

@@ -1,3 +1,4 @@
+import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map, switchMap } from 'rxjs';
@@ -6,10 +7,12 @@ import { hasLink, Rels } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { longDateFormatter } from '../../../../shared/long-date';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE } from '../../models/teaching.model';
+import { appealLabel } from '../../../examinations/models/examination-appeal.model';
+import { AppealOutcome, MAX_GRADE, MIN_PASSING_GRADE, resultFigures } from '../../models/teaching.model';
 import { TeachingService } from '../../services/teaching.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
@@ -23,7 +26,7 @@ interface Draft {
 /** Results of one exam session. A row can be edited while the backend sends its `record` link. */
 @Component({
   selector: 'app-appeal-results',
-  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [DecimalPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './appeal-results.page.html',
   styleUrl: './appeal-results.page.scss',
@@ -31,6 +34,8 @@ interface Draft {
 export class AppealResultsPage {
   private readonly teaching = inject(TeachingService);
   private readonly toast = inject(ToastService);
+
+  private readonly longDate = longDateFormatter();
 
   /** Route parameter. */
   readonly id = input.required<string>();
@@ -48,10 +53,14 @@ export class AppealResultsPage {
   });
   protected readonly serverFailed = computed(() => serverFailed(this.report));
   protected readonly appeal = computed(() => valueOf(this.report)?.appeal ?? null);
+  protected readonly session = computed(() => {
+    const appeal = this.appeal();
+    return appeal ? `${appealLabel(appeal)} · ${appeal.degreeCourse} · ${this.longDate(appeal.date)}` : null;
+  });
   protected readonly rows = signal<AppealOutcome[]>([]);
   protected readonly drafts = signal<Record<string, Draft>>({});
   protected readonly savingRegister = signal<string | null>(null);
-  protected readonly gradedCount = computed(() => this.rows().filter((r) => r.graded).length);
+  protected readonly figures = computed(() => resultFigures(this.rows()));
 
   constructor() {
     effect(() => {

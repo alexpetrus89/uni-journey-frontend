@@ -1,8 +1,8 @@
 <div class="page">
   <ui-page-header i18n-title i18n-description title="Exam appeals" description="Schedule exam sessions for your courses, see who booked and record the results." />
 
-  <section class="panel" id="new-appeal" aria-labelledby="new-title">
-    <header><h2 i18n id="new-title">Schedule an exam</h2></header>
+  <details class="panel fold" id="new-appeal" [open]="scheduling()">
+    <summary><h2 i18n>Schedule an exam</h2></summary>
     @if (courseList.isLoading()) {
       <ui-loading [rows]="2" />
     } @else if (courseList.error()) {
@@ -15,7 +15,11 @@
           <label i18n for="courseId">Course</label>
           <select id="courseId" formControlName="courseId">
             <option i18n value="" disabled>Choose a course</option>
-            @for (c of courses(); track teachingKey(c)) { <option [value]="teachingKey(c)">{{ teachingLabel(c) }} ({{ c.degreeCourseName }})</option> }
+            @for (degree of coursesByDegree(); track degree.name) {
+              <optgroup [label]="degree.name">
+                @for (c of degree.courses; track teachingKey(c)) { <option [value]="teachingKey(c)">{{ teachingLabel(c) }}</option> }
+              </optgroup>
+            }
           </select>
           @if (form.controls.courseId.touched && form.controls.courseId.invalid) { <span i18n class="field__error">Choose a course.</span> }
         </div>
@@ -33,9 +37,9 @@
         </div>
       </form>
     }
-  </section>
+  </details>
 
-  <section class="panel panel--flush" aria-labelledby="list-title">
+  <section class="panel" aria-labelledby="list-title">
     <header class="spread">
       <h2 i18n id="list-title">Your sessions</h2>
       <div i18n-aria-label class="segmented" role="group" aria-label="Show">
@@ -46,51 +50,45 @@
     </header>
 
     @if (page.isLoading() && !page.value()) {
-      <div class="pad"><ui-loading [rows]="4" /></div>
+      <ui-loading [rows]="4" />
     } @else if (page.error()) {
       <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your sessions couldn't be loaded" text="Reload the page in a moment." />
     } @else if (appeals().length === 0) {
       <ui-empty-state i18n-title icon="fa-calendar" title="No session in this view" />
     } @else {
-      <div class="table-wrap" tabindex="0">
-        <table class="table">
-          <thead>
-            <tr><th i18n scope="col">Date</th><th i18n scope="col">Course</th><th i18n scope="col">Booked</th><th i18n scope="col">Details</th><th scope="col"><span i18n class="visually-hidden">Actions</span></th></tr>
-          </thead>
-          <tbody>
-            @for (a of appeals(); track a.id) {
-              <tr>
-                <td class="nowrap">{{ a.date }}</td>
-                <td><strong>{{ a | appealLabel }}</strong><br /><span class="muted">{{ a.degreeCourse }}</span></td>
-                <td>
-                  <button class="btn btn--ghost btn--sm" type="button" [disabled]="a.students.length === 0"
-                          [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a)">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i> {{ a.students.length }}
-                  </button>
-                </td>
-                <td class="muted">{{ a.description }}</td>
-                <td class="actions">
-                  @if (canGrade(a)) { <a i18n class="btn btn--primary btn--sm" [routerLink]="['/user_professor/appeals', a.id]">Record results</a> }
-                  @if (canDelete(a)) { <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(a)">Delete</button> }
-                </td>
-              </tr>
-              @if (expanded() === a.id) {
-                <tr class="students">
-                  <td colspan="5">
-                    <ul class="cluster">
-                      @for (s of a.students; track s.register) {
-                        <li class="badge"><span class="code">{{ s.register }}</span> {{ s.firstName }} {{ s.lastName }}</li>
-                      }
-                    </ul>
-                  </td>
-                </tr>
+      <ul class="list list--wrap">
+        @for (a of appeals(); track a.id) {
+          <li>
+            <ui-date-tile [date]="a.date" />
+            <span class="what">
+              <strong class="course-name" [id]="'appeal-' + a.id">{{ a | appealLabel }}</strong>
+              <span class="muted small">{{ a.degreeCourse }}</span>
+              <span class="muted small">{{ a.date | date: 'longDate' }}@if (a.description) { · {{ a.description }}}</span>
+            </span>
+            <span class="row-end">
+              @if (a.students.length > 0) {
+                <button class="btn btn--sm" type="button" [attr.aria-expanded]="expanded() === a.id" (click)="toggle(a)" [attr.aria-describedby]="'appeal-' + a.id">
+                  <i class="fa-solid fa-users" aria-hidden="true"></i>
+                  <span i18n>{a.students.length, plural, =1 {1 booked} other {{{ a.students.length }} booked}}</span>
+                </button>
+              } @else {
+                <span i18n class="badge">Nobody booked</span>
               }
+              @if (canGrade(a)) { <a i18n class="btn btn--primary btn--sm" [routerLink]="['/user_professor/appeals', a.id]" [attr.aria-describedby]="'appeal-' + a.id">Record results</a> }
+              @if (canDelete(a)) { <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(a)" [attr.aria-describedby]="'appeal-' + a.id">Delete</button> }
+            </span>
+            @if (expanded() === a.id) {
+              <ul i18n-aria-label class="students cluster" aria-label="Booked students">
+                @for (s of a.students; track s.register) {
+                  <li class="badge"><span class="code">{{ s.register }}</span> {{ s.firstName }} {{ s.lastName }}</li>
+                }
+              </ul>
             }
-          </tbody>
-        </table>
-      </div>
+          </li>
+        }
+      </ul>
       @if (page.value(); as p) {
-        <div class="pad"><ui-pager [page]="p.page" [links]="p.links" (navigate)="goTo($event)" /></div>
+        <ui-pager [page]="p.page" [links]="p.links" (navigate)="goTo($event)" />
       }
     }
   </section>
