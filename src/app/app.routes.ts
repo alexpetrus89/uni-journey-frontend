@@ -8,6 +8,8 @@ import { roleGuard } from './core/guards/role.guard';
 /**
  * Top-level routes. The role homes (/user_student/student-home, ...) are where the backend
  * redirects after login, so those URLs must not change.
+ * Guarded routes run their guards at every navigation, also to the same URL: SessionSync relies on
+ * it when another tab signs out or switches role (the guards read the session already loaded).
  */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -20,12 +22,14 @@ export const routes: Routes = [
     path: 'login',
     title: $localize`Sign in`,
     canActivate: [guestGuard],
+    runGuardsAndResolvers: 'always',
     loadComponent: () => import('./features/login/pages/login/login.page').then((m) => m.LoginPage),
   },
   {
     path: 'registration',
     title: $localize`Create account`,
     canActivate: [guestGuard],
+    runGuardsAndResolvers: 'always',
     loadComponent: () =>
       import('./features/registration/pages/registration/registration.page').then((m) => m.RegistrationPage),
   },
@@ -57,11 +61,13 @@ export const routes: Routes = [
     path: 'choose-role',
     title: $localize`Choose a role`,
     canActivate: [roleChoiceGuard],
+    runGuardsAndResolvers: 'always',
     loadComponent: () => import('./features/account/pages/choose-role/choose-role.page').then((m) => m.ChooseRolePage),
   },
   {
     path: 'account',
     canActivate: [authGuard],
+    runGuardsAndResolvers: 'always',
     loadChildren: () => import('./features/account/account.routes').then((m) => m.ACCOUNT_ROUTES),
   },
 
@@ -69,6 +75,7 @@ export const routes: Routes = [
   {
     path: 'user_student',
     canActivate: [roleGuard('ROLE_STUDENT')],
+    runGuardsAndResolvers: 'always',
     children: [
       {
         path: 'student-home',
@@ -89,6 +96,7 @@ export const routes: Routes = [
   {
     path: 'study_plan',
     canActivate: [roleGuard('ROLE_STUDENT')],
+    runGuardsAndResolvers: 'always',
     loadChildren: () => import('./features/study_plan/study_plan.routes').then((m) => m.STUDY_PLAN_ROUTES),
   },
   { path: 'examinations', redirectTo: 'user_student/examinations' },
@@ -98,6 +106,7 @@ export const routes: Routes = [
   {
     path: 'user_professor',
     canActivate: [roleGuard('ROLE_PROFESSOR')],
+    runGuardsAndResolvers: 'always',
     loadChildren: () => import('./features/professor/professor.routes').then((m) => m.PROFESSOR_ROUTES),
   },
 
@@ -105,9 +114,17 @@ export const routes: Routes = [
   {
     path: 'user_admin',
     canActivate: [roleGuard('ROLE_ADMIN')],
+    runGuardsAndResolvers: 'always',
     loadChildren: () => import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
 
+  // shown by the guards in place of a page, without changing the address (sessionUnavailable)
+  {
+    path: 'session-unavailable',
+    title: $localize`Session not available`,
+    loadComponent: () =>
+      import('./shared/session-unavailable/session-unavailable.component').then((m) => m.SessionUnavailableComponent),
+  },
   {
     path: '**',
     title: $localize`Page not found`,

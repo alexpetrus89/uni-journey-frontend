@@ -111,6 +111,69 @@ describe('SessionStore', () => {
     expect(store.activeRole()).toBe('ROLE_PROFESSOR');
   });
 
+  it('a failed load is not an answer: unknown, and asked again', async () => {
+    const first = store.load();
+    http.expectOne('/api/v1/auth/me').flush(null, { status: 503, statusText: 'Unavailable' });
+    expect(await first).toBeNull();
+    expect(store.unknown()).toBe(true);
+
+    const second = store.load();
+    http.expectOne('/api/v1/auth/me').flush(PROFESSOR);
+    expect(await second).toEqual(PROFESSOR);
+    expect(store.unknown()).toBe(false);
+  });
+
+  it('a failed refresh keeps the user already known', async () => {
+    const user = store.load();
+    http.expectOne('/api/v1/auth/me').flush(PROFESSOR);
+    await user;
+
+    const refreshed = store.refresh();
+    http.expectOne('/api/v1/auth/me').error(new ProgressEvent('error'));
+
+    expect(await refreshed).toEqual(PROFESSOR);
+    expect(store.unknown()).toBe(false);
+  });
+
+  it('an answer older than a sign-in does not overwrite it', async () => {
+    const load = store.load();
+    const me = http.expectOne('/api/v1/auth/me');
+    const login = store.login({ username: 'ada@uni.it', password: 'x' });
+    http.expectOne('/api/v1/auth/login').flush(PROFESSOR);
+    await login;
+    me.flush(null, { status: 401, statusText: 'Unauthorized' });
+    await load;
+
+    expect(store.user()).toEqual(PROFESSOR);
+  });
+
+  it.each([0, 500, 503])('stays signed in when the logout fails with %i', async (status) => {
+    const user = store.load();
+    http.expectOne('/api/v1/auth/me').flush(PROFESSOR);
+    await user;
+
+    const done = store.logout();
+    const req = http.expectOne('/api/v1/auth/logout');
+    if (status) req.flush(null, { status, statusText: 'Error' });
+    else req.error(new ProgressEvent('error'));
+
+    await expect(done).rejects.toBeTruthy();
+    expect(store.user()).toEqual(PROFESSOR);
+  });
+
+  it('a 401 on logout means the session had already ended', async () => {
+    const user = store.load();
+    http.expectOne('/api/v1/auth/me').flush(PROFESSOR);
+    await user;
+
+    const done = store.logout();
+    http.expectOne('/api/v1/auth/logout').flush(null, { status: 401, statusText: 'Unauthorized' });
+    (await vi.waitFor(() => http.expectOne('/api/v1/csrf'))).flush({});
+    await done;
+
+    expect(store.user()).toBeNull();
+  });
+
   it('forgets the user on logout', async () => {
     const user = store.load();
     http.expectOne('/api/v1/auth/me').flush({ username: 'bob@uni.it', roles: ['ROLE_STUDENT'], activeRole: 'ROLE_STUDENT' });

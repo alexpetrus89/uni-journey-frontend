@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="2821179408673282599">
       <notes>
-        <note category="location">src/app/app.routes.ts:16</note>
+        <note category="location">src/app/app.routes.ts:18</note>
       </notes>
       <segment>
         <source>Home</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="5207635742003539443">
       <notes>
-        <note category="location">src/app/app.routes.ts:21</note>
+        <note category="location">src/app/app.routes.ts:23</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:13,14</note>
         <note category="location">src/app/features/login/pages/login/login.page.html:2,4</note>
         <note category="location">src/app/features/login/pages/login/login.page.html:28</note>
@@ -25,7 +25,7 @@
     </unit>
     <unit id="5907476126990913307">
       <notes>
-        <note category="location">src/app/app.routes.ts:27</note>
+        <note category="location">src/app/app.routes.ts:30</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:100</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:87,88</note>
       </notes>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="2682190146249786745">
       <notes>
-        <note category="location">src/app/app.routes.ts:34</note>
+        <note category="location">src/app/app.routes.ts:38</note>
         <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:2,4</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="4371680625121499898">
       <notes>
-        <note category="location">src/app/app.routes.ts:40</note>
+        <note category="location">src/app/app.routes.ts:44</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:2,4</note>
       </notes>
       <segment>
@@ -53,7 +53,7 @@
     </unit>
     <unit id="4200328509857455180">
       <notes>
-        <note category="location">src/app/app.routes.ts:46</note>
+        <note category="location">src/app/app.routes.ts:50</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:6,9</note>
       </notes>
       <segment>
@@ -62,7 +62,7 @@
     </unit>
     <unit id="1049097626778054463">
       <notes>
-        <note category="location">src/app/app.routes.ts:58</note>
+        <note category="location">src/app/app.routes.ts:62</note>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:2</note>
       </notes>
       <segment>
@@ -71,7 +71,7 @@
     </unit>
     <unit id="2614607010577950577">
       <notes>
-        <note category="location">src/app/app.routes.ts:75</note>
+        <note category="location">src/app/app.routes.ts:82</note>
         <note category="location">src/app/layout/app-shell/nav.ts:28</note>
         <note category="location">src/app/layout/app-shell/nav.ts:48</note>
         <note category="location">src/app/layout/app-shell/nav.ts:53</note>
@@ -82,7 +82,7 @@
     </unit>
     <unit id="5779770381601735038">
       <notes>
-        <note category="location">src/app/app.routes.ts:80</note>
+        <note category="location">src/app/app.routes.ts:87</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:26,27</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
@@ -92,9 +92,17 @@
         <source>Careers</source>
       </segment>
     </unit>
+    <unit id="8174463512245200543">
+      <notes>
+        <note category="location">src/app/app.routes.ts:124</note>
+      </notes>
+      <segment>
+        <source>Session not available</source>
+      </segment>
+    </unit>
     <unit id="2275328567992347600">
       <notes>
-        <note category="location">src/app/app.routes.ts:113</note>
+        <note category="location">src/app/app.routes.ts:130</note>
       </notes>
       <segment>
         <source>Page not found</source>
@@ -862,7 +870,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:80</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:72</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:95</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:97</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -6172,7 +6180,7 @@
     </unit>
     <unit id="6998887300160305812">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:36</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:37</note>
       </notes>
       <segment>
         <source>Switch to light theme</source>
@@ -6180,7 +6188,7 @@
     </unit>
     <unit id="182622205717568263">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:36</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:37</note>
       </notes>
       <segment>
         <source>Switch to dark theme</source>
@@ -6188,7 +6196,7 @@
     </unit>
     <unit id="5446574097494403490">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:59</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:60</note>
       </notes>
       <segment>
         <source>No role chosen</source>
@@ -6196,10 +6204,18 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:93</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:95</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>
+      </segment>
+    </unit>
+    <unit id="5131957192309504453">
+      <notes>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:107</note>
+      </notes>
+      <segment>
+        <source>You could not be signed out: your session may still be open. Try again.</source>
       </segment>
     </unit>
     <unit id="8846437459005249553">
@@ -6331,6 +6347,30 @@
       </notes>
       <segment>
         <source>Password requirements</source>
+      </segment>
+    </unit>
+    <unit id="8074581363972631263">
+      <notes>
+        <note category="location">src/app/shared/session-unavailable/session-unavailable.component.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>We couldn&apos;t check your session</source>
+      </segment>
+    </unit>
+    <unit id="6149869425630646851">
+      <notes>
+        <note category="location">src/app/shared/session-unavailable/session-unavailable.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>The server didn&apos;t answer as expected: you may still be signed in. Try again in a moment.</source>
+      </segment>
+    </unit>
+    <unit id="6650633628037596693">
+      <notes>
+        <note category="location">src/app/shared/session-unavailable/session-unavailable.component.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>Try again</source>
       </segment>
     </unit>
     <unit id="2369742814572661392">
