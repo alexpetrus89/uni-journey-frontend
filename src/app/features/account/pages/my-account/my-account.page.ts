@@ -10,9 +10,10 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component
 import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
-import { ContactDetails, MyAccount } from '../../models/account.model';
+import { ContactDetails, MyAccount, ROLE_CARDS } from '../../models/account.model';
 import { MyAccountService } from '../../services/my-account.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 type ContactField = keyof ContactDetails;
 
@@ -30,7 +31,7 @@ const MESSAGES: Readonly<Record<ContactField, string>> = {
  */
 @Component({
   selector: 'app-my-account',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-account.page.html',
   styleUrl: './my-account.page.scss',
@@ -43,6 +44,8 @@ export class MyAccountPage {
   protected readonly account = rxResource({
     stream: () => this.accounts.get(),
   });
+
+  protected readonly loaded = computed(() => valueOf(this.account));
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     street: ['', [Validators.required, Validators.maxLength(100)]],
@@ -77,6 +80,10 @@ export class MyAccountPage {
       const account = valueOf(this.account);
       if (account && !this.form.dirty) untracked(() => this.reset(account));
     });
+  }
+
+  protected roleNames(account: MyAccount): string {
+    return account.roles.map((role) => ROLE_CARDS[role].label).join(', ');
   }
 
   /** Downloads the personal data export as a JSON file. */

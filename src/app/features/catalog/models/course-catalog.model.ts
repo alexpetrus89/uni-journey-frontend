@@ -5,6 +5,7 @@ export interface CourseCatalogItem {
   cfu: number;
   yearOfStudy: number;
   mandatoryCourse: boolean;
+  professor?: { firstName: string; lastName: string } | null;
 }
 
 export interface PageResult<T> {

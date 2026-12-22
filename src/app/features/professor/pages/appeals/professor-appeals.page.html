@@ -62,7 +62,7 @@
             <ui-date-tile [date]="a.date" />
             <span class="what">
               <strong class="course-name" [id]="'appeal-' + a.id">{{ a | appealLabel }}</strong>
-              <span class="muted small">{{ a.degreeCourse }}</span>
+              <span class="muted small">{{ a.degreeCourse | degreeTitle }}</span>
               <span class="muted small">{{ a.date | date: 'longDate' }}@if (a.description) { · {{ a.description }}}</span>
             </span>
             <span class="row-end">

@@ -21,6 +21,7 @@ import { TeachingService } from '../../services/teaching.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 import { appealLabel } from '../../../examinations/models/examination-appeal.model';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 type View = 'upcoming' | 'grade' | 'all';
 
@@ -31,7 +32,7 @@ type PageRequest = { view: View; from?: HalPage<ProfessorAppeal>; rel?: string; 
 
 @Component({
   selector: 'app-professor-appeals',
-  imports: [AppealLabelPipe, DatePipe, DateTileComponent, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
+  imports: [AppealLabelPipe, DatePipe, DateTileComponent, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-appeals.page.html',
   styleUrl: './professor-appeals.page.scss',

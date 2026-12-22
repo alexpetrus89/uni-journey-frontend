@@ -16,6 +16,7 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
 import { CareerDocumentsComponent } from '../../components/career-documents.component';
 import { Career, careerDocuments, careerProgress, currentCareer } from '../../models/career.model';
 import { Careers, CareersService } from '../../services/careers.service';
+import { DegreeLevelPipe, degreeTitle, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /**
  * /user_student/careers: the student's degree courses over time (bachelor, then master), each with
@@ -25,7 +26,7 @@ import { Careers, CareersService } from '../../services/careers.service';
  */
 @Component({
   selector: 'app-careers',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './careers.page.html',
   styleUrl: './careers.page.scss',
@@ -61,17 +62,6 @@ export class CareersPage {
 
   protected readonly progress = careerProgress;
 
-  protected degreeLabel(career: Career): string | null {
-    switch (career.degreeCourse?.graduationClass) {
-      case 'BACHELOR':
-        return $localize`Bachelor degree`;
-      case 'MASTER':
-        return $localize`Master degree`;
-      default:
-        return career.degreeCourse?.graduationClass ?? null;
-    }
-  }
-
   protected hasDocuments(career: Career): boolean {
     return careerDocuments(career).length > 0;
   }
@@ -92,7 +82,7 @@ export class CareersPage {
       next: (career) => {
         this.busy.set(false);
         this.form.reset();
-        this.toast.success($localize`You are enrolled in ${career.degreeCourse?.name ?? v.degreeCourseName}. Your new register is ${career.register}.`);
+        this.toast.success($localize`You are enrolled in ${degreeTitle(career.degreeCourse?.name ?? v.degreeCourseName)}. Your new register is ${career.register}.`);
         this.careers.reload();
       },
       error: (err: ApiError) => {

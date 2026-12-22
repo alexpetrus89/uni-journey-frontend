@@ -43,7 +43,7 @@
             <select id="degreeCourse" formControlName="degreeCourse">
               <option i18n value="">Choose your degree course</option>
               @for (course of sortedDegreeCourses(); track course.name) {
-                <option [value]="course.name">{{ course.name }} ({{ course.graduationClass }})</option>
+                <option [value]="course.name">{{ course.name | degreeTitle }} ({{ course.graduationClass | degreeLevel }})</option>
               }
             </select>
             @if (catalogFailed()) { <span i18n class="field__error">The degree courses couldn't be loaded. Reload the page.</span> }

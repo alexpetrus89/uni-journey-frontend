@@ -12,6 +12,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { CareerDocumentsComponent } from '../../../careers/components/career-documents.component';
 import { careerProgress, finalGradeLabel, MAX_FINAL_GRADE, MIN_FINAL_GRADE } from '../../../careers/models/career.model';
 import { Careers, CareersService } from '../../../careers/services/careers.service';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 /**
  * Admin, inside the account page: the student's careers and, when the backend offers `graduate`
@@ -20,7 +21,7 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
  */
 @Component({
   selector: 'app-student-careers',
-  imports: [DatePipe, ReactiveFormsModule, LoadingComponent, CareerDocumentsComponent],
+  imports: [DatePipe, ReactiveFormsModule, LoadingComponent, CareerDocumentsComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="panel stack" aria-labelledby="careers-title">
@@ -34,7 +35,7 @@ import { Careers, CareersService } from '../../../careers/services/careers.servi
           @for (career of list.items; track career.careerId) {
             <li>
               <span class="what">
-                <strong>{{ career.degreeCourse?.name ?? '—' }}</strong>
+                <strong>{{ (career.degreeCourse?.name | degreeTitle) || '—' }}</strong>
                 <span class="muted small">
                   <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
                   · <ng-container i18n>enrolled on {{ career.enrolledOn | date: 'longDate' }}</ng-container>

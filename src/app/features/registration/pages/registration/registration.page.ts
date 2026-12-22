@@ -13,6 +13,7 @@ import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { DegreeLevelPipe, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 const DEFAULT_ORDERING = 'ORD270';
 
@@ -24,7 +25,7 @@ const PATTERN_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent],
+  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',

@@ -1,27 +1,45 @@
 <div class="page">
   <ui-page-header i18n-title i18n-description title="Degree courses" description="Every degree course of the university, with its full curriculum.">
     <label i18n class="visually-hidden" for="search">Search degree courses</label>
-    <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by name or class" [value]="query()" (input)="query.set($any($event.target).value)" />
+    <input i18n-placeholder id="search" class="input" type="search" placeholder="Search by name or level" [value]="query()" (input)="query.set($any($event.target).value)" />
   </ui-page-header>
 
   @if (courses.isLoading()) {
     <ui-loading [rows]="6" />
-  } @else if (courses.error()) {
+  } @else if (failed()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The catalog couldn't be loaded" text="Check your connection and reload the page." />
   } @else {
-    <ol class="catalog">
-      @for (course of visible(); track course.name) {
-        <li>
-          <a [routerLink]="['/catalog/curriculum', course.name]">
-            <span class="name">{{ course.name }}</span>
-            <span i18n class="meta muted">Class {{ course.graduationClass }}</span>
-            <span class="meta muted">{{ course.duration }} @if (course.duration === 1) {<ng-container i18n>year</ng-container>} @else {<ng-container i18n>years</ng-container>}</span>
-            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-          </a>
-        </li>
-      } @empty {
-        <li><ui-empty-state i18n-title title="No degree course matches" i18n-text text="Nothing found for “{{ query() }}”." /></li>
-      }
-    </ol>
+    <section class="hero" aria-labelledby="numbers-title">
+      <h2 i18n id="numbers-title">What you can study</h2>
+      <dl class="hero__numbers">
+        <div class="main-number"><dt i18n>Degree courses</dt><dd>{{ all().length }}</dd></div>
+        @for (level of levels(); track level.graduationClass) {
+          <div><dt>{{ level.title }}</dt><dd>{{ level.total }}</dd></div>
+        }
+      </dl>
+    </section>
+
+    @if (visible().length) {
+      <div class="columns">
+        @for (level of visible(); track level.graduationClass) {
+          <section class="panel" [attr.aria-labelledby]="'level-' + level.graduationClass">
+            <h2 id="level-{{ level.graduationClass }}">{{ level.title }}</h2>
+            <ul class="list">
+              @for (course of level.courses; track course.name) {
+                <li>
+                  <a [routerLink]="['/catalog/curriculum', course.name]">
+                    <span class="name">{{ course.name | degreeTitle }}</span>
+                    <span class="muted small">{{ course.duration }} @if (course.duration === 1) {<ng-container i18n>year</ng-container>} @else {<ng-container i18n>years</ng-container>}</span>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    } @else {
+      <ui-empty-state i18n-title title="No degree course matches" i18n-text text="Nothing found for “{{ query() }}”." />
+    }
   }
 </div>

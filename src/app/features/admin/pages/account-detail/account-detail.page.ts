@@ -25,6 +25,8 @@ import {
 import { AccountsService } from '../../services/accounts.service';
 import { StudentCareersComponent } from './student-careers.component';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { serverFailed, valueOf } from '../../../../shared/resource';
+import { DegreeLevelPipe, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   LAST_PROFILE: $localize`This is the only profile of the account: delete the account from its list instead.`,
@@ -43,7 +45,7 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent, StudentCareersComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
@@ -71,8 +73,10 @@ export class AccountDetailPage {
   protected readonly profileRoles = PROFILE_ROLES;
   protected readonly degreeCourse = degreeCourseName;
 
-  private readonly degreeCourses = toSignal(inject(CatalogService).getCatalog(), { initialValue: [] });
-  protected readonly sortedDegreeCourses = computed(() => [...this.degreeCourses()].sort((a, b) => a.name.localeCompare(b.name)));
+  private readonly catalogService = inject(CatalogService);
+  private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
+  protected readonly catalogFailed = computed(() => serverFailed(this.catalog));
+  protected readonly sortedDegreeCourses = computed(() => [...(valueOf(this.catalog) ?? [])].sort((a, b) => a.name.localeCompare(b.name)));
 
   /** The "add student profile" form is open. */
   protected readonly addingStudent = signal(false);

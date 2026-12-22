@@ -1,16 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { SessionStore } from '../../../../core/session/session.store';
 import { ToastService } from '../../../../shared/services/toast.service';
+import { serverFailed, valueOf } from '../../../../shared/resource';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { DEFAULT_ORDERING } from '../../models/account.model';
 import { MyProfilesService } from '../../services/my-profiles.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { DegreeLevelPipe, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   PROFILE_EXISTS: $localize`Your account already has a student profile.`,
@@ -19,7 +21,7 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
 /** /account/become-student: adds a student profile (and its study plan) to the signed-in account. */
 @Component({
   selector: 'app-become-student',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent],
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './become-student.page.html',
 })
@@ -29,8 +31,10 @@ export class BecomeStudentPage {
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
 
-  private readonly degreeCourses = toSignal(inject(CatalogService).getCatalog(), { initialValue: [] });
-  protected readonly sortedDegreeCourses = computed(() => [...this.degreeCourses()].sort((a, b) => a.name.localeCompare(b.name)));
+  private readonly catalogService = inject(CatalogService);
+  private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
+  protected readonly catalogFailed = computed(() => serverFailed(this.catalog));
+  protected readonly sortedDegreeCourses = computed(() => [...(valueOf(this.catalog) ?? [])].sort((a, b) => a.name.localeCompare(b.name)));
   protected readonly defaultOrdering = DEFAULT_ORDERING;
 
   protected readonly form = inject(NonNullableFormBuilder).group({

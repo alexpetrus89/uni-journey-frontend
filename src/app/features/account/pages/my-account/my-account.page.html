@@ -1,42 +1,20 @@
 <div class="page page--narrow">
   <ui-page-header i18n-title i18n-description title="My account" description="Your data at the university. You can keep your address and phone number up to date." />
 
-  @if (account.isLoading() && !account.value()) {
+  @if (account.isLoading() && !loaded()) {
     <ui-loading [rows]="6" />
   } @else if (account.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your account couldn't be loaded" text="Reload the page; if it keeps failing, contact the student office." />
-  } @else if (account.value(); as a) {
-    <section class="panel stack" aria-labelledby="identity-title">
-      <header class="spread">
-        <h2 i18n id="identity-title" class="flush">Personal data</h2>
-        <span i18n class="badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Read only</span>
-      </header>
-      <dl class="facts">
-        <div><dt i18n>Name</dt><dd>{{ a.firstName }} {{ a.lastName }}</dd></div>
-        <div><dt i18n>Date of birth</dt><dd>{{ a.dob | date: 'longDate' }}</dd></div>
-        <div><dt i18n>Tax code</dt><dd class="code">{{ a.taxCode }}</dd></div>
-        <div><dt i18n>E-mail (sign-in)</dt><dd>{{ a.username }}</dd></div>
+  } @else if (loaded(); as a) {
+    <section class="hero" aria-labelledby="who-title">
+      <h2 i18n id="who-title">At the university</h2>
+      <dl class="hero__numbers">
+        <div class="main-number"><dt>{{ roleNames(a) }}</dt><dd class="words">{{ a.firstName }} {{ a.lastName }}</dd></div>
+        @if (a.student; as s) { <div><dt i18n>Student register</dt><dd class="number">{{ s.register }}</dd></div> }
+        @if (a.professor; as p) { <div><dt i18n>Professor code</dt><dd class="number">{{ p.professorCode }}</dd></div> }
       </dl>
-      <p i18n class="muted small">These data identify you and cannot be changed here. If something is wrong, contact the student office.</p>
+      @if (a.student; as s) { <p class="degree">{{ s.degreeCourse | degreeTitle }}</p> }
     </section>
-
-    @if (a.student || a.professor) {
-      <section class="panel stack" aria-labelledby="codes-title">
-        <header class="spread">
-          <h2 i18n id="codes-title" class="flush">University codes</h2>
-          <span i18n class="badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Assigned by the system</span>
-        </header>
-        <dl class="facts">
-          @if (a.student; as s) {
-            <div><dt i18n>Student register</dt><dd class="code">{{ s.register }}</dd></div>
-            <div><dt i18n>Degree course</dt><dd>{{ s.degreeCourse }}</dd></div>
-          }
-          @if (a.professor; as p) {
-            <div><dt i18n>Professor code</dt><dd class="code">{{ p.professorCode }}</dd></div>
-          }
-        </dl>
-      </section>
-    }
 
     <section class="panel stack" aria-labelledby="contact-title">
       <h2 i18n id="contact-title" class="flush">Contact details</h2>
@@ -90,17 +68,32 @@
       </form>
     </section>
 
-    <section class="panel stack" aria-labelledby="privacy-title">
-      <h2 i18n id="privacy-title">Your data</h2>
-      <p i18n class="muted">
-        Download a copy of everything the university holds about you: personal details, profiles, exams,
-        notifications and the actions done on your account. The file is in JSON, readable by other programs.
-      </p>
-      <div class="cluster">
-        <button class="btn" type="button" [disabled]="exporting()" (click)="downloadMyData()">
-          <i class="fa-solid fa-download" aria-hidden="true"></i> @if (exporting()) {<ng-container i18n>Preparing…</ng-container>} @else {<ng-container i18n>Download my data</ng-container>}
-        </button>
-      </div>
-    </section>
+    <div class="columns">
+      <section class="panel stack" aria-labelledby="identity-title">
+        <header class="spread">
+          <h2 i18n id="identity-title" class="flush">Personal data</h2>
+          <span i18n class="badge"><i class="fa-solid fa-lock" aria-hidden="true"></i> Read only</span>
+        </header>
+        <dl class="facts">
+          <div><dt i18n>Date of birth</dt><dd>{{ a.dob | date: 'longDate' }}</dd></div>
+          <div><dt i18n>Tax code</dt><dd class="code">{{ a.taxCode }}</dd></div>
+          <div><dt i18n>E-mail (sign-in)</dt><dd>{{ a.username }}</dd></div>
+        </dl>
+        <p i18n class="muted small">These data identify you and cannot be changed here. If something is wrong, contact the student office.</p>
+      </section>
+
+      <section class="panel stack" aria-labelledby="privacy-title">
+        <h2 i18n id="privacy-title">Your data</h2>
+        <p i18n class="muted">
+          Download a copy of everything the university holds about you: personal details, profiles, exams,
+          notifications and the actions done on your account. The file is in JSON, readable by other programs.
+        </p>
+        <div class="cluster">
+          <button class="btn" type="button" [disabled]="exporting()" (click)="downloadMyData()">
+            <i class="fa-solid fa-download" aria-hidden="true"></i> @if (exporting()) {<ng-container i18n>Preparing…</ng-container>} @else {<ng-container i18n>Download my data</ng-container>}
+          </button>
+        </div>
+      </section>
+    </div>
   }
 </div>

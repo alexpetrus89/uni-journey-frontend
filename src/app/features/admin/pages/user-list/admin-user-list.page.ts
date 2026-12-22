@@ -15,6 +15,7 @@ import { PagerComponent } from '../../../../shared/ui/pager.component';
 import { ManagedAdmin, ManagedUser, USER_KINDS, userCode, UserKind } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 const PAGE_SIZE = 20;
 const PROFILE_LABEL: Record<UserKind, string> = {
@@ -25,7 +26,7 @@ const PROFILE_LABEL: Record<UserKind, string> = {
 
 @Component({
   selector: 'app-admin-user-list',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent],
+  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PagerComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-list.page.html',
   styles: `

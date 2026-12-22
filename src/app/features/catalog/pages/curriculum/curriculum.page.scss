@@ -1,0 +1,4 @@
+.fold h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 650; }
+.fold[open] > summary { margin-bottom: var(--space-2); }
+.cfu { margin-inline-start: auto; }
+.credits { flex: none; min-width: 3.5rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }

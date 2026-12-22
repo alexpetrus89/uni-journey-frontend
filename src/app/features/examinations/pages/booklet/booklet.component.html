@@ -58,7 +58,7 @@
             <li class="partial" [class.partial--lapsed]="partial.lapsed">
               <div class="partial__head">
                 <span class="name course-name">{{ partial.courseName }}</span>
-                <span i18n class="muted">{{ partial.degreeCourseName }} · {{ partial.courseCfu }} CFU</span>
+                <span i18n class="muted">{{ partial.degreeCourseName | degreeTitle }} · {{ partial.courseCfu }} CFU</span>
               </div>
               <ul class="modules">
                 @for (module of partial.passedModules; track module.name) {
@@ -94,7 +94,7 @@
           <li>
             <div class="course">
               <span class="name course-name">{{ exam.courseName }}</span>
-              <span i18n class="muted">{{ exam.degreeCourseName }} · {{ exam.courseCfu }} CFU</span>
+              <span i18n class="muted">{{ exam.degreeCourseName | degreeTitle }} · {{ exam.courseCfu }} CFU</span>
               @if (exam.modules?.length) {
                 <span class="muted module-list">
                   @for (module of exam.modules; track module.name; let last = $last) {
