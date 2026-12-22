@@ -1,3 +1,4 @@
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -15,7 +16,7 @@ import { ExaminationService } from '../../services/examination.service';
  */
 @Component({
   selector: 'app-booklet',
-  imports: [RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
+  imports: [DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './booklet.component.html',
   styleUrl: './booklet.component.scss',
@@ -37,4 +38,13 @@ export class BookletComponent {
   protected readonly inProgress = computed(() => this.partials.value() ?? []);
   protected readonly entries = computed(() => [...(this.booklet.value() ?? [])].sort((a, b) => b.date.localeCompare(a.date)));
   protected readonly summary = computed(() => computeBookletSummary(this.entries()));
+
+  /** Lines of the grades chart: the pass mark, the middle, the top grade. */
+  protected readonly marks = [18, 24, 30];
+  protected readonly timeline = computed(() => [...this.entries()].reverse());
+
+  /** Position of a grade in the chart, from the pass mark (0%) to the top grade (100%). */
+  protected height(grade: number): number {
+    return ((grade - 18) / 12) * 100;
+  }
 }

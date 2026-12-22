@@ -1,9 +1,19 @@
-.progress { display: flex; flex-direction: column; gap: var(--space-5); }
-.progress .figure { background: var(--color-surface-sunken); }
-.figure__value small { font-size: var(--text-lg); }
+.journey {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-5);
+  list-style: none; margin: 0; padding: 0;
 
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-5); }
-header { margin-bottom: var(--space-2); }
+  @media (max-width: 640px) { grid-auto-flow: row; gap: var(--space-4); }
+}
 
-.date { font-variant-numeric: tabular-nums; color: var(--color-ink-muted); font-size: var(--text-sm); white-space: nowrap; }
-.small { font-size: var(--text-xs); }
+.year {
+  display: flex; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-2);
+  font-size: var(--text-sm); font-weight: 600;
+  span + span { font-weight: 400; color: var(--color-hero-muted); }
+}
+
+.steps {
+  display: flex; gap: 3px; height: 1.5rem;
+  span { flex-basis: 0; min-width: 0; border-radius: 3px; background: var(--color-hero-empty); }
+  .passed { background: var(--color-hero-ink); }
+  .honours { background: var(--color-hero-seal); }
+}

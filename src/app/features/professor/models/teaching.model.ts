@@ -64,3 +64,20 @@ export function teachingKey(course: Pick<TeachingCourse, 'id' | 'moduleId'>): st
 export function teachingLabel(course: Pick<TeachingCourse, 'name' | 'moduleName'>): string {
   return course.moduleName ? `${course.name} – ${course.moduleName}` : course.name;
 }
+
+export interface DegreeTeaching {
+  readonly name: string;
+  readonly courses: readonly TeachingCourse[];
+}
+
+/** The professor's courses grouped by degree course (by name), each group by year and name. */
+export function coursesByDegree(courses: readonly TeachingCourse[]): DegreeTeaching[] {
+  const groups = new Map<string, TeachingCourse[]>();
+  for (const course of courses) {
+    const name = course.degreeCourseName ?? '';
+    groups.set(name, [...(groups.get(name) ?? []), course]);
+  }
+  return [...groups]
+    .map(([name, list]) => ({ name, courses: list.sort((a, b) => a.yearOfStudy - b.yearOfStudy || a.name.localeCompare(b.name)) }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}

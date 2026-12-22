@@ -1,9 +1,22 @@
-// The booklet is the one place with a strong visual treatment: a ruled record with large grades.
+// Grades over time: a dot per exam between the pass mark and the top grade.
+.chart__title { font-size: var(--text-sm); font-weight: 600; margin-bottom: var(--space-4); }
+.plot { position: relative; height: 7rem; margin-bottom: var(--space-2); }
+.mark {
+  position: absolute; inset-inline: 0; border-top: 1px solid var(--color-hero-empty);
+  span { position: absolute; left: 0; transform: translateY(-50%); padding-right: var(--space-2); background: var(--color-hero); font-size: var(--text-xs); line-height: 1; color: var(--color-hero-muted); }
+}
+.dots {
+  position: absolute; inset: 0 0 0 1.75rem; display: flex;
+  > span { position: relative; flex: 1; }
+  i { position: absolute; left: 50%; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--color-hero-ink); transform: translate(-50%, 50%); }
+  .honours { background: var(--color-hero-seal); }
+}
+
+// The record of the exams: ruled rows with large grades.
 .record {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-top: 3px solid var(--color-ink);
-  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border-radius: var(--radius-lg);
   padding: 0 var(--space-5);
 }
 
@@ -15,7 +28,7 @@ li {
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-4) 0;
-  border-bottom: 1px dashed var(--color-line-strong);
+  border-bottom: 1px solid var(--color-line);
   &:last-child { border-bottom: 0; }
 }
 
@@ -31,18 +44,19 @@ li {
   line-height: 1;
   text-align: right;
 
-  &.honours { color: var(--color-seal); }
+  &.honours { color: var(--color-seal-ink); }
   abbr { text-decoration: none; font-size: 0.5em; vertical-align: super; margin-left: 1px; }
 }
 
 @media (max-width: 560px) {
   li { grid-template-columns: 1fr 4rem; }
+  .record li { row-gap: var(--space-1); }
   .date { grid-row: 2; }
+  .grade { grid-row: 1 / span 2; grid-column: 2; }
 }
 
 // Integrated courses in progress: a lighter card above the record.
 .partials {
-  margin-bottom: var(--space-6);
   h2 { font-size: var(--text-lg); margin: 0 0 var(--space-1); }
   > p { margin: 0 0 var(--space-3); font-size: var(--text-sm); }
   > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
@@ -52,11 +66,10 @@ li {
   display: block;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-left: 3px solid var(--color-primary, var(--color-ink));
   border-radius: var(--radius-lg);
   padding: var(--space-4) var(--space-5);
 
-  &--lapsed { border-left-color: var(--color-danger, var(--color-seal)); }
+  &--lapsed { border-color: var(--color-danger); }
 }
 
 .partial__head { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--space-2); }

@@ -5884,15 +5884,6 @@
         <target>Tutti gli appelli</target>
       </segment>
     </unit>
-    <unit id="1842887563773850352">
-      <notes>
-        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:31,32</note>
-      </notes>
-      <segment>
-        <source>· <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.students.length }}"/> booked</source>
-        <target>· <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.students.length }}"/> prenotati</target>
-      </segment>
-    </unit>
     <unit id="7310541427208214357">
       <notes>
         <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:35,36</note>
@@ -7130,6 +7121,105 @@
       <segment>
         <source>Next</source>
         <target>Successiva</target>
+      </segment>
+    </unit>
+    <unit id="7256395947475975935">
+      <notes>
+        <note category="location">src/app/features/examinations/models/examination-outcome.model.ts:35</note>
+      </notes>
+      <segment>
+        <source>Failed</source>
+        <target>Non superato</target>
+      </segment>
+    </unit>
+    <unit id="1541369093323945540">
+      <notes>
+        <note category="location">src/app/features/examinations/models/examination-outcome.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Passed</source>
+        <target>Superato</target>
+      </segment>
+    </unit>
+    <unit id="2071127619734344836">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:39,40</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ year.earnedCfu }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ year.totalCfu }}"/> CFU</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ year.earnedCfu }}"/> di <ph id="1" equiv="INTERPOLATION_1" disp="{{ year.totalCfu }}"/> CFU</target>
+      </segment>
+    </unit>
+    <unit id="1252586773750016995">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:80</note>
+      </notes>
+      <segment>
+        <source>Decide</source>
+        <target>Decidi</target>
+      </segment>
+    </unit>
+    <unit id="2509141182388535183">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:80</note>
+      </notes>
+      <segment>
+        <source>View</source>
+        <target>Vedi</target>
+      </segment>
+    </unit>
+    <unit id="4537206516838118453">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.html:110</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =0 {today} =1 {tomorrow} other {in <ph id="0" equiv="INTERPOLATION"/> days}}</source>
+        <target>{VAR_PLURAL, plural, =0 {oggi} =1 {domani} other {tra <ph id="0" equiv="INTERPOLATION"/> giorni}}</target>
+      </segment>
+    </unit>
+    <unit id="5200712534764907528">
+      <notes>
+        <note category="location">src/app/features/student/pages/home/student-home.page.ts:55</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="degree" disp="career.degreeCourse.name"/> · register <ph id="1" equiv="register" disp="career.register"/></source>
+        <target><ph id="0" equiv="degree" disp="career.degreeCourse.name"/> · matricola <ph id="1" equiv="register" disp="career.register"/></target>
+      </segment>
+    </unit>
+    <unit id="8391419606703611883">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Your averages</source>
+        <target>Le tue medie</target>
+      </segment>
+    </unit>
+    <unit id="4876245850150205223">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Your grades over time</source>
+        <target>I tuoi voti nel tempo</target>
+      </segment>
+    </unit>
+    <unit id="8133989918968493296">
+      <notes>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>Your exams at a glance</source>
+        <target>I tuoi esami in breve</target>
+      </segment>
+    </unit>
+    <unit id="8962847736115588379">
+      <notes>
+        <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:45</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 booked} other {<ph id="0" equiv="INTERPOLATION"/> booked}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 prenotato} other {<ph id="0" equiv="INTERPOLATION"/> prenotati}}</target>
       </segment>
     </unit>
   </file>
