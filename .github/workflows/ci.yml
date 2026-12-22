@@ -1,8 +1,11 @@
 name: Frontend CI
 
+# A pull request is checked once: a push starts the workflow by itself only on the shared branches.
 on:
   push:
+    branches: [main, uni-journey-frontend-v2]
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

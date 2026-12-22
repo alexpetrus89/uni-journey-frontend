@@ -5,8 +5,10 @@ name: End-to-end
 # started with the dev profile (seeded accounts) and Vault disabled.
 # The backend repository is private: the secret BACKEND_REPO_TOKEN (fine-grained personal access
 # token, Contents: read on uni-journey-backend only) lets this job read it.
+# A pull request is checked once: a push starts the workflow by itself only on the shared branches.
 on:
   push:
+    branches: [main, uni-journey-frontend-v2]
   pull_request:
   workflow_dispatch:
 
