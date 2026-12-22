@@ -3,6 +3,14 @@ import { expect, test } from '@playwright/test';
 import { ADMIN, expectAccessible, signIn } from './support';
 
 test.describe('sign-in', () => {
+  test('the public home is accessible', async ({ page }) => {
+    // without the booklet's fade-in: half-way through, its text is still too pale
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/home');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expectAccessible(page);
+  });
+
   test('the sign-in page is accessible', async ({ page }) => {
     await page.goto('/login');
     await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
