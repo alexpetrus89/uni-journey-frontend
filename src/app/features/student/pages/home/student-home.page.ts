@@ -15,20 +15,20 @@ import { GradeTileComponent } from '../../../examinations/grade-tile.component';
 import { ExaminationAppealService } from '../../../examinations/services/examination-appeal.service';
 import { ExaminationOutcomeService } from '../../../examinations/services/examination-outcome.service';
 import { ExaminationService } from '../../../examinations/services/examination.service';
+import { JourneyBarsComponent } from '../../../study_plan/journey-bars.component';
+import { journey } from '../../../study_plan/models/journey.model';
 import { StudyPlanService } from '../../../study_plan/services/study-plan.service';
 import { currentCareer, finalGradeLabel } from '../../../careers/models/career.model';
 import { CareersService } from '../../../careers/services/careers.service';
 import { greetingByName } from '../../../account/greeting-by-name';
-import { journey } from '../../models/journey.model';
 import { AppealLabelPipe } from '../../../examinations/pipes/appeal-label.pipe';
 
 /** Where the student lands after signing in: progress, next exams and results to decide on. */
 @Component({
   selector: 'app-student-home',
-  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, GradeTileComponent],
+  imports: [AppealLabelPipe, DatePipe, DecimalPipe, RouterLink, PageHeaderComponent, LoadingComponent, DateTileComponent, DaysLeftComponent, JourneyBarsComponent, GradeTileComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './student-home.page.html',
-  styleUrl: './student-home.page.scss',
 })
 export class StudentHomePage {
   private readonly exams = inject(ExaminationService);

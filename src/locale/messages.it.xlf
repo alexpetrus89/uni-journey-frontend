@@ -6265,15 +6265,6 @@
         <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sostituisci </target>
       </segment>
     </unit>
-    <unit id="3838580060876847446">
-      <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:33</note>
-      </notes>
-      <segment>
-        <source>Regulation <ph id="0" equiv="ordering" disp="plan.ordering"/> · <ph id="1" equiv="cfu" disp="this.totalCfu()"/> CFU in total</source>
-        <target>Ordinamento <ph id="0" equiv="ordering" disp="plan.ordering"/> · <ph id="1" equiv="cfu" disp="this.totalCfu()"/> CFU in totale</target>
-      </segment>
-    </unit>
     <unit id="4783047352501252258">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:59</note>
@@ -7263,6 +7254,60 @@
       <segment>
         <source>Students passed</source>
         <target>Promossi</target>
+      </segment>
+    </unit>
+    <unit id="3976816133394381809">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Courses passed</source>
+        <target>Insegnamenti superati</target>
+      </segment>
+    </unit>
+    <unit id="5945046467747586810">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Courses you can replace</source>
+        <target>Insegnamenti sostituibili</target>
+      </segment>
+    </unit>
+    <unit id="1161299114153631702">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>Completed</source>
+        <target>Completato</target>
+      </segment>
+    </unit>
+    <unit id="3601393547255059371">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:55</note>
+      </notes>
+      <segment>
+        <source>passed on <ph id="0" equiv="INTERPOLATION" disp="{{ exam.date | date: &apos;longDate&apos; }}"/></source>
+        <target>superato il <ph id="0" equiv="INTERPOLATION" disp="{{ exam.date | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="6519739564398538547">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:42</note>
+      </notes>
+      <segment>
+        <source>Regulation <ph id="0" equiv="ordering" disp="plan.ordering"/></source>
+        <target>Ordinamento <ph id="0" equiv="ordering" disp="plan.ordering"/></target>
+      </segment>
+    </unit>
+    <unit id="7484629982014553274">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Your grades couldn&apos;t be loaded: the courses you passed aren&apos;t marked.</source>
+        <target>Non è stato possibile caricare i tuoi voti: i corsi superati non sono indicati.</target>
       </segment>
     </unit>
   </file>

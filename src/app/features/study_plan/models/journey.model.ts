@@ -1,10 +1,9 @@
 import { Examination } from '../../examinations/models/examination.model';
-import { StudyPlanCourse } from '../../study_plan/models/study-plan.model';
+import { StudyPlanCourse } from './study-plan.model';
 
 /** A course of the plan as a step of the student's journey. */
 export interface JourneyStep {
-  readonly name: string;
-  readonly cfu: number;
+  readonly course: StudyPlanCourse;
   /** The booklet entry, once the exam is passed and accepted. */
   readonly exam: Examination | null;
 }
@@ -23,9 +22,9 @@ export function journey(courses: readonly StudyPlanCourse[], booklet: readonly E
   return years.map((year) => {
     const steps = courses
       .filter((c) => c.yearOfStudy === year)
-      .map((c) => ({ name: c.name, cfu: c.cfu, exam: passed.get(c.name.toLowerCase()) ?? null }))
-      .sort((a, b) => Number(b.exam !== null) - Number(a.exam !== null) || a.name.localeCompare(b.name));
-    const sum = (list: readonly JourneyStep[]) => list.reduce((total, s) => total + s.cfu, 0);
+      .map((c) => ({ course: c, exam: passed.get(c.name.toLowerCase()) ?? null }))
+      .sort((a, b) => Number(b.exam !== null) - Number(a.exam !== null) || a.course.name.localeCompare(b.course.name));
+    const sum = (list: readonly JourneyStep[]) => list.reduce((total, s) => total + s.course.cfu, 0);
     return { year, steps, earnedCfu: sum(steps.filter((s) => s.exam)), totalCfu: sum(steps) };
   });
 }

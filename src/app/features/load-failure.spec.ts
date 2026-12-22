@@ -84,6 +84,16 @@ describe('pages whose data cannot be loaded', () => {
     expect(errors).toEqual([]);
   });
 
+  it('study plan: without the booklet the courses are shown, and no figure is invented', async () => {
+    const plan = { ordering: 'D.M. 270/04', courses: [{ name: 'algebra', degreeCourse: 'Informatics', cfu: 6, yearOfStudy: 1, mandatoryCourse: true, type: 'MANDATORY' }] };
+    const shown = await render(StudyPlanPage, {}, 500, (url) => (url.endsWith('/study-plan') ? plan : undefined));
+
+    expect(shown).toContain('algebra');
+    expect(shown).toContain("Your grades couldn't be loaded");
+    expect(shown).not.toMatch(/0 \/ 6/);
+    expect(errors).toEqual([]);
+  });
+
   it('no invented figures: neither 0 CFU earned nor "no course assigned"', async () => {
     expect(await render(StudentHomePage)).not.toMatch(/0 \/ –/);
     TestBed.resetTestingModule();

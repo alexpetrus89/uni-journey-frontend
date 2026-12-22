@@ -2,57 +2,78 @@
   <ui-page-header i18n-title title="Study plan"
                   [description]="summary()" />
 
-  @if (plan.isLoading()) {
+  @if (plan.isLoading() || booklet.isLoading()) {
     <ui-loading [rows]="8" />
   } @else if (plan.error()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your study plan couldn't be loaded" text="Reload the page; if it keeps failing, contact the student office." />
   } @else {
+    <section class="hero" aria-labelledby="progress-title">
+      <h2 i18n id="progress-title">Your progress</h2>
+      <dl class="hero__numbers">
+        <div class="main-number">
+          <dt i18n>CFU earned</dt>
+          <dd>{{ booklet.error() ? '–' : totals().earnedCfu }}<small> / {{ totals().cfu }}</small></dd>
+        </div>
+        <div>
+          <dt i18n>Courses passed</dt>
+          <dd>{{ booklet.error() ? '–' : totals().passed }}<small> / {{ totals().courses }}</small></dd>
+        </div>
+        <div>
+          <dt i18n>Courses you can replace</dt>
+          <dd>{{ totals().replaceable }}</dd>
+        </div>
+      </dl>
+      @if (valueOf(booklet)) { <app-journey-bars [years]="years()" /> }
+      @if (booklet.error()) { <p i18n>Your grades couldn't be loaded: the courses you passed aren't marked.</p> }
+    </section>
+
     <p i18n class="muted">Mandatory courses are fixed. You can replace an elective course with another one worth the same CFU, from any degree course.</p>
 
     @for (year of years(); track year.year) {
-      <section class="panel panel--flush" aria-labelledby="year-{{ year.year }}">
-        <header class="spread">
+      <!-- a finished year is folded: what is still to do comes first -->
+      <details class="panel fold" [open]="year.earnedCfu < year.totalCfu">
+        <summary>
           <h2 i18n id="year-{{ year.year }}">Year {{ year.year }}</h2>
-          <span i18n class="muted">{{ year.cfu }} CFU</span>
-        </header>
-        <div class="table-wrap" tabindex="0">
-          <table class="table table--fixed">
-            <thead>
-              <tr><th i18n scope="col">Course</th><th i18n scope="col" class="col-type hide-sm">Type</th><th i18n scope="col" class="num col-cfu">CFU</th><th scope="col" class="col-actions"><span i18n class="visually-hidden">Actions</span></th></tr>
-            </thead>
-            <tbody>
-              @for (course of year.courses; track course.name) {
-                <tr>
-                  <td>
-                    <span class="course">{{ course.name }}</span>
-                    @if (course.modules?.length) {
-                      <span class="muted from"><ng-container i18n>Integrated course:</ng-container>
-                        @for (module of course.modules; track module.name; let last = $last) {
-                          {{ module.name }} ({{ module.cfu }} CFU)@if (!last) {, }
-                        }
-                      </span>
-                    }
-                    @if (course.degreeCourse) { <span class="muted from">{{ course.degreeCourse }}</span> }
-                    <span class="muted from show-sm">@if (course.mandatoryCourse) {<ng-container i18n>Mandatory</ng-container>} @else {{{ course.type | courseType }}}</span>
-                  </td>
-                  <td class="hide-sm">
-                    @if (course.mandatoryCourse) { <span i18n class="badge">Mandatory</span> }
-                    @else { <span class="badge badge--primary">{{ course.type | courseType }}</span> }
-                  </td>
-                  <td class="num">{{ course.cfu }}</td>
-                  <td class="actions">
-                    @if (canReplace(course)) {
-                      <button i18n class="btn btn--sm" type="button" (click)="replace(course)" i18n-ariaLabel ariaLabel="Replace {{ course.name }}">
-                        <i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace
-                      </button>
-                    }
-                  </td>
-                </tr>
+          @if (year.earnedCfu === year.totalCfu) { <span i18n class="badge badge--success">Completed</span> }
+          <span i18n class="cfu muted">{{ year.totalCfu }} CFU</span>
+        </summary>
+        <ul class="list list--wrap" [attr.aria-labelledby]="'year-' + year.year">
+          @for (step of year.steps; track step.course.name) {
+            @let course = step.course;
+            <li>
+              @if (step.exam; as exam) {
+                <span class="tile tile--grade" [class.honours]="exam.withHonors">
+                  {{ exam.grade }}@if (exam.withHonors) {<abbr i18n-title title="cum laude">L</abbr>}
+                </span>
+              } @else {
+                <span class="tile tile--open" aria-hidden="true"></span>
               }
-            </tbody>
-          </table>
-        </div>
-      </section>
+              <span class="what">
+                <strong class="course-name">{{ course.name }}</strong>
+                <span class="muted small">
+                  <ng-container i18n>{{ course.cfu }} CFU</ng-container> · @if (course.mandatoryCourse) {<ng-container i18n>Mandatory</ng-container>} @else {{{ course.type | courseType }}}
+                  @if (step.exam; as exam) { · <ng-container i18n>passed on {{ exam.date | date: 'longDate' }}</ng-container> }
+                </span>
+                @if (course.modules?.length) {
+                  <span class="muted small"><ng-container i18n>Integrated course:</ng-container>
+                    @for (module of course.modules; track module.name; let last = $last) {
+                      {{ module.name }} ({{ module.cfu }} CFU)@if (!last) {, }
+                    }
+                  </span>
+                }
+                @if (course.degreeCourse !== ownDegree()) { <span class="muted small">{{ course.degreeCourse }}</span> }
+              </span>
+              @if (canReplace(course)) {
+                <span class="row-end">
+                  <button i18n class="btn btn--sm" type="button" (click)="replace(course)" i18n-ariaLabel ariaLabel="Replace {{ course.name }}">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace
+                  </button>
+                </span>
+              }
+            </li>
+          }
+        </ul>
+      </details>
     }
   }
 </div>

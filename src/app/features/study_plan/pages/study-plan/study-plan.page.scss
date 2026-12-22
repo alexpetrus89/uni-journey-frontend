@@ -1,3 +1,6 @@
-.course { font-weight: 600; }
-.from { display: block; font-size: var(--text-xs); }
-header { padding-bottom: var(--space-3); }
+.fold h2 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 650; }
+.fold[open] > summary { margin-bottom: var(--space-2); }
+.cfu { margin-inline-start: auto; }
+
+// not passed yet: the place where the grade will be
+.tile--open { background: none; border: 2px dashed var(--color-line-strong); }

@@ -22,7 +22,7 @@
         <li>
           <label class="option" [class.is-selected]="selected() === candidate">
             <input type="radio" name="candidate" [checked]="selected() === candidate" (change)="selected.set(candidate)" />
-            <span class="name">{{ candidate.name }}</span>
+            <span class="name course-name">{{ candidate.name }}</span>
             <span i18n class="muted">Year {{ candidate.yearOfStudy }} · {{ candidate.cfu }} CFU</span>
           </label>
         </li>
