@@ -99,7 +99,8 @@
             "english-subpath": {
               "buildTarget": "uni-journey-frontend-app:build:development,english-subpath",
               "port": 4201,
-              "servePath": "/en/"
+              "servePath": "/en/",
+              "prebundle": false
             }
           },
           "defaultConfiguration": "development",
