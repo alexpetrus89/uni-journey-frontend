@@ -113,6 +113,8 @@ jobs:
           # the service container above has no TLS; profile tls would otherwise demand verify-full
           DB_SSLMODE: disable
           SPRING_KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          # the Kafka service container has no TLS either; profile tls would otherwise speak SSL to it
+          KAFKA_SECURITY_PROTOCOL: PLAINTEXT
           # no real SMTP in CI: e-mails fail fast against a closed local port and are retried
           SPRING_MAIL_HOST: localhost
           SPRING_MAIL_PORT: '2525'
