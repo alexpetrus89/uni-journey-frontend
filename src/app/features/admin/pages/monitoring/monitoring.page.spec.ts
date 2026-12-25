@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { MonitoringPage } from './monitoring.page';
+import { MonitoringPage, RECHECK_MS } from './monitoring.page';
 
 describe('MonitoringPage', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -21,6 +21,33 @@ describe('MonitoringPage', () => {
 
     const states = [...page.querySelectorAll('.status__item')].map((li) => li.getAttribute('data-status'));
     expect(states).toEqual(['up', 'up', 'down', 'up', 'up']);
+  });
+
+  it('checks again on its own, so a tool that was still starting turns green without a reload', async () => {
+    vi.useFakeTimers();
+    try {
+      let lokiReady = false;
+      vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({ ok: !url.includes('/loki/') || lokiReady } as Response)));
+      TestBed.configureTestingModule({ providers: [provideRouter([])] });
+      const fixture = TestBed.createComponent(MonitoringPage);
+      fixture.detectChanges();
+      await vi.advanceTimersByTimeAsync(0);
+      fixture.detectChanges();
+      const loki = () => (fixture.nativeElement as HTMLElement).querySelectorAll('.status__item')[4].getAttribute('data-status');
+      expect(loki()).toBe('down');
+
+      lokiReady = true;
+      await vi.advanceTimersByTimeAsync(RECHECK_MS);
+      fixture.detectChanges();
+      expect(loki()).toBe('up');
+
+      fixture.destroy();
+      const calls = vi.mocked(fetch).mock.calls.length;
+      await vi.advanceTimersByTimeAsync(RECHECK_MS * 2);
+      expect(vi.mocked(fetch).mock.calls.length).toBe(calls);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('opens every tool with an interface in a new tab, never Loki', async () => {

@@ -1,7 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { LOGS_QUERY, MONITORING_TOOLS, ToolId, ToolStatus } from './monitoring.model';
+
+/**
+ * The page checks again on its own while it is open: right after `start.ps1` a tool can be up but
+ * not ready yet (Loki's /ready answers 503 until its ingester has joined the ring, ~15-30 s), and a
+ * single check at opening would keep saying "Not reachable" until the page is reloaded.
+ */
+export const RECHECK_MS = 15_000;
 
 const STATUS_LABEL: Readonly<Record<ToolStatus, string>> = { checking: $localize`Checking…`, up: $localize`Running`, down: $localize`Not reachable` };
 
@@ -25,9 +32,12 @@ export class MonitoringPage implements OnInit {
     return this.running() === this.tools.length ? $localize`Everything answers` : $localize`Some tools don't answer`;
   });
   protected readonly copied = signal(false);
+  private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
     void this.check();
+    const timer = setInterval(() => void this.refresh(), RECHECK_MS);
+    this.destroyRef.onDestroy(() => clearInterval(timer));
   }
 
   /**
@@ -37,6 +47,11 @@ export class MonitoringPage implements OnInit {
    */
   protected async check(): Promise<void> {
     this.status.set(allChecking());
+    await this.refresh();
+  }
+
+  /** Same probe without the "Checking…" step: the periodic re-check must not make the page flicker. */
+  private async refresh(): Promise<void> {
     await Promise.all(
       this.tools.map(async (tool) => {
         const up = await fetch(tool.health, { credentials: 'same-origin', redirect: 'manual', cache: 'no-store' })
