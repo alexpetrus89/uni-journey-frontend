@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { safeReturnUrl } from '../../../../core/routing/safe-return-url';
-import { SecondFactorRequest } from '../../../../core/session/session.model';
 import { SessionStore } from '../../../../core/session/session.store';
+import { SecondFactorFormComponent } from '../../../../shared/second-factor/second-factor-form.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { TotpSetupComponent } from '../../components/totp-setup.component';
 
@@ -17,7 +16,7 @@ import { TotpSetupComponent } from '../../components/totp-setup.component';
  */
 @Component({
   selector: 'app-second-factor',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, TotpSetupComponent],
+  imports: [RouterLink, PageHeaderComponent, SecondFactorFormComponent, TotpSetupComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './second-factor.page.html',
   styleUrl: './second-factor.page.scss',
@@ -31,37 +30,7 @@ export class SecondFactorPage {
 
   /** Read once: confirming the app proves the factor, but the recovery codes are still to be shown. */
   protected readonly setup = this.session.user()?.secondFactor === 'SETUP_REQUIRED';
-  protected readonly method = signal<SecondFactorRequest['method']>('TOTP');
-  protected readonly recovery = computed(() => this.method() === 'RECOVERY_CODE');
-  protected readonly form = inject(NonNullableFormBuilder).group({ code: ['', Validators.required] });
-  protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
-
-  protected switchMethod(): void {
-    this.method.update((m) => (m === 'TOTP' ? 'RECOVERY_CODE' : 'TOTP'));
-    this.form.reset();
-    this.error.set(null);
-  }
-
-  protected async submit(): Promise<void> {
-    if (this.submitting()) return;
-    const code = this.form.getRawValue().code.replace(/\s/g, '');
-    if (!code) {
-      this.error.set($localize`Type the code.`);
-      return;
-    }
-    this.error.set(null);
-    this.submitting.set(true);
-    try {
-      await this.session.proveSecondFactor({ method: this.method(), code });
-      await this.actAsAdmin();
-    } catch (err) {
-      this.form.reset();
-      this.error.set(localErrorMessage(err as ApiError, $localize`The code could not be checked. Try again.`));
-    } finally {
-      this.submitting.set(false);
-    }
-  }
 
   /** The app is connected: its first code was the proof, so the session only has to be read again. */
   protected async enrolled(): Promise<void> {
@@ -70,8 +39,13 @@ export class SecondFactorPage {
   }
 
   /** Whoever comes here wants to act as administrator, also with other roles. */
-  private async actAsAdmin(): Promise<void> {
-    if (this.session.activeRole() !== 'ROLE_ADMIN') await this.session.setActiveRole('ROLE_ADMIN');
-    await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
+  protected async actAsAdmin(): Promise<void> {
+    this.error.set(null);
+    try {
+      if (this.session.activeRole() !== 'ROLE_ADMIN') await this.session.setActiveRole('ROLE_ADMIN');
+      await this.router.navigateByUrl(safeReturnUrl(this.returnUrl()) ?? this.session.home());
+    } catch (err) {
+      this.error.set(localErrorMessage(err as ApiError, $localize`The role could not be selected. Try again.`));
+    }
   }
 }

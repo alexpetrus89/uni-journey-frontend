@@ -7,32 +7,12 @@
   } @else {
     <ui-page-header i18n-title title="Two-step verification" i18n-description description="Your password is right. One more step to act as administrator." />
     <section class="panel stack" i18n-aria-label aria-label="Verification code">
-      <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-        <div class="field">
-          @if (recovery()) {
-            <label i18n for="recovery-code">Recovery code</label>
-            <input id="recovery-code" class="recovery" formControlName="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"
-                   [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
-            @if (!error()) { <span i18n class="field__hint" id="code-hint">One of the codes you saved when you set up the app. It works once.</span> }
-          } @else {
-            <label i18n for="app-code">Code from the authenticator app</label>
-            <input id="app-code" class="otp" formControlName="code" autocomplete="one-time-code" inputmode="numeric" maxlength="7"
-                   [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
-            @if (!error()) { <span i18n class="field__hint" id="code-hint">6 digits, a new code every 30 seconds.</span> }
-          }
-          @if (error(); as e) { <span class="field__error" id="code-error" role="alert">{{ e }}</span> }
-        </div>
-        <div class="cluster">
-          <button class="btn btn--primary" type="submit" [disabled]="submitting()">
-            @if (submitting()) {<ng-container i18n>Checking…</ng-container>} @else {<ng-container i18n>Verify</ng-container>}
-          </button>
-          <button class="btn btn--ghost" type="button" (click)="switchMethod()">
-            @if (recovery()) {<ng-container i18n>Use the authenticator app</ng-container>} @else {<ng-container i18n>Use a recovery code</ng-container>}
-          </button>
-        </div>
-      </form>
+      <app-second-factor-form (proved)="actAsAdmin()" />
     </section>
     <p i18n class="muted small">Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</p>
+  }
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
   }
   @if (session.hasSeveralRoles()) {
     <p class="small"><a i18n routerLink="/choose-role">Choose another role</a></p>

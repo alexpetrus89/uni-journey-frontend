@@ -8,6 +8,7 @@ import { ApiError } from '../models/error/api-error.model';
 import { ErrorService } from '../services/error/error.service';
 import { SessionStore } from '../session/session.store';
 import { HttpContext } from '@angular/common/http';
+import { StepUpService } from '../../shared/second-factor/step-up.service';
 import { HANDLES_ERRORS_LOCALLY } from './error-context';
 import { errorInterceptor, MAX_RETRY_AFTER_MS, retryAfterMs } from './error.interceptor';
 
@@ -80,6 +81,28 @@ describe('errorInterceptor', () => {
 
     await expect(call).resolves.toEqual({ ok: true });
     expect(TestBed.inject(ErrorService).currentError()).toBeNull();
+  });
+
+  it('asks for a new code before a critical action, then repeats it once', async () => {
+    const ask = vi.spyOn(TestBed.inject(StepUpService), 'ask').mockResolvedValue(true);
+    const call = firstValueFrom(client.post('/api/v1/system/restart', { pin: '123456' }));
+    const refusal = { status: 403, code: 'SECOND_FACTOR_STEP_UP', title: 'x' };
+    http.expectOne('/api/v1/system/restart').flush(refusal, { status: 403, statusText: 'x' });
+    const repeated = await vi.waitFor(() => http.expectOne('/api/v1/system/restart'));
+    expect(repeated.request.body).toEqual({ pin: '123456' });
+    repeated.flush(refusal, { status: 403, statusText: 'x' });
+
+    await expect(call).rejects.toMatchObject({ code: 'SECOND_FACTOR_STEP_UP' });
+    expect(ask).toHaveBeenCalledTimes(1);
+  });
+
+  it('leaves a cancelled critical action to the page, saying that nothing was done', async () => {
+    vi.spyOn(TestBed.inject(StepUpService), 'ask').mockResolvedValue(false);
+    const error = await fail('/api/v1/admins/7', 403, { status: 403, code: 'SECOND_FACTOR_STEP_UP', title: 'x' });
+
+    expect(error.message).toContain('Nothing was done');
+    expect(error.shownGlobally).toBeFalsy();
+    http.verify();
   });
 
   it('reads the problem detail of a request made with responseType text', async () => {

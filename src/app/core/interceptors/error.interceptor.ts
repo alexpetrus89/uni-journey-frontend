@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpContextToken, HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest, HttpXsrfTokenExtractor } from '@angular/common/http';
-import { inject } from '@angular/core';
+import { inject, Injector } from '@angular/core';
 import { Router } from '@angular/router';
-import { catchError, Observable, of, retry, switchMap, throwError, timer } from 'rxjs';
+import { catchError, from, Observable, of, retry, switchMap, throwError, timer } from 'rxjs';
 import { API } from '../config/api-endpoints';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
 import { messageForCode } from '../models/error/error-messages';
@@ -26,6 +26,9 @@ const XSRF_HEADER = 'X-XSRF-TOKEN';
 /** Segna la richiesta gia' ripetuta dopo il rinnovo del token CSRF, per non andare in loop. */
 const CSRF_RETRIED = new HttpContextToken<boolean>(() => false);
 
+/** Segna la richiesta gia' ripetuta dopo la nuova conferma del secondo fattore. */
+const STEPPED_UP = new HttpContextToken<boolean>(() => false);
+
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const context: Deps = {
     errorService: inject(ErrorService),
@@ -34,6 +37,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
     session: inject(SessionStore),
     http: inject(HttpClient),
     xsrf: inject(HttpXsrfTokenExtractor),
+    injector: inject(Injector),
   };
   return send(req, next, context);
 };
@@ -45,6 +49,7 @@ interface Deps {
   readonly session: SessionStore;
   readonly http: HttpClient;
   readonly xsrf: HttpXsrfTokenExtractor;
+  readonly injector: Injector;
 }
 
 function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Observable<HttpEvent<unknown>> {
@@ -71,12 +76,28 @@ function send(req: HttpRequest<unknown>, next: HttpHandlerFn, deps: Deps): Obser
         );
       }
 
+      // a critical action wants a recent second factor: ask for it, then repeat the request once.
+      // Cancelled: the page gets the error, whose text says that nothing was done.
+      if (apiError.code === 'SECOND_FACTOR_STEP_UP' && !req.context.get(STEPPED_UP)) {
+        return from(askSecondFactor(deps.injector)).pipe(
+          switchMap((proved) => proved
+            ? send(req.clone({ context: copyContext(req.context).set(STEPPED_UP, true) }), next, deps)
+            : throwError(() => apiError)),
+        );
+      }
+
       apiError.shownGlobally = handleGlobally(apiError, req, deps);
 
       // Propaga sempre l'errore al componente per la gestione locale
       return throwError(() => apiError);
     })
   );
+}
+
+/** The dialog is loaded only when needed: few users ever see it. */
+async function askSecondFactor(injector: Injector): Promise<boolean> {
+  const { StepUpService } = await import('../../shared/second-factor/step-up.service');
+  return injector.get(StepUpService).ask();
 }
 
 /** Global reaction to the error; true when the user has already been told (banner or redirect). */
