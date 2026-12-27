@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 40
     services:
       postgres:
-        image: postgres:16.15-alpine
+        image: postgres:18.7-alpine
         env:
           POSTGRES_DB: uni_journey
           POSTGRES_USER: postgres
