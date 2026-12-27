@@ -75,4 +75,16 @@ describe('ChooseRolePage', () => {
     expect(navigate).not.toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
   });
+
+  it('asks for the second factor before acting as administrator', async () => {
+    const load = TestBed.inject(SessionStore).refresh();
+    http.expectOne('/api/v1/auth/me').flush({ ...MULTI, roles: ['ROLE_ADMIN', 'ROLE_STUDENT'], secondFactor: 'REQUIRED' });
+    await load;
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    const fixture = render('/user_admin/monitoring');
+    (fixture.nativeElement.querySelector('.roles button') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(navigate).toHaveBeenCalledWith(['/second-factor'], { queryParams: { returnUrl: '/user_admin/monitoring' } });
+  });
 });

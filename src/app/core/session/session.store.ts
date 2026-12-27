@@ -6,7 +6,7 @@ import { API } from '../config/api-endpoints';
 import { ApiError } from '../models/error/api-error.model';
 import { HANDLES_ERRORS_LOCALLY } from '../interceptors/error-context';
 import { SessionChannel } from './session-channel.service';
-import { ActiveRoleRequest, AppRole, landingUrl, LoginRequest, needsRoleChoice, SessionUser } from './session.model';
+import { ActiveRoleRequest, AppRole, landingUrl, LoginRequest, needsRoleChoice, SecondFactorRequest, SessionUser } from './session.model';
 
 /**
  * Who is logged in, loaded once from GET /auth/me and shared by guards, shell and pages.
@@ -93,6 +93,17 @@ export class SessionStore {
    */
   async login(request: LoginRequest): Promise<SessionUser> {
     const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.login, request, { context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true) }));
+    this.set(user);
+    this.channel.announce();
+    return user;
+  }
+
+  /**
+   * POST /auth/second-factor: the session may then act as ADMIN; an account that is only
+   * administrator does so at once. Rejects with the ApiError (SECOND_FACTOR_INVALID, _LOCKED).
+   */
+  async proveSecondFactor(request: SecondFactorRequest): Promise<SessionUser> {
+    const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.secondFactor, request, { context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true) }));
     this.set(user);
     this.channel.announce();
     return user;

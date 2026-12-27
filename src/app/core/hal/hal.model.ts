@@ -53,6 +53,7 @@ export const Rels = {
   ENROLL: 'enroll',                 // POST
   GRADUATE: 'graduate',             // POST
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
+  RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

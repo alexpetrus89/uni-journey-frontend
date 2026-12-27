@@ -1,9 +1,23 @@
-import { expect, test } from '@playwright/test';
+import { BrowserContext, expect, test } from '@playwright/test';
 
-import { ADMIN, expectAccessible, signIn } from './support';
+import { ADMIN, expectAccessible, signInAsAdmin } from './support';
 
 test.describe('administration', () => {
-  test.beforeEach(async ({ page }) => signIn(page, ADMIN));
+  // a code works once: one sign-in for the whole file, its cookies in every test
+  let cookies: Awaited<ReturnType<BrowserContext['cookies']>> = [];
+
+  test.beforeAll(async ({ browser }) => {
+    test.setTimeout(120_000); // it may wait for a code not used yet
+    const context = await browser.newContext();
+    await signInAsAdmin(await context.newPage());
+    cookies = await context.cookies();
+    await context.close();
+  });
+
+  test.beforeEach(async ({ context, page }) => {
+    await context.addCookies(cookies);
+    await page.goto('/user_admin/admin-home');
+  });
 
   test('the audit log shows the sign-in that just happened', async ({ page }) => {
     await page.getByRole('link', { name: 'Audit log' }).click();
@@ -56,5 +70,20 @@ test.describe('administration', () => {
     await expectAccessible(page);
     await student.getByRole('link', { name: /^Profiles of / }).click();
     await expect(page).toHaveURL(/\/user_admin\/accounts\//);
+  });
+
+  test('my account shows the second factor and replaces the recovery codes', async ({ page }) => {
+    await page.getByRole('link', { name: 'My account' }).click();
+    const panel = page.getByRole('region', { name: 'Two-step verification' });
+    await expect(panel.getByText('Authenticator app connected on')).toBeVisible();
+
+    await panel.getByRole('button', { name: 'New recovery codes' }).click();
+    await page.getByRole('button', { name: 'Create new codes' }).click();
+    await expect(panel.getByRole('list').getByRole('listitem')).toHaveCount(10);
+    await expectAccessible(page);
+
+    await panel.getByLabel('I have saved the codes').check();
+    await panel.getByRole('button', { name: 'Continue' }).click();
+    await expect(panel.getByText('Recovery codes left: 10.')).toBeVisible();
   });
 });

@@ -121,6 +121,8 @@ jobs:
           MANAGEMENT_HEALTH_MAIL_ENABLED: 'false'
           # one backend instance: Spring's in-memory STOMP broker instead of the RabbitMQ relay
           WEBSOCKET_BROKER: simple
+          # encrypts the administrators' TOTP secrets: this database lives as long as the job
+          MFA_ENCRYPTION_KEY: ZTJlLXRocm93YXdheS1rZXktb2YtMzItYnl0ZXMhISE=
           MAIL_USERNAME: e2e
           MAIL_PASSWORD: e2e
           EMAIL_USERNAME: e2e@example.com

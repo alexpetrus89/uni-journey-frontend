@@ -87,8 +87,30 @@ export class AdminUserListPage {
     return hasLink(u, Rels.UPDATE_PERMISSIONS);
   }
 
+  protected canResetSecondFactor(u: ManagedUser): boolean {
+    return hasLink(u, Rels.RESET_SECOND_FACTOR);
+  }
+
   protected isSuperAdmin(u: ManagedUser): boolean {
     return (u as Partial<ManagedAdmin>).superAdmin === true;
+  }
+
+  /** For an administrator who lost phone and recovery codes. */
+  protected async resetSecondFactor(u: ManagedUser): Promise<void> {
+    const ok = await this.confirm.confirm({
+      title: $localize`Reset the two-step verification of ${u.firstName} ${u.lastName}?`,
+      message: $localize`Do it only after checking who is asking, in person or by phone. ${u.username} loses the administrator area now and sets up a new authenticator app at the next sign-in.`,
+      confirmLabel: $localize`Reset verification`,
+      danger: true,
+    });
+    if (!ok) return;
+    this.users.resetSecondFactor(u).subscribe({
+      next: () => {
+        this.toast.success($localize`Two-step verification reset.`);
+        this.goTo(Rels.SELF);
+      },
+      error: (err: ApiError) => this.toast.error(localErrorMessage(err, $localize`The two-step verification could not be reset.`)),
+    });
   }
 
   protected async remove(u: ManagedUser): Promise<void> {

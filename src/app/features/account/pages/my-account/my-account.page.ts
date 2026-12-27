@@ -11,6 +11,7 @@ import { valueOf } from '../../../../shared/resource';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { ContactDetails, MyAccount, ROLE_CARDS } from '../../models/account.model';
+import { SecondFactorPanelComponent } from '../../components/second-factor-panel.component';
 import { MyAccountService } from '../../services/my-account.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
@@ -31,7 +32,7 @@ const MESSAGES: Readonly<Record<ContactField, string>> = {
  */
 @Component({
   selector: 'app-my-account',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe, SecondFactorPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-account.page.html',
   styleUrl: './my-account.page.scss',

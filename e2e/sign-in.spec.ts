@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { ADMIN, expectAccessible, signIn } from './support';
+import { ADMIN, expectAccessible, signIn, signInAsAdmin } from './support';
 
 test.describe('sign-in', () => {
   test('the public home is accessible', async ({ page }) => {
@@ -27,8 +27,21 @@ test.describe('sign-in', () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  test('an administrator signs in and out', async ({ page }) => {
+  test('the password alone does not open the administrator area', async ({ page }) => {
     await signIn(page, ADMIN);
+    await expect(page).toHaveURL(/\/second-factor/);
+
+    await page.goto('/user_admin/audit');
+    await expect(page).toHaveURL(/\/second-factor\?returnUrl=/);
+    // the page is only a courtesy: the backend refuses by itself
+    const answer = await page.request.get('/api/v1/audit-events');
+    expect(answer.status()).toBe(403);
+    await expectAccessible(page);
+  });
+
+  test('an administrator signs in and out', async ({ page }) => {
+    test.setTimeout(120_000); // it may wait for a code not used yet
+    await signInAsAdmin(page);
     await expect(page.getByRole('link', { name: 'Audit log' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Sign out' }).click();

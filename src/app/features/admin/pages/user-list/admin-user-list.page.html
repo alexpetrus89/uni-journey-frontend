@@ -45,6 +45,10 @@
                 <a i18n class="btn btn--sm" [routerLink]="['/user_admin/admins', u.id, 'permissions']"
                    i18n-ariaLabel ariaLabel="Permissions of {{ u.firstName }} {{ u.lastName }}">Permissions</a>
               }
+              @if (canResetSecondFactor(u)) {
+                <button i18n class="btn btn--sm" type="button" (click)="resetSecondFactor(u)"
+                        i18n-ariaLabel ariaLabel="Reset two-step verification of {{ u.firstName }} {{ u.lastName }}">Reset verification</button>
+              }
               @if (canDelete(u)) {
                 <button i18n class="btn btn--danger btn--sm" type="button" (click)="remove(u)"
                         i18n-ariaLabel ariaLabel="Remove profile of {{ u.firstName }} {{ u.lastName }}">Remove</button>

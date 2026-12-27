@@ -3,7 +3,7 @@
   <file id="ngi18n" original="ng.template">
     <unit id="2821179408673282599">
       <notes>
-        <note category="location">src/app/app.routes.ts:18</note>
+        <note category="location">src/app/app.routes.ts:19</note>
       </notes>
       <segment>
         <source>Home</source>
@@ -11,7 +11,7 @@
     </unit>
     <unit id="5207635742003539443">
       <notes>
-        <note category="location">src/app/app.routes.ts:23</note>
+        <note category="location">src/app/app.routes.ts:24</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:13,14</note>
         <note category="location">src/app/features/login/pages/login/login.page.html:3,4</note>
         <note category="location">src/app/features/login/pages/login/login.page.html:32</note>
@@ -25,7 +25,7 @@
     </unit>
     <unit id="5907476126990913307">
       <notes>
-        <note category="location">src/app/app.routes.ts:30</note>
+        <note category="location">src/app/app.routes.ts:31</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:102</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:87,88</note>
       </notes>
@@ -35,7 +35,7 @@
     </unit>
     <unit id="2682190146249786745">
       <notes>
-        <note category="location">src/app/app.routes.ts:38</note>
+        <note category="location">src/app/app.routes.ts:39</note>
         <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.html:3,4</note>
       </notes>
       <segment>
@@ -44,7 +44,7 @@
     </unit>
     <unit id="4371680625121499898">
       <notes>
-        <note category="location">src/app/app.routes.ts:44</note>
+        <note category="location">src/app/app.routes.ts:45</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:3,4</note>
       </notes>
       <segment>
@@ -53,7 +53,7 @@
     </unit>
     <unit id="4200328509857455180">
       <notes>
-        <note category="location">src/app/app.routes.ts:50</note>
+        <note category="location">src/app/app.routes.ts:51</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:7,8</note>
       </notes>
       <segment>
@@ -62,16 +62,26 @@
     </unit>
     <unit id="1049097626778054463">
       <notes>
-        <note category="location">src/app/app.routes.ts:62</note>
+        <note category="location">src/app/app.routes.ts:63</note>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:2</note>
       </notes>
       <segment>
         <source>Choose a role</source>
       </segment>
     </unit>
+    <unit id="2120223490933442336">
+      <notes>
+        <note category="location">src/app/app.routes.ts:70</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:26,27</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8</note>
+      </notes>
+      <segment>
+        <source>Two-step verification</source>
+      </segment>
+    </unit>
     <unit id="2614607010577950577">
       <notes>
-        <note category="location">src/app/app.routes.ts:82</note>
+        <note category="location">src/app/app.routes.ts:90</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:3,5</note>
         <note category="location">src/app/layout/app-shell/nav.ts:28</note>
         <note category="location">src/app/layout/app-shell/nav.ts:48</note>
@@ -83,7 +93,7 @@
     </unit>
     <unit id="5779770381601735038">
       <notes>
-        <note category="location">src/app/app.routes.ts:87</note>
+        <note category="location">src/app/app.routes.ts:95</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:28,29</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
@@ -95,7 +105,7 @@
     </unit>
     <unit id="8174463512245200543">
       <notes>
-        <note category="location">src/app/app.routes.ts:124</note>
+        <note category="location">src/app/app.routes.ts:132</note>
       </notes>
       <segment>
         <source>Session not available</source>
@@ -103,7 +113,7 @@
     </unit>
     <unit id="2275328567992347600">
       <notes>
-        <note category="location">src/app/app.routes.ts:130</note>
+        <note category="location">src/app/app.routes.ts:138</note>
       </notes>
       <segment>
         <source>Page not found</source>
@@ -119,7 +129,7 @@
     </unit>
     <unit id="6539689177401636510">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:99</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:100</note>
       </notes>
       <segment>
         <source>Cannot reach the server. Check your connection.</source>
@@ -127,7 +137,7 @@
     </unit>
     <unit id="7967484035994732534">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:122</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:123</note>
       </notes>
       <segment>
         <source>Reload</source>
@@ -135,7 +145,7 @@
     </unit>
     <unit id="7781461956745622604">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:169</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:180</note>
       </notes>
       <segment>
         <source>Network error</source>
@@ -143,7 +153,7 @@
     </unit>
     <unit id="653355330155551756">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:242</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:253</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
@@ -303,9 +313,49 @@
         <source>No system PIN is configured on the server.</source>
       </segment>
     </unit>
-    <unit id="7954154648075969172">
+    <unit id="4950605507107353219">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:30</note>
+      </notes>
+      <segment>
+        <source>Confirm your identity with the second step to continue.</source>
+      </segment>
+    </unit>
+    <unit id="2763486423657440345">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+      </notes>
+      <segment>
+        <source>Set up two-step verification to continue.</source>
+      </segment>
+    </unit>
+    <unit id="3782897610300062926">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+      </notes>
+      <segment>
+        <source>The code is not correct, or it has already been used.</source>
+      </segment>
+    </unit>
+    <unit id="359650777726707469">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+      </notes>
+      <segment>
+        <source>Too many wrong codes: try again in 15 minutes.</source>
+      </segment>
+    </unit>
+    <unit id="6568419434556619599">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+      </notes>
+      <segment>
+        <source>Two-step verification is not configured on the server.</source>
+      </segment>
+    </unit>
+    <unit id="7954154648075969172">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
       </notes>
       <segment>
         <source>The requested item was not found.</source>
@@ -313,7 +363,7 @@
     </unit>
     <unit id="7375976616621427013">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
       </notes>
       <segment>
         <source>This username is already taken.</source>
@@ -321,7 +371,7 @@
     </unit>
     <unit id="9062809120520599794">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
       </notes>
       <segment>
         <source>This tax code is already registered.</source>
@@ -329,7 +379,7 @@
     </unit>
     <unit id="2390067494882249100">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
       </notes>
       <segment>
         <source>This password was used recently. Choose a different one.</source>
@@ -337,7 +387,7 @@
     </unit>
     <unit id="5788329389086765367">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
       </notes>
       <segment>
         <source>This operation is not allowed in the current state.</source>
@@ -345,7 +395,7 @@
     </unit>
     <unit id="7435385792244773596">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
       </notes>
       <segment>
         <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
@@ -353,7 +403,7 @@
     </unit>
     <unit id="381566435440767838">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:34</note>
       </notes>
       <segment>
@@ -362,7 +412,7 @@
     </unit>
     <unit id="2689773878102780512">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
       </notes>
       <segment>
         <source>The last profile of an account cannot be removed.</source>
@@ -370,7 +420,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -378,7 +428,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -386,10 +436,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -397,7 +447,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -405,7 +455,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -413,7 +463,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -421,7 +471,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -429,8 +479,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:54</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -438,7 +488,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -446,7 +496,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -709,6 +759,282 @@
         <source>Professor invitation</source>
       </segment>
     </unit>
+    <unit id="133574488884162044">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>Save your recovery codes</source>
+      </segment>
+    </unit>
+    <unit id="559348672563692045">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>If you lose the phone, each code signs you in once in place of the app. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
+      </segment>
+    </unit>
+    <unit id="4323470180912194028">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:20</note>
+      </notes>
+      <segment>
+        <source>Copy</source>
+      </segment>
+    </unit>
+    <unit id="3099741642167775297">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:21</note>
+      </notes>
+      <segment>
+        <source>Download</source>
+      </segment>
+    </unit>
+    <unit id="5826027183271546331">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:23</note>
+      </notes>
+      <segment>
+        <source>I have saved the codes</source>
+      </segment>
+    </unit>
+    <unit id="6962699013778688473">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:24</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:45,46</note>
+        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:132</note>
+      </notes>
+      <segment>
+        <source>Continue</source>
+      </segment>
+    </unit>
+    <unit id="6116682701660123701">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:47</note>
+      </notes>
+      <segment>
+        <source>Codes copied.</source>
+      </segment>
+    </unit>
+    <unit id="1969834836014154788">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:49</note>
+      </notes>
+      <segment>
+        <source>The codes could not be copied: select them, or download the file.</source>
+      </segment>
+    </unit>
+    <unit id="2951962045074294146">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:54</note>
+      </notes>
+      <segment>
+        <source>UniJourney recovery codes (each works once)</source>
+      </segment>
+    </unit>
+    <unit id="2159130950882492111">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:31</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:76,77</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:146,147</note>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
+        <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
+      </notes>
+      <segment>
+        <source>Cancel</source>
+      </segment>
+    </unit>
+    <unit id="5924260230541486224">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:36,37</note>
+      </notes>
+      <segment>
+        <source>Authenticator app connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="4999700111316200311">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
+      </notes>
+      <segment>
+        <source>Recovery codes left: <ph id="0" equiv="INTERPOLATION" disp="{{ s.recoveryCodesLeft }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="4075959070114720961">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>Change phone or app</source>
+      </segment>
+    </unit>
+    <unit id="566903034361052049">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:41,42</note>
+      </notes>
+      <segment>
+        <source>New recovery codes</source>
+      </segment>
+    </unit>
+    <unit id="6928905604608244066">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:44,45</note>
+      </notes>
+      <segment>
+        <source>It is needed to act as administrator.</source>
+      </segment>
+    </unit>
+    <unit id="1592660520241424716">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>The status could not be loaded. Reload the page.</source>
+      </segment>
+    </unit>
+    <unit id="6274521541272378503">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:74</note>
+      </notes>
+      <segment>
+        <source>Create new recovery codes?</source>
+      </segment>
+    </unit>
+    <unit id="5943054755588903809">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:75</note>
+      </notes>
+      <segment>
+        <source>The codes you saved before stop working at once.</source>
+      </segment>
+    </unit>
+    <unit id="4828437916643685813">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:76</note>
+      </notes>
+      <segment>
+        <source>Create new codes</source>
+      </segment>
+    </unit>
+    <unit id="6513785459977484303">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:87</note>
+      </notes>
+      <segment>
+        <source>The new codes could not be created. The old ones still work.</source>
+      </segment>
+    </unit>
+    <unit id="6013046630692965655">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>Scan the QR code</source>
+      </segment>
+    </unit>
+    <unit id="4509158621901955797">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>Use an authenticator app on your phone: Google Authenticator, Microsoft Authenticator, Aegis, or your password manager.</source>
+      </segment>
+    </unit>
+    <unit id="7513026431677230991">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:27</note>
+      </notes>
+      <segment>
+        <source>QR code for the authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="7730289519442880663">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>I can&apos;t scan it</source>
+      </segment>
+    </unit>
+    <unit id="6666837129387474821">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:30</note>
+      </notes>
+      <segment>
+        <source>Type this key in the app (time-based, 6 digits):</source>
+      </segment>
+    </unit>
+    <unit id="2739666937788955663">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Type the code shown by the app</source>
+      </segment>
+    </unit>
+    <unit id="3677937541764740600">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:37,38</note>
+      </notes>
+      <segment>
+        <source>6-digit code</source>
+      </segment>
+    </unit>
+    <unit id="8412870208077922475">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:44</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:27</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:13</note>
+      </notes>
+      <segment>
+        <source>Checking…</source>
+      </segment>
+    </unit>
+    <unit id="9178182467454450952">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:44</note>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:47,48</note>
+      </notes>
+      <segment>
+        <source>Confirm</source>
+      </segment>
+    </unit>
+    <unit id="8914222489731320011">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:78</note>
+      </notes>
+      <segment>
+        <source>The setup could not start. Reload the page and try again.</source>
+      </segment>
+    </unit>
+    <unit id="6985735596788707276">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:90</note>
+      </notes>
+      <segment>
+        <source>Type the 6 digits shown by the app.</source>
+      </segment>
+    </unit>
+    <unit id="7953588214115425446">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:102</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:60</note>
+      </notes>
+      <segment>
+        <source>The code could not be checked. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="6107950956334253546">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:103</note>
+      </notes>
+      <segment>
+        <source>The code is not correct. Check that the phone&apos;s clock is set automatically, then type the current code.</source>
+      </segment>
+    </unit>
     <unit id="1951089763019042037">
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:23</note>
@@ -944,7 +1270,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:84</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:72</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:97</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:101</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -983,18 +1309,9 @@
         <source>Opening…</source>
       </segment>
     </unit>
-    <unit id="6962699013778688473">
-      <notes>
-        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:132</note>
-      </notes>
-      <segment>
-        <source>Continue</source>
-      </segment>
-    </unit>
     <unit id="5528494536112925057">
       <notes>
-        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:42</note>
+        <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:47</note>
       </notes>
       <segment>
         <source>The role could not be selected. Try again.</source>
@@ -1145,7 +1462,7 @@
     </unit>
     <unit id="3235499372902751598">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:74,75</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:76,77</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:44,45</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:67,68</note>
       </notes>
@@ -1155,7 +1472,7 @@
     </unit>
     <unit id="7238719284305227790">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:75,76</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:77,78</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Read only</source>
@@ -1163,7 +1480,7 @@
     </unit>
     <unit id="3179148736830644140">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:78</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:80</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:56,57</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:85,86</note>
       </notes>
@@ -1173,7 +1490,7 @@
     </unit>
     <unit id="2084581347855605125">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:79</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:81</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:61,62</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:90,91</note>
       </notes>
@@ -1183,7 +1500,7 @@
     </unit>
     <unit id="3370321826382504032">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:80</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:82</note>
       </notes>
       <segment>
         <source>E-mail (sign-in)</source>
@@ -1191,7 +1508,7 @@
     </unit>
     <unit id="5029097781547256400">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:82,83</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:84,85</note>
       </notes>
       <segment>
         <source>These data identify you and cannot be changed here. If something is wrong, contact the student office.</source>
@@ -1199,7 +1516,7 @@
     </unit>
     <unit id="3591917641815104127">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:86,87</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:88,89</note>
       </notes>
       <segment>
         <source>Your data</source>
@@ -1207,7 +1524,7 @@
     </unit>
     <unit id="6853636072835282645">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:88,89</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:90,91</note>
       </notes>
       <segment>
         <source> Download a copy of everything the university holds about you: personal details, profiles, exams, notifications and the actions done on your account. The file is in JSON, readable by other programs. </source>
@@ -1215,7 +1532,7 @@
     </unit>
     <unit id="614027880250747579">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:93</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:95</note>
       </notes>
       <segment>
         <source>Preparing…</source>
@@ -1223,7 +1540,7 @@
     </unit>
     <unit id="2892433861452968130">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:93</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.html:95</note>
       </notes>
       <segment>
         <source>Download my data</source>
@@ -1231,7 +1548,7 @@
     </unit>
     <unit id="3634630303076065264">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:21</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:22</note>
       </notes>
       <segment>
         <source>Enter the street and number (up to 100 characters).</source>
@@ -1239,7 +1556,7 @@
     </unit>
     <unit id="1408592630164582071">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:22</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:23</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:116</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:22</note>
       </notes>
@@ -1249,7 +1566,7 @@
     </unit>
     <unit id="1922648115515559851">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:23</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:24</note>
       </notes>
       <segment>
         <source>Enter the city (up to 50 characters).</source>
@@ -1257,7 +1574,7 @@
     </unit>
     <unit id="1436687106700549202">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:24</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:25</note>
       </notes>
       <segment>
         <source>Choose a country.</source>
@@ -1265,7 +1582,7 @@
     </unit>
     <unit id="504872311047792758">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:25</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:26</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:115</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:23</note>
       </notes>
@@ -1275,7 +1592,7 @@
     </unit>
     <unit id="8169381455318318144">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:104</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:105</note>
       </notes>
       <segment>
         <source>Your data could not be downloaded. Try again in a moment.</source>
@@ -1283,7 +1600,7 @@
     </unit>
     <unit id="4470526984055610737">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:151</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:152</note>
       </notes>
       <segment>
         <source>Contact details saved.</source>
@@ -1291,7 +1608,7 @@
     </unit>
     <unit id="2263545326127367705">
       <notes>
-        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:156</note>
+        <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:157</note>
       </notes>
       <segment>
         <source>Your contact details could not be saved.</source>
@@ -1400,6 +1717,126 @@
       </notes>
       <segment>
         <source>The professor profile could not be created.</source>
+      </segment>
+    </unit>
+    <unit id="3425491640227385518">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3</note>
+      </notes>
+      <segment>
+        <source>Set up two-step verification</source>
+      </segment>
+    </unit>
+    <unit id="4828291222038141659">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3,4</note>
+      </notes>
+      <segment>
+        <source>Administrators sign in with the password and a code from their phone: a stolen password alone is not enough. It takes a minute, once.</source>
+      </segment>
+    </unit>
+    <unit id="353965083777629357">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="2122720538115610783">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Your password is right. One more step to act as administrator.</source>
+      </segment>
+    </unit>
+    <unit id="3950684299039506417">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Verification code</source>
+      </segment>
+    </unit>
+    <unit id="6972572680647013293">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Recovery code</source>
+      </segment>
+    </unit>
+    <unit id="8831071035964352122">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>One of the codes you saved when you set up the app. It works once.</source>
+      </segment>
+    </unit>
+    <unit id="6204640987603076791">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Code from the authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="8519268298228401599">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>6 digits, a new code every 30 seconds.</source>
+      </segment>
+    </unit>
+    <unit id="8913794084097958305">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:27</note>
+      </notes>
+      <segment>
+        <source>Verify</source>
+      </segment>
+    </unit>
+    <unit id="7249405619164269910">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Use the authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="4430468383466645812">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Use a recovery code</source>
+      </segment>
+    </unit>
+    <unit id="3917328420751932443">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:35,37</note>
+      </notes>
+      <segment>
+        <source>Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</source>
+      </segment>
+    </unit>
+    <unit id="1069337939394299728">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Choose another role</source>
+      </segment>
+    </unit>
+    <unit id="474795599786381440">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:50</note>
+      </notes>
+      <segment>
+        <source>Type the code.</source>
       </segment>
     </unit>
     <unit id="5722028577870306882">
@@ -1527,9 +1964,17 @@
         <source>Cancel exam booking</source>
       </segment>
     </unit>
-    <unit id="3390017554083280009">
+    <unit id="7916053868400922456">
       <notes>
         <note category="location">src/app/features/admin/models/audit.model.ts:42</note>
+      </notes>
+      <segment>
+        <source>Set up authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="3390017554083280009">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:43</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:36</note>
       </notes>
       <segment>
@@ -1538,7 +1983,7 @@
     </unit>
     <unit id="5732117048932629650">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:43</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:44</note>
       </notes>
       <segment>
         <source>Create professor account</source>
@@ -1546,7 +1991,7 @@
     </unit>
     <unit id="559769334775464977">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:44</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:45</note>
       </notes>
       <segment>
         <source>Invite professor</source>
@@ -1554,7 +1999,7 @@
     </unit>
     <unit id="2084070885602458501">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:45</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:46</note>
       </notes>
       <segment>
         <source>Remove administrator</source>
@@ -1562,7 +2007,7 @@
     </unit>
     <unit id="7441463518826172280">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:46</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:47</note>
       </notes>
       <segment>
         <source>Delete exam session</source>
@@ -1570,7 +2015,7 @@
     </unit>
     <unit id="1110603493946695580">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:47</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:48</note>
       </notes>
       <segment>
         <source>Remove professor</source>
@@ -1578,7 +2023,7 @@
     </unit>
     <unit id="8191326862170373493">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:48</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
       </notes>
       <segment>
         <source>Remove student</source>
@@ -1586,7 +2031,7 @@
     </unit>
     <unit id="3210330282675107119">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
       </notes>
       <segment>
         <source>Enroll in degree course</source>
@@ -1594,7 +2039,7 @@
     </unit>
     <unit id="894198440234880495">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:51</note>
       </notes>
       <segment>
         <source>Award degree</source>
@@ -1602,7 +2047,7 @@
     </unit>
     <unit id="2500344994466201794">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:51</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
       </notes>
       <segment>
         <source>Record exam result</source>
@@ -1610,7 +2055,7 @@
     </unit>
     <unit id="7600933398195258194">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
       </notes>
       <segment>
         <source>Create administrator account</source>
@@ -1618,7 +2063,7 @@
     </unit>
     <unit id="4088051516084572595">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:54</note>
       </notes>
       <segment>
         <source>Register invited professor</source>
@@ -1626,7 +2071,7 @@
     </unit>
     <unit id="1034041527811898238">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:54</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:55</note>
       </notes>
       <segment>
         <source>Register student</source>
@@ -1634,23 +2079,39 @@
     </unit>
     <unit id="6987391277674468010">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:55</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
       </notes>
       <segment>
         <source>Remove account profile</source>
       </segment>
     </unit>
+    <unit id="6957748854767965895">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+      </notes>
+      <segment>
+        <source>Replace recovery codes</source>
+      </segment>
+    </unit>
     <unit id="1636934520301910285">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
       </notes>
       <segment>
         <source>Reset password</source>
       </segment>
     </unit>
+    <unit id="1585487826194861720">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+      </notes>
+      <segment>
+        <source>Reset two-step verification</source>
+      </segment>
+    </unit>
     <unit id="6866423192623634164">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
       </notes>
       <segment>
         <source>Accept or refuse grade</source>
@@ -1658,7 +2119,7 @@
     </unit>
     <unit id="7636156584522234144">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
       </notes>
       <segment>
         <source>Restart server</source>
@@ -1666,7 +2127,7 @@
     </unit>
     <unit id="7472549091655371200">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
       </notes>
       <segment>
         <source>Request password reset</source>
@@ -1674,7 +2135,7 @@
     </unit>
     <unit id="3084110849979170661">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
       </notes>
       <segment>
         <source>Set account password</source>
@@ -1682,15 +2143,23 @@
     </unit>
     <unit id="6982471675827355014">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
       </notes>
       <segment>
         <source>Stop server</source>
       </segment>
     </unit>
+    <unit id="2278458262367635329">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+      </notes>
+      <segment>
+        <source>Start authenticator app setup</source>
+      </segment>
+    </unit>
     <unit id="3247352361344476888">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
       </notes>
       <segment>
         <source>Replace course</source>
@@ -1698,7 +2167,7 @@
     </unit>
     <unit id="7138837809896967506">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -1707,7 +2176,7 @@
     </unit>
     <unit id="8331320487810732757">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:68</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -1716,15 +2185,23 @@
     </unit>
     <unit id="750612024781799280">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
       </notes>
       <segment>
         <source>Change administrator permissions</source>
       </segment>
     </unit>
+    <unit id="6529530377497904412">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
+      </notes>
+      <segment>
+        <source>Second sign-in step</source>
+      </segment>
+    </unit>
     <unit id="2498035177009081897">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
       </notes>
       <segment>
         <source>Change contact details</source>
@@ -1732,7 +2209,7 @@
     </unit>
     <unit id="8733230138899795898">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
       </notes>
       <segment>
         <source>account</source>
@@ -1740,7 +2217,7 @@
     </unit>
     <unit id="6421595198118190639">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
       </notes>
       <segment>
         <source>exam session</source>
@@ -1748,7 +2225,7 @@
     </unit>
     <unit id="8119945996939128298">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:72</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
       </notes>
       <segment>
         <source>server</source>
@@ -1756,7 +2233,7 @@
     </unit>
     <unit id="2762019826978432378">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:78</note>
       </notes>
       <segment>
         <source>course</source>
@@ -1764,7 +2241,7 @@
     </unit>
     <unit id="6036496861941227405">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:74</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
       </notes>
       <segment>
         <source>invitation</source>
@@ -1772,7 +2249,7 @@
     </unit>
     <unit id="2483018961011868950">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:80</note>
       </notes>
       <segment>
         <source>IP address</source>
@@ -1780,7 +2257,7 @@
     </unit>
     <unit id="4272082065754507467">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:81</note>
       </notes>
       <segment>
         <source>exam result</source>
@@ -1788,7 +2265,7 @@
     </unit>
     <unit id="4992971168963925364">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:82</note>
       </notes>
       <segment>
         <source>password reset</source>
@@ -1796,7 +2273,7 @@
     </unit>
     <unit id="8066562879192184833">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:78</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:83</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:22</note>
       </notes>
       <segment>
@@ -1805,7 +2282,7 @@
     </unit>
     <unit id="9018235549290671750">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:84</note>
       </notes>
       <segment>
         <source>study plan</source>
@@ -1992,18 +2469,6 @@
         <source>Set password</source>
       </segment>
     </unit>
-    <unit id="2159130950882492111">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:76,77</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:146,147</note>
-        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
-        <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
-      </notes>
-      <segment>
-        <source>Cancel</source>
-      </segment>
-    </unit>
     <unit id="1748972213745441743">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:88,89</note>
@@ -2049,7 +2514,7 @@
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:111,112</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:198</note>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:99</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:121</note>
       </notes>
       <segment>
         <source>Remove profile</source>
@@ -3705,17 +4170,9 @@
         <source> Only administrators get through: every request to these tools is checked by the backend first. If a tool shows &quot;Not reachable&quot;, start the stack with the observability profile (<pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;">.\start.ps1</pc> without <pc id="1" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;">-SkipObservability</pc>). </source>
       </segment>
     </unit>
-    <unit id="8412870208077922475">
-      <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:6</note>
-      </notes>
-      <segment>
-        <source>Checking…</source>
-      </segment>
-    </unit>
     <unit id="2956098160626271284">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:6</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:13</note>
       </notes>
       <segment>
         <source>Running</source>
@@ -3723,7 +4180,7 @@
     </unit>
     <unit id="3316522492874783661">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:6</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:13</note>
       </notes>
       <segment>
         <source>Not reachable</source>
@@ -3731,7 +4188,7 @@
     </unit>
     <unit id="1435254499486222561">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:25</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:32</note>
       </notes>
       <segment>
         <source>Everything answers</source>
@@ -3739,7 +4196,7 @@
     </unit>
     <unit id="4901259517620449074">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:25</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:32</note>
       </notes>
       <segment>
         <source>Some tools don&apos;t answer</source>
@@ -4019,9 +4476,26 @@
         <source>Permissions</source>
       </segment>
     </unit>
-    <unit id="114829073479145320">
+    <unit id="1325157201612989351">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50</note>
+      </notes>
+      <segment>
+        <source>Reset two-step verification of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4202051678784753839">
       <notes>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50,51</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:103</note>
+      </notes>
+      <segment>
+        <source>Reset verification</source>
+      </segment>
+    </unit>
+    <unit id="114829073479145320">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54,55</note>
       </notes>
       <segment>
         <source>Remove profile of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
@@ -4029,7 +4503,7 @@
     </unit>
     <unit id="4814285799071780083">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50,51</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54,55</note>
       </notes>
       <segment>
         <source>Remove</source>
@@ -4037,7 +4511,7 @@
     </unit>
     <unit id="5723750802134486559">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:55,56</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:59,60</note>
       </notes>
       <segment>
         <source>No accounts here</source>
@@ -4067,9 +4541,41 @@
         <source><ph id="0" equiv="count" disp="this.total()"/> in total</source>
       </segment>
     </unit>
+    <unit id="185300848674041763">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:101</note>
+      </notes>
+      <segment>
+        <source>Reset the two-step verification of <ph id="0" equiv="PH" disp="u.firstName"/> <ph id="1" equiv="PH_1" disp="u.lastName"/>?</source>
+      </segment>
+    </unit>
+    <unit id="962758349361927305">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:102</note>
+      </notes>
+      <segment>
+        <source>Do it only after checking who is asking, in person or by phone. <ph id="0" equiv="PH" disp="u.username"/> loses the administrator area now and sets up a new authenticator app at the next sign-in.</source>
+      </segment>
+    </unit>
+    <unit id="928305325261826877">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:109</note>
+      </notes>
+      <segment>
+        <source>Two-step verification reset.</source>
+      </segment>
+    </unit>
+    <unit id="4165008014702315629">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:112</note>
+      </notes>
+      <segment>
+        <source>The two-step verification could not be reset.</source>
+      </segment>
+    </unit>
     <unit id="7806081892972919894">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:97</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:119</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="profile"/> profile of <ph id="1" equiv="PH_1" disp="u.firstName"/> <ph id="2" equiv="PH_2" disp="u.lastName"/>?</source>
@@ -4077,7 +4583,7 @@
     </unit>
     <unit id="9146890608039740704">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:98</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:120</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="u.username"/> will no longer be able to act as <ph id="1" equiv="PH_1" disp="profile"/>. If it is the only profile of the account, the account is deleted too and its owner can no longer sign in.</source>
@@ -4085,7 +4591,7 @@
     </unit>
     <unit id="2159249123957562895">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:105</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:127</note>
       </notes>
       <segment>
         <source>Profile removed.</source>
@@ -4093,7 +4599,7 @@
     </unit>
     <unit id="5863637609042093675">
       <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:108</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:130</note>
       </notes>
       <segment>
         <source>The profile could not be removed.</source>
@@ -5222,14 +5728,6 @@
         <source>Confirm you&apos;ve seen this result. You can book the exam again in a later session.</source>
       </segment>
     </unit>
-    <unit id="9178182467454450952">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:47,48</note>
-      </notes>
-      <segment>
-        <source>Confirm</source>
-      </segment>
-    </unit>
     <unit id="606514303002657862">
       <notes>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:52,53</note>
@@ -5685,7 +6183,7 @@
     </unit>
     <unit id="9195132676657719234">
       <notes>
-        <note category="location">src/app/features/login/pages/login/login.page.ts:65</note>
+        <note category="location">src/app/features/login/pages/login/login.page.ts:67</note>
       </notes>
       <segment>
         <source>Sign-in failed. Try again.</source>
@@ -6955,7 +7453,7 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:95</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:99</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>
@@ -6963,7 +7461,7 @@
     </unit>
     <unit id="5131957192309504453">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:107</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:111</note>
       </notes>
       <segment>
         <source>You could not be signed out: your session may still be open. Try again.</source>

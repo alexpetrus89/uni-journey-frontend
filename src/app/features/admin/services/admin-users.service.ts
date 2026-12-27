@@ -37,6 +37,11 @@ export class AdminUsersService {
     return this.hal.follow<void>(user, Rels.DELETE, 'DELETE');
   }
 
+  /** Removes an administrator's second factor (lost phone and codes): he sets up a new one at the next sign-in. */
+  resetSecondFactor(user: ManagedUser): Observable<void> {
+    return this.hal.follow<void>(user, Rels.RESET_SECOND_FACTOR, 'DELETE');
+  }
+
   /**
    * The role picks the endpoint: a professor gets the account data (StaffAccountRequest), an admin
    * the account data and his panels (NewAdminRequest).
