@@ -33,6 +33,7 @@ export const API = {
     websocket: `${BASE}/system/websocket`,
     restart: `${BASE}/system/restart`,
     shutdown: `${BASE}/system/shutdown`,
+    vault: `${BASE}/system/vault/authorize`,
   },
   clientErrors: `${BASE}/client-errors`,
   registration: {

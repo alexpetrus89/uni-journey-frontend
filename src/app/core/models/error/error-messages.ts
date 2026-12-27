@@ -29,6 +29,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   SYSTEM_PIN_NOT_CONFIGURED: $localize`No system PIN is configured on the server.`,
   SECOND_FACTOR_REQUIRED: $localize`Confirm your identity with the second step to continue.`,
   SECOND_FACTOR_SETUP_REQUIRED: $localize`Set up two-step verification to continue.`,
+  SECOND_FACTOR_STEP_UP: $localize`Nothing was done: this action needs a new verification code.`,
   SECOND_FACTOR_INVALID: $localize`The code is not correct, or it has already been used.`,
   SECOND_FACTOR_LOCKED: $localize`Too many wrong codes: try again in 15 minutes.`,
   SECOND_FACTOR_NOT_CONFIGURED: $localize`Two-step verification is not configured on the server.`,

@@ -129,7 +129,7 @@
     </unit>
     <unit id="6539689177401636510">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:100</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:121</note>
       </notes>
       <segment>
         <source>Cannot reach the server. Check your connection.</source>
@@ -137,7 +137,7 @@
     </unit>
     <unit id="7967484035994732534">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:123</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:144</note>
       </notes>
       <segment>
         <source>Reload</source>
@@ -145,7 +145,7 @@
     </unit>
     <unit id="7781461956745622604">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:180</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:201</note>
       </notes>
       <segment>
         <source>Network error</source>
@@ -153,7 +153,7 @@
     </unit>
     <unit id="653355330155551756">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:253</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:274</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
@@ -329,9 +329,17 @@
         <source>Set up two-step verification to continue.</source>
       </segment>
     </unit>
-    <unit id="3782897610300062926">
+    <unit id="8311118699440726542">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+      </notes>
+      <segment>
+        <source>Nothing was done: this action needs a new verification code.</source>
+      </segment>
+    </unit>
+    <unit id="3782897610300062926">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
       </notes>
       <segment>
         <source>The code is not correct, or it has already been used.</source>
@@ -339,7 +347,7 @@
     </unit>
     <unit id="359650777726707469">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
       </notes>
       <segment>
         <source>Too many wrong codes: try again in 15 minutes.</source>
@@ -347,7 +355,7 @@
     </unit>
     <unit id="6568419434556619599">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
       </notes>
       <segment>
         <source>Two-step verification is not configured on the server.</source>
@@ -355,7 +363,7 @@
     </unit>
     <unit id="7954154648075969172">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
       </notes>
       <segment>
         <source>The requested item was not found.</source>
@@ -363,7 +371,7 @@
     </unit>
     <unit id="7375976616621427013">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
       </notes>
       <segment>
         <source>This username is already taken.</source>
@@ -371,7 +379,7 @@
     </unit>
     <unit id="9062809120520599794">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
       </notes>
       <segment>
         <source>This tax code is already registered.</source>
@@ -379,7 +387,7 @@
     </unit>
     <unit id="2390067494882249100">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
       </notes>
       <segment>
         <source>This password was used recently. Choose a different one.</source>
@@ -387,7 +395,7 @@
     </unit>
     <unit id="5788329389086765367">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
       </notes>
       <segment>
         <source>This operation is not allowed in the current state.</source>
@@ -395,7 +403,7 @@
     </unit>
     <unit id="7435385792244773596">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
       </notes>
       <segment>
         <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
@@ -403,7 +411,7 @@
     </unit>
     <unit id="381566435440767838">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:34</note>
       </notes>
       <segment>
@@ -412,7 +420,7 @@
     </unit>
     <unit id="2689773878102780512">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
       </notes>
       <segment>
         <source>The last profile of an account cannot be removed.</source>
@@ -420,7 +428,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -428,7 +436,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -436,10 +444,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
         <note category="location">src/app/core/models/error/error-messages.ts:46</note>
         <note category="location">src/app/core/models/error/error-messages.ts:47</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -447,7 +455,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -455,7 +463,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -463,7 +471,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -471,7 +479,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -479,8 +487,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
         <note category="location">src/app/core/models/error/error-messages.ts:54</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -488,7 +496,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -496,7 +504,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -617,7 +625,7 @@
     <unit id="5016419499983434110">
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:37</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:78</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:84</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3,4</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6,7</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:9,10</note>
@@ -638,7 +646,7 @@
     <unit id="8847639182828358964">
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:38</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
         <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:48,49</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:14,15</note>
@@ -841,6 +849,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:146,147</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
+        <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:14,15</note>
         <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
       </notes>
       <segment>
@@ -986,8 +995,8 @@
     <unit id="8412870208077922475">
       <notes>
         <note category="location">src/app/features/account/components/totp-setup.component.ts:44</note>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:27</note>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:13</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:18</note>
       </notes>
       <segment>
         <source>Checking…</source>
@@ -1021,7 +1030,7 @@
     <unit id="7953588214115425446">
       <notes>
         <note category="location">src/app/features/account/components/totp-setup.component.ts:102</note>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:60</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:52</note>
       </notes>
       <segment>
         <source>The code could not be checked. Try again.</source>
@@ -1304,6 +1313,7 @@
     <unit id="2739071454376907109">
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
+        <note category="location">src/app/features/admin/pages/vault/vault.page.ts:23</note>
       </notes>
       <segment>
         <source>Opening…</source>
@@ -1312,6 +1322,7 @@
     <unit id="5528494536112925057">
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:47</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:48</note>
       </notes>
       <segment>
         <source>The role could not be selected. Try again.</source>
@@ -1759,65 +1770,9 @@
         <source>Verification code</source>
       </segment>
     </unit>
-    <unit id="6972572680647013293">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:13,14</note>
-      </notes>
-      <segment>
-        <source>Recovery code</source>
-      </segment>
-    </unit>
-    <unit id="8831071035964352122">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:16,17</note>
-      </notes>
-      <segment>
-        <source>One of the codes you saved when you set up the app. It works once.</source>
-      </segment>
-    </unit>
-    <unit id="6204640987603076791">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:18,19</note>
-      </notes>
-      <segment>
-        <source>Code from the authenticator app</source>
-      </segment>
-    </unit>
-    <unit id="8519268298228401599">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:21,22</note>
-      </notes>
-      <segment>
-        <source>6 digits, a new code every 30 seconds.</source>
-      </segment>
-    </unit>
-    <unit id="8913794084097958305">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:27</note>
-      </notes>
-      <segment>
-        <source>Verify</source>
-      </segment>
-    </unit>
-    <unit id="7249405619164269910">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
-      </notes>
-      <segment>
-        <source>Use the authenticator app</source>
-      </segment>
-    </unit>
-    <unit id="4430468383466645812">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
-      </notes>
-      <segment>
-        <source>Use a recovery code</source>
-      </segment>
-    </unit>
     <unit id="3917328420751932443">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:35,37</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:12,14</note>
       </notes>
       <segment>
         <source>Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</source>
@@ -1825,18 +1780,10 @@
     </unit>
     <unit id="1069337939394299728">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:38,39</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:18,19</note>
       </notes>
       <segment>
         <source>Choose another role</source>
-      </segment>
-    </unit>
-    <unit id="474795599786381440">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:50</note>
-      </notes>
-      <segment>
-        <source>Type the code.</source>
       </segment>
     </unit>
     <unit id="5722028577870306882">
@@ -1869,9 +1816,19 @@
         <source>Locked accounts</source>
       </segment>
     </unit>
+    <unit id="7592058298410023217">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/features/admin/pages/vault/vault.page.ts:21</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
+      </notes>
+      <segment>
+        <source>Secrets (Vault)</source>
+      </segment>
+    </unit>
     <unit id="4086606389696938932">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6</note>
       </notes>
@@ -1881,7 +1838,7 @@
     </unit>
     <unit id="920549555985366649">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:78</note>
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2</note>
       </notes>
       <segment>
@@ -2977,6 +2934,7 @@
     <unit id="7793768262188457727">
       <notes>
         <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:97</note>
+        <note category="location">src/app/features/admin/pages/vault/vault.page.ts:23</note>
       </notes>
       <segment>
         <source>Open Vault</source>
@@ -4746,6 +4704,14 @@
       </notes>
       <segment>
         <source>16 letters or digits.</source>
+      </segment>
+    </unit>
+    <unit id="7845507984884018578">
+      <notes>
+        <note category="location">src/app/features/admin/pages/vault/vault.page.ts:21,22</note>
+      </notes>
+      <segment>
+        <source>Vault holds every secret of the system: it opens after a verification code of the last 30 minutes.</source>
       </segment>
     </unit>
     <unit id="2448445405887448647">
@@ -7509,14 +7475,6 @@
         <source>System</source>
       </segment>
     </unit>
-    <unit id="7592058298410023217">
-      <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
-      </notes>
-      <segment>
-        <source>Secrets (Vault)</source>
-      </segment>
-    </unit>
     <unit id="5851560788527570644">
       <notes>
         <note category="location">src/app/layout/app-shell/notifications-menu.component.ts:20,21</note>
@@ -7796,6 +7754,86 @@
       </notes>
       <segment>
         <source>Master degree</source>
+      </segment>
+    </unit>
+    <unit id="6972572680647013293">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Recovery code</source>
+      </segment>
+    </unit>
+    <unit id="8831071035964352122">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:7,8</note>
+      </notes>
+      <segment>
+        <source>One of the codes you saved when you set up the app. It works once.</source>
+      </segment>
+    </unit>
+    <unit id="6204640987603076791">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Code from the authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="8519268298228401599">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:12,13</note>
+      </notes>
+      <segment>
+        <source>6 digits, a new code every 30 seconds.</source>
+      </segment>
+    </unit>
+    <unit id="8913794084097958305">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:18</note>
+      </notes>
+      <segment>
+        <source>Verify</source>
+      </segment>
+    </unit>
+    <unit id="7249405619164269910">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:21</note>
+      </notes>
+      <segment>
+        <source>Use the authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="4430468383466645812">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:21</note>
+      </notes>
+      <segment>
+        <source>Use a recovery code</source>
+      </segment>
+    </unit>
+    <unit id="474795599786381440">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:42</note>
+      </notes>
+      <segment>
+        <source>Type the code.</source>
+      </segment>
+    </unit>
+    <unit id="4379783775671145701">
+      <notes>
+        <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:11,12</note>
+      </notes>
+      <segment>
+        <source>Confirm it is you</source>
+      </segment>
+    </unit>
+    <unit id="2613154660272791904">
+      <notes>
+        <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:12,13</note>
+      </notes>
+      <segment>
+        <source>This action needs a new verification code, because the last one is too old.</source>
       </segment>
     </unit>
     <unit id="8074581363972631263">

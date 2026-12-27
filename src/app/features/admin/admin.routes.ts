@@ -54,6 +54,12 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`Server`,
   },
   {
+    path: 'vault',
+    canActivate: [adminPermissionGuard('SUPER')],
+    loadComponent: () => import('./pages/vault/vault.page').then(m => m.VaultPage),
+    title: $localize`Secrets (Vault)`,
+  },
+  {
     path: 'blocked-ips',
     canActivate: [adminPermissionGuard('BLOCKED_IPS')],
     loadComponent: () => import('./pages/blocked-ips/blocked-ips.page').then(m => m.BlockedIpsPage),

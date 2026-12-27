@@ -8736,5 +8736,41 @@
         <target>Avvio configurazione app di autenticazione</target>
       </segment>
     </unit>
+    <unit id="8311118699440726542">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+      </notes>
+      <segment>
+        <source>Nothing was done: this action needs a new verification code.</source>
+        <target>Non è stato fatto nulla: questa azione richiede un nuovo codice di verifica.</target>
+      </segment>
+    </unit>
+    <unit id="7845507984884018578">
+      <notes>
+        <note category="location">src/app/features/admin/pages/vault/vault.page.ts:21,22</note>
+      </notes>
+      <segment>
+        <source>Vault holds every secret of the system: it opens after a verification code of the last 30 minutes.</source>
+        <target>Vault contiene tutti i segreti del sistema: si apre con un codice di verifica degli ultimi 30 minuti.</target>
+      </segment>
+    </unit>
+    <unit id="4379783775671145701">
+      <notes>
+        <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:12,13</note>
+      </notes>
+      <segment>
+        <source>Confirm it is you</source>
+        <target>Conferma che sei tu</target>
+      </segment>
+    </unit>
+    <unit id="2613154660272791904">
+      <notes>
+        <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:13,14</note>
+      </notes>
+      <segment>
+        <source>This action needs a new verification code, because the last one is too old.</source>
+        <target>Questa azione richiede un nuovo codice di verifica, perché l'ultimo è troppo vecchio.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
