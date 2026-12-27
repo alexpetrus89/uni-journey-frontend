@@ -8,7 +8,7 @@ import { ApiError } from '../../core/models/error/api-error.model';
 import { NotificationStore } from '../../core/notifications/notification.store';
 import { ErrorService } from '../../core/services/error/error.service';
 import { ThemeService } from '../../core/services/theme/theme.service';
-import { AppRole } from '../../core/session/session.model';
+import { AppRole, SECOND_FACTOR_URL, secondFactorFirst } from '../../core/session/session.model';
 import { AdminAccessStore } from '../../core/session/admin-access.store';
 import { SessionStore } from '../../core/session/session.store';
 import { SessionSync } from '../../core/session/session-sync.service';
@@ -85,9 +85,13 @@ export class AppShellComponent {
       .subscribe(() => this.errors.clear());
   }
 
-  /** PUT /auth/active-role, then the home of the new role. */
+  /** PUT /auth/active-role, then the home of the new role. ADMIN asks for the second factor first. */
   protected async switchTo(role: AppRole): Promise<void> {
     if (this.switching()) return;
+    if (secondFactorFirst(this.session.user(), role)) {
+      await this.router.navigateByUrl(SECOND_FACTOR_URL);
+      return;
+    }
     this.switching.set(true);
     try {
       await this.session.setActiveRole(role);

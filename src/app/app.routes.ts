@@ -4,6 +4,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
 import { roleChoiceGuard } from './core/guards/role-choice.guard';
 import { roleGuard } from './core/guards/role.guard';
+import { secondFactorGuard } from './core/guards/second-factor.guard';
 
 /**
  * Top-level routes. The role homes (/user_student/student-home, ...) are where the backend
@@ -63,6 +64,13 @@ export const routes: Routes = [
     canActivate: [roleChoiceGuard],
     runGuardsAndResolvers: 'always',
     loadComponent: () => import('./features/account/pages/choose-role/choose-role.page').then((m) => m.ChooseRolePage),
+  },
+  {
+    path: 'second-factor',
+    title: $localize`Two-step verification`,
+    canActivate: [secondFactorGuard],
+    runGuardsAndResolvers: 'always',
+    loadComponent: () => import('./features/account/pages/second-factor/second-factor.page').then((m) => m.SecondFactorPage),
   },
   {
     path: 'account',

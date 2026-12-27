@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { safeReturnUrl } from '../../../../core/routing/safe-return-url';
-import { CHOOSE_ROLE_URL, needsRoleChoice } from '../../../../core/session/session.model';
+import { CHOOSE_ROLE_URL, needsRoleChoice, needsSecondFactor, SECOND_FACTOR_URL } from '../../../../core/session/session.model';
 import { SessionStore } from '../../../../core/session/session.store';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
@@ -50,7 +50,9 @@ export class LoginPage {
     try {
       const user = await this.session.login(this.form.getRawValue());
       const returnUrl = safeReturnUrl(this.returnUrl());
-      if (needsRoleChoice(user)) {
+      if (needsSecondFactor(user)) {
+        await this.router.navigate([SECOND_FACTOR_URL], { queryParams: returnUrl ? { returnUrl } : {} });
+      } else if (needsRoleChoice(user)) {
         // several roles: the user picks one at every sign-in, then goes on to returnUrl if any
         await this.router.navigate([CHOOSE_ROLE_URL], { queryParams: returnUrl ? { returnUrl } : {} });
       } else {

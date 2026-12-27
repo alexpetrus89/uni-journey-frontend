@@ -68,6 +68,8 @@
       </form>
     </section>
 
+    @if (a.roles.includes('ROLE_ADMIN')) { <app-second-factor-panel /> }
+
     <div class="columns">
       <section class="panel stack" aria-labelledby="identity-title">
         <header class="spread">

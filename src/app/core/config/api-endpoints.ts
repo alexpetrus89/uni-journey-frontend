@@ -9,6 +9,7 @@ export const API = {
     me:      `${BASE}/auth/me`,
     profile: `${BASE}/auth/profile`,
     activeRole: `${BASE}/auth/active-role`,
+    secondFactor: `${BASE}/auth/second-factor`,
     blockedIps: `${BASE}/auth/blocked-ips`,
     google: `/oauth2/authorization/google`,
     github: `/oauth2/authorization/github`
@@ -20,6 +21,7 @@ export const API = {
     contact:          `${BASE}/me/account/contact`,
     dataExport:       `${BASE}/me/data-export`,
     adminAccess:      `${BASE}/me/admin-access`,
+    secondFactor:     `${BASE}/me/second-factor`,
   },
   accounts: `${BASE}/accounts`,
   /** Student careers: the logged-in student's (GET, POST to enroll in a master). */

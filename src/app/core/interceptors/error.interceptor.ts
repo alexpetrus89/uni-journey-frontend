@@ -9,6 +9,7 @@ import { HANDLES_ERRORS_LOCALLY } from './error-context';
 import { safeReturnUrl } from '../routing/safe-return-url';
 import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
 import { ErrorService } from '../services/error/error.service';
+import { SECOND_FACTOR_URL } from '../session/session.model';
 import { SessionStore } from '../session/session.store';
 
 /** Chiamate che gestiscono da sole il 401: niente redirect al login. */
@@ -125,6 +126,16 @@ function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Dep
     case 'ACCESS_DENIED':
       errorService.set(messageForCode('ACCESS_DENIED'));
       return true;
+
+    // the proof has expired or the factor has been reset: the session no longer acts as ADMIN.
+    // Read it again (the guards decide on it), then ask for the second step and come back here
+    case 'SECOND_FACTOR_REQUIRED':
+    case 'SECOND_FACTOR_SETUP_REQUIRED': {
+      const returnUrl = safeReturnUrl(router.url);
+      void session.refresh().then(() =>
+        router.navigate([SECOND_FACTOR_URL], { queryParams: returnUrl ? { returnUrl } : {} }));
+      return true;
+    }
 
     case 'TOO_MANY_REQUESTS':
       errorService.set(messageForCode('TOO_MANY_REQUESTS'));

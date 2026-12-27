@@ -8183,5 +8183,558 @@
         <target>Cerca per nome o livello</target>
       </segment>
     </unit>
+    <unit id="2120223490933442336">
+      <notes>
+        <note category="location">src/app/app.routes.ts:70</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:26,27</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8</note>
+      </notes>
+      <segment>
+        <source>Two-step verification</source>
+        <target>Verifica in due passaggi</target>
+      </segment>
+    </unit>
+    <unit id="4950605507107353219">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:30</note>
+      </notes>
+      <segment>
+        <source>Confirm your identity with the second step to continue.</source>
+        <target>Conferma la tua identità con il secondo passaggio per continuare.</target>
+      </segment>
+    </unit>
+    <unit id="2763486423657440345">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:31</note>
+      </notes>
+      <segment>
+        <source>Set up two-step verification to continue.</source>
+        <target>Configura la verifica in due passaggi per continuare.</target>
+      </segment>
+    </unit>
+    <unit id="3782897610300062926">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:32</note>
+      </notes>
+      <segment>
+        <source>The code is not correct, or it has already been used.</source>
+        <target>Il codice non è corretto o è già stato usato.</target>
+      </segment>
+    </unit>
+    <unit id="359650777726707469">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:33</note>
+      </notes>
+      <segment>
+        <source>Too many wrong codes: try again in 15 minutes.</source>
+        <target>Troppi codici sbagliati: riprova tra 15 minuti.</target>
+      </segment>
+    </unit>
+    <unit id="6568419434556619599">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+      </notes>
+      <segment>
+        <source>Two-step verification is not configured on the server.</source>
+        <target>La verifica in due passaggi non è configurata sul server.</target>
+      </segment>
+    </unit>
+    <unit id="133574488884162044">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:14,15</note>
+      </notes>
+      <segment>
+        <source>Save your recovery codes</source>
+        <target>Salva i codici di recupero</target>
+      </segment>
+    </unit>
+    <unit id="559348672563692045">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>If you lose the phone, each code signs you in once in place of the app. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
+        <target>Se perdi il telefono, ogni codice ti fa accedere una volta al posto dell'app. Li vedi solo ora: conservali fuori da questo computer, stampati o in un gestore di password.</target>
+      </segment>
+    </unit>
+    <unit id="4323470180912194028">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:20</note>
+      </notes>
+      <segment>
+        <source>Copy</source>
+        <target>Copia</target>
+      </segment>
+    </unit>
+    <unit id="3099741642167775297">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:21</note>
+      </notes>
+      <segment>
+        <source>Download</source>
+        <target>Scarica</target>
+      </segment>
+    </unit>
+    <unit id="5826027183271546331">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:23</note>
+      </notes>
+      <segment>
+        <source>I have saved the codes</source>
+        <target>Ho salvato i codici</target>
+      </segment>
+    </unit>
+    <unit id="6116682701660123701">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:47</note>
+      </notes>
+      <segment>
+        <source>Codes copied.</source>
+        <target>Codici copiati.</target>
+      </segment>
+    </unit>
+    <unit id="1969834836014154788">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:49</note>
+      </notes>
+      <segment>
+        <source>The codes could not be copied: select them, or download the file.</source>
+        <target>Non è stato possibile copiare i codici: selezionali oppure scarica il file.</target>
+      </segment>
+    </unit>
+    <unit id="2951962045074294146">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:54</note>
+      </notes>
+      <segment>
+        <source>UniJourney recovery codes (each works once)</source>
+        <target>Codici di recupero UniJourney (ognuno vale una volta)</target>
+      </segment>
+    </unit>
+    <unit id="5924260230541486224">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:36,37</note>
+      </notes>
+      <segment>
+        <source>Authenticator app connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
+        <target>App di autenticazione collegata il <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="4999700111316200311">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
+      </notes>
+      <segment>
+        <source>Recovery codes left: <ph id="0" equiv="INTERPOLATION" disp="{{ s.recoveryCodesLeft }}"/>.</source>
+        <target>Codici di recupero rimasti: <ph id="0" equiv="INTERPOLATION" disp="{{ s.recoveryCodesLeft }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="4075959070114720961">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:40,41</note>
+      </notes>
+      <segment>
+        <source>Change phone or app</source>
+        <target>Cambia telefono o app</target>
+      </segment>
+    </unit>
+    <unit id="566903034361052049">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:41,42</note>
+      </notes>
+      <segment>
+        <source>New recovery codes</source>
+        <target>Nuovi codici di recupero</target>
+      </segment>
+    </unit>
+    <unit id="6928905604608244066">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:44,45</note>
+      </notes>
+      <segment>
+        <source>It is needed to act as administrator.</source>
+        <target>Serve per agire come amministratore.</target>
+      </segment>
+    </unit>
+    <unit id="1592660520241424716">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:48,49</note>
+      </notes>
+      <segment>
+        <source>The status could not be loaded. Reload the page.</source>
+        <target>Non è stato possibile caricare lo stato. Ricarica la pagina.</target>
+      </segment>
+    </unit>
+    <unit id="6274521541272378503">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:73</note>
+      </notes>
+      <segment>
+        <source>Create new recovery codes?</source>
+        <target>Creare nuovi codici di recupero?</target>
+      </segment>
+    </unit>
+    <unit id="5943054755588903809">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:74</note>
+      </notes>
+      <segment>
+        <source>The codes you saved before stop working at once.</source>
+        <target>I codici salvati in precedenza smettono subito di funzionare.</target>
+      </segment>
+    </unit>
+    <unit id="4828437916643685813">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:75</note>
+      </notes>
+      <segment>
+        <source>Create new codes</source>
+        <target>Crea nuovi codici</target>
+      </segment>
+    </unit>
+    <unit id="6513785459977484303">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:86</note>
+      </notes>
+      <segment>
+        <source>The new codes could not be created. The old ones still work.</source>
+        <target>Non è stato possibile creare i nuovi codici. Quelli vecchi funzionano ancora.</target>
+      </segment>
+    </unit>
+    <unit id="6013046630692965655">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:25,26</note>
+      </notes>
+      <segment>
+        <source>Scan the QR code</source>
+        <target>Inquadra il codice QR</target>
+      </segment>
+    </unit>
+    <unit id="4509158621901955797">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>Use an authenticator app on your phone: Google Authenticator, Microsoft Authenticator, Aegis, or your password manager.</source>
+        <target>Usa un'app di autenticazione sul telefono: Google Authenticator, Microsoft Authenticator, Aegis o il tuo gestore di password.</target>
+      </segment>
+    </unit>
+    <unit id="7513026431677230991">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:27</note>
+      </notes>
+      <segment>
+        <source>QR code for the authenticator app</source>
+        <target>Codice QR per l'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="7730289519442880663">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>I can&apos;t scan it</source>
+        <target>Non riesco a inquadrarlo</target>
+      </segment>
+    </unit>
+    <unit id="6666837129387474821">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:30</note>
+      </notes>
+      <segment>
+        <source>Type this key in the app (time-based, 6 digits):</source>
+        <target>Scrivi questa chiave nell'app (basata sull'ora, 6 cifre):</target>
+      </segment>
+    </unit>
+    <unit id="2739666937788955663">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Type the code shown by the app</source>
+        <target>Scrivi il codice mostrato dall'app</target>
+      </segment>
+    </unit>
+    <unit id="3677937541764740600">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:37,38</note>
+      </notes>
+      <segment>
+        <source>6-digit code</source>
+        <target>Codice a 6 cifre</target>
+      </segment>
+    </unit>
+    <unit id="8914222489731320011">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:78</note>
+      </notes>
+      <segment>
+        <source>The setup could not start. Reload the page and try again.</source>
+        <target>Non è stato possibile avviare la configurazione. Ricarica la pagina e riprova.</target>
+      </segment>
+    </unit>
+    <unit id="6985735596788707276">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:90</note>
+      </notes>
+      <segment>
+        <source>Type the 6 digits shown by the app.</source>
+        <target>Scrivi le 6 cifre mostrate dall'app.</target>
+      </segment>
+    </unit>
+    <unit id="7953588214115425446">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:102</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:60</note>
+      </notes>
+      <segment>
+        <source>The code could not be checked. Try again.</source>
+        <target>Non è stato possibile controllare il codice. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="6107950956334253546">
+      <notes>
+        <note category="location">src/app/features/account/components/totp-setup.component.ts:103</note>
+      </notes>
+      <segment>
+        <source>The code is not correct. Check that the phone&apos;s clock is set automatically, then type the current code.</source>
+        <target>Il codice non è corretto. Controlla che l'ora del telefono sia impostata in automatico, poi scrivi il codice attuale.</target>
+      </segment>
+    </unit>
+    <unit id="3425491640227385518">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3</note>
+      </notes>
+      <segment>
+        <source>Set up two-step verification</source>
+        <target>Configura la verifica in due passaggi</target>
+      </segment>
+    </unit>
+    <unit id="4828291222038141659">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3,4</note>
+      </notes>
+      <segment>
+        <source>Administrators sign in with the password and a code from their phone: a stolen password alone is not enough. It takes a minute, once.</source>
+        <target>Gli amministratori accedono con la password e un codice dal telefono: una password rubata, da sola, non basta. Ci vuole un minuto, una volta sola.</target>
+      </segment>
+    </unit>
+    <unit id="353965083777629357">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Authenticator app</source>
+        <target>App di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="2122720538115610783">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8,9</note>
+      </notes>
+      <segment>
+        <source>Your password is right. One more step to act as administrator.</source>
+        <target>La password è corretta. Ancora un passaggio per agire come amministratore.</target>
+      </segment>
+    </unit>
+    <unit id="3950684299039506417">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Verification code</source>
+        <target>Codice di verifica</target>
+      </segment>
+    </unit>
+    <unit id="6972572680647013293">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Recovery code</source>
+        <target>Codice di recupero</target>
+      </segment>
+    </unit>
+    <unit id="8831071035964352122">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>One of the codes you saved when you set up the app. It works once.</source>
+        <target>Uno dei codici che hai salvato quando hai configurato l'app. Vale una volta sola.</target>
+      </segment>
+    </unit>
+    <unit id="6204640987603076791">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Code from the authenticator app</source>
+        <target>Codice dell'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="8519268298228401599">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>6 digits, a new code every 30 seconds.</source>
+        <target>6 cifre, un codice nuovo ogni 30 secondi.</target>
+      </segment>
+    </unit>
+    <unit id="8913794084097958305">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:27</note>
+      </notes>
+      <segment>
+        <source>Verify</source>
+        <target>Verifica</target>
+      </segment>
+    </unit>
+    <unit id="7249405619164269910">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Use the authenticator app</source>
+        <target>Usa l'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="4430468383466645812">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Use a recovery code</source>
+        <target>Usa un codice di recupero</target>
+      </segment>
+    </unit>
+    <unit id="3917328420751932443">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:35,37</note>
+      </notes>
+      <segment>
+        <source>Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</source>
+        <target>Hai perso sia il telefono sia i codici di recupero? Chiedi al super admin di reimpostare la verifica.</target>
+      </segment>
+    </unit>
+    <unit id="1069337939394299728">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Choose another role</source>
+        <target>Scegli un altro ruolo</target>
+      </segment>
+    </unit>
+    <unit id="474795599786381440">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:50</note>
+      </notes>
+      <segment>
+        <source>Type the code.</source>
+        <target>Scrivi il codice.</target>
+      </segment>
+    </unit>
+    <unit id="7916053868400922456">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:42</note>
+      </notes>
+      <segment>
+        <source>Set up authenticator app</source>
+        <target>Configurazione app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="6957748854767965895">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+      </notes>
+      <segment>
+        <source>Replace recovery codes</source>
+        <target>Sostituzione codici di recupero</target>
+      </segment>
+    </unit>
+    <unit id="1585487826194861720">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+      </notes>
+      <segment>
+        <source>Reset two-step verification</source>
+        <target>Reimpostazione verifica in due passaggi</target>
+      </segment>
+    </unit>
+    <unit id="6529530377497904412">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
+      </notes>
+      <segment>
+        <source>Second sign-in step</source>
+        <target>Secondo passaggio dell'accesso</target>
+      </segment>
+    </unit>
+    <unit id="1325157201612989351">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50</note>
+      </notes>
+      <segment>
+        <source>Reset two-step verification of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
+        <target>Reimposta la verifica in due passaggi di <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4202051678784753839">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:50,51</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:103</note>
+      </notes>
+      <segment>
+        <source>Reset verification</source>
+        <target>Reimposta verifica</target>
+      </segment>
+    </unit>
+    <unit id="185300848674041763">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:101</note>
+      </notes>
+      <segment>
+        <source>Reset the two-step verification of <ph id="0" equiv="PH" disp="u.firstName"/> <ph id="1" equiv="PH_1" disp="u.lastName"/>?</source>
+        <target>Reimpostare la verifica in due passaggi di <ph id="0" equiv="PH" disp="u.firstName"/> <ph id="1" equiv="PH_1" disp="u.lastName"/>?</target>
+      </segment>
+    </unit>
+    <unit id="962758349361927305">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:102</note>
+      </notes>
+      <segment>
+        <source>Do it only after checking who is asking, in person or by phone. <ph id="0" equiv="PH" disp="u.username"/> loses the administrator area now and sets up a new authenticator app at the next sign-in.</source>
+        <target>Fallo solo dopo aver controllato chi lo chiede, di persona o per telefono. <ph id="0" equiv="PH" disp="u.username"/> perde subito l'area di amministrazione e configura una nuova app di autenticazione al prossimo accesso.</target>
+      </segment>
+    </unit>
+    <unit id="928305325261826877">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:109</note>
+      </notes>
+      <segment>
+        <source>Two-step verification reset.</source>
+        <target>Verifica in due passaggi reimpostata.</target>
+      </segment>
+    </unit>
+    <unit id="4165008014702315629">
+      <notes>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:112</note>
+      </notes>
+      <segment>
+        <source>The two-step verification could not be reset.</source>
+        <target>Non è stato possibile reimpostare la verifica in due passaggi.</target>
+      </segment>
+    </unit>
+    <unit id="2278458262367635329">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+      </notes>
+      <segment>
+        <source>Start authenticator app setup</source>
+        <target>Avvio configurazione app di autenticazione</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
