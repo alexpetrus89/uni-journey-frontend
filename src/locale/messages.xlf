@@ -72,8 +72,8 @@
     <unit id="2120223490933442336">
       <notes>
         <note category="location">src/app/app.routes.ts:70</note>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:26,27</note>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:30,31</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:19</note>
       </notes>
       <segment>
         <source>Two-step verification</source>
@@ -345,9 +345,25 @@
         <source>The code is not correct, or it has already been used.</source>
       </segment>
     </unit>
-    <unit id="359650777726707469">
+    <unit id="4160921606524333525">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+      </notes>
+      <segment>
+        <source>It is the only second step you have: add another one first.</source>
+      </segment>
+    </unit>
+    <unit id="2741771459657809262">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+      </notes>
+      <segment>
+        <source>You already have 10 passkeys: remove one first.</source>
+      </segment>
+    </unit>
+    <unit id="359650777726707469">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
       </notes>
       <segment>
         <source>Too many wrong codes: try again in 15 minutes.</source>
@@ -355,7 +371,7 @@
     </unit>
     <unit id="6568419434556619599">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
       </notes>
       <segment>
         <source>Two-step verification is not configured on the server.</source>
@@ -363,7 +379,7 @@
     </unit>
     <unit id="7954154648075969172">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:36</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
       </notes>
       <segment>
         <source>The requested item was not found.</source>
@@ -371,7 +387,7 @@
     </unit>
     <unit id="7375976616621427013">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:37</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
       </notes>
       <segment>
         <source>This username is already taken.</source>
@@ -379,7 +395,7 @@
     </unit>
     <unit id="9062809120520599794">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:38</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
       </notes>
       <segment>
         <source>This tax code is already registered.</source>
@@ -387,7 +403,7 @@
     </unit>
     <unit id="2390067494882249100">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:39</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
       </notes>
       <segment>
         <source>This password was used recently. Choose a different one.</source>
@@ -395,7 +411,7 @@
     </unit>
     <unit id="5788329389086765367">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:40</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
       </notes>
       <segment>
         <source>This operation is not allowed in the current state.</source>
@@ -403,7 +419,7 @@
     </unit>
     <unit id="7435385792244773596">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:41</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
       </notes>
       <segment>
         <source>Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.</source>
@@ -411,7 +427,7 @@
     </unit>
     <unit id="381566435440767838">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:42</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:34</note>
       </notes>
       <segment>
@@ -420,7 +436,7 @@
     </unit>
     <unit id="2689773878102780512">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:43</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
       </notes>
       <segment>
         <source>The last profile of an account cannot be removed.</source>
@@ -428,7 +444,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:44</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -436,7 +452,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:45</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -444,10 +460,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:46</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
         <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
         <note category="location">src/app/core/models/error/error-messages.ts:50</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -455,7 +471,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -463,7 +479,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -471,7 +487,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:54</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -479,7 +495,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -487,8 +503,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:54</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -496,7 +512,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:58</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -504,7 +520,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:59</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -767,6 +783,78 @@
         <source>Professor invitation</source>
       </segment>
     </unit>
+    <unit id="2208762970313767808">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>Name of the passkey</source>
+      </segment>
+    </unit>
+    <unit id="8618980985676844237">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>To recognize it in the list, for example &quot;Office laptop&quot;.</source>
+      </segment>
+    </unit>
+    <unit id="2662153648368272335">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>Follow the browser…</source>
+      </segment>
+    </unit>
+    <unit id="1060659411882298361">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>Create the passkey</source>
+      </segment>
+    </unit>
+    <unit id="6537186130737205429">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:51</note>
+      </notes>
+      <segment>
+        <source>Give the passkey a name.</source>
+      </segment>
+    </unit>
+    <unit id="2149149215983081409">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:73</note>
+      </notes>
+      <segment>
+        <source>This device already has a passkey for your account.</source>
+      </segment>
+    </unit>
+    <unit id="928617524406702797">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:74</note>
+      </notes>
+      <segment>
+        <source>The passkey was not created. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="8462616726988529262">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:76</note>
+      </notes>
+      <segment>
+        <source>The passkey could not be registered. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="783988981266338565">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:77</note>
+      </notes>
+      <segment>
+        <source>The passkey was not accepted. Try again.</source>
+      </segment>
+    </unit>
     <unit id="133574488884162044">
       <notes>
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:14,15</note>
@@ -775,12 +863,12 @@
         <source>Save your recovery codes</source>
       </segment>
     </unit>
-    <unit id="559348672563692045">
+    <unit id="6527556353178703888">
       <notes>
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:15,16</note>
       </notes>
       <segment>
-        <source>If you lose the phone, each code signs you in once in place of the app. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
+        <source>If you lose the phone or the passkey, each code signs you in once in its place. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
       </segment>
     </unit>
     <unit id="4323470180912194028">
@@ -810,7 +898,7 @@
     <unit id="6962699013778688473">
       <notes>
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:24</note>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:45,46</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:84,85</note>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:132</note>
       </notes>
@@ -844,7 +932,8 @@
     </unit>
     <unit id="2159130950882492111">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:31</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:35</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:76,77</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:146,147</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
@@ -856,33 +945,117 @@
         <source>Cancel</source>
       </segment>
     </unit>
-    <unit id="5924260230541486224">
+    <unit id="7614860888519445061">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:36,37</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:47,48</note>
       </notes>
       <segment>
-        <source>Authenticator app connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
+        <source>passkey</source>
+      </segment>
+    </unit>
+    <unit id="4662407998061753544">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:49,50</note>
+      </notes>
+      <segment>
+        <source>Last used on <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.lastUsedAt | date: &apos;longDate&apos; }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="7755687726713712565">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Created on <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.createdAt | date: &apos;longDate&apos; }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="2331134968118351267">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:51</note>
+      </notes>
+      <segment>
+        <source>Your password manager can copy it to your other devices.</source>
+      </segment>
+    </unit>
+    <unit id="1085807423888237963">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:56</note>
+      </notes>
+      <segment>
+        <source>Remove the passkey <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.label }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4814285799071780083">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:56</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:69</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:151</note>
+        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source>Remove</source>
+      </segment>
+    </unit>
+    <unit id="353965083777629357">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:64,65</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="4764524646778556640">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:65,66</note>
+      </notes>
+      <segment>
+        <source>Connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="2309739830492295451">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:69</note>
+      </notes>
+      <segment>
+        <source>Remove the authenticator app</source>
       </segment>
     </unit>
     <unit id="4999700111316200311">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:74,75</note>
       </notes>
       <segment>
         <source>Recovery codes left: <ph id="0" equiv="INTERPOLATION" disp="{{ s.recoveryCodesLeft }}"/>.</source>
       </segment>
     </unit>
+    <unit id="8376549887176825447">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:76</note>
+      </notes>
+      <segment>
+        <source>Add a passkey</source>
+      </segment>
+    </unit>
     <unit id="4075959070114720961">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:40,41</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:78</note>
       </notes>
       <segment>
         <source>Change phone or app</source>
       </segment>
     </unit>
+    <unit id="4543008214862330626">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:78</note>
+      </notes>
+      <segment>
+        <source>Connect an authenticator app</source>
+      </segment>
+    </unit>
     <unit id="566903034361052049">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:41,42</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:80,81</note>
       </notes>
       <segment>
         <source>New recovery codes</source>
@@ -890,7 +1063,7 @@
     </unit>
     <unit id="6928905604608244066">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:44,45</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:83,84</note>
       </notes>
       <segment>
         <source>It is needed to act as administrator.</source>
@@ -898,7 +1071,7 @@
     </unit>
     <unit id="1592660520241424716">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:48,49</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:87,88</note>
       </notes>
       <segment>
         <source>The status could not be loaded. Reload the page.</source>
@@ -906,7 +1079,7 @@
     </unit>
     <unit id="6274521541272378503">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:74</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:120</note>
       </notes>
       <segment>
         <source>Create new recovery codes?</source>
@@ -914,7 +1087,7 @@
     </unit>
     <unit id="5943054755588903809">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:75</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:121</note>
       </notes>
       <segment>
         <source>The codes you saved before stop working at once.</source>
@@ -922,7 +1095,7 @@
     </unit>
     <unit id="4828437916643685813">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:76</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:122</note>
       </notes>
       <segment>
         <source>Create new codes</source>
@@ -930,10 +1103,50 @@
     </unit>
     <unit id="6513785459977484303">
       <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:87</note>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:133</note>
       </notes>
       <segment>
         <source>The new codes could not be created. The old ones still work.</source>
+      </segment>
+    </unit>
+    <unit id="589251759055600863">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:140</note>
+      </notes>
+      <segment>
+        <source>Remove the passkey &quot;<ph id="0" equiv="label" disp="passkey.label"/>&quot;?</source>
+      </segment>
+    </unit>
+    <unit id="6293465845772379067">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:141</note>
+      </notes>
+      <segment>
+        <source>It can no longer be used here. Delete it also from the device or the password manager that holds it.</source>
+      </segment>
+    </unit>
+    <unit id="6335207230398829566">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:147</note>
+      </notes>
+      <segment>
+        <source>Remove the authenticator app?</source>
+      </segment>
+    </unit>
+    <unit id="2305770895607353914">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:147</note>
+      </notes>
+      <segment>
+        <source>Its codes stop working at once.</source>
+      </segment>
+    </unit>
+    <unit id="2122810646386271029">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:160</note>
+      </notes>
+      <segment>
+        <source>It could not be removed. Try again.</source>
       </segment>
     </unit>
     <unit id="6013046630692965655">
@@ -996,7 +1209,7 @@
       <notes>
         <note category="location">src/app/features/account/components/totp-setup.component.ts:44</note>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.ts:13</note>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:18</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:24</note>
       </notes>
       <segment>
         <source>Checking…</source>
@@ -1030,7 +1243,7 @@
     <unit id="7953588214115425446">
       <notes>
         <note category="location">src/app/features/account/components/totp-setup.component.ts:102</note>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:52</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:77</note>
       </notes>
       <segment>
         <source>The code could not be checked. Try again.</source>
@@ -1322,7 +1535,7 @@
     <unit id="5528494536112925057">
       <notes>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.ts:47</note>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:48</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.ts:52</note>
       </notes>
       <segment>
         <source>The role could not be selected. Try again.</source>
@@ -1738,49 +1951,73 @@
         <source>Set up two-step verification</source>
       </segment>
     </unit>
-    <unit id="4828291222038141659">
+    <unit id="363666740440492906">
       <notes>
         <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3,4</note>
       </notes>
       <segment>
-        <source>Administrators sign in with the password and a code from their phone: a stolen password alone is not enough. It takes a minute, once.</source>
+        <source>Administrators sign in with the password and a second step: a stolen password alone is not enough. It takes a minute, once.</source>
       </segment>
     </unit>
-    <unit id="353965083777629357">
+    <unit id="158040250373848931">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:4,5</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:6,7</note>
       </notes>
       <segment>
-        <source>Authenticator app</source>
+        <source>Passkey</source>
+      </segment>
+    </unit>
+    <unit id="7391498460462901500">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>Confirm with a fingerprint, your face or a PIN: Windows Hello, your phone or a security key. Nothing to type, and it cannot be used on a fake site.</source>
+      </segment>
+    </unit>
+    <unit id="1209700511640818479">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Use an authenticator app instead</source>
+      </segment>
+    </unit>
+    <unit id="6099974738677304973">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:15</note>
+      </notes>
+      <segment>
+        <source>Use a passkey instead</source>
       </segment>
     </unit>
     <unit id="2122720538115610783">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:8,9</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:19,20</note>
       </notes>
       <segment>
         <source>Your password is right. One more step to act as administrator.</source>
       </segment>
     </unit>
-    <unit id="3950684299039506417">
+    <unit id="2997617654392962041">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:20,21</note>
       </notes>
       <segment>
-        <source>Verification code</source>
+        <source>Second step</source>
       </segment>
     </unit>
-    <unit id="3917328420751932443">
+    <unit id="7961231243248297464">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:12,14</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:23,25</note>
       </notes>
       <segment>
-        <source>Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</source>
+        <source>Lost both your devices and the recovery codes? Ask the super admin to reset your verification.</source>
       </segment>
     </unit>
     <unit id="1069337939394299728">
       <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:18,19</note>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:29,30</note>
       </notes>
       <segment>
         <source>Choose another role</source>
@@ -2042,9 +2279,33 @@
         <source>Remove account profile</source>
       </segment>
     </unit>
-    <unit id="6957748854767965895">
+    <unit id="4585900447556036519">
       <notes>
         <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+      </notes>
+      <segment>
+        <source>Add passkey</source>
+      </segment>
+    </unit>
+    <unit id="1438315753448408507">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+      </notes>
+      <segment>
+        <source>Remove passkey</source>
+      </segment>
+    </unit>
+    <unit id="5985127215353844377">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+      </notes>
+      <segment>
+        <source>Remove authenticator app</source>
+      </segment>
+    </unit>
+    <unit id="6957748854767965895">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
       </notes>
       <segment>
         <source>Replace recovery codes</source>
@@ -2052,7 +2313,7 @@
     </unit>
     <unit id="1636934520301910285">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
       </notes>
       <segment>
         <source>Reset password</source>
@@ -2060,7 +2321,7 @@
     </unit>
     <unit id="1585487826194861720">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
       </notes>
       <segment>
         <source>Reset two-step verification</source>
@@ -2068,7 +2329,7 @@
     </unit>
     <unit id="6866423192623634164">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
       </notes>
       <segment>
         <source>Accept or refuse grade</source>
@@ -2076,7 +2337,7 @@
     </unit>
     <unit id="7636156584522234144">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
       </notes>
       <segment>
         <source>Restart server</source>
@@ -2084,7 +2345,7 @@
     </unit>
     <unit id="7472549091655371200">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
       </notes>
       <segment>
         <source>Request password reset</source>
@@ -2092,7 +2353,7 @@
     </unit>
     <unit id="3084110849979170661">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
       </notes>
       <segment>
         <source>Set account password</source>
@@ -2100,7 +2361,7 @@
     </unit>
     <unit id="6982471675827355014">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
       </notes>
       <segment>
         <source>Stop server</source>
@@ -2108,7 +2369,7 @@
     </unit>
     <unit id="2278458262367635329">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:68</note>
       </notes>
       <segment>
         <source>Start authenticator app setup</source>
@@ -2116,7 +2377,7 @@
     </unit>
     <unit id="3247352361344476888">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
       </notes>
       <segment>
         <source>Replace course</source>
@@ -2124,7 +2385,7 @@
     </unit>
     <unit id="7138837809896967506">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -2133,7 +2394,7 @@
     </unit>
     <unit id="8331320487810732757">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:68</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -2142,15 +2403,23 @@
     </unit>
     <unit id="750612024781799280">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:72</note>
       </notes>
       <segment>
         <source>Change administrator permissions</source>
       </segment>
     </unit>
+    <unit id="4104639464578284308">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
+      </notes>
+      <segment>
+        <source>Second step with a passkey</source>
+      </segment>
+    </unit>
     <unit id="6529530377497904412">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:74</note>
       </notes>
       <segment>
         <source>Second sign-in step</source>
@@ -2158,7 +2427,7 @@
     </unit>
     <unit id="2498035177009081897">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
       </notes>
       <segment>
         <source>Change contact details</source>
@@ -2166,7 +2435,7 @@
     </unit>
     <unit id="8733230138899795898">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
       </notes>
       <segment>
         <source>account</source>
@@ -2174,7 +2443,7 @@
     </unit>
     <unit id="6421595198118190639">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:80</note>
       </notes>
       <segment>
         <source>exam session</source>
@@ -2182,7 +2451,7 @@
     </unit>
     <unit id="8119945996939128298">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:81</note>
       </notes>
       <segment>
         <source>server</source>
@@ -2190,7 +2459,7 @@
     </unit>
     <unit id="2762019826978432378">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:78</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:82</note>
       </notes>
       <segment>
         <source>course</source>
@@ -2198,7 +2467,7 @@
     </unit>
     <unit id="6036496861941227405">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:83</note>
       </notes>
       <segment>
         <source>invitation</source>
@@ -2206,7 +2475,7 @@
     </unit>
     <unit id="2483018961011868950">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:80</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:84</note>
       </notes>
       <segment>
         <source>IP address</source>
@@ -2214,7 +2483,7 @@
     </unit>
     <unit id="4272082065754507467">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:81</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:85</note>
       </notes>
       <segment>
         <source>exam result</source>
@@ -2222,7 +2491,7 @@
     </unit>
     <unit id="4992971168963925364">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:82</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:86</note>
       </notes>
       <segment>
         <source>password reset</source>
@@ -2230,7 +2499,7 @@
     </unit>
     <unit id="8066562879192184833">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:83</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:87</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:22</note>
       </notes>
       <segment>
@@ -2239,7 +2508,7 @@
     </unit>
     <unit id="9018235549290671750">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:84</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:88</note>
       </notes>
       <segment>
         <source>study plan</source>
@@ -4457,14 +4726,6 @@
       </notes>
       <segment>
         <source>Remove profile of <ph id="0" equiv="INTERPOLATION" disp="{{ u.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ u.lastName }}"/></source>
-      </segment>
-    </unit>
-    <unit id="4814285799071780083">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54,55</note>
-      </notes>
-      <segment>
-        <source>Remove</source>
       </segment>
     </unit>
     <unit id="5723750802134486559">
@@ -7756,25 +8017,33 @@
         <source>Master degree</source>
       </segment>
     </unit>
-    <unit id="6972572680647013293">
+    <unit id="8674547400742272771">
       <notes>
         <note category="location">src/app/shared/second-factor/second-factor-form.component.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Confirm with this device&apos;s fingerprint, face or PIN, or with the device that holds your passkey.</source>
+      </segment>
+    </unit>
+    <unit id="6972572680647013293">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:9,10</note>
       </notes>
       <segment>
         <source>Recovery code</source>
       </segment>
     </unit>
-    <unit id="8831071035964352122">
+    <unit id="7433808255361848003">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:7,8</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:12,13</note>
       </notes>
       <segment>
-        <source>One of the codes you saved when you set up the app. It works once.</source>
+        <source>One of the codes you saved when you set up the second step. It works once.</source>
       </segment>
     </unit>
     <unit id="6204640987603076791">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:9,10</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:14,15</note>
       </notes>
       <segment>
         <source>Code from the authenticator app</source>
@@ -7782,23 +8051,39 @@
     </unit>
     <unit id="8519268298228401599">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:12,13</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:17,18</note>
       </notes>
       <segment>
         <source>6 digits, a new code every 30 seconds.</source>
       </segment>
     </unit>
+    <unit id="2300095848735129898">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:25</note>
+      </notes>
+      <segment>
+        <source>Use your passkey</source>
+      </segment>
+    </unit>
     <unit id="8913794084097958305">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:18</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:26</note>
       </notes>
       <segment>
         <source>Verify</source>
       </segment>
     </unit>
+    <unit id="4102879948177077701">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:31</note>
+      </notes>
+      <segment>
+        <source>Use a passkey</source>
+      </segment>
+    </unit>
     <unit id="7249405619164269910">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:21</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:32</note>
       </notes>
       <segment>
         <source>Use the authenticator app</source>
@@ -7806,7 +8091,7 @@
     </unit>
     <unit id="4430468383466645812">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:21</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:33</note>
       </notes>
       <segment>
         <source>Use a recovery code</source>
@@ -7814,10 +8099,34 @@
     </unit>
     <unit id="474795599786381440">
       <notes>
-        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:42</note>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:67</note>
       </notes>
       <segment>
         <source>Type the code.</source>
+      </segment>
+    </unit>
+    <unit id="7608406885628743655">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:86</note>
+      </notes>
+      <segment>
+        <source>The passkey was not used. Try again, or choose another way.</source>
+      </segment>
+    </unit>
+    <unit id="7681744370865791847">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:87</note>
+      </notes>
+      <segment>
+        <source>The passkey could not be checked. Try again.</source>
+      </segment>
+    </unit>
+    <unit id="8313416817421640313">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:88</note>
+      </notes>
+      <segment>
+        <source>The passkey was not accepted. Try again, or choose another way.</source>
       </segment>
     </unit>
     <unit id="4379783775671145701">

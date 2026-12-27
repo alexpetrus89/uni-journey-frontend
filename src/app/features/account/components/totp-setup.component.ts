@@ -5,8 +5,8 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ApiError } from '../../../core/models/error/api-error.model';
 import { localErrorMessage } from '../../../core/models/error/error-messages';
 import { valueOf } from '../../../shared/resource';
+import { SecondFactorService } from '../../../shared/second-factor/second-factor.service';
 import { LoadingComponent } from '../../../shared/ui/loading.component';
-import { SecondFactorService } from '../services/second-factor.service';
 import { RecoveryCodesComponent } from './recovery-codes.component';
 
 /** Connects an authenticator app: QR code (or key), its first code, then the recovery codes. */

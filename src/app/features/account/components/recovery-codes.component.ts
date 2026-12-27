@@ -12,7 +12,7 @@ import { ToastService } from '../../../shared/services/toast.service';
   template: `
     <div class="stack">
       <h2 i18n class="flush" id="codes-title">Save your recovery codes</h2>
-      <p i18n class="flush">If you lose the phone, each code signs you in once in place of the app. They are shown only now: keep them away from this computer, printed or in a password manager.</p>
+      <p i18n class="flush">If you lose the phone or the passkey, each code signs you in once in its place. They are shown only now: keep them away from this computer, printed or in a password manager.</p>
       <ol class="codes" aria-labelledby="codes-title">
         @for (code of codes(); track code) { <li class="code">{{ code }}</li> }
       </ol>

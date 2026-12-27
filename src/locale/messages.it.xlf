@@ -8248,15 +8248,6 @@
         <target>Salva i codici di recupero</target>
       </segment>
     </unit>
-    <unit id="559348672563692045">
-      <notes>
-        <note category="location">src/app/features/account/components/recovery-codes.component.ts:15,16</note>
-      </notes>
-      <segment>
-        <source>If you lose the phone, each code signs you in once in place of the app. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
-        <target>Se perdi il telefono, ogni codice ti fa accedere una volta al posto dell'app. Li vedi solo ora: conservali fuori da questo computer, stampati o in un gestore di password.</target>
-      </segment>
-    </unit>
     <unit id="4323470180912194028">
       <notes>
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:20</note>
@@ -8309,15 +8300,6 @@
       <segment>
         <source>UniJourney recovery codes (each works once)</source>
         <target>Codici di recupero UniJourney (ognuno vale una volta)</target>
-      </segment>
-    </unit>
-    <unit id="5924260230541486224">
-      <notes>
-        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:36,37</note>
-      </notes>
-      <segment>
-        <source>Authenticator app connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
-        <target>App di autenticazione collegata il <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</target>
       </segment>
     </unit>
     <unit id="4999700111316200311">
@@ -8510,15 +8492,6 @@
         <target>Configura la verifica in due passaggi</target>
       </segment>
     </unit>
-    <unit id="4828291222038141659">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3,4</note>
-      </notes>
-      <segment>
-        <source>Administrators sign in with the password and a code from their phone: a stolen password alone is not enough. It takes a minute, once.</source>
-        <target>Gli amministratori accedono con la password e un codice dal telefono: una password rubata, da sola, non basta. Ci vuole un minuto, una volta sola.</target>
-      </segment>
-    </unit>
     <unit id="353965083777629357">
       <notes>
         <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:4,5</note>
@@ -8537,15 +8510,6 @@
         <target>La password è corretta. Ancora un passaggio per agire come amministratore.</target>
       </segment>
     </unit>
-    <unit id="3950684299039506417">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
-      </notes>
-      <segment>
-        <source>Verification code</source>
-        <target>Codice di verifica</target>
-      </segment>
-    </unit>
     <unit id="6972572680647013293">
       <notes>
         <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:13,14</note>
@@ -8553,15 +8517,6 @@
       <segment>
         <source>Recovery code</source>
         <target>Codice di recupero</target>
-      </segment>
-    </unit>
-    <unit id="8831071035964352122">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:16,17</note>
-      </notes>
-      <segment>
-        <source>One of the codes you saved when you set up the app. It works once.</source>
-        <target>Uno dei codici che hai salvato quando hai configurato l'app. Vale una volta sola.</target>
       </segment>
     </unit>
     <unit id="6204640987603076791">
@@ -8607,15 +8562,6 @@
       <segment>
         <source>Use a recovery code</source>
         <target>Usa un codice di recupero</target>
-      </segment>
-    </unit>
-    <unit id="3917328420751932443">
-      <notes>
-        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:35,37</note>
-      </notes>
-      <segment>
-        <source>Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</source>
-        <target>Hai perso sia il telefono sia i codici di recupero? Chiedi al super admin di reimpostare la verifica.</target>
       </segment>
     </unit>
     <unit id="1069337939394299728">
@@ -8770,6 +8716,402 @@
       <segment>
         <source>This action needs a new verification code, because the last one is too old.</source>
         <target>Questa azione richiede un nuovo codice di verifica, perché l'ultimo è troppo vecchio.</target>
+      </segment>
+    </unit>
+    <unit id="4160921606524333525">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:34</note>
+      </notes>
+      <segment>
+        <source>It is the only second step you have: add another one first.</source>
+        <target>È l'unico secondo passaggio che hai: aggiungine prima un altro.</target>
+      </segment>
+    </unit>
+    <unit id="2741771459657809262">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:35</note>
+      </notes>
+      <segment>
+        <source>You already have 10 passkeys: remove one first.</source>
+        <target>Hai già 10 passkey: rimuovine prima una.</target>
+      </segment>
+    </unit>
+    <unit id="2208762970313767808">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>Name of the passkey</source>
+        <target>Nome della passkey</target>
+      </segment>
+    </unit>
+    <unit id="8618980985676844237">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>To recognize it in the list, for example &quot;Office laptop&quot;.</source>
+        <target>Per riconoscerla nell'elenco, ad esempio &quot;Portatile ufficio&quot;.</target>
+      </segment>
+    </unit>
+    <unit id="2662153648368272335">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>Follow the browser…</source>
+        <target>Segui il browser…</target>
+      </segment>
+    </unit>
+    <unit id="1060659411882298361">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>Create the passkey</source>
+        <target>Crea la passkey</target>
+      </segment>
+    </unit>
+    <unit id="6537186130737205429">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:51</note>
+      </notes>
+      <segment>
+        <source>Give the passkey a name.</source>
+        <target>Dai un nome alla passkey.</target>
+      </segment>
+    </unit>
+    <unit id="2149149215983081409">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:73</note>
+      </notes>
+      <segment>
+        <source>This device already has a passkey for your account.</source>
+        <target>Questo dispositivo ha già una passkey per il tuo account.</target>
+      </segment>
+    </unit>
+    <unit id="928617524406702797">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:74</note>
+      </notes>
+      <segment>
+        <source>The passkey was not created. Try again.</source>
+        <target>La passkey non è stata creata. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="8462616726988529262">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:76</note>
+      </notes>
+      <segment>
+        <source>The passkey could not be registered. Try again.</source>
+        <target>Non è stato possibile registrare la passkey. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="783988981266338565">
+      <notes>
+        <note category="location">src/app/features/account/components/passkey-setup.component.ts:77</note>
+      </notes>
+      <segment>
+        <source>The passkey was not accepted. Try again.</source>
+        <target>La passkey non è stata accettata. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="6527556353178703888">
+      <notes>
+        <note category="location">src/app/features/account/components/recovery-codes.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>If you lose the phone or the passkey, each code signs you in once in its place. They are shown only now: keep them away from this computer, printed or in a password manager.</source>
+        <target>Se perdi il telefono o la passkey, ogni codice ti fa accedere una volta al loro posto. Li vedi solo ora: conservali fuori da questo computer, stampati o in un gestore di password.</target>
+      </segment>
+    </unit>
+    <unit id="7614860888519445061">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>passkey</source>
+        <target>passkey</target>
+      </segment>
+    </unit>
+    <unit id="4662407998061753544">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:49,50</note>
+      </notes>
+      <segment>
+        <source>Last used on <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.lastUsedAt | date: &apos;longDate&apos; }}"/>.</source>
+        <target>Usata l'ultima volta il <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.lastUsedAt | date: &apos;longDate&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="7755687726713712565">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Created on <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.createdAt | date: &apos;longDate&apos; }}"/>.</source>
+        <target>Creata il <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.createdAt | date: &apos;longDate&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="2331134968118351267">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:51</note>
+      </notes>
+      <segment>
+        <source>Your password manager can copy it to your other devices.</source>
+        <target>Il tuo gestore di password può copiarla sugli altri tuoi dispositivi.</target>
+      </segment>
+    </unit>
+    <unit id="1085807423888237963">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:56</note>
+      </notes>
+      <segment>
+        <source>Remove the passkey <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.label }}"/></source>
+        <target>Rimuovi la passkey <ph id="0" equiv="INTERPOLATION" disp="{{ passkey.label }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4764524646778556640">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:65,66</note>
+      </notes>
+      <segment>
+        <source>Connected on <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</source>
+        <target>Collegata il <ph id="0" equiv="INTERPOLATION" disp="{{ s.totpEnabledAt | date: &apos;longDate&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="2309739830492295451">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:69</note>
+      </notes>
+      <segment>
+        <source>Remove the authenticator app</source>
+        <target>Rimuovi l'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="8376549887176825447">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:76</note>
+      </notes>
+      <segment>
+        <source>Add a passkey</source>
+        <target>Aggiungi una passkey</target>
+      </segment>
+    </unit>
+    <unit id="4543008214862330626">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:78</note>
+      </notes>
+      <segment>
+        <source>Connect an authenticator app</source>
+        <target>Collega un'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="589251759055600863">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:139</note>
+      </notes>
+      <segment>
+        <source>Remove the passkey &quot;<ph id="0" equiv="label" disp="passkey.label"/>&quot;?</source>
+        <target>Rimuovere la passkey &quot;<ph id="0" equiv="label" disp="passkey.label"/>&quot;?</target>
+      </segment>
+    </unit>
+    <unit id="6293465845772379067">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:140</note>
+      </notes>
+      <segment>
+        <source>It can no longer be used here. Delete it also from the device or the password manager that holds it.</source>
+        <target>Qui non si potrà più usare. Eliminala anche dal dispositivo o dal gestore di password che la conserva.</target>
+      </segment>
+    </unit>
+    <unit id="6335207230398829566">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:146</note>
+      </notes>
+      <segment>
+        <source>Remove the authenticator app?</source>
+        <target>Rimuovere l'app di autenticazione?</target>
+      </segment>
+    </unit>
+    <unit id="2305770895607353914">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:146</note>
+      </notes>
+      <segment>
+        <source>Its codes stop working at once.</source>
+        <target>I suoi codici smettono subito di funzionare.</target>
+      </segment>
+    </unit>
+    <unit id="2122810646386271029">
+      <notes>
+        <note category="location">src/app/features/account/components/second-factor-panel.component.ts:159</note>
+      </notes>
+      <segment>
+        <source>It could not be removed. Try again.</source>
+        <target>Non è stato possibile rimuoverla. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="363666740440492906">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:3,4</note>
+      </notes>
+      <segment>
+        <source>Administrators sign in with the password and a second step: a stolen password alone is not enough. It takes a minute, once.</source>
+        <target>Gli amministratori accedono con la password e un secondo passaggio: una password rubata, da sola, non basta. Ci vuole un minuto, una volta sola.</target>
+      </segment>
+    </unit>
+    <unit id="158040250373848931">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:6,7</note>
+      </notes>
+      <segment>
+        <source>Passkey</source>
+        <target>Passkey</target>
+      </segment>
+    </unit>
+    <unit id="7391498460462901500">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:7,8</note>
+      </notes>
+      <segment>
+        <source>Confirm with a fingerprint, your face or a PIN: Windows Hello, your phone or a security key. Nothing to type, and it cannot be used on a fake site.</source>
+        <target>Conferma con l'impronta, il volto o un PIN: Windows Hello, il telefono o una chiave di sicurezza. Non c'è nulla da scrivere e non si può usare su un sito falso.</target>
+      </segment>
+    </unit>
+    <unit id="1209700511640818479">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>Use an authenticator app instead</source>
+        <target>Usa invece un'app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="6099974738677304973">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:15</note>
+      </notes>
+      <segment>
+        <source>Use a passkey instead</source>
+        <target>Usa invece una passkey</target>
+      </segment>
+    </unit>
+    <unit id="2997617654392962041">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Second step</source>
+        <target>Secondo passaggio</target>
+      </segment>
+    </unit>
+    <unit id="7961231243248297464">
+      <notes>
+        <note category="location">src/app/features/account/pages/second-factor/second-factor.page.html:23,25</note>
+      </notes>
+      <segment>
+        <source>Lost both your devices and the recovery codes? Ask the super admin to reset your verification.</source>
+        <target>Hai perso sia i dispositivi sia i codici di recupero? Chiedi al super amministratore di reimpostare la verifica.</target>
+      </segment>
+    </unit>
+    <unit id="4585900447556036519">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+      </notes>
+      <segment>
+        <source>Add passkey</source>
+        <target>Aggiunta passkey</target>
+      </segment>
+    </unit>
+    <unit id="1438315753448408507">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+      </notes>
+      <segment>
+        <source>Remove passkey</source>
+        <target>Rimozione passkey</target>
+      </segment>
+    </unit>
+    <unit id="5985127215353844377">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+      </notes>
+      <segment>
+        <source>Remove authenticator app</source>
+        <target>Rimozione app di autenticazione</target>
+      </segment>
+    </unit>
+    <unit id="4104639464578284308">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
+      </notes>
+      <segment>
+        <source>Second step with a passkey</source>
+        <target>Secondo passaggio con passkey</target>
+      </segment>
+    </unit>
+    <unit id="8674547400742272771">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:4,5</note>
+      </notes>
+      <segment>
+        <source>Confirm with this device&apos;s fingerprint, face or PIN, or with the device that holds your passkey.</source>
+        <target>Conferma con l'impronta, il volto o il PIN di questo dispositivo, oppure con il dispositivo che conserva la tua passkey.</target>
+      </segment>
+    </unit>
+    <unit id="7433808255361848003">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:12,13</note>
+      </notes>
+      <segment>
+        <source>One of the codes you saved when you set up the second step. It works once.</source>
+        <target>Uno dei codici che hai salvato quando hai configurato il secondo passaggio. Vale una volta sola.</target>
+      </segment>
+    </unit>
+    <unit id="2300095848735129898">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:25</note>
+      </notes>
+      <segment>
+        <source>Use your passkey</source>
+        <target>Usa la tua passkey</target>
+      </segment>
+    </unit>
+    <unit id="4102879948177077701">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.html:31</note>
+      </notes>
+      <segment>
+        <source>Use a passkey</source>
+        <target>Usa una passkey</target>
+      </segment>
+    </unit>
+    <unit id="7608406885628743655">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:86</note>
+      </notes>
+      <segment>
+        <source>The passkey was not used. Try again, or choose another way.</source>
+        <target>La passkey non è stata usata. Riprova o scegli un altro modo.</target>
+      </segment>
+    </unit>
+    <unit id="7681744370865791847">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:87</note>
+      </notes>
+      <segment>
+        <source>The passkey could not be checked. Try again.</source>
+        <target>Non è stato possibile controllare la passkey. Riprova.</target>
+      </segment>
+    </unit>
+    <unit id="8313416817421640313">
+      <notes>
+        <note category="location">src/app/shared/second-factor/second-factor-form.component.ts:88</note>
+      </notes>
+      <segment>
+        <source>The passkey was not accepted. Try again, or choose another way.</source>
+        <target>La passkey non è stata accettata. Riprova o scegli un altro modo.</target>
       </segment>
     </unit>
   </file>

@@ -31,6 +31,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   SECOND_FACTOR_SETUP_REQUIRED: $localize`Set up two-step verification to continue.`,
   SECOND_FACTOR_STEP_UP: $localize`Nothing was done: this action needs a new verification code.`,
   SECOND_FACTOR_INVALID: $localize`The code is not correct, or it has already been used.`,
+  SECOND_FACTOR_LAST: $localize`It is the only second step you have: add another one first.`,
+  SECOND_FACTOR_TOO_MANY_PASSKEYS: $localize`You already have 10 passkeys: remove one first.`,
   SECOND_FACTOR_LOCKED: $localize`Too many wrong codes: try again in 15 minutes.`,
   SECOND_FACTOR_NOT_CONFIGURED: $localize`Two-step verification is not configured on the server.`,
   RESOURCE_NOT_FOUND: $localize`The requested item was not found.`,

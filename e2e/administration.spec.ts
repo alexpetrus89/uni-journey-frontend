@@ -75,7 +75,7 @@ test.describe('administration', () => {
   test('my account shows the second factor and replaces the recovery codes', async ({ page }) => {
     await page.getByRole('link', { name: 'My account' }).click();
     const panel = page.getByRole('region', { name: 'Two-step verification' });
-    await expect(panel.getByText('Authenticator app connected on')).toBeVisible();
+    await expect(panel.getByRole('listitem').filter({ hasText: 'Authenticator app' })).toContainText('Connected on');
 
     await panel.getByRole('button', { name: 'New recovery codes' }).click();
     await page.getByRole('button', { name: 'Create new codes' }).click();

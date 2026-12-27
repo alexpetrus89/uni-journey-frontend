@@ -54,6 +54,9 @@ const ACTION_LABEL: Readonly<Record<string, string>> = {
   REGISTER_INVITED_PROFESSOR: $localize`Register invited professor`,
   REGISTER_STUDENT: $localize`Register student`,
   REMOVE_ACCOUNT_PROFILE: $localize`Remove account profile`,
+  REGISTER_PASSKEY: $localize`Add passkey`,
+  REMOVE_PASSKEY: $localize`Remove passkey`,
+  REMOVE_TOTP: $localize`Remove authenticator app`,
   REPLACE_RECOVERY_CODES: $localize`Replace recovery codes`,
   RESET_PASSWORD: $localize`Reset password`,
   RESET_SECOND_FACTOR: $localize`Reset two-step verification`,
@@ -67,6 +70,7 @@ const ACTION_LABEL: Readonly<Record<string, string>> = {
   UNBLOCK_IP: $localize`:audit action|:Unblock IP`,
   UNLOCK_ACCOUNT: $localize`:audit action|:Unlock account`,
   UPDATE_ADMIN_PERMISSIONS: $localize`Change administrator permissions`,
+  VERIFY_PASSKEY: $localize`Second step with a passkey`,
   VERIFY_SECOND_FACTOR: $localize`Second sign-in step`,
   UPDATE_MY_CONTACT_DETAILS: $localize`Change contact details`,
 };
