@@ -70,6 +70,7 @@ export async function signInAsAdmin(page: Page): Promise<void> {
   await expect(setup.or(page.getByRole('heading', { name: 'Two-step verification', exact: true }))).toBeVisible();
 
   if (await setup.isVisible()) {
+    await page.getByRole('button', { name: 'Use an authenticator app instead' }).click();
     await page.getByText("I can't scan it").click();
     const secret = (await page.locator('.key').innerText()).replace(/\s/g, '');
     await expectAccessible(page);

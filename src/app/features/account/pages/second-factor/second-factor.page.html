@@ -1,15 +1,26 @@
 <div class="page page--narrow">
   @if (setup) {
-    <ui-page-header i18n-title i18n-description title="Set up two-step verification" description="Administrators sign in with the password and a code from their phone: a stolen password alone is not enough. It takes a minute, once." />
-    <section class="panel" i18n-aria-label aria-label="Authenticator app">
-      <app-totp-setup (done)="enrolled()" />
-    </section>
+    <ui-page-header i18n-title i18n-description title="Set up two-step verification" description="Administrators sign in with the password and a second step: a stolen password alone is not enough. It takes a minute, once." />
+    @if (setupMethod() === 'PASSKEY') {
+      <section class="panel stack" aria-labelledby="passkey-title">
+        <h2 i18n id="passkey-title" class="flush">Passkey</h2>
+        <p i18n class="flush">Confirm with a fingerprint, your face or a PIN: Windows Hello, your phone or a security key. Nothing to type, and it cannot be used on a fake site.</p>
+        <app-passkey-setup (done)="enrolled()">
+          <button i18n class="btn btn--ghost" type="button" (click)="setupMethod.set('TOTP')">Use an authenticator app instead</button>
+        </app-passkey-setup>
+      </section>
+    } @else {
+      <section class="panel stack" i18n-aria-label aria-label="Authenticator app">
+        <app-totp-setup (done)="enrolled()" />
+        @if (passkeys) { <div><button i18n class="btn btn--ghost" type="button" (click)="setupMethod.set('PASSKEY')">Use a passkey instead</button></div> }
+      </section>
+    }
   } @else {
     <ui-page-header i18n-title title="Two-step verification" i18n-description description="Your password is right. One more step to act as administrator." />
-    <section class="panel stack" i18n-aria-label aria-label="Verification code">
+    <section class="panel stack" i18n-aria-label aria-label="Second step">
       <app-second-factor-form (proved)="actAsAdmin()" />
     </section>
-    <p i18n class="muted small">Lost both the phone and the recovery codes? Ask the super admin to reset your verification.</p>
+    <p i18n class="muted small">Lost both your devices and the recovery codes? Ask the super admin to reset your verification.</p>
   }
   @if (error(); as message) {
     <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>

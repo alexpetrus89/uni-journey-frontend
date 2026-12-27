@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { API } from '../config/api-endpoints';
 import { ApiError } from '../models/error/api-error.model';
 import { HANDLES_ERRORS_LOCALLY } from '../interceptors/error-context';
+import { signWithPasskey } from './passkeys';
 import { SessionChannel } from './session-channel.service';
 import { ActiveRoleRequest, AppRole, landingUrl, LoginRequest, needsRoleChoice, SecondFactorRequest, SessionUser } from './session.model';
 
@@ -104,6 +105,21 @@ export class SessionStore {
    */
   async proveSecondFactor(request: SecondFactorRequest): Promise<SessionUser> {
     const user = await firstValueFrom(this.http.post<SessionUser>(API.auth.secondFactor, request, { context: new HttpContext().set(HANDLES_ERRORS_LOCALLY, true) }));
+    this.set(user);
+    this.channel.announce();
+    return user;
+  }
+
+  /**
+   * The same with a passkey: the browser signs the challenge of the backend. Rejects with a
+   * DOMException when the user cancels or the authenticator does not answer.
+   */
+  async provePasskey(): Promise<SessionUser> {
+    const context = new HttpContext().set(HANDLES_ERRORS_LOCALLY, true);
+    const url = `${API.auth.secondFactor}/passkey`;
+    const options = await firstValueFrom(this.http.post<PublicKeyCredentialRequestOptionsJSON>(`${url}/options`, null, { context }));
+    const credential = await signWithPasskey(options);
+    const user = await firstValueFrom(this.http.post<SessionUser>(url, { credential }, { context }));
     this.set(user);
     this.channel.announce();
     return user;

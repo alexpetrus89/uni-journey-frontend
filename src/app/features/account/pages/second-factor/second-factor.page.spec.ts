@@ -10,13 +10,15 @@ import { SecondFactorPage } from './second-factor.page';
 
 const ADMIN: SessionUser = { username: 'a@uni.it', roles: ['ROLE_ADMIN'], activeRole: null, secondFactor: 'REQUIRED' };
 const PROVED: SessionUser = { ...ADMIN, activeRole: 'ROLE_ADMIN', secondFactor: 'PROVED' };
-const TOTP = '/api/v1/me/second-factor/totp';
+const STATUS = '/api/v1/me/second-factor';
+const TOTP = `${STATUS}/totp`;
+const PASSKEY = { id: 'AQID', label: 'Laptop', synced: false, createdAt: '2026-12-28T10:00:00Z', lastUsedAt: null };
 
 describe('SecondFactorPage', () => {
   let http: HttpTestingController;
   let navigate: ReturnType<typeof vi.spyOn>;
 
-  async function render(user: SessionUser, returnUrl?: string): Promise<ComponentFixture<SecondFactorPage>> {
+  async function render(user: SessionUser, returnUrl?: string, passkeys: readonly unknown[] = []): Promise<ComponentFixture<SecondFactorPage>> {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(withInterceptors([errorInterceptor])), provideHttpClientTesting()],
     });
@@ -28,6 +30,10 @@ describe('SecondFactorPage', () => {
     const fixture = TestBed.createComponent(SecondFactorPage);
     if (returnUrl) fixture.componentRef.setInput('returnUrl', returnUrl);
     fixture.detectChanges();
+    if (user.secondFactor === 'REQUIRED') {
+      http.expectOne(STATUS).flush({ state: 'REQUIRED', totpEnabledAt: '2026-12-27T10:00:00Z', recoveryCodesLeft: 10, passkeys });
+      await settle(fixture);
+    }
     return fixture;
   }
 
@@ -45,7 +51,58 @@ describe('SecondFactorPage', () => {
     f.detectChanges();
   }
 
-  afterEach(() => http.verify());
+  /** jsdom has no WebAuthn: a browser that signs whatever it is given. */
+  function withPasskeys(credentials: Partial<CredentialsContainer>): void {
+    vi.stubGlobal('PublicKeyCredential', { parseRequestOptionsFromJSON: (o: unknown) => o, parseCreationOptionsFromJSON: (o: unknown) => o });
+    vi.stubGlobal('navigator', { userAgent: 'Windows', credentials });
+  }
+
+  afterEach(() => {
+    http.verify();
+    vi.unstubAllGlobals();
+  });
+
+  it('offers the passkey first and sends what the browser signed', async () => {
+    const get = vi.fn().mockResolvedValue({ toJSON: () => ({ id: 'AQID' }) });
+    withPasskeys({ get });
+    const fixture = await render(ADMIN, undefined, [PASSKEY]);
+    element(fixture).querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+    http.expectOne('/api/v1/auth/second-factor/passkey/options').flush({ challenge: 'abc' });
+    await vi.waitFor(() => expect(get).toHaveBeenCalledWith({ publicKey: { challenge: 'abc' } }));
+
+    const proof = await vi.waitFor(() => http.expectOne('/api/v1/auth/second-factor/passkey'));
+    expect(proof.request.body).toEqual({ credential: { id: 'AQID' } });
+    proof.flush(PROVED);
+    await settle(fixture);
+    expect(navigate).toHaveBeenCalledWith('/user_admin/admin-home');
+  });
+
+  it('after a cancelled passkey the other ways are still there', async () => {
+    withPasskeys({ get: vi.fn().mockRejectedValue(new DOMException('cancelled', 'NotAllowedError')) });
+    const fixture = await render(ADMIN, undefined, [PASSKEY]);
+    element(fixture).querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+    http.expectOne('/api/v1/auth/second-factor/passkey/options').flush({ challenge: 'abc' });
+    await settle(fixture);
+    expect(element(fixture).querySelector('[role="alert"]')?.textContent).toContain('The passkey was not used');
+
+    [...element(fixture).querySelectorAll('button')].find((b) => b.textContent?.includes('Use the authenticator app'))!.click();
+    fixture.detectChanges();
+    expect(element(fixture).querySelector('#app-code')).not.toBeNull();
+  });
+
+  it('a first passkey shows the recovery codes too', async () => {
+    withPasskeys({ create: vi.fn().mockResolvedValue({ toJSON: () => ({ id: 'AQID' }) }) });
+    const fixture = await render({ ...ADMIN, secondFactor: 'SETUP_REQUIRED' });
+    expect(element(fixture).querySelector<HTMLInputElement>('#passkey-label')!.value).toBe('Windows');
+    element(fixture).querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
+    http.expectOne(`${STATUS}/passkeys/options`).flush({ challenge: 'abc' });
+
+    const registration = await vi.waitFor(() => http.expectOne(`${STATUS}/passkeys`));
+    expect(registration.request.body).toEqual({ label: 'Windows', credential: { id: 'AQID' } });
+    registration.flush({ recoveryCodes: ['AAAA-BBBB'] });
+    await settle(fixture);
+    expect(element(fixture).querySelector('.codes li')?.textContent).toBe('AAAA-BBBB');
+  });
 
   it('sends the code without spaces, then opens the page the user was going to', async () => {
     const fixture = await render(ADMIN, '/user_admin/audit');

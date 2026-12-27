@@ -1,25 +1,42 @@
-<form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-  <div class="field">
-    @if (recovery()) {
-      <label i18n for="recovery-code">Recovery code</label>
-      <input id="recovery-code" class="recovery" formControlName="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"
-             [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
-      @if (!error()) { <span i18n class="field__hint" id="code-hint">One of the codes you saved when you set up the app. It works once.</span> }
+@if (method(); as current) {
+  <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (current === 'PASSKEY') {
+      <p i18n class="flush">Confirm with this device's fingerprint, face or PIN, or with the device that holds your passkey.</p>
+      @if (error(); as e) { <span class="field__error" role="alert">{{ e }}</span> }
     } @else {
-      <label i18n for="app-code">Code from the authenticator app</label>
-      <input id="app-code" class="otp" formControlName="code" autocomplete="one-time-code" inputmode="numeric" maxlength="7"
-             [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
-      @if (!error()) { <span i18n class="field__hint" id="code-hint">6 digits, a new code every 30 seconds.</span> }
+      <div class="field">
+        @if (current === 'RECOVERY_CODE') {
+          <label i18n for="recovery-code">Recovery code</label>
+          <input id="recovery-code" class="recovery" formControlName="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40"
+                 [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
+          @if (!error()) { <span i18n class="field__hint" id="code-hint">One of the codes you saved when you set up the second step. It works once.</span> }
+        } @else {
+          <label i18n for="app-code">Code from the authenticator app</label>
+          <input id="app-code" class="otp" formControlName="code" autocomplete="one-time-code" inputmode="numeric" maxlength="7"
+                 [attr.aria-invalid]="!!error()" [attr.aria-describedby]="error() ? 'code-error' : 'code-hint'" />
+          @if (!error()) { <span i18n class="field__hint" id="code-hint">6 digits, a new code every 30 seconds.</span> }
+        }
+        @if (error(); as e) { <span class="field__error" id="code-error" role="alert">{{ e }}</span> }
+      </div>
     }
-    @if (error(); as e) { <span class="field__error" id="code-error" role="alert">{{ e }}</span> }
-  </div>
-  <div class="cluster">
-    <button class="btn btn--primary" type="submit" [disabled]="submitting()">
-      @if (submitting()) {<ng-container i18n>Checking…</ng-container>} @else {<ng-container i18n>Verify</ng-container>}
-    </button>
-    <button class="btn btn--ghost" type="button" (click)="switchMethod()">
-      @if (recovery()) {<ng-container i18n>Use the authenticator app</ng-container>} @else {<ng-container i18n>Use a recovery code</ng-container>}
-    </button>
-    <ng-content />
-  </div>
-</form>
+    <div class="cluster">
+      <button class="btn btn--primary" type="submit" [disabled]="submitting()">
+        @if (submitting()) {<ng-container i18n>Checking…</ng-container>}
+        @else if (current === 'PASSKEY') {<i class="fa-solid fa-fingerprint" aria-hidden="true"></i> <ng-container i18n>Use your passkey</ng-container>}
+        @else {<ng-container i18n>Verify</ng-container>}
+      </button>
+      @for (other of others(); track other) {
+        <button class="btn btn--ghost" type="button" [disabled]="submitting()" (click)="use(other)">
+          @switch (other) {
+            @case ('PASSKEY') {<ng-container i18n>Use a passkey</ng-container>}
+            @case ('TOTP') {<ng-container i18n>Use the authenticator app</ng-container>}
+            @default {<ng-container i18n>Use a recovery code</ng-container>}
+          }
+        </button>
+      }
+      <ng-content />
+    </div>
+  </form>
+} @else {
+  <ui-loading [rows]="2" />
+}
