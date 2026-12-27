@@ -1,6 +1,8 @@
 # Dependabot reads this file from the default branch (main): it takes effect once merged there.
 # Updates open pull requests against uni-journey-frontend-v2 (the working branch), grouped to keep
 # the noise down. develop is gone: a target-branch that no longer exists stops every update.
+# cooldown: a release is proposed a week after it came out. Most malicious releases are found and
+# withdrawn within days; security updates do not wait.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -9,6 +11,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       angular:
@@ -23,6 +27,8 @@ updates:
     target-branch: uni-journey-frontend-v2
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
 
   # Dockerfile base images (node, nginx-unprivileged)
   - package-ecosystem: docker
@@ -30,3 +36,5 @@ updates:
     target-branch: uni-journey-frontend-v2
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
