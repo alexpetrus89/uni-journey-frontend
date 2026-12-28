@@ -50,8 +50,13 @@
 
     @if (canEnroll()) {
       <section class="panel stack enroll" aria-labelledby="enroll-title">
-        <h2 i18n id="enroll-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Continue with a master degree</h2>
-        <p i18n class="muted">You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</p>
+        @if (hasMaster()) {
+          <h2 i18n id="enroll-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Start another master degree</h2>
+          <p i18n class="muted">You already hold a master degree, and you can enroll in a different one: you get a new register and a new study plan, and the booklets of your previous careers stay available here.</p>
+        } @else {
+          <h2 i18n id="enroll-title"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Continue with a master degree</h2>
+          <p i18n class="muted">You completed your bachelor degree. Enroll in a master degree course: you get a new register and a new study plan, and your bachelor booklet stays available here.</p>
+        }
         <form i18n-aria-label class="form-grid" [formGroup]="form" (ngSubmit)="enroll(list)" novalidate aria-label="Enroll in a master degree course">
           <div class="field">
             <label i18n for="degreeCourseName">Master degree course</label>
