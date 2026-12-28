@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -31,9 +31,12 @@ const PATTERN_MESSAGES: Record<string, string> = {
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
 })
-export class RegistrationPage {
+export class RegistrationPage implements OnInit {
   private readonly registration = inject(RegistrationService);
   private readonly countriesService = inject(CountriesService);
+
+  /** From the invitation e-mail: /registration?invitation=… (bound by withComponentInputBinding). */
+  readonly invitation = input<string | undefined>();
 
   protected readonly providers = API.auth;
   protected readonly countries = this.countriesService.getCountries();
@@ -87,6 +90,11 @@ export class RegistrationPage {
     this.form.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.serverErrors.set({}));
   }
 
+  ngOnInit(): void {
+    const invitationCode = this.invitation();
+    if (invitationCode) this.form.patchValue({ role: 'PROFESSOR', invitationCode });
+  }
+
   protected fieldError(name: keyof typeof this.form.controls): string | null {
     const server = this.serverErrors()[name];
     if (server) return server;
@@ -117,6 +125,14 @@ export class RegistrationPage {
       },
       error: (err: ApiError) => {
         this.submitting.set(false);
+        if (err?.code === 'INVALID_INVITATION') {
+          // next to the code, in the user's language: the backend's text is English
+          this.serverErrors.set({
+            invitationCode: $localize`This code is not valid for this e-mail, has expired or was already used. Check both, or ask for a new invitation.`,
+          });
+          this.error.set($localize`Some fields need your attention.`);
+          return;
+        }
         this.serverErrors.set(err?.errors ?? {});
         // a 503 is already on the global banner: no second message here
         this.error.set(localErrorMessage(err, $localize`Registration failed. Try again.`));

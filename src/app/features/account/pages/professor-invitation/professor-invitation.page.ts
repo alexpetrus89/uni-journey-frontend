@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
@@ -21,7 +21,10 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './professor-invitation.page.html',
 })
-export class ProfessorInvitationPage {
+export class ProfessorInvitationPage implements OnInit {
+  /** From the invitation e-mail: ?invitation=… (bound by withComponentInputBinding). */
+  readonly invitation = input<string | undefined>();
+
   protected readonly session = inject(SessionStore);
   private readonly profiles = inject(MyProfilesService);
   private readonly router = inject(Router);
@@ -35,6 +38,10 @@ export class ProfessorInvitationPage {
   protected readonly done = signal(false);
   protected readonly switching = signal(false);
   protected readonly error = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.form.patchValue({ invitationCode: this.invitation() ?? '' });
+  }
 
   protected get invalid(): boolean {
     const c = this.form.controls.invitationCode;
