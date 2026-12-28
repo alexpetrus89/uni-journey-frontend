@@ -33,6 +33,7 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
     icon: 'fa-chart-line',
     role: $localize`Where you look at everything: dashboards for metrics, a search for logs and the traces of single requests.`,
     watch: [
+      $localize`Objectives dashboard: how reliable the application is for its users, and how many errors the 28-day objectives still allow.`,
       $localize`University dashboard: students, professors and multi-role accounts, exam bookings, grades, swaps, operations refused and why, sign-ins, late notifications.`,
       $localize`Observability dashboard: log and error rate per service, CPU, memory and network of each container, JVM heap.`,
       $localize`Explore → Loki to search the logs, Explore → Prometheus to chart any metric, Explore → Tempo to follow one request (a trace id in a log line opens its trace).`,
@@ -40,6 +41,7 @@ export const MONITORING_TOOLS: readonly MonitoringTool[] = [
     health: `${BASE}/grafana/api/health`,
     open: { label: $localize`Open Grafana`, href: `${BASE}/grafana/` },
     links: [
+      { label: $localize`Objectives dashboard`, href: `${BASE}/grafana/d/unijourney-slo` },
       { label: $localize`University dashboard`, href: `${BASE}/grafana/d/unijourney-university` },
       { label: $localize`Observability dashboard`, href: `${BASE}/grafana/d/unijourney-observability` },
       { label: $localize`Explore logs`, href: `${BASE}/grafana/explore` },
