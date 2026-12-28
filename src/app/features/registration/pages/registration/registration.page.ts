@@ -9,6 +9,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationRequest } from '../../../../core/models/registration/registration-request.model';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
@@ -25,7 +26,7 @@ const PATTERN_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe, MunicipalityInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
