@@ -1405,7 +1405,7 @@
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:84</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:66,67</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:73,74</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:95</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:103</note>
       </notes>
       <segment>
         <source>Required.</source>
@@ -1494,7 +1494,7 @@
     <unit id="5504875714975081172">
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:84</note>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:72</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:79</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.ts:101</note>
       </notes>
       <segment>
@@ -1940,7 +1940,7 @@
     </unit>
     <unit id="902895915646787593">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:60</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:67</note>
       </notes>
       <segment>
         <source>The professor profile could not be created.</source>
@@ -3947,12 +3947,12 @@
         <source>Invite a professor</source>
       </segment>
     </unit>
-    <unit id="6370804946630689619">
+    <unit id="4035531828313437823">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:18,19</note>
       </notes>
       <segment>
-        <source>The professor registers with this code and the same e-mail. The code works once.</source>
+        <source>We e-mail the professor a link with a personal code. It works once, with this address only.</source>
       </segment>
     </unit>
     <unit id="5822923509202704718">
@@ -3980,12 +3980,12 @@
         <source>Create invitation</source>
       </segment>
     </unit>
-    <unit id="4072448939026224684">
+    <unit id="2390724371919720529">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:31,32</note>
       </notes>
       <segment>
-        <source>Code for <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valid until <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</source>
+        <source>Invitation sent to <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>. If the e-mail doesn&apos;t arrive, pass on this code: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valid until <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</source>
       </segment>
     </unit>
     <unit id="1310802062778524774">
@@ -3993,7 +3993,7 @@
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:112</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:23,24</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:96</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:104</note>
       </notes>
       <segment>
         <source>Enter a valid e-mail address.</source>
@@ -7539,12 +7539,12 @@
         <source>Administrator accounts are created by another administrator.</source>
       </segment>
     </unit>
-    <unit id="6697769531979349096">
+    <unit id="6665016807758908722">
       <notes>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:62,63</note>
       </notes>
       <segment>
-        <source>An administrator sends it to you. It works once, with the e-mail it was issued for.</source>
+        <source>It&apos;s in the invitation e-mail. It works once, with the address that received it.</source>
       </segment>
     </unit>
     <unit id="5217039073228924923">
@@ -7573,7 +7573,7 @@
     </unit>
     <unit id="6002319401370573399">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:98</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:106</note>
       </notes>
       <segment>
         <source>The tax code has 16 characters.</source>
@@ -7581,7 +7581,7 @@
     </unit>
     <unit id="5467034716675865689">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:98</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:106</note>
       </notes>
       <segment>
         <source>Too long.</source>
@@ -7589,8 +7589,8 @@
     </unit>
     <unit id="791330019174254259">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:100</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:101</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:108</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:109</note>
       </notes>
       <segment>
         <source>Invalid value.</source>
@@ -7598,15 +7598,24 @@
     </unit>
     <unit id="7102332350443862363">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:115</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:133</note>
       </notes>
       <segment>
         <source>Some fields need your attention.</source>
       </segment>
     </unit>
+    <unit id="6885907068000996853">
+      <notes>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:131</note>
+      </notes>
+      <segment>
+        <source>This code is not valid for this e-mail, has expired or was already used. Check both, or ask for a new invitation.</source>
+      </segment>
+    </unit>
     <unit id="5321104880516030969">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:122</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:138</note>
       </notes>
       <segment>
         <source>Registration failed. Try again.</source>

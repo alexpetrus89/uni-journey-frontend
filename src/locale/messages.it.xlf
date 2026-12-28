@@ -2304,13 +2304,13 @@
         <target>Invita un docente</target>
       </segment>
     </unit>
-    <unit id="6370804946630689619">
+    <unit id="4035531828313437823">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:18,19</note>
       </notes>
       <segment>
-        <source>The professor registers with this code and the same e-mail. The code works once.</source>
-        <target>Il docente si registra con questo codice e la stessa e-mail. Il codice vale una sola volta.</target>
+        <source>We e-mail the professor a link with a personal code. It works once, with this address only.</source>
+        <target>Inviamo al docente un&apos;e-mail con un link e un codice personale. Vale una sola volta e solo per questo indirizzo.</target>
       </segment>
     </unit>
     <unit id="5822923509202704718">
@@ -2341,13 +2341,13 @@
         <target>Crea l&apos;invito</target>
       </segment>
     </unit>
-    <unit id="4072448939026224684">
+    <unit id="2390724371919720529">
       <notes>
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:31,32</note>
       </notes>
       <segment>
-        <source>Code for <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valid until <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</source>
-        <target>Codice per <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valido fino al <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</target>
+        <source>Invitation sent to <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>. If the e-mail doesn&apos;t arrive, pass on this code: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valid until <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</source>
+        <target>Invito inviato a <ph id="0" equiv="INTERPOLATION" disp="{{ inv.email }}"/>. Se l&apos;e-mail non arriva, comunica questo codice: <pc id="1" equivStart="START_TAG_STRONG" equivEnd="CLOSE_TAG_STRONG" type="other" dispStart="&lt;strong class=&quot;code&quot;&gt;" dispEnd="&lt;/strong&gt;"><ph id="2" equiv="INTERPOLATION_1" disp="{{ inv.code }}"/></pc>. Valido fino al <ph id="3" equiv="INTERPOLATION_2" disp="{{ inv.expiresAt.slice(0, 10) }}"/>.</target>
       </segment>
     </unit>
     <unit id="1310802062778524774">
@@ -5740,13 +5740,22 @@
         <target>Gli account amministratore vengono creati da un altro amministratore.</target>
       </segment>
     </unit>
-    <unit id="6697769531979349096">
+    <unit id="6665016807758908722">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:57,58</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:62,63</note>
       </notes>
       <segment>
-        <source>An administrator sends it to you. It works once, with the e-mail it was issued for.</source>
-        <target>Te lo invia un amministratore. Vale una sola volta, con l&apos;e-mail per cui è stato emesso.</target>
+        <source>It&apos;s in the invitation e-mail. It works once, with the address that received it.</source>
+        <target>Lo trovi nell&apos;e-mail di invito. Vale una sola volta, con l&apos;indirizzo che l&apos;ha ricevuta.</target>
+      </segment>
+    </unit>
+    <unit id="6885907068000996853">
+      <notes>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:130</note>
+      </notes>
+      <segment>
+        <source>This code is not valid for this e-mail, has expired or was already used. Check both, or ask for a new invitation.</source>
+        <target>Questo codice non è valido per questa e-mail, è scaduto o è già stato usato. Controlla entrambi oppure chiedi un nuovo invito.</target>
       </segment>
     </unit>
     <unit id="5217039073228924923">

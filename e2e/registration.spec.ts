@@ -33,6 +33,29 @@ test.describe('registration', () => {
     await expectAccessible(page);
   });
 
+  test('an invitation link opens the professor form and a wrong code is refused at once', async ({ page }) => {
+    await page.goto('/registration?invitation=ZZZZ-ZZZZ-ZZZZ');
+    await expect(page.getByRole('button', { name: 'Professor' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByLabel('Invitation code')).toHaveValue('ZZZZ-ZZZZ-ZZZZ');
+
+    const run = Date.now().toString().slice(-6);
+    await page.getByLabel(/^E-mail/).fill(`e2e.prof.${run}@example.com`);
+    await page.getByLabel('First name').fill('Anna');
+    await page.getByLabel('Last name').fill('Verdi');
+    await page.getByLabel('Date of birth').fill('1980-05-06');
+    await page.getByLabel('Tax code').fill(`VRDNNA80E46H${run.slice(0, 3)}X`);
+    await page.getByLabel('Phone').fill('+393331234567');
+    await page.getByLabel('Street address').fill('Via Roma 1');
+    await page.getByLabel('City').fill('Roma');
+    await page.getByLabel('Postcode').fill('00100');
+    await page.getByLabel('Country').selectOption('IT');
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(page.locator('.field__error')).toContainText('This code is not valid for this e-mail');
+    await expect(page.getByLabel('Invitation code')).toBeVisible();
+    await expectAccessible(page);
+  });
+
   test('an unknown activation link is refused and the form stays', async ({ page }) => {
     await page.goto('/activate-account?token=not-a-real-token');
     await page.getByLabel('Password', { exact: true }).fill('E2e#Password2026');

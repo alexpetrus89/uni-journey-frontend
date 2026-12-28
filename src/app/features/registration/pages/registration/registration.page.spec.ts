@@ -5,15 +5,17 @@ import { provideRouter } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
 
 import { CatalogService } from '../../../catalog/services/catalog.service';
+import { RegistrationService } from '../../services/registration.service';
 import { RegistrationPage } from './registration.page';
 
 describe('RegistrationPage', () => {
-  async function render(catalog: Observable<unknown> = of([{ name: 'INGEGNERIA INFORMATICA', graduationClass: 'L-8' }])) {
+  async function render(catalog: Observable<unknown> = of([{ name: 'INGEGNERIA INFORMATICA', graduationClass: 'L-8' }]), invitation?: string) {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
         { provide: CatalogService, useValue: { getCatalog: () => catalog } }],
     });
     const fixture = TestBed.createComponent(RegistrationPage);
+    if (invitation) fixture.componentRef.setInput('invitation', invitation);
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -73,5 +75,32 @@ describe('RegistrationPage', () => {
     expect(page.textContent).toContain('Check your e-mail');
     expect(page.textContent).toContain('New.Student@example.com');
     expect(page.querySelector('form')).toBeNull();
+  });
+
+  it('opens on the professor form with the code of the invitation link', async () => {
+    const { page } = await render(undefined, 'ABCD-EFGH-JKMN');
+
+    expect(page.querySelector<HTMLInputElement>('#invitationCode')!.value).toBe('ABCD-EFGH-JKMN');
+    expect(page.querySelector('#degreeCourse')).toBeNull();
+  });
+
+  it('shows a refused invitation code next to the field and keeps the form', async () => {
+    const { fixture, page } = await render(undefined, 'ABCD-EFGH-JKMN');
+    const values = {
+      username: 'prof@example.com', firstName: 'Anna', lastName: 'Verdi', dob: '1980-05-06', taxCode: 'VRDNNA80E46H501X',
+      phone: '+393331234567', street: 'Via Roma 1', city: 'Roma', zip: '00100', country: 'IT',
+    };
+    Object.entries(values).forEach(([id, value]) => set(page, id, value));
+    // the shape the error interceptor hands to the pages
+    const register = vi.spyOn(TestBed.inject(RegistrationService), 'register').mockReturnValue(
+      throwError(() => ({ status: 400, code: 'INVALID_INVITATION', message: 'x', errors: { invitationCode: 'Invalid or expired invitation code' } })));
+    page.querySelector('form')!.dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(register).toHaveBeenCalledWith(expect.objectContaining({ role: 'PROFESSOR', invitationCode: 'ABCD-EFGH-JKMN' }));
+    const field = page.querySelector('#invitationCode')!.closest('.field')!;
+    expect(field.querySelector('.field__error')!.textContent).toContain('This code is not valid for this e-mail');
+    expect(page.querySelector('[role="alert"]')!.textContent).toContain('Some fields need your attention.');
   });
 });
