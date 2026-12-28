@@ -17,7 +17,10 @@ RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -nam
     -exec gzip -9 -k {} +
 
 # ===== runtime: static files, unprivileged nginx on 8080 =====
-FROM nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+# slim: without the image, XSLT and script modules and the libraries they bring, none of which this
+# server uses. Less code in the image is less to patch (2026-12-28, fixable HIGH and CRITICAL: 16
+# instead of 33).
+FROM nginxinc/nginx-unprivileged:1.31-alpine-slim@sha256:a8cb0f33d51fa107c96fd2bd3a71aaf564ec131e9d2bdf8700944f0ed8b170d7
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 # one build per locale: Italian (default) at /, English at /en/
 COPY --from=build /app/dist/uni-journey-frontend-app/browser/it /usr/share/nginx/html
