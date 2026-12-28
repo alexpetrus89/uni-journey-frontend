@@ -1,9 +1,10 @@
 name: Frontend CI
 
-# A pull request is checked once: a push starts the workflow by itself only on the shared branches.
+# A change is checked on its pull request, and once more when it reaches main (uni-journey-frontend-v2 and main
+# are aligned to the same commit: checking both pushes would run everything twice).
 on:
   push:
-    branches: [main, uni-journey-frontend-v2]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -20,9 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -35,9 +38,22 @@ jobs:
       - run: npx ng test --watch=false --coverage
       - name: Coverage report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: coverage
           path: coverage/
           retention-days: 7
       - run: npx ng build
+
+  # Static checks of the workflows themselves: unpinned actions, template injection, excessive
+  # permissions, caches reachable from a release (zizmor, https://docs.zizmor.sh).
+  workflows:
+    name: Workflow security
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      # pipx is preinstalled on the GitHub Ubuntu runners
+      - run: pipx run zizmor==1.33.1 --offline --min-severity medium .github/

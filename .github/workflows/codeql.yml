@@ -2,7 +2,7 @@ name: CodeQL
 
 on:
   push:
-    branches: [main, uni-journey-frontend-v2, 'feature/**']
+    branches: [main]
   pull_request:
   schedule:
     - cron: '23 4 * * 1'
@@ -10,22 +10,27 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   analyze:
     # CodeQL and its Security tab need code scanning: free on public repositories, GitHub Advanced
-    # Security on private ones. Set the repository variable CODE_SCANNING=true to run it.
-    if: vars.CODE_SCANNING == 'true'
+    # Security on private ones: the job runs by itself when the repository is public (or with the
+    # repository variable CODE_SCANNING=true).
+    if: vars.CODE_SCANNING == 'true' || !github.event.repository.private
     name: Analyze (TypeScript)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: github/codeql-action/init@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4
         with:
           languages: javascript-typescript
           queries: security-extended
-      - uses: github/codeql-action/analyze@v4
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4
         with:
           category: /language:javascript-typescript
