@@ -26,16 +26,17 @@
           @if (fieldError('street'); as e) { <span class="field__error" id="street-error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label i18n for="zipCode">Postcode</label>
-          <input id="zipCode" formControlName="zipCode" autocomplete="postal-code" inputmode="numeric" maxlength="5"
-                 [attr.aria-invalid]="!!fieldError('zipCode')" [attr.aria-describedby]="fieldError('zipCode') ? 'zip-error' : null" />
-          @if (fieldError('zipCode'); as e) { <span class="field__error" id="zip-error">{{ e }}</span> }
+          <label i18n for="city">City</label>
+          <ui-municipality-input #town inputId="city" [city]="form.controls.city" [postcode]="form.controls.zipCode" [country]="form.controls.country"
+                                 [errorId]="fieldError('city') ? 'city-error' : null" />
+          @if (fieldError('city'); as e) { <span class="field__error" id="city-error">{{ e }}</span> }
         </div>
         <div class="field">
-          <label i18n for="city">City</label>
-          <input id="city" formControlName="city" autocomplete="address-level2" maxlength="50"
-                 [attr.aria-invalid]="!!fieldError('city')" [attr.aria-describedby]="fieldError('city') ? 'city-error' : null" />
-          @if (fieldError('city'); as e) { <span class="field__error" id="city-error">{{ e }}</span> }
+          <label i18n for="zipCode">Postcode</label>
+          <input id="zipCode" formControlName="zipCode" autocomplete="postal-code" inputmode="numeric" maxlength="5"
+                 [attr.aria-invalid]="!!fieldError('zipCode')" [attr.aria-describedby]="fieldError('zipCode') ? 'zip-error' : town.postcodeHint() ? 'zip-hint' : null" />
+          @if (fieldError('zipCode'); as e) { <span class="field__error" id="zip-error">{{ e }}</span> }
+          @else if (town.postcodeHint(); as hint) { <span class="field__hint" id="zip-hint">{{ hint }}</span> }
         </div>
         <div class="field">
           <label i18n for="country">Country of residence</label>

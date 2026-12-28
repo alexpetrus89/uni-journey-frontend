@@ -18,9 +18,15 @@ test.describe('registration', () => {
     await page.getByLabel('Tax code').fill(`VRDNNA04E46H${run.slice(0, 3)}X`);
     await page.getByLabel('Phone').fill('+393331234567');
     await page.getByLabel('Street address').fill('Via Roma 1');
-    await page.getByLabel('City').fill('Roma');
-    await page.getByLabel('Postcode').fill('00100');
-    await page.getByLabel('Country').selectOption('IT');
+    // the first letters are enough; the postcode and the country follow from the choice
+    await page.getByLabel('City').pressSequentially('Altam');
+    const suggestion = page.getByRole('listbox', { name: 'Municipalities' }).getByRole('option');
+    await expect(suggestion).toContainText('Altamura');
+    await expectAccessible(page);
+    await suggestion.click();
+    await expect(page.getByLabel('City')).toHaveValue('Altamura');
+    await expect(page.getByLabel('Postcode')).toHaveValue('70022');
+    await expect(page.getByLabel('Country')).toHaveValue('IT');
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page.locator('.alert--success')).toContainText(`Check your e-mail: we sent the next step to ${email}.`);

@@ -5,6 +5,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { valueOf } from '../../../../shared/resource';
@@ -32,7 +33,7 @@ const MESSAGES: Readonly<Record<ContactField, string>> = {
  */
 @Component({
   selector: 'app-my-account',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe, SecondFactorPanelComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe, SecondFactorPanelComponent, MunicipalityInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-account.page.html',
   styleUrl: './my-account.page.scss',

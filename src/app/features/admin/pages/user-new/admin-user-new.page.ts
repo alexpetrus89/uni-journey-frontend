@@ -7,6 +7,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ADMIN_PANELS, AdminPermission } from '../../../../core/session/admin-access.model';
 import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AdminUsersService } from '../../services/admin-users.service';
@@ -16,7 +17,7 @@ type StaffRole = 'PROFESSOR' | 'ADMIN';
 
 @Component({
   selector: 'app-admin-user-new',
-  imports: [ReactiveFormsModule, PageHeaderComponent],
+  imports: [ReactiveFormsModule, PageHeaderComponent, MunicipalityInputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-new.page.html',
 })

@@ -9433,5 +9433,23 @@
         <target>Togli docente</target>
       </segment>
     </unit>
+    <unit id="7404002596740147951">
+      <notes>
+        <note category="location">src/app/shared/municipalities/municipality-input.component.ts:26,27</note>
+      </notes>
+      <segment>
+        <source>Municipalities</source>
+        <target>Comuni</target>
+      </segment>
+    </unit>
+    <unit id="2237075474961947887">
+      <notes>
+        <note category="location">src/app/shared/municipalities/municipality-input.component.ts:79</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="city" disp="m.name"/> has several postcodes, from <ph id="1" equiv="first" disp="m.postcodes[0]"/> to <ph id="2" equiv="last" disp="m.postcodes[m.postcodes.length - 1]"/>. Check the one of your street.</source>
+        <target><ph id="0" equiv="city" disp="m.name"/> ha più CAP, da <ph id="1" equiv="first" disp="m.postcodes[0]"/> a <ph id="2" equiv="last" disp="m.postcodes[m.postcodes.length - 1]"/>. Controlla quello della tua via.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
