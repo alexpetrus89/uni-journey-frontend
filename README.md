@@ -32,7 +32,8 @@ origin as in production, with the security headers and the monitoring tools.
 
 `Dockerfile` builds both locales and serves them with unprivileged nginx on port 8080 (Italian at
 `/`, English at `/en/`, SPA fallback per locale). Pushing a `vX.Y.Z` tag runs
-`.github/workflows/release.yml`, which publishes the image to GHCR.
+`.github/workflows/release.yml`, which scans the image, publishes it to GHCR and signs its provenance.
+How to verify it before running it: `docs/RELEASING.md` in the backend repository.
 
 ## Languages (i18n)
 
