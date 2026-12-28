@@ -9132,15 +9132,15 @@
         <target>Elenco, rimozione e insegnamenti affidati</target>
       </segment>
     </unit>
-    <unit id="4921135029987550552">
+    <unit id="3556633073738817061">
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:48</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:2</note>
         <note category="location">src/app/layout/app-shell/nav.ts:66</note>
       </notes>
       <segment>
-        <source>Course professors</source>
-        <target>Docenti degli insegnamenti</target>
+        <source>Course management</source>
+        <target>Gestione corsi</target>
       </segment>
     </unit>
     <unit id="8586956230632670691">

@@ -45,7 +45,7 @@ export const ADMIN_ROUTES: Routes = [
     path: 'courses',
     canActivate: [adminPermissionGuard('PROFESSORS')],
     loadComponent: () => import('./pages/course-assignments/course-assignments.page').then(m => m.CourseAssignmentsPage),
-    title: $localize`Course professors`,
+    title: $localize`Course management`,
   },
   {
     path: 'message-broker',
