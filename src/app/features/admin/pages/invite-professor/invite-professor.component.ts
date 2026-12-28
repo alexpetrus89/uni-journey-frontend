@@ -6,7 +6,7 @@ import { ProfessorInvitation } from '../../models/admin.model';
 import { AdminUsersService } from '../../services/admin-users.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
-/** Issues the single-use code a professor needs to register on the public form. */
+/** Issues the single-use code a professor needs to register; the backend e-mails it with a link. */
 @Component({
   selector: 'app-invite-professor',
   imports: [ReactiveFormsModule],
@@ -15,7 +15,7 @@ import { localErrorMessage } from '../../../../core/models/error/error-messages'
     <section class="panel" aria-labelledby="invite-title">
       <header>
         <h2 i18n id="invite-title">Invite a professor</h2>
-        <p i18n class="muted">The professor registers with this code and the same e-mail. The code works once.</p>
+        <p i18n class="muted">We e-mail the professor a link with a personal code. It works once, with this address only.</p>
       </header>
       <form class="invite" [formGroup]="form" (ngSubmit)="invite()" novalidate>
         <div class="field">
@@ -28,7 +28,7 @@ import { localErrorMessage } from '../../../../core/models/error/error-messages'
       @if (invitation(); as inv) {
         <div class="alert alert--success" role="status">
           <i class="fa-solid fa-ticket" aria-hidden="true"></i>
-          <span i18n>Code for {{ inv.email }}: <strong class="code">{{ inv.code }}</strong>. Valid until {{ inv.expiresAt.slice(0, 10) }}.</span>
+          <span i18n>Invitation sent to {{ inv.email }}. If the e-mail doesn't arrive, pass on this code: <strong class="code">{{ inv.code }}</strong>. Valid until {{ inv.expiresAt.slice(0, 10) }}.</span>
         </div>
       }
     </section>

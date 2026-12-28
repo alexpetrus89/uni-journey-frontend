@@ -58,8 +58,8 @@
         } @else {
           <div class="field field--wide">
             <label i18n for="invitationCode">Invitation code</label>
-            <input id="invitationCode" formControlName="invitationCode" autocomplete="off" />
-            <span i18n class="field__hint">An administrator sends it to you. It works once, with the e-mail it was issued for.</span>
+            <input id="invitationCode" formControlName="invitationCode" autocomplete="off" class="code" />
+            <span i18n class="field__hint">It's in the invitation e-mail. It works once, with the address that received it.</span>
             @if (fieldError('invitationCode'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
         }
