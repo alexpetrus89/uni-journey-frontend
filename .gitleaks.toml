@@ -1,0 +1,7 @@
+# gitleaks: its default rules, plus the false positives reviewed by hand. One entry per value, with the reason.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Throwaway TOTP key of the end-to-end job: its database lives as long as the job (e2e.yml)"
+regexes = ['''ZTJlLXRocm93YXdheS1rZXktb2YtMzItYnl0ZXMhISE=''']

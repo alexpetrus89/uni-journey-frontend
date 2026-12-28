@@ -57,3 +57,17 @@ jobs:
           persist-credentials: false
       # pipx is preinstalled on the GitHub Ubuntu runners
       - run: pipx run zizmor==1.33.1 --offline --min-severity medium .github/
+
+  # maintenance/security/security-check.ps1, the script developers run.
+  security:
+    name: Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # gitleaks reads every commit
+      - name: gitleaks
+        shell: pwsh
+        run: ./maintenance/security/security-check.ps1

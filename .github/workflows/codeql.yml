@@ -32,5 +32,13 @@ jobs:
           languages: javascript-typescript
           queries: security-extended
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c  # v4
+        id: analyze
         with:
           category: /language:javascript-typescript
+      # The same results in the run's log and summary, readable without opening the Security tab.
+      - name: Findings
+        env:
+          SARIF: ${{ steps.analyze.outputs.sarif-output }}
+        run: |
+          jq -r '.runs[].results[] | "\(.ruleId)  \(.locations[0].physicalLocation | "\(.artifactLocation.uri):\(.region.startLine)")"' "$SARIF"/*.sarif | sort > findings.txt
+          { echo "CodeQL findings: $(wc -l < findings.txt)"; echo '```'; cat findings.txt; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
