@@ -67,6 +67,7 @@ export const API = {
     students:   `${BASE}/students`,
     professors: `${BASE}/professors`,
     admins:     `${BASE}/admins`,
+    courses:    `${BASE}/courses`,
   },
   study_plan: {
     study_plan: `${BASE}/study-plan`,

@@ -62,6 +62,10 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
       ],
     },
     {
+      title: $localize`Teaching`,
+      items: [{ label: $localize`Course professors`, icon: 'fa-person-chalkboard', link: '/user_admin/courses', requires: 'PROFESSORS' }],
+    },
+    {
       title: $localize`System`,
       items: [
         { label: $localize`Blocked IPs`, icon: 'fa-shield-halved', link: '/user_admin/blocked-ips', requires: 'BLOCKED_IPS' },
