@@ -1,0 +1,34 @@
+name: Image scan
+
+# Known vulnerabilities in the image the frontend is served from (the last FROM of the Dockerfile; the
+# build stage never leaves CI). The image does not change, what is known about it does: hence the
+# weekly run. A CRITICAL vulnerability with a fix fails, HIGH ones are only listed: the reasons are in
+# the backend's maintenance/security/README.md.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  pull_request:
+    paths: [Dockerfile, .github/workflows/image-scan.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Runtime image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Trivy
+        env:
+          TRIVY: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+        run: |
+          image=$(awk '$1 == "FROM" { image = $2 } END { print image }' Dockerfile)
+          docker run --rm -v trivy-cache:/root/.cache "$TRIVY" image --quiet --image-src remote \
+            --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL "$image"
+          docker run --rm -v trivy-cache:/root/.cache "$TRIVY" image --quiet --image-src remote \
+            --scanners vuln --ignore-unfixed --severity CRITICAL --exit-code 1 "$image"
