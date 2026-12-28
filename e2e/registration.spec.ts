@@ -20,9 +20,10 @@ test.describe('registration', () => {
     await page.getByLabel('Street address').fill('Via Roma 1');
     // the first letters are enough; the postcode and the country follow from the choice
     await page.getByLabel('City').pressSequentially('Altam');
-    await expect(page.getByRole('option')).toContainText('Altamura');
+    const suggestion = page.getByRole('listbox', { name: 'Municipalities' }).getByRole('option');
+    await expect(suggestion).toContainText('Altamura');
     await expectAccessible(page);
-    await page.getByRole('option').click();
+    await suggestion.click();
     await expect(page.getByLabel('City')).toHaveValue('Altamura');
     await expect(page.getByLabel('Postcode')).toHaveValue('70022');
     await expect(page.getByLabel('Country')).toHaveValue('IT');
