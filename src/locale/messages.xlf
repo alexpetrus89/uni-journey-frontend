@@ -4005,9 +4005,17 @@
         <source>Where you look at everything: dashboards for metrics, a search for logs and the traces of single requests.</source>
       </segment>
     </unit>
-    <unit id="5593367841376407692">
+    <unit id="8164943760641435574">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>Objectives dashboard: how reliable the application is for its users, and how many errors the 28-day objectives still allow.</source>
+      </segment>
+    </unit>
+    <unit id="5593367841376407692">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:37</note>
       </notes>
       <segment>
         <source>University dashboard: students, professors and multi-role accounts, exam bookings, grades, swaps, operations refused and why, sign-ins, late notifications.</source>
@@ -4015,7 +4023,7 @@
     </unit>
     <unit id="7366549775929833383">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:37</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:38</note>
       </notes>
       <segment>
         <source>Observability dashboard: log and error rate per service, CPU, memory and network of each container, JVM heap.</source>
@@ -4023,7 +4031,7 @@
     </unit>
     <unit id="1158960615338047716">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:38</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:39</note>
       </notes>
       <segment>
         <source>Explore → Loki to search the logs, Explore → Prometheus to chart any metric, Explore → Tempo to follow one request (a trace id in a log line opens its trace).</source>
@@ -4031,15 +4039,23 @@
     </unit>
     <unit id="5276538766502776311">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:41</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:42</note>
       </notes>
       <segment>
         <source>Open Grafana</source>
       </segment>
     </unit>
+    <unit id="2474232345765462751">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:44</note>
+      </notes>
+      <segment>
+        <source>Objectives dashboard</source>
+      </segment>
+    </unit>
     <unit id="5100870138130364064">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:43</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:45</note>
       </notes>
       <segment>
         <source>University dashboard</source>
@@ -4047,7 +4063,7 @@
     </unit>
     <unit id="4584110423489624645">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:44</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:46</note>
       </notes>
       <segment>
         <source>Observability dashboard</source>
@@ -4055,7 +4071,7 @@
     </unit>
     <unit id="5936356506403644105">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:45</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:47</note>
       </notes>
       <segment>
         <source>Explore logs</source>
@@ -4063,7 +4079,7 @@
     </unit>
     <unit id="5261646415783891421">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:52</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:54</note>
       </notes>
       <segment>
         <source>Collects the numbers: every 15 seconds it reads the backend metrics, the container statistics, Redis and RabbitMQ.</source>
@@ -4071,7 +4087,7 @@
     </unit>
     <unit id="2148653339095162400">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:54</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:56</note>
       </notes>
       <segment>
         <source>Targets: every source (backend actuator, cAdvisor, Redis, RabbitMQ) should be UP; DOWN means that service is not running.</source>
@@ -4079,7 +4095,7 @@
     </unit>
     <unit id="2473492556852926089">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:55</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:57</note>
       </notes>
       <segment>
         <source>UniJourney metrics: unijourney_commands_seconds (every use case, with outcome and refusal reason), unijourney_accounts, unijourney_outbox_messages.</source>
@@ -4087,7 +4103,7 @@
     </unit>
     <unit id="728237274021071008">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:56</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:58</note>
       </notes>
       <segment>
         <source>Technical metrics: http_server_requests_seconds (latency and status of every endpoint), hikaricp_connections_active, jvm_memory_used_bytes.</source>
@@ -4095,7 +4111,7 @@
     </unit>
     <unit id="7989096455353640936">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:59</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:61</note>
       </notes>
       <segment>
         <source>Open Prometheus</source>
@@ -4103,7 +4119,7 @@
     </unit>
     <unit id="2603620551566373483">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:61</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:63</note>
       </notes>
       <segment>
         <source>Targets</source>
@@ -4111,7 +4127,7 @@
     </unit>
     <unit id="8971778754059967433">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:62</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:64</note>
       </notes>
       <segment>
         <source>Query metrics</source>
@@ -4119,7 +4135,7 @@
     </unit>
     <unit id="1139175193599991052">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:69</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:71</note>
       </notes>
       <segment>
         <source>Gathers the logs: the backend log files and the output of every container, then sends them to Loki.</source>
@@ -4127,7 +4143,7 @@
     </unit>
     <unit id="513319188566152468">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:71</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:73</note>
       </notes>
       <segment>
         <source>The pipeline graph: every component should be healthy.</source>
@@ -4135,7 +4151,7 @@
     </unit>
     <unit id="4483412901438593426">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:72</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:74</note>
       </notes>
       <segment>
         <source>If logs are missing in Grafana, start here: a red component tells which source stopped.</source>
@@ -4143,7 +4159,7 @@
     </unit>
     <unit id="5666483525816810635">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:75</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:77</note>
       </notes>
       <segment>
         <source>Open Alloy</source>
@@ -4151,7 +4167,7 @@
     </unit>
     <unit id="7275381497795773112">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:82</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:84</note>
       </notes>
       <segment>
         <source>Looks inside Kafka: the topics that carry the domain events from the outbox to the notifications, and who reads them.</source>
@@ -4159,7 +4175,7 @@
     </unit>
     <unit id="5758788840996467921">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:84</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:86</note>
       </notes>
       <segment>
         <source>Topic unijourney.domain-events: the events published by the outbox, one message per event.</source>
@@ -4167,7 +4183,7 @@
     </unit>
     <unit id="7143952943159117436">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:85</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:87</note>
       </notes>
       <segment>
         <source>Topic unijourney.domain-events.dlt: events no handler could process. It should stay empty: a message here is a notification that was never delivered.</source>
@@ -4175,7 +4191,7 @@
     </unit>
     <unit id="2563613974567552947">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:86</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:88</note>
       </notes>
       <segment>
         <source>Consumers: the lag of unijourney-domain-events-consumer should stay near zero; if it grows, the backend is not keeping up or is not running.</source>
@@ -4183,7 +4199,7 @@
     </unit>
     <unit id="1911013632538592527">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:89</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:91</note>
       </notes>
       <segment>
         <source>Open Kafka UI</source>
@@ -4191,7 +4207,7 @@
     </unit>
     <unit id="7741102765121622071">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:91</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:93</note>
       </notes>
       <segment>
         <source>Topics</source>
@@ -4199,7 +4215,7 @@
     </unit>
     <unit id="2917033251642125272">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:92</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:94</note>
       </notes>
       <segment>
         <source>Consumers</source>
@@ -4207,7 +4223,7 @@
     </unit>
     <unit id="3161029906078441315">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:99</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:101</note>
       </notes>
       <segment>
         <source>Stores the logs. It has no interface of its own: you search it from Grafana.</source>
@@ -4215,7 +4231,7 @@
     </unit>
     <unit id="1381935300240843772">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:101</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:103</note>
       </notes>
       <segment>
         <source>Backend logs: <ph id="0" equiv="PH" disp="LOGS_QUERY"/> in Grafana Explore.</source>
@@ -4223,7 +4239,7 @@
     </unit>
     <unit id="8955539046539967122">
       <notes>
-        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:102</note>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:104</note>
       </notes>
       <segment>
         <source>Containers: {container=&quot;unijourney-postgres&quot;} (or kafka, redis, nginx...).</source>

@@ -2732,6 +2732,24 @@
         <target>Dove guardi tutto: dashboard per le metriche, ricerca nei log e tracce delle singole richieste.</target>
       </segment>
     </unit>
+    <unit id="8164943760641435574">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:36</note>
+      </notes>
+      <segment>
+        <source>Objectives dashboard: how reliable the application is for its users, and how many errors the 28-day objectives still allow.</source>
+        <target>Dashboard obiettivi: quanto è affidabile l'applicazione per chi la usa e quanti errori sono ancora ammessi dagli obiettivi a 28 giorni.</target>
+      </segment>
+    </unit>
+    <unit id="2474232345765462751">
+      <notes>
+        <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:44</note>
+      </notes>
+      <segment>
+        <source>Objectives dashboard</source>
+        <target>Dashboard obiettivi</target>
+      </segment>
+    </unit>
     <unit id="5593367841376407692">
       <notes>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.model.ts:36</note>
