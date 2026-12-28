@@ -86,4 +86,32 @@ test.describe('administration', () => {
     await panel.getByRole('button', { name: 'Continue' }).click();
     await expect(panel.getByText('Recovery codes left: 10.')).toBeVisible();
   });
+
+  test('leaves a course without professor, then assigns one again', async ({ page }) => {
+    await page.getByRole('link', { name: 'Course professors' }).click();
+    await page.getByLabel('Degree course').selectOption('INGEGNERIA AMBIENTALE');
+    await expect(page).toHaveURL(/degree=INGEGNERIA/);
+    const course = page.locator('.course').first();
+    const professor = course.getByRole('combobox', { name: 'Professor' });
+
+    await course.getByRole('button', { name: /^Change the professor of/ }).click();
+    const before = await professor.inputValue();
+    expect(before).not.toBe('');
+    await expectAccessible(page);
+    await course.getByRole('button', { name: 'Remove professor' }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Remove professor' }).click();
+    await expect(course).toContainText('To assign');
+
+    await page.getByRole('button', { name: 'Without professor' }).click();
+    await expect(page.locator('.course')).toHaveCount(1);
+    await course.getByRole('button', { name: /^Assign a professor to/ }).click();
+    await professor.selectOption(before);
+    await course.getByRole('button', { name: 'Save' }).click();
+    await expect(page.getByText('Every course has its professor')).toBeVisible();
+
+    // it is on the server, not only on the page
+    await page.reload();
+    await expect(page.locator('.course').first()).toBeVisible();
+    await expect(page.getByText('To assign', { exact: true })).toHaveCount(0);
+  });
 });
