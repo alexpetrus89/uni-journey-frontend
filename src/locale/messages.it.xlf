@@ -3704,6 +3704,24 @@
         <target>Non è stato possibile caricare le tue carriere</target>
       </segment>
     </unit>
+    <unit id="3057196930379852644">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:54,55</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Start another master degree</source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-graduation-cap&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Iscriviti a un'altra laurea magistrale</target>
+      </segment>
+    </unit>
+    <unit id="8930732370891316796">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:55,56</note>
+      </notes>
+      <segment>
+        <source>You already hold a master degree, and you can enroll in a different one: you get a new register and a new study plan, and the booklets of your previous careers stay available here.</source>
+        <target>Hai già una laurea magistrale e puoi iscriverti a una diversa: avrai una nuova matricola e un nuovo piano di studi, e i libretti delle carriere precedenti restano consultabili qui.</target>
+      </segment>
+    </unit>
     <unit id="133127440655982894">
       <notes>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:12,13</note>

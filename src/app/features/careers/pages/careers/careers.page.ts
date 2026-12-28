@@ -41,6 +41,9 @@ export class CareersPage {
   protected readonly current = computed(() => currentCareer(this.items()));
   protected readonly previous = computed(() => this.items().filter((career) => !career.current));
   protected readonly canEnroll = computed(() => hasLink(this.loaded(), Rels.ENROLL));
+  /** A master already completed: the enrollment is then in another one, not the step after the bachelor. */
+  protected readonly hasMaster = computed(() =>
+    this.items().some((career) => career.status === 'GRADUATED' && career.degreeCourse?.graduationClass === 'MASTER'));
 
   private readonly catalogService = inject(CatalogService);
   private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
