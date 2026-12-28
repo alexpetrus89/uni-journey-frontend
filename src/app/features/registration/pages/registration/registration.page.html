@@ -105,12 +105,15 @@
         </div>
         <div class="field">
           <label i18n for="city">City</label>
-          <input id="city" formControlName="city" autocomplete="address-level2" />
-          @if (fieldError('city'); as e) { <span class="field__error">{{ e }}</span> }
+          <ui-municipality-input #town inputId="city" [city]="form.controls.city" [postcode]="form.controls.zip" [country]="form.controls.country"
+                                 [errorId]="fieldError('city') ? 'city-error' : null" />
+          @if (fieldError('city'); as e) { <span class="field__error" id="city-error">{{ e }}</span> }
         </div>
         <div class="field">
           <label i18n for="zip">Postcode</label>
-          <input id="zip" formControlName="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" />
+          <input id="zip" formControlName="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"
+                 [attr.aria-describedby]="town.postcodeHint() ? 'zip-hint' : null" />
+          @if (town.postcodeHint(); as hint) { <span class="field__hint" id="zip-hint">{{ hint }}</span> }
           @if (fieldError('zip'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
         <div class="field">

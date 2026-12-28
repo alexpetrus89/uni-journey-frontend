@@ -42,6 +42,12 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`Locked accounts`,
   },
   {
+    path: 'courses',
+    canActivate: [adminPermissionGuard('PROFESSORS')],
+    loadComponent: () => import('./pages/course-assignments/course-assignments.page').then(m => m.CourseAssignmentsPage),
+    title: $localize`Course professors`,
+  },
+  {
     path: 'message-broker',
     canActivate: [adminPermissionGuard('MESSAGE_BROKER')],
     loadComponent: () => import('./pages/message-broker/message-broker.page').then(m => m.MessageBrokerPage),

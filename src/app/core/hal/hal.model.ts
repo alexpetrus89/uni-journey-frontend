@@ -54,6 +54,8 @@ export const Rels = {
   GRADUATE: 'graduate',             // POST
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
+  ASSIGN_PROFESSOR: 'assign-professor',     // PUT (admin, a course or one of its modules)
+  UNASSIGN_PROFESSOR: 'unassign-professor', // DELETE (admin, only when there is a professor)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',
