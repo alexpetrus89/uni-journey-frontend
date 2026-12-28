@@ -4,6 +4,27 @@ const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const { defineConfig } = require('eslint/config');
 
+// Ways around Angular's escaping (cross-site scripting). Angular sanitizes what a template binds; each
+// of these hands a string to the browser as it is. A justified use needs an eslint-disable with the reason.
+const XSS_SINKS = [
+  {
+    selector: 'CallExpression[callee.property.name=/^bypassSecurityTrust/]',
+    message: 'It switches the sanitizer off: bind the value and let Angular sanitize it.',
+  },
+  {
+    selector: 'AssignmentExpression[left.property.name=/^(innerHTML|outerHTML|srcdoc)$/]',
+    message: 'It writes unescaped HTML: use a template binding.',
+  },
+  {
+    selector: 'CallExpression[callee.property.name=/^(insertAdjacentHTML|setHTMLUnsafe|createContextualFragment)$/]',
+    message: 'It writes unescaped HTML: use a template binding.',
+  },
+  {
+    selector: 'CallExpression[callee.object.name="document"][callee.property.name=/^write(ln)?$/]',
+    message: 'It writes unescaped HTML: use a template binding.',
+  },
+];
+
 module.exports = defineConfig(
   {
     files: ['**/*.ts'],
@@ -15,6 +36,10 @@ module.exports = defineConfig(
     ],
     processor: angular.createProcessor(),
     rules: {
+      'no-eval': 'error',
+      'no-implied-eval': 'error',
+      'no-new-func': 'error',
+      'no-restricted-syntax': ['error', ...XSS_SINKS],
       '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: ['app', 'ui'], style: 'camelCase' }],
       '@angular-eslint/component-selector': ['error', { type: 'element', prefix: ['app', 'ui'], style: 'kebab-case' }],
       '@angular-eslint/prefer-on-push-component-change-detection': 'error',

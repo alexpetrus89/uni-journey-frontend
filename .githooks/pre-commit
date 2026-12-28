@@ -1,0 +1,19 @@
+#!/bin/sh
+# gitleaks on the staged changes (enabled by maintenance/security/security-check.ps1 -InstallHook).
+# A secret stopped here never enters the history; once pushed it must be considered stolen.
+# Without Docker the commit goes through with a warning: CI repeats the check on every pull request.
+image="zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+if ! docker info > /dev/null 2>&1; then
+    echo "pre-commit: Docker is not running, secrets not checked (CI will)." >&2
+    exit 0
+fi
+# MSYS_NO_PATHCONV: Git for Windows would rewrite /src into a Windows path
+export MSYS_NO_PATHCONV=1
+root=$(git rev-parse --show-toplevel)
+if ! docker run --rm --network none --memory 512m \
+    -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e "GIT_CONFIG_VALUE_0=*" \
+    -v "$root:/src:ro" "$image" git /src --pre-commit --staged --redact --no-banner; then
+    echo "pre-commit: a secret is staged. Remove it from the file, then git add again." >&2
+    echo "A false positive: maintenance/security/README.md" >&2
+    exit 1
+fi
