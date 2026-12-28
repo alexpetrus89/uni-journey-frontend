@@ -1,0 +1,22 @@
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.degree { flex: 1 1 18rem; max-width: 32rem; }
+
+.list > .course { display: block; }
+.entry { display: flex; align-items: center; gap: var(--space-3); }
+
+.modules {
+  list-style: none; margin: var(--space-3) 0 0; padding: 0 0 0 var(--space-4);
+  border-inline-start: 2px solid var(--color-line);
+  display: grid; gap: var(--space-3);
+}
+
+.editor {
+  display: grid; gap: var(--space-3);
+  margin-top: var(--space-3); padding: var(--space-4);
+  border-radius: var(--radius-md); background: var(--color-surface-sunken);
+}
+
+@media (max-width: 640px) {
+  .entry { flex-wrap: wrap; }
+  .entry .what { flex-basis: 100%; }
+}

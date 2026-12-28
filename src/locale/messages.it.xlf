@@ -6362,15 +6362,6 @@
         <target>Elenco, carriere, laurea, rimozione</target>
       </segment>
     </unit>
-    <unit id="4894380125958969006">
-      <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
-      </notes>
-      <segment>
-        <source>List and removal</source>
-        <target>Elenco e rimozione</target>
-      </segment>
-    </unit>
     <unit id="2954145785792528965">
       <notes>
         <note category="location">src/app/core/session/admin-access.model.ts:36</note>
@@ -9130,6 +9121,316 @@
       <segment>
         <source>The passkey was not accepted. Try again, or choose another way.</source>
         <target>La passkey non è stata accettata. Riprova o scegli un altro modo.</target>
+      </segment>
+    </unit>
+    <unit id="2224231344571737228">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+      </notes>
+      <segment>
+        <source>List, removal and the courses they teach</source>
+        <target>Elenco, rimozione e insegnamenti affidati</target>
+      </segment>
+    </unit>
+    <unit id="4921135029987550552">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:48</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:2</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
+      </notes>
+      <segment>
+        <source>Course professors</source>
+        <target>Docenti degli insegnamenti</target>
+      </segment>
+    </unit>
+    <unit id="8586956230632670691">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Assign professor to course</source>
+        <target>Assegnazione di un docente a un insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="7281409991479836454">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
+      </notes>
+      <segment>
+        <source>Remove professor from course</source>
+        <target>Rimozione di un docente da un insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="7333127881440047564">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Choose who teaches each course. An integrated course has a coordinator and one professor for each module.</source>
+        <target>Scegli chi tiene ogni insegnamento. Un insegnamento integrato ha un coordinatore e un docente per ogni modulo.</target>
+      </segment>
+    </unit>
+    <unit id="7667074064511429092">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:5</note>
+      </notes>
+      <segment>
+        <source>The degree courses couldn&apos;t be loaded</source>
+        <target>Impossibile caricare i corsi di laurea</target>
+      </segment>
+    </unit>
+    <unit id="7266924230108804276">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Courses to show</source>
+        <target>Insegnamenti da mostrare</target>
+      </segment>
+    </unit>
+    <unit id="5749270743673576331">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>All courses</source>
+        <target>Tutti gli insegnamenti</target>
+      </segment>
+    </unit>
+    <unit id="332061427433444493">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Without professor</source>
+        <target>Senza docente</target>
+      </segment>
+    </unit>
+    <unit id="4558661622007174826">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:25</note>
+      </notes>
+      <segment>
+        <source>The courses couldn&apos;t be loaded</source>
+        <target>Impossibile caricare gli insegnamenti</target>
+      </segment>
+    </unit>
+    <unit id="8766592314463591403">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:30</note>
+      </notes>
+      <segment>
+        <source>Professors still to assign</source>
+        <target>Docenti ancora da assegnare</target>
+      </segment>
+    </unit>
+    <unit id="2859476581124672209">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>Every course has its professor</source>
+        <target>Ogni insegnamento ha il suo docente</target>
+      </segment>
+    </unit>
+    <unit id="1073886490951399133">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:58,59</note>
+      </notes>
+      <segment>
+        <source>This degree course has no courses</source>
+        <target>Questo corso di laurea non ha insegnamenti</target>
+      </segment>
+    </unit>
+    <unit id="8771083653394950280">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:72</note>
+      </notes>
+      <segment>
+        <source>Coordinator:</source>
+        <target>Coordinatore:</target>
+      </segment>
+    </unit>
+    <unit id="6460707698673115485">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:75,76</note>
+      </notes>
+      <segment>
+        <source>Professor <ph id="0" equiv="INTERPOLATION" disp="{{ professor.professorCode }}"/>, profile removed</source>
+        <target>Docente <ph id="0" equiv="INTERPOLATION" disp="{{ professor.professorCode }}"/>, profilo rimosso</target>
+      </segment>
+    </unit>
+    <unit id="8470588587707628945">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:76</note>
+      </notes>
+      <segment>
+        <source>nobody</source>
+        <target>nessun docente</target>
+      </segment>
+    </unit>
+    <unit id="3093019413361674495">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:79,80</note>
+      </notes>
+      <segment>
+        <source>To assign</source>
+        <target>Da assegnare</target>
+      </segment>
+    </unit>
+    <unit id="1230154438678955604">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:83</note>
+      </notes>
+      <segment>
+        <source>Change</source>
+        <target>Cambia</target>
+      </segment>
+    </unit>
+    <unit id="584754872792429089">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:83</note>
+      </notes>
+      <segment>
+        <source>Assign</source>
+        <target>Assegna</target>
+      </segment>
+    </unit>
+    <unit id="7668715229214025701">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:88,89</note>
+      </notes>
+      <segment>
+        <source>Professor of <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
+        <target>Docente di <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4722427210256190192">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:92,93</note>
+      </notes>
+      <segment>
+        <source>Choose a professor</source>
+        <target>Scegli un docente</target>
+      </segment>
+    </unit>
+    <unit id="3037083337706671162">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:97,98</note>
+      </notes>
+      <segment>
+        <source>The professors couldn&apos;t be loaded. Reload the page.</source>
+        <target>Impossibile caricare i docenti. Ricarica la pagina.</target>
+      </segment>
+    </unit>
+    <unit id="6462868776984808163">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:98,99</note>
+      </notes>
+      <segment>
+        <source>Exams already scheduled stay with the professor who created them.</source>
+        <target>Gli appelli già fissati restano al docente che li ha creati.</target>
+      </segment>
+    </unit>
+    <unit id="5244263606479908588">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:24</note>
+      </notes>
+      <segment>
+        <source>This professor is also a student with this course in their study plan: they can&apos;t teach it.</source>
+        <target>Questo docente è anche uno studente con questo insegnamento nel piano di studi: non può tenerlo.</target>
+      </segment>
+    </unit>
+    <unit id="5254451991767849556">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:25</note>
+      </notes>
+      <segment>
+        <source>The course or the professor no longer exists. Reload the page.</source>
+        <target>L&apos;insegnamento o il docente non esiste più. Ricarica la pagina.</target>
+      </segment>
+    </unit>
+    <unit id="8234089153213792728">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:106</note>
+      </notes>
+      <segment>
+        <source>Choose a professor.</source>
+        <target>Scegli un docente.</target>
+      </segment>
+    </unit>
+    <unit id="7599525390648236495">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:114</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="professor?.firstName"/> <ph id="1" equiv="PH_1" disp="professor?.lastName"/> now teaches <ph id="2" equiv="PH_2" disp="taught.name"/>.</source>
+        <target><ph id="2" equiv="PH_2" disp="taught.name"/>: il docente ora è <ph id="0" equiv="PH" disp="professor?.firstName"/> <ph id="1" equiv="PH_1" disp="professor?.lastName"/>.</target>
+      </segment>
+    </unit>
+    <unit id="6214011260703308356">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:119</note>
+      </notes>
+      <segment>
+        <source>Leave <ph id="0" equiv="PH" disp="taught.name"/> without a professor?</source>
+        <target>Lasciare <ph id="0" equiv="PH" disp="taught.name"/> senza docente?</target>
+      </segment>
+    </unit>
+    <unit id="1337658610277905321">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:120</note>
+      </notes>
+      <segment>
+        <source>Nobody can schedule new exams for it until you assign another professor. Exams already scheduled stay with the professor who created them.</source>
+        <target>Nessuno potrà fissare nuovi appelli finché non assegni un altro docente. Gli appelli già fissati restano al docente che li ha creati.</target>
+      </segment>
+    </unit>
+    <unit id="8811053940950325328">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:124</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="taught.name"/> has no professor now.</source>
+        <target><ph id="0" equiv="PH" disp="taught.name"/>: ora non c&apos;è nessun docente.</target>
+      </segment>
+    </unit>
+    <unit id="3758404245197763437">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:139</note>
+      </notes>
+      <segment>
+        <source>The professor could not be changed.</source>
+        <target>Impossibile cambiare il docente.</target>
+      </segment>
+    </unit>
+    <unit id="6381465801334106368">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:83</note>
+      </notes>
+      <segment>
+        <source>Change the professor of <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
+        <target>Cambia il docente di <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="2316967543900085065">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:86</note>
+      </notes>
+      <segment>
+        <source>Assign a professor to <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
+        <target>Assegna un docente a <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="6007481294831753148">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:110,112</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:121</note>
+        <note category="meaning">course assignment</note>
+      </notes>
+      <segment>
+        <source>Remove professor</source>
+        <target>Togli docente</target>
       </segment>
     </unit>
   </file>
