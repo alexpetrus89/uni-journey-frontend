@@ -9,7 +9,8 @@ import { CHOOSE_ROLE_URL, needsRoleChoice, needsSecondFactor, SECOND_FACTOR_URL 
 import { SessionStore } from '../../../../core/session/session.store';
 
 const MESSAGES: Partial<Record<ApiError['code'], string>> = {
-  INVALID_CREDENTIALS: $localize`The username or password is not correct.`,
+  // the same words whether or not the sign-in is slowed down: the page must not tell
+  INVALID_CREDENTIALS: $localize`The username or password is not correct. After several wrong attempts, wait a few minutes or use "Forgot password".`,
   TOO_MANY_REQUESTS: $localize`Too many attempts from this device. Wait a few minutes and try again.`,
   CSRF_TOKEN_INVALID: $localize`The page expired. Reload it and sign in again.`,
   SERVICE_UNAVAILABLE: $localize`Sign-in is temporarily unavailable. Try again in a few minutes.`,

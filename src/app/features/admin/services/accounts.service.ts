@@ -47,8 +47,8 @@ export class AccountsService {
     return this.hal.follow<AccountView>(resource, AccountRels.UNLOCK, 'POST');
   }
 
-  /** PUT set-password: policy and history apply; the account is unlocked and the holder notified by e-mail. */
-  setPassword(account: AccountView, password: string): Observable<AccountView> {
-    return this.hal.follow<AccountView>(account, AccountRels.SET_PASSWORD, 'PUT', { password });
+  /** POST reset-password: the password stops working, the sessions end, the holder gets a link by e-mail. */
+  resetPassword(account: AccountView): Observable<AccountView> {
+    return this.hal.follow<AccountView>(account, AccountRels.RESET_PASSWORD, 'POST');
   }
 }

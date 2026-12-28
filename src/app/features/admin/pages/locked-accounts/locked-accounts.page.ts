@@ -15,8 +15,8 @@ import { AccountsService } from '../../services/accounts.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 
 /**
- * /user_admin/locked-accounts: accounts locked by too many wrong passwords, most recent first.
- * "Unlock" follows the item's `unlock` link; "Open" leads to the account, where a new password can be set.
+ * /user_admin/locked-accounts: accounts new devices can't sign in to for now, after too many wrong passwords.
+ * "Unlock" follows the item's `unlock` link; "Open" leads to the account, where a reset link can be sent.
  */
 @Component({
   selector: 'app-locked-accounts',

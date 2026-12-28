@@ -1458,24 +1458,6 @@
         <target>Password valida fino al</target>
       </segment>
     </unit>
-    <unit id="7684281744873439637">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:47,48</note>
-      </notes>
-      <segment>
-        <source>Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</source>
-        <target>Bloccato dopo troppe password errate. Sbloccalo se sai che il titolare ha provato ad accedere, oppure imposta una nuova password e comunicagliela.</target>
-      </segment>
-    </unit>
-    <unit id="6004999339172379211">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:49,50</note>
-      </notes>
-      <segment>
-        <source>The holder can&apos;t sign in until the password is changed: they can use &quot;Forgot password&quot;, or you can set a new one.</source>
-        <target>Il titolare non può accedere finché la password non viene cambiata: può usare &quot;Password dimenticata&quot;, oppure puoi impostarne una nuova tu.</target>
-      </segment>
-    </unit>
     <unit id="3998828915218296135">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:56,57</note>
@@ -1483,24 +1465,6 @@
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock-open&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Unlock account </source>
         <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-lock-open&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sblocca account </target>
-      </segment>
-    </unit>
-    <unit id="6274059437888317215">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:61,62</note>
-      </notes>
-      <segment>
-        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-key&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Set a new password </source>
-        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-key&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Imposta una nuova password </target>
-      </segment>
-    </unit>
-    <unit id="8282309360961339523">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:68,69</note>
-      </notes>
-      <segment>
-        <source>Set a new password</source>
-        <target>Imposta una nuova password</target>
       </segment>
     </unit>
     <unit id="3588415639242079458">
@@ -1532,24 +1496,6 @@
       <segment>
         <source>The two passwords are different.</source>
         <target>Le due password sono diverse.</target>
-      </segment>
-    </unit>
-    <unit id="5322630321084273204">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:79,80</note>
-      </notes>
-      <segment>
-        <source>The account is unlocked and the holder gets an e-mail saying the password was changed. Give them the new password through a safe channel.</source>
-        <target>L&apos;account viene sbloccato e il titolare riceve un&apos;e-mail che lo avvisa del cambio di password. Comunicagli la nuova password attraverso un canale sicuro.</target>
-      </segment>
-    </unit>
-    <unit id="6908429302189588668">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:81</note>
-      </notes>
-      <segment>
-        <source>Set password</source>
-        <target>Imposta la password</target>
       </segment>
     </unit>
     <unit id="2159130950882492111">
@@ -1687,15 +1633,6 @@
         <target>Cambia la tua password dalla pagina di accesso con &quot;Password dimenticata&quot;.</target>
       </segment>
     </unit>
-    <unit id="781589326120513875">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:37</note>
-      </notes>
-      <segment>
-        <source>This password was used recently on this account. Choose a different one.</source>
-        <target>Questa password è stata usata di recente su questo account. Scegline una diversa.</target>
-      </segment>
-    </unit>
     <unit id="3781020984850362761">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:110</note>
@@ -1732,15 +1669,6 @@
       <segment>
         <source>Account unlocked.</source>
         <target>Account sbloccato.</target>
-      </segment>
-    </unit>
-    <unit id="9162301888607842754">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:130</note>
-      </notes>
-      <segment>
-        <source>New password set. The account holder has been notified by e-mail.</source>
-        <target>Nuova password impostata. Il titolare dell&apos;account è stato avvisato via e-mail.</target>
       </segment>
     </unit>
     <unit id="6152352454802083008">
@@ -2371,15 +2299,6 @@
         <target>Impossibile creare l&apos;invito.</target>
       </segment>
     </unit>
-    <unit id="1984666580724135549">
-      <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:3,5</note>
-      </notes>
-      <segment>
-        <source>Accounts are locked after 5 wrong passwords in a row. They stay locked until you unlock them, set a new password, or the holder resets it by e-mail.</source>
-        <target>Gli account vengono bloccati dopo 5 password errate consecutive. Restano bloccati finché non li sblocchi, non imposti una nuova password o il titolare non la reimposta via e-mail.</target>
-      </segment>
-    </unit>
     <unit id="5274909946593647003">
       <notes>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:12</note>
@@ -2432,15 +2351,6 @@
       <segment>
         <source>No locked accounts</source>
         <target>Nessun account bloccato</target>
-      </segment>
-    </unit>
-    <unit id="8307716882340586730">
-      <notes>
-        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:42</note>
-      </notes>
-      <segment>
-        <source>Everyone can sign in.</source>
-        <target>Tutti possono accedere.</target>
       </segment>
     </unit>
     <unit id="8440123349833870088">
@@ -7619,15 +7529,6 @@
         <target>Codice fiscale <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ a.taxCode }}"/></pc></target>
       </segment>
     </unit>
-    <unit id="7870689051450450957">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:24</note>
-      </notes>
-      <segment>
-        <source>Locked</source>
-        <target>Bloccato</target>
-      </segment>
-    </unit>
     <unit id="15539543903423792">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:25</note>
@@ -9476,6 +9377,150 @@
       <segment>
         <source><ph id="0" equiv="city" disp="m.name"/> has several postcodes, from <ph id="1" equiv="first" disp="m.postcodes[0]"/> to <ph id="2" equiv="last" disp="m.postcodes[m.postcodes.length - 1]"/>. Check the one of your street.</source>
         <target><ph id="0" equiv="city" disp="m.name"/> ha più CAP, da <ph id="1" equiv="first" disp="m.postcodes[0]"/> a <ph id="2" equiv="last" disp="m.postcodes[m.postcodes.length - 1]"/>. Controlla quello della tua via.</target>
+      </segment>
+    </unit>
+    <unit id="543667809456510673">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
+      </notes>
+      <segment>
+        <source>Reset account password</source>
+        <target>Password dell&apos;account azzerata</target>
+      </segment>
+    </unit>
+    <unit id="4683243584204579258">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:24</note>
+      </notes>
+      <segment>
+        <source>Locked for now</source>
+        <target>Bloccato per ora</target>
+      </segment>
+    </unit>
+    <unit id="1132604453899068245">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>After too many wrong passwords, new devices can&apos;t sign in with the password until <ph id="0" equiv="INTERPOLATION" disp="{{ s.lockedUntil | date: &apos;medium&apos; }}"/>.</source>
+        <target>Dopo troppe password sbagliate i dispositivi nuovi non possono accedere con la password fino al <ph id="0" equiv="INTERPOLATION" disp="{{ s.lockedUntil | date: &apos;medium&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="700184561106067504">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:45</note>
+      </notes>
+      <segment>
+        <source>After a hundred wrong passwords, new devices can&apos;t sign in until the holder resets the password or you unlock the account.</source>
+        <target>Dopo cento password sbagliate i dispositivi nuovi non possono accedere finché il titolare non reimposta la password o tu non sblocchi l&apos;account.</target>
+      </segment>
+    </unit>
+    <unit id="3377598556538247338">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:47</note>
+      </notes>
+      <segment>
+        <source>The devices the holder already uses are not affected. Unlock it if you know the attempts were theirs.</source>
+        <target>I dispositivi che il titolare usa già non sono toccati. Sblocca l&apos;account se sai che i tentativi erano suoi.</target>
+      </segment>
+    </unit>
+    <unit id="2351571395879236549">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>The holder can&apos;t sign in until the password is changed: they can use &quot;Forgot password&quot;, or you can send them a link.</source>
+        <target>Il titolare non può accedere finché non cambia la password: può usare &quot;Password dimenticata?&quot;, oppure puoi inviargli un link.</target>
+      </segment>
+    </unit>
+    <unit id="454441230014748801">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:62,63</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-envelope&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Send a reset link </source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-envelope&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Invia un link di reimpostazione </target>
+      </segment>
+    </unit>
+    <unit id="7873541681021687999">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:114</note>
+      </notes>
+      <segment>
+        <source>Send a reset link?</source>
+        <target>Inviare un link per la nuova password?</target>
+      </segment>
+    </unit>
+    <unit id="7581455372061047452">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:115</note>
+      </notes>
+      <segment>
+        <source>The current password of <ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> stops working now and their sessions end. They get an e-mail with a link, valid for 24 hours, to choose a new one.</source>
+        <target>La password attuale di <ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> smette subito di funzionare e le sue sessioni finiscono. Riceve un&apos;e-mail con un link, valido 24 ore, per sceglierne una nuova.</target>
+      </segment>
+    </unit>
+    <unit id="5050495160403929537">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:116</note>
+      </notes>
+      <segment>
+        <source>Send a reset link</source>
+        <target>Invia un link di reimpostazione</target>
+      </segment>
+    </unit>
+    <unit id="5886961707442698096">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:119</note>
+      </notes>
+      <segment>
+        <source>Password reset. The holder gets the link by e-mail.</source>
+        <target>Password azzerata. Il titolare riceve il link per e-mail.</target>
+      </segment>
+    </unit>
+    <unit id="5252227708366455905">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>After 5 wrong passwords in a row, new devices can&apos;t sign in to the account for a while: from one minute up to an hour. The devices the holder already uses are not affected.</source>
+        <target>Dopo 5 password sbagliate di fila i dispositivi nuovi non possono accedere all&apos;account per un po&apos;: da un minuto fino a un&apos;ora. I dispositivi che il titolare usa già non sono toccati.</target>
+      </segment>
+    </unit>
+    <unit id="7543828941674233550">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Locked until <ph id="0" equiv="INTERPOLATION" disp="{{ item.lockedUntil | date: &apos;medium&apos; }}"/></source>
+        <target>Bloccato fino al <ph id="0" equiv="INTERPOLATION" disp="{{ item.lockedUntil | date: &apos;medium&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3312459978991143561">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:28</note>
+      </notes>
+      <segment>
+        <source>Locked until the password is reset or you unlock it</source>
+        <target>Bloccato finché la password non viene reimpostata o tu non sblocchi l&apos;account</target>
+      </segment>
+    </unit>
+    <unit id="4406899676952882906">
+      <notes>
+        <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:41,42</note>
+      </notes>
+      <segment>
+        <source>Nobody is held up by wrong passwords right now.</source>
+        <target>Nessuno è rallentato da password sbagliate in questo momento.</target>
+      </segment>
+    </unit>
+    <unit id="6771018983975020373">
+      <notes>
+        <note category="location">src/app/features/login/pages/login/login.page.ts:13</note>
+      </notes>
+      <segment>
+        <source>The username or password is not correct. After several wrong attempts, wait a few minutes or use &quot;Forgot password&quot;.</source>
+        <target>Nome utente o password non corretti. Dopo vari tentativi sbagliati aspetta qualche minuto, oppure usa &quot;Password dimenticata?&quot;.</target>
       </segment>
     </unit>
   </file>

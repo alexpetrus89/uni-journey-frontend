@@ -64,6 +64,7 @@ const ACTION_LABEL: Readonly<Record<string, string>> = {
   RESOLVE_OUTCOME: $localize`Accept or refuse grade`,
   RESTART_APPLICATION: $localize`Restart server`,
   SEND_PASSWORD_RESET: $localize`Request password reset`,
+  RESET_ACCOUNT_PASSWORD: $localize`Reset account password`,
   SET_ACCOUNT_PASSWORD: $localize`Set account password`,
   SHUTDOWN_APPLICATION: $localize`Stop server`,
   START_TOTP_SETUP: $localize`Start authenticator app setup`,

@@ -1,6 +1,6 @@
 <div class="page">
   <ui-page-header i18n-title i18n-description title="Locked accounts"
-                  description="Accounts are locked after 5 wrong passwords in a row. They stay locked until you unlock them, set a new password, or the holder resets it by e-mail." />
+                  description="After 5 wrong passwords in a row, new devices can't sign in to the account for a while: from one minute up to an hour. The devices the holder already uses are not affected." />
 
   @if (error(); as e) {
     <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
@@ -23,6 +23,10 @@
                 <ng-container i18n>{item.failedLoginAttempts, plural, =1 {1 failed attempt} other {{{ item.failedLoginAttempts }} failed attempts}}</ng-container>
                 @if (item.lastFailedLogin) {, <ng-container i18n>the last one on {{ item.lastFailedLogin | date: 'medium' }}</ng-container>}
               </span>
+              <span class="muted small">
+                @if (item.lockedUntil) {<ng-container i18n>Locked until {{ item.lockedUntil | date: 'medium' }}</ng-container>}
+                @else {<ng-container i18n>Locked until the password is reset or you unlock it</ng-container>}
+              </span>
             </span>
             <span class="row-end">
               <a i18n class="btn btn--sm" [routerLink]="['/user_admin/accounts', item.id]"
@@ -34,7 +38,7 @@
             </span>
           </li>
         } @empty {
-          <li><ui-empty-state i18n-title i18n-text icon="fa-lock-open" title="No locked accounts" text="Everyone can sign in." /></li>
+          <li><ui-empty-state i18n-title i18n-text icon="fa-lock-open" title="No locked accounts" text="Nobody is held up by wrong passwords right now." /></li>
         }
       </ul>
     </section>

@@ -23,13 +23,15 @@ export interface AccountView extends HalResource {
   readonly roles: readonly string[];
   readonly student?: { readonly register: string; readonly degreeCourse: string | { readonly name?: string } | null } | null;
   readonly professor?: { readonly professorCode: string } | null;
-  /** Sign-in state. Links `unlock` (POST) and `set-password` (PUT) appear only when allowed. */
+  /** Sign-in state. Links `unlock` (POST) and `reset-password` (POST) appear only when allowed. */
   readonly security?: AccountSecurity | null;
 }
 
 export interface AccountSecurity {
-  /** Locked after too many consecutive wrong passwords; only an unlock or a new password lifts it. */
+  /** Too many wrong passwords in a row: new devices can't sign in with the password for now. */
   readonly locked: boolean;
+  /** When that ends; null if not locked, or if only a reset or an unlock ends it. */
+  readonly lockedUntil: string | null;
   readonly failedLoginAttempts: number;
   readonly lastFailedLogin: string | null;
   readonly passwordExpiresOn: string | null;
@@ -46,11 +48,13 @@ export interface LockedAccount extends HalResource {
   readonly roles: readonly string[];
   readonly failedLoginAttempts: number;
   readonly lastFailedLogin: string | null;
+  /** Null: until the password is reset or the account unlocked. */
+  readonly lockedUntil: string | null;
 }
 
 export const AccountRels = {
   UNLOCK: 'unlock',             // POST
-  SET_PASSWORD: 'set-password', // PUT { password }
+  RESET_PASSWORD: 'reset-password', // POST
 } as const;
 
 /** POST /accounts/{id}/profiles/STUDENT */
