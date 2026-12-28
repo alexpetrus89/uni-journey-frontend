@@ -88,7 +88,7 @@ test.describe('administration', () => {
   });
 
   test('leaves a course without professor, then assigns one again', async ({ page }) => {
-    await page.getByRole('link', { name: 'Course professors' }).click();
+    await page.getByRole('link', { name: 'Course management' }).click();
     await page.getByLabel('Degree course').selectOption('INGEGNERIA AMBIENTALE');
     await expect(page).toHaveURL(/degree=INGEGNERIA/);
     const course = page.locator('.course').first();

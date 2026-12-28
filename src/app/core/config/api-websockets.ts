@@ -2,6 +2,7 @@ export const WS_TOPICS = {
   examScheduled:'/user/topic/exam-scheduled',
   examOutcome:'/user/topic/exam-outcome',
   examAppealScheduled:'/user/topic/exam-appeal-scheduled',
+  courseProfessorChanged:'/user/topic/course-professor-changed',
   facultyNews:'/user/topic/faculty-news',
   passwordReset:'/user/topic/password-reset',
   passwordChanged:'/user/topic/password-changed',
