@@ -63,4 +63,28 @@ describe('NotificationStore', () => {
     http.expectOne(API.notification.read_all).flush([notification]);
     expect(store.items()).toEqual([notification]);
   });
+
+  it('asks for the list again when the live connection comes back, not at the first one', () => {
+    const http = TestBed.inject(HttpTestingController);
+    const internals = store as unknown as { connected(): void };
+
+    internals.connected();
+    http.expectNone(API.notification.read_all);
+
+    internals.connected(); // after a break: what arrived in between is only in the list
+    http.expectOne(API.notification.read_all).flush([notification]);
+    expect(store.items()).toEqual([notification]);
+  });
+
+  it('keeps the notifications already shown when the list cannot be read', () => {
+    const http = TestBed.inject(HttpTestingController);
+    const internals = store as unknown as { connected(): void };
+    store.items.set([notification]);
+
+    internals.connected();
+    internals.connected();
+    http.expectOne(API.notification.read_all).flush(null, { status: 503, statusText: 'Service Unavailable' });
+
+    expect(store.items()).toEqual([notification]);
+  });
 });
