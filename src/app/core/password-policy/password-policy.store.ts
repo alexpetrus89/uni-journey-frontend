@@ -7,11 +7,10 @@ import { API } from '../config/api-endpoints';
 export interface PasswordPolicy {
   readonly minLength: number;
   readonly maxLength: number;
-  readonly specialCharacters: string;
 }
 
 /** Used until the backend answers (and if it can't): keep in step with password-policy.yml. */
-export const FALLBACK_PASSWORD_POLICY: PasswordPolicy = { minLength: 12, maxLength: 64, specialCharacters: '!@#$%^&*()' };
+export const FALLBACK_PASSWORD_POLICY: PasswordPolicy = { minLength: 12, maxLength: 64 };
 
 export interface PasswordRule {
   readonly label: string;
@@ -20,16 +19,11 @@ export interface PasswordRule {
 
 /** Builds the checklist shown under every new-password field. */
 export function passwordRules(policy: PasswordPolicy): readonly PasswordRule[] {
-  const specials = [...policy.specialCharacters];
   return [
     {
       label: $localize`${policy.minLength} to ${policy.maxLength} characters`,
       test: (v) => v.length >= policy.minLength && v.length <= policy.maxLength,
     },
-    { label: $localize`An uppercase letter`, test: (v) => /[A-Z]/.test(v) },
-    { label: $localize`A lowercase letter`, test: (v) => /[a-z]/.test(v) },
-    { label: $localize`A number`, test: (v) => /\d/.test(v) },
-    { label: $localize`A special character: ${specials.join(' ')}`, test: (v) => specials.some((c) => v.includes(c)) },
   ];
 }
 

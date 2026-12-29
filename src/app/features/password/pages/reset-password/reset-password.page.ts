@@ -7,7 +7,7 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { PasswordService } from '../../../../core/services/password/password.service';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
-import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { localErrorMessage, refusedPassword } from '../../../../core/models/error/error-messages';
 
 @Component({
   selector: 'app-reset-password',
@@ -52,7 +52,7 @@ export class ResetPasswordPage {
         this.error.set(
           err?.code === 'PASSWORD_REUSED'
             ? $localize`You used this password recently. Choose a different one.`
-            : (localErrorMessage(err, this.firstPassword()
+            : (refusedPassword(err) ?? localErrorMessage(err, this.firstPassword()
                 ? $localize`The link is invalid or has expired. Use "Forgot password" to get a new one.`
                 : $localize`The link is invalid or has expired. Request a new one.`)),
         );

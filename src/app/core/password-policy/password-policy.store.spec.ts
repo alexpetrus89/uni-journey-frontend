@@ -13,7 +13,7 @@ describe('PasswordPolicyStore', () => {
     const http = TestBed.inject(HttpTestingController);
 
     expect(store.policy()).toEqual(FALLBACK_PASSWORD_POLICY);
-    http.expectOne(API.password.policy).flush({ minLength: 10, maxLength: 20, specialCharacters: '!?' });
+    http.expectOne(API.password.policy).flush({ minLength: 10, maxLength: 20 });
 
     expect(store.policy().minLength).toBe(10);
     expect(store.rules()[0].label).toBe('10 to 20 characters');
@@ -29,17 +29,12 @@ describe('PasswordPolicyStore', () => {
 });
 
 describe('passwordRules', () => {
-  const rules = passwordRules({ minLength: 12, maxLength: 16, specialCharacters: '!@' });
+  const rules = passwordRules({ minLength: 12, maxLength: 16 });
   const passes = (v: string) => rules.map((r) => r.test(v));
 
   it('checks both length bounds', () => {
     expect(passes('Abcdefgh1!')[0]).toBe(false);
     expect(passes('Abcdefghij1!')[0]).toBe(true);
     expect(passes('Abcdefghijklmn1!x')[0]).toBe(false);
-  });
-
-  it('accepts only the configured special characters', () => {
-    expect(passes('Abcdefghij1@')[4]).toBe(true);
-    expect(passes('Abcdefghij1#')[4]).toBe(false);
   });
 });

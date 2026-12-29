@@ -14,14 +14,14 @@ describe('PasswordRulesComponent', () => {
     return fixture;
   }
 
-  it('marks the rules the password meets', () => {
+  it('marks a password that is long enough, whatever its characters', () => {
     const fixture = render('abcdefghijkl');
     const met = fixture.nativeElement.querySelectorAll('li.ok');
-    expect(met.length).toBe(2); // length and lowercase
-    expect(fixture.componentInstance.valid()).toBe(false);
+    expect(met.length).toBe(1); // the length
+    expect(fixture.componentInstance.valid()).toBe(true);
   });
 
-  it('is valid when every rule passes', () => {
-    expect(render('Str0ng!passwrd').componentInstance.valid()).toBe(true);
+  it('is not valid when it is short', () => {
+    expect(render('Str0ng!pass').componentInstance.valid()).toBe(false);
   });
 });

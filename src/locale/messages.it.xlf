@@ -486,33 +486,6 @@
         <target>Da <ph id="0" equiv="PH" disp="policy.minLength"/> a <ph id="1" equiv="PH_1" disp="policy.maxLength"/> caratteri</target>
       </segment>
     </unit>
-    <unit id="2621654057533795438">
-      <notes>
-        <note category="location">src/app/core/password-policy/password-policy.store.ts:29</note>
-      </notes>
-      <segment>
-        <source>An uppercase letter</source>
-        <target>Una lettera maiuscola</target>
-      </segment>
-    </unit>
-    <unit id="3580016528866147604">
-      <notes>
-        <note category="location">src/app/core/password-policy/password-policy.store.ts:30</note>
-      </notes>
-      <segment>
-        <source>A lowercase letter</source>
-        <target>Una lettera minuscola</target>
-      </segment>
-    </unit>
-    <unit id="1639074059269786963">
-      <notes>
-        <note category="location">src/app/core/password-policy/password-policy.store.ts:31</note>
-      </notes>
-      <segment>
-        <source>A number</source>
-        <target>Un numero</target>
-      </segment>
-    </unit>
     <unit id="8842961993937567054">
       <notes>
         <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
@@ -7685,15 +7658,6 @@
         <target>Sblocco di un account</target>
       </segment>
     </unit>
-    <unit id="3394949791025108931">
-      <notes>
-        <note category="location">src/app/core/password-policy/password-policy.store.ts:32</note>
-      </notes>
-      <segment>
-        <source>A special character: <ph id="0" equiv="PH" disp="specials.join(&apos; &apos;)"/></source>
-        <target>Un carattere speciale: <ph id="0" equiv="PH" disp="specials.join(&apos; &apos;)"/></target>
-      </segment>
-    </unit>
     <unit id="7351296317791577978">
       <notes>
         <note category="location">src/app/features/login/pages/login/login.page.html:4,5</note>
@@ -9521,6 +9485,78 @@
       <segment>
         <source>The username or password is not correct. After several wrong attempts, wait a few minutes or use &quot;Forgot password&quot;.</source>
         <target>Nome utente o password non corretti. Dopo vari tentativi sbagliati aspetta qualche minuto, oppure usa &quot;Password dimenticata?&quot;.</target>
+      </segment>
+    </unit>
+    <unit id="4610071016290514240">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:20</note>
+      </notes>
+      <segment>
+        <source>The current password is not correct.</source>
+        <target>La password attuale non è corretta.</target>
+      </segment>
+    </unit>
+    <unit id="8065870978492486706">
+      <notes>
+        <note category="location">src/app/features/account/components/password-panel.component.ts:25</note>
+      </notes>
+      <segment>
+        <source>Change the password</source>
+        <target>Cambia la password</target>
+      </segment>
+    </unit>
+    <unit id="5340498030552368470">
+      <notes>
+        <note category="location">src/app/features/account/components/password-panel.component.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>Current password</source>
+        <target>Password attuale</target>
+      </segment>
+    </unit>
+    <unit id="5945576980736102214">
+      <notes>
+        <note category="location">src/app/features/account/components/password-panel.component.ts:31,32</note>
+      </notes>
+      <segment>
+        <source>You sign in with Google or GitHub, or don&apos;t remember it? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/forgot-password&quot;&gt;" dispEnd="&lt;/a&gt;">Choose one from an e-mail link</pc>.</source>
+        <target>Accedi con Google o GitHub, o non la ricordi? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/forgot-password&quot;&gt;" dispEnd="&lt;/a&gt;">Scegline una dal link in un'e-mail</pc>.</target>
+      </segment>
+    </unit>
+    <unit id="8180387355561740812">
+      <notes>
+        <note category="location">src/app/features/account/components/password-panel.component.ts:93</note>
+      </notes>
+      <segment>
+        <source>Password changed. Sign in with the new one.</source>
+        <target>Password cambiata. Accedi con quella nuova.</target>
+      </segment>
+    </unit>
+    <unit id="8634535292987263575">
+      <notes>
+        <note category="location">src/app/features/account/components/password-panel.component.ts:99</note>
+      </notes>
+      <segment>
+        <source>The password could not be changed.</source>
+        <target>Non è stato possibile cambiare la password.</target>
+      </segment>
+    </unit>
+    <unit id="365884636844844860">
+      <notes>
+        <note category="location">src/app/shared/password-rules/password-rules.component.html:1,2</note>
+      </notes>
+      <segment>
+        <source>A few unrelated words are easy to remember and hard to guess. Common passwords and the name of UniJourney are refused.</source>
+        <target>Alcune parole senza legame tra loro sono facili da ricordare e difficili da indovinare. Le password comuni e il nome di UniJourney sono rifiutati.</target>
+      </segment>
+    </unit>
+    <unit id="5627438655812915913">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:87</note>
+      </notes>
+      <segment>
+        <source>This password is too common, or contains the name of UniJourney. Choose another one.</source>
+        <target>Questa password è troppo comune, o contiene il nome di UniJourney. Scegline un'altra.</target>
       </segment>
     </unit>
   </file>

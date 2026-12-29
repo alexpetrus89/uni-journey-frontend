@@ -149,7 +149,7 @@ export class SessionStore {
     });
     this.set(null);
     this.channel.announce();
-    // the logout deletes the XSRF-TOKEN cookie: get a new one now, so the next sign-in (or
+    // the logout deletes the CSRF cookie: get a new one now, so the next sign-in (or
     // password reset request) is accepted at the first attempt
     await firstValueFrom(this.http.get(API.csrf.csrf)).catch(() => undefined);
   }

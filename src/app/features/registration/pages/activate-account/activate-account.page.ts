@@ -9,7 +9,7 @@ import { PasswordRulesComponent } from '../../../../shared/password-rules/passwo
 import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
-import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { localErrorMessage, refusedPassword } from '../../../../core/models/error/error-messages';
 
 /** Second step of the registration: from the e-mail link the user chooses a password and the account is created. */
 @Component({
@@ -54,7 +54,7 @@ export class ActivateAccountPage {
       error: (err: ApiError) => {
         this.submitting.set(false);
         // a 503 is already on the global banner: no second message here
-        this.error.set(localErrorMessage(err, $localize`The link is invalid or has expired. Register again.`));
+        this.error.set(refusedPassword(err) ?? localErrorMessage(err, $localize`The link is invalid or has expired. Register again.`));
       },
     });
   }

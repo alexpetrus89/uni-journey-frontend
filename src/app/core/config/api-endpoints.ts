@@ -19,6 +19,7 @@ export const API = {
     professorProfile: `${BASE}/me/profiles/professor`,
     account:          `${BASE}/me/account`,
     contact:          `${BASE}/me/account/contact`,
+    password:         `${BASE}/me/password`,
     dataExport:       `${BASE}/me/data-export`,
     adminAccess:      `${BASE}/me/admin-access`,
     secondFactor:     `${BASE}/me/second-factor`,
