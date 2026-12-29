@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, CanActivateFn, provideRouter, RedirectCommand, RouterStateSnapshot, UrlTree } from '@angular/router';
 
+import { OneTimeLink } from '../routing/one-time-link';
 import { landingUrl, SessionUser } from '../session/session.model';
 import { SessionStore } from '../session/session.store';
 import { authGuard } from './auth.guard';
@@ -44,6 +45,16 @@ describe('authGuard', () => {
     expect(((await run(authGuard, null, '/account/become-student')) as UrlTree).toString()).toBe(
       '/login?returnUrl=%2Faccount%2Fbecome-student',
     );
+  });
+
+  it('keeps the code of an invitation link out of the sign-in URL and gives it back once', async () => {
+    const login = await run(authGuard, null, '/account/professor-invitation#invitation=ABCD-EFGH-JKMN');
+    const link = TestBed.inject(OneTimeLink);
+
+    expect(String(login)).toBe('/login?returnUrl=%2Faccount%2Fprofessor-invitation');
+    expect(link.take()).toBe('invitation=ABCD-EFGH-JKMN');
+    expect(link.take()).toBeNull();
+    expect(link.returnUrl('/user_professor/appeals#new-appeal')).toBe('/user_professor/appeals#new-appeal');
   });
 });
 

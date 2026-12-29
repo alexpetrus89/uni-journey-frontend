@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { SessionStore } from '../../../../core/session/session.store';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
@@ -22,8 +23,8 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
   templateUrl: './professor-invitation.page.html',
 })
 export class ProfessorInvitationPage implements OnInit {
-  /** From the invitation e-mail: ?invitation=… (bound by withComponentInputBinding). */
-  readonly invitation = input<string | undefined>();
+  /** From the invitation e-mail: /account/professor-invitation#invitation=… */
+  readonly invitation = oneTimeCode('invitation');
 
   protected readonly session = inject(SessionStore);
   private readonly profiles = inject(MyProfilesService);

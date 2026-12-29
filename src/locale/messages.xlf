@@ -129,7 +129,7 @@
     </unit>
     <unit id="6539689177401636510">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:121</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:124</note>
       </notes>
       <segment>
         <source>Cannot reach the server. Check your connection.</source>
@@ -137,7 +137,7 @@
     </unit>
     <unit id="7967484035994732534">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:144</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:147</note>
       </notes>
       <segment>
         <source>Reload</source>
@@ -145,7 +145,7 @@
     </unit>
     <unit id="7781461956745622604">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:201</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:204</note>
       </notes>
       <segment>
         <source>Network error</source>
@@ -153,7 +153,7 @@
     </unit>
     <unit id="653355330155551756">
       <notes>
-        <note category="location">src/app/core/interceptors/error.interceptor.ts:274</note>
+        <note category="location">src/app/core/interceptors/error.interceptor.ts:277</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="message"/> (ref: <ph id="1" equiv="PH_1" disp="traceId.substring(0, 8)"/>)</source>
@@ -1403,7 +1403,7 @@
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:84</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:71,72</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:78,79</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:103</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:104</note>
       </notes>
       <segment>
         <source>Required.</source>
@@ -1492,7 +1492,7 @@
     <unit id="5504875714975081172">
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:84</note>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:79</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:80</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.ts:101</note>
       </notes>
       <segment>
@@ -1782,7 +1782,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:24</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:117</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:23</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:24</note>
       </notes>
       <segment>
         <source>The postcode has 5 digits.</source>
@@ -1808,7 +1808,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:27</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:116</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:24</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:25</note>
       </notes>
       <segment>
         <source>Use 7 to 15 digits, optionally starting with +.</source>
@@ -1921,7 +1921,7 @@
     </unit>
     <unit id="8330302409258361317">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:13</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:14</note>
       </notes>
       <segment>
         <source>This invitation code is not valid for your e-mail, or it was already used.</source>
@@ -1929,7 +1929,7 @@
     </unit>
     <unit id="2384399447510922167">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:14</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:15</note>
       </notes>
       <segment>
         <source>Your account already has a professor profile.</source>
@@ -1937,7 +1937,7 @@
     </unit>
     <unit id="902895915646787593">
       <notes>
-        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:67</note>
+        <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:68</note>
       </notes>
       <segment>
         <source>The professor profile could not be created.</source>
@@ -3978,7 +3978,7 @@
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:112</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:23,24</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:104</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:105</note>
       </notes>
       <segment>
         <source>Enter a valid e-mail address.</source>
@@ -6875,7 +6875,7 @@
     </unit>
     <unit id="6376365484950350727">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:53</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:54</note>
       </notes>
       <segment>
         <source>You used this password recently. Choose a different one.</source>
@@ -6883,7 +6883,7 @@
     </unit>
     <unit id="5173505805170216974">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:55</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:56</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Use &quot;Forgot password&quot; to get a new one.</source>
@@ -6891,7 +6891,7 @@
     </unit>
     <unit id="7114173598428002051">
       <notes>
-        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:56</note>
+        <note category="location">src/app/features/password/pages/reset-password/reset-password.page.ts:57</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Request a new one.</source>
@@ -7495,7 +7495,7 @@
     </unit>
     <unit id="1994992636424561057">
       <notes>
-        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:56</note>
+        <note category="location">src/app/features/registration/pages/activate-account/activate-account.page.ts:57</note>
       </notes>
       <segment>
         <source>The link is invalid or has expired. Register again.</source>
@@ -7623,7 +7623,7 @@
     </unit>
     <unit id="6002319401370573399">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:106</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
       </notes>
       <segment>
         <source>The tax code has 16 characters.</source>
@@ -7631,7 +7631,7 @@
     </unit>
     <unit id="5467034716675865689">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:106</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
       </notes>
       <segment>
         <source>Too long.</source>
@@ -7639,8 +7639,8 @@
     </unit>
     <unit id="791330019174254259">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:108</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.ts:109</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:110</note>
       </notes>
       <segment>
         <source>Invalid value.</source>
@@ -7648,8 +7648,8 @@
     </unit>
     <unit id="7102332350443862363">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:115</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:133</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:116</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:134</note>
       </notes>
       <segment>
         <source>Some fields need your attention.</source>
@@ -7657,7 +7657,7 @@
     </unit>
     <unit id="6885907068000996853">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:131</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:132</note>
       </notes>
       <segment>
         <source>This code is not valid for this e-mail, has expired or was already used. Check both, or ask for a new invitation.</source>
@@ -7665,7 +7665,7 @@
     </unit>
     <unit id="5321104880516030969">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:138</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:139</note>
       </notes>
       <segment>
         <source>Registration failed. Try again.</source>

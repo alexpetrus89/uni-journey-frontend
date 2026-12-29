@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationResponse } from '../../../../core/models/registration/registration-response.model';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
+import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
@@ -21,8 +22,8 @@ import { localErrorMessage } from '../../../../core/models/error/error-messages'
 export class ActivateAccountPage {
   private readonly registration = inject(RegistrationService);
 
-  /** From the e-mail link: /activate-account?token=… (bound by withComponentInputBinding). */
-  readonly token = input<string | undefined>();
+  /** From the e-mail link: /activate-account#token=… */
+  readonly token = oneTimeCode('token');
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     password: ['', Validators.required],

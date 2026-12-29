@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
+import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { PasswordService } from '../../../../core/services/password/password.service';
 import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
@@ -18,8 +19,8 @@ import { localErrorMessage } from '../../../../core/models/error/error-messages'
 export class ResetPasswordPage {
   private readonly passwords = inject(PasswordService);
 
-  /** From the e-mail link: /reset-password?token=… (bound by withComponentInputBinding). */
-  readonly token = input<string | undefined>();
+  /** From the e-mail link: /reset-password#token=… */
+  readonly token = oneTimeCode('token');
   /** ?setup=1: first password of an account created by an administrator (same token, same API). */
   readonly setup = input<string | undefined>();
   protected readonly firstPassword = computed(() => this.setup() === '1');
