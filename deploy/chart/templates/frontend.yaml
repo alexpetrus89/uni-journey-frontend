@@ -2,7 +2,6 @@
 app.kubernetes.io/name: frontend
 app.kubernetes.io/part-of: unijourney
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
 {{- end -}}
 # One release per namespace: the Service is simply "frontend", the name the backend's chart looks for
 apiVersion: v1
@@ -50,6 +49,8 @@ spec:
           ports:
             - { name: http, containerPort: 8080 }
           resources: {{- toYaml .Values.resources | nindent 12 }}
+          # On its way out it goes on answering for a moment: whoever sends the requests learns a little later that it is leaving
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }
           readinessProbe:
             httpGet: { path: /, port: http }
             periodSeconds: 5
