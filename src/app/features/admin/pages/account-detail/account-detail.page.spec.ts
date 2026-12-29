@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
+import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { AccountView } from '../../models/account.model';
 import { AccountDetailPage } from './account-detail.page';
@@ -14,10 +15,10 @@ function account(locked: boolean): AccountView {
   return {
     id: 'u-1', username: 'mario.rossi@example.com', firstName: 'Mario', lastName: 'Rossi', taxCode: 'RSSMRA80E15H501Z',
     roles: ['ROLE_STUDENT'], student: { register: '100001', degreeCourse: 'INGEGNERIA INFORMATICA' },
-    security: { locked, failedLoginAttempts: locked ? 5 : 0, lastFailedLogin: null, passwordExpiresOn: '2027-03-01', passwordExpired: false },
+    security: { locked, lockedUntil: locked ? '2026-12-03T09:01:00Z' : null, failedLoginAttempts: locked ? 5 : 0, lastFailedLogin: null, passwordExpiresOn: '2027-03-01', passwordExpired: false },
     _links: {
       self: { href: BASE },
-      'set-password': { href: `${BASE}/password` },
+      'reset-password': { href: `${BASE}/password-reset` },
       ...(locked ? { unlock: { href: `${BASE}/unlock` } } : {}),
     },
   };
@@ -27,7 +28,8 @@ describe('AccountDetailPage sign-in panel', () => {
   async function render(view: AccountView) {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
-        { provide: CatalogService, useValue: { getCatalog: () => of([]) } }],
+        { provide: CatalogService, useValue: { getCatalog: () => of([]) } },
+        { provide: ConfirmService, useValue: { confirm: () => Promise.resolve(true) } }],
     });
     const fixture = TestBed.createComponent(AccountDetailPage);
     fixture.componentRef.setInput('id', 'u-1');
@@ -48,36 +50,30 @@ describe('AccountDetailPage sign-in panel', () => {
     return [...page.querySelectorAll('section[aria-labelledby="security-title"] button')].map((b) => b.textContent!.trim());
   }
 
-  it('shows the lock and offers unlock and a new password', async () => {
+  it('shows the lock and offers unlock and a reset link', async () => {
     const { page } = await render(account(true));
 
-    expect(page.textContent).toContain('Locked');
-    expect(buttons(page)).toEqual(['Unlock account', 'Set a new password']);
+    expect(page.textContent).toContain('Locked for now');
+    expect(page.textContent).toMatch(/until .*2026/);
+    expect(buttons(page)).toEqual(['Unlock account', 'Send a reset link']);
   });
 
   it('offers no unlock on an account that can sign in', async () => {
     const { page } = await render(account(false));
 
     expect(page.textContent).toContain('Can sign in');
-    expect(buttons(page)).toEqual(['Set a new password']);
+    expect(buttons(page)).toEqual(['Send a reset link']);
   });
 
-  it('sends the new password with PUT on the set-password link', async () => {
+  it('asks for the reset with POST and no password: the holder chooses it from the e-mail', async () => {
     const { fixture, http, page } = await render(account(true));
     (page.querySelectorAll('section[aria-labelledby="security-title"] button')[1] as HTMLButtonElement).click();
-    fixture.detectChanges();
+    await fixture.whenStable();
 
-    for (const id of ['new-password', 'confirm-password']) {
-      const input = page.querySelector(`#${id}`) as HTMLInputElement;
-      input.value = 'N3w!Password-2026';
-      input.dispatchEvent(new Event('input'));
-    }
-    fixture.detectChanges();
-    (page.querySelector('form[aria-label="Set a new password"]') as HTMLFormElement).dispatchEvent(new Event('submit'));
-
-    const req = http.expectOne('/api/v1/accounts/u-1/password');
-    expect(req.request.method).toBe('PUT');
-    expect(req.request.body).toEqual({ password: 'N3w!Password-2026' });
+    const req = http.expectOne('/api/v1/accounts/u-1/password-reset');
+    expect(req.request.method).toBe('POST');
+    expect(req.request.body).toEqual({});
+    expect(page.querySelector('input[type="password"]')).toBeNull();
   });
 
   it('offers the profile actions the backend links, ADMIN included', async () => {

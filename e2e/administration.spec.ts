@@ -72,6 +72,20 @@ test.describe('administration', () => {
     await expect(page).toHaveURL(/\/user_admin\/accounts\//);
   });
 
+  test('an admin starts a password reset and never types a password', async ({ page }) => {
+    await page.goto('/user_admin/users/students');
+    await page.getByRole('listitem').filter({ hasText: '100007' }).getByRole('link', { name: /^Profiles of / }).click();
+    await page.getByRole('button', { name: 'Send a reset link' }).click();
+
+    const dialog = page.getByRole('alertdialog');
+    await expect(dialog).toContainText('stops working now');
+    await expectAccessible(page);
+    await expect(page.locator('input[type="password"]')).toHaveCount(0);
+    // stops here: confirming would void the password of a seeded account
+    await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect(dialog).toHaveCount(0);
+  });
+
   test('my account shows the second factor and replaces the recovery codes', async ({ page }) => {
     await page.getByRole('link', { name: 'My account' }).click();
     const panel = page.getByRole('region', { name: 'Two-step verification' });

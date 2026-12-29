@@ -21,7 +21,7 @@
           <div class="main-number">
             <dt i18n>Tax code <span class="code">{{ a.taxCode }}</span></dt>
             <dd class="words">
-              @if (s.locked) {<ng-container i18n>Locked</ng-container>}
+              @if (s.locked) {<ng-container i18n>Locked for now</ng-container>}
               @else if (s.passwordExpired) {<ng-container i18n>Password expired</ng-container>}
               @else {<ng-container i18n>Can sign in</ng-container>}
             </dd>
@@ -38,44 +38,31 @@
         </p>
 
         @if (s.locked) {
-          <p i18n class="muted">Locked after too many wrong passwords. Unlock it if you know the holder tried to sign in, or set a new password and send it to them.</p>
+          <p class="muted">
+            @if (s.lockedUntil) {
+              <ng-container i18n>After too many wrong passwords, new devices can't sign in with the password until {{ s.lockedUntil | date: 'medium' }}.</ng-container>
+            } @else {
+              <ng-container i18n>After a hundred wrong passwords, new devices can't sign in until the holder resets the password or you unlock the account.</ng-container>
+            }
+          </p>
+          <p i18n class="muted">The devices the holder already uses are not affected. Unlock it if you know the attempts were theirs.</p>
         } @else if (s.passwordExpired) {
-          <p i18n class="muted">The holder can't sign in until the password is changed: they can use "Forgot password", or you can set a new one.</p>
+          <p i18n class="muted">The holder can't sign in until the password is changed: they can use "Forgot password", or you can send them a link.</p>
         }
 
-        @if (canUnlock(a) || canSetPassword(a)) {
+        @if (canUnlock(a) || canResetPassword(a)) {
           <div class="cluster">
             @if (canUnlock(a)) {
               <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="securityBusy()" (click)="unlock(a)">
                 <i class="fa-solid fa-lock-open" aria-hidden="true"></i> Unlock account
               </button>
             }
-            @if (canSetPassword(a) && !settingPassword()) {
-              <button i18n class="btn btn--sm" type="button" [disabled]="securityBusy()" (click)="openPasswordForm()">
-                <i class="fa-solid fa-key" aria-hidden="true"></i> Set a new password
+            @if (canResetPassword(a)) {
+              <button i18n class="btn btn--sm" type="button" [disabled]="securityBusy()" (click)="resetPassword(a)">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i> Send a reset link
               </button>
             }
           </div>
-        }
-
-        @if (settingPassword()) {
-          <form i18n-aria-label class="form-grid" [formGroup]="passwordForm" (ngSubmit)="submitPassword(a)" novalidate aria-label="Set a new password">
-            <div class="field">
-              <label i18n for="new-password">New password</label>
-              <input id="new-password" type="password" formControlName="password" autocomplete="new-password" aria-describedby="new-password-rules" required />
-              <app-password-rules id="new-password-rules" [value]="newPassword()" />
-            </div>
-            <div class="field">
-              <label i18n for="confirm-password">Repeat the new password</label>
-              <input id="confirm-password" type="password" formControlName="confirm" autocomplete="new-password" required />
-              @if (mismatch()) { <span i18n class="field__error">The two passwords are different.</span> }
-            </div>
-            <p i18n class="muted">The account is unlocked and the holder gets an e-mail saying the password was changed. Give them the new password through a safe channel.</p>
-            <div class="form-actions">
-              <button class="btn btn--primary" type="submit" [disabled]="securityBusy()">@if (securityBusy()) {<ng-container i18n>Saving…</ng-container>} @else {<ng-container i18n>Set password</ng-container>}</button>
-              <button i18n class="btn btn--ghost" type="button" (click)="settingPassword.set(false)">Cancel</button>
-            </div>
-          </form>
         }
 
         @if (securityError(); as e) {

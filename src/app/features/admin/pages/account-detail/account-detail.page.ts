@@ -1,11 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal, viewChild } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { hasLink } from '../../../../core/hal/hal.model';
 import { ApiError } from '../../../../core/models/error/api-error.model';
-import { PasswordRulesComponent } from '../../../../shared/password-rules/password-rules.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
@@ -36,7 +35,6 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
 
 const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
   SELF_ACTION_FORBIDDEN: $localize`Change your own password from the sign-in page with "Forgot password".`,
-  PASSWORD_REUSED: $localize`This password was used recently on this account. Choose a different one.`,
 };
 
 /**
@@ -45,7 +43,7 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, PasswordRulesComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
@@ -89,24 +87,15 @@ export class AccountDetailPage {
 
   // --- sign-in security ---------------------------------------------------------------------
 
-  protected readonly settingPassword = signal(false);
   protected readonly securityBusy = signal(false);
   protected readonly securityError = signal<string | null>(null);
-  protected readonly passwordForm = inject(NonNullableFormBuilder).group({
-    password: ['', Validators.required],
-    confirm: ['', Validators.required],
-  });
-  private readonly passwordValue = toSignal(this.passwordForm.valueChanges, { initialValue: this.passwordForm.getRawValue() });
-  protected readonly newPassword = computed(() => this.passwordValue().password ?? '');
-  protected readonly mismatch = computed(() => !!this.passwordValue().confirm && this.passwordValue().confirm !== this.passwordValue().password);
-  private readonly passwordRules = viewChild(PasswordRulesComponent);
 
   protected canUnlock(account: AccountView): boolean {
     return hasLink(account, AccountRels.UNLOCK);
   }
 
-  protected canSetPassword(account: AccountView): boolean {
-    return hasLink(account, AccountRels.SET_PASSWORD);
+  protected canResetPassword(account: AccountView): boolean {
+    return hasLink(account, AccountRels.RESET_PASSWORD);
   }
 
   protected async unlock(account: AccountView): Promise<void> {
@@ -119,25 +108,18 @@ export class AccountDetailPage {
     this.runSecurity(this.accounts.unlock(account), $localize`Account unlocked.`);
   }
 
-  protected openPasswordForm(): void {
-    this.securityError.set(null);
-    this.passwordForm.reset();
-    this.settingPassword.set(true);
-  }
-
-  protected submitPassword(account: AccountView): void {
-    const rulesOk = this.passwordRules()?.valid() ?? true;
-    if (this.passwordForm.invalid || !rulesOk || this.mismatch()) {
-      this.passwordForm.markAllAsTouched();
-      return;
-    }
-    this.runSecurity(this.accounts.setPassword(account, this.passwordForm.getRawValue().password), $localize`New password set. The account holder has been notified by e-mail.`, () => {
-      this.settingPassword.set(false);
-      this.passwordForm.reset();
+  /** The administrator neither chooses nor sees the password: the holder gets a link by e-mail. */
+  protected async resetPassword(account: AccountView): Promise<void> {
+    const ok = await this.confirm.confirm({
+      title: $localize`Send a reset link?`,
+      message: $localize`The current password of ${account.firstName} ${account.lastName} stops working now and their sessions end. They get an e-mail with a link, valid for 24 hours, to choose a new one.`,
+      confirmLabel: $localize`Send a reset link`,
     });
+    if (!ok) return;
+    this.runSecurity(this.accounts.resetPassword(account), $localize`Password reset. The holder gets the link by e-mail.`);
   }
 
-  private runSecurity(call: ReturnType<AccountsService['get']>, success: string, after?: () => void): void {
+  private runSecurity(call: ReturnType<AccountsService['get']>, success: string): void {
     this.securityError.set(null);
     this.securityBusy.set(true);
     call.subscribe({
@@ -145,7 +127,6 @@ export class AccountDetailPage {
         this.securityBusy.set(false);
         this.account.set(updated);
         this.toast.success(success);
-        after?.();
       },
       error: (err: ApiError) => {
         this.securityBusy.set(false);
