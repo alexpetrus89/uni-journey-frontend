@@ -1,0 +1,68 @@
+name: Charts
+
+# The Helm charts of both repositories, installed in a throwaway cluster, bring up an application that
+# answers: page, sign-in, database (uni-journey-backend, deploy/chart/check.sh). Images built here, as they are
+# in this change.
+on:
+  pull_request:
+    paths:
+      - 'deploy/**'
+      - 'docker/**'
+      - 'Dockerfile'
+      - '.github/workflows/chart.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chart-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  install:
+    name: Install in a cluster
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+          path: frontend
+
+      # the branch with the same name, for a change that spans both repositories, or the working branch
+      - name: Get the backend
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          remote=https://github.com/alexpetrus89/uni-journey-backend
+          git ls-remote --exit-code --heads "$remote" "$BRANCH" > /dev/null || BRANCH=uni-journey-backend-v2
+          echo "backend: $BRANCH"
+          git clone --quiet --depth 1 --branch "$BRANCH" "$remote" backend
+
+      - name: Images
+        run: |
+          docker build --quiet --tag uj-backend:check backend & backend=$!
+          docker build --quiet --tag uj-frontend:check frontend & frontend=$!
+          docker build --quiet --tag uj-edge:check backend/docker/nginx
+          # one at a time: "wait" with two would report only the last failure
+          wait $backend
+          wait $frontend
+
+      - name: Cluster
+        shell: pwsh
+        run: ./backend/deploy/cluster/cluster.ps1 up
+
+      - name: Bring the images into the cluster
+        run: backend/deploy/cluster/bin/k3d-* image import --cluster unijourney uj-backend:check uj-frontend:check uj-edge:check
+
+      - name: Install and check
+        env:
+          BACKEND_IMAGE: uj-backend:check
+          EDGE_IMAGE: uj-edge:check
+          FRONTEND_IMAGE: uj-frontend:check
+        run: |
+          helm version --short
+          helm lint --strict frontend/deploy/chart --set image=x
+          helm lint --strict backend/deploy/chart -f backend/deploy/chart/ci/values.yaml --set backend.image=x,edge.image=x
+          backend/deploy/chart/check.sh frontend
