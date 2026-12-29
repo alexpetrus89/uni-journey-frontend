@@ -6,6 +6,7 @@ import { API } from '../config/api-endpoints';
 import { ApiError, ErrorCode, ProblemDetail } from '../models/error/api-error.model';
 import { messageForCode } from '../models/error/error-messages';
 import { HANDLES_ERRORS_LOCALLY } from './error-context';
+import { OneTimeLink } from '../routing/one-time-link';
 import { safeReturnUrl } from '../routing/safe-return-url';
 import { ClientErrorReporter } from '../services/error/client-error-reporter.service';
 import { ErrorService } from '../services/error/error.service';
@@ -33,6 +34,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const context: Deps = {
     errorService: inject(ErrorService),
     router: inject(Router),
+    link: inject(OneTimeLink),
     reporter: inject(ClientErrorReporter),
     session: inject(SessionStore),
     http: inject(HttpClient),
@@ -45,6 +47,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 interface Deps {
   readonly errorService: ErrorService;
   readonly router: Router;
+  readonly link: OneTimeLink;
   readonly reporter: ClientErrorReporter;
   readonly session: SessionStore;
   readonly http: HttpClient;
@@ -102,7 +105,7 @@ async function askSecondFactor(injector: Injector): Promise<boolean> {
 
 /** Global reaction to the error; true when the user has already been told (banner or redirect). */
 function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Deps): boolean {
-  const { errorService, router, reporter, session } = deps;
+  const { errorService, router, link, reporter, session } = deps;
 
   // server failures and unreachable server: worth knowing even if the user doesn't tell us
   if (apiError.status === 0 || apiError.status >= 500) {
@@ -128,7 +131,7 @@ function handleGlobally(apiError: ApiError, req: HttpRequest<unknown>, deps: Dep
         // the session is gone on the backend: forget the cached user too, otherwise the
         // guest guard on /login would send the user straight back to the (stale) home
         session.clear();
-        const returnUrl = router.url === '/' ? null : safeReturnUrl(router.url);
+        const returnUrl = router.url === '/' ? null : safeReturnUrl(link.returnUrl(router.url));
         router.navigateByUrl(router.createUrlTree(['/login'], { queryParams: returnUrl ? { returnUrl } : {} }));
         return true;
       }

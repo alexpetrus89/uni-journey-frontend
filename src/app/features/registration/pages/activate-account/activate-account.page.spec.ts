@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 
 import { PasswordPolicyStore } from '../../../../core/password-policy/password-policy.store';
 import { ActivateAccountPage } from './activate-account.page';
@@ -10,12 +11,10 @@ import { ActivateAccountPage } from './activate-account.page';
 describe('ActivateAccountPage', () => {
   async function render(token: string | undefined) {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: 'activate', component: ActivateAccountPage }]),
         { provide: PasswordPolicyStore, useValue: { rules: signal([]) } }],
     });
-    const fixture = TestBed.createComponent(ActivateAccountPage);
-    fixture.componentRef.setInput('token', token);
-    fixture.detectChanges();
+    const { fixture } = await RouterTestingHarness.create('/activate' + (token ? `#token=${token}` : ''));
     await fixture.whenStable();
     return { fixture, http: TestBed.inject(HttpTestingController), page: fixture.nativeElement as HTMLElement };
   }

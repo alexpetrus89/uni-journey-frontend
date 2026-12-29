@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { Observable, of, throwError } from 'rxjs';
 
 import { CatalogService } from '../../../catalog/services/catalog.service';
@@ -11,12 +12,10 @@ import { RegistrationPage } from './registration.page';
 describe('RegistrationPage', () => {
   async function render(catalog: Observable<unknown> = of([{ name: 'INGEGNERIA INFORMATICA', graduationClass: 'L-8' }]), invitation?: string) {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: 'registration', component: RegistrationPage }]),
         { provide: CatalogService, useValue: { getCatalog: () => catalog } }],
     });
-    const fixture = TestBed.createComponent(RegistrationPage);
-    if (invitation) fixture.componentRef.setInput('invitation', invitation);
-    fixture.detectChanges();
+    const { fixture } = await RouterTestingHarness.create('/registration' + (invitation ? `#invitation=${invitation}` : ''));
     await fixture.whenStable();
     fixture.detectChanges();
     return { fixture, http: TestBed.inject(HttpTestingController), page: fixture.nativeElement as HTMLElement };

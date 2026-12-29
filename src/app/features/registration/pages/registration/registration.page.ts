@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { startWith } from 'rxjs';
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { RegistrationRequest } from '../../../../core/models/registration/registration-request.model';
+import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
@@ -35,8 +36,8 @@ export class RegistrationPage implements OnInit {
   private readonly registration = inject(RegistrationService);
   private readonly countriesService = inject(CountriesService);
 
-  /** From the invitation e-mail: /registration?invitation=… (bound by withComponentInputBinding). */
-  readonly invitation = input<string | undefined>();
+  /** From the invitation e-mail: /registration#invitation=… */
+  readonly invitation = oneTimeCode('invitation');
 
   protected readonly providers = API.auth;
   protected readonly countries = this.countriesService.getCountries();

@@ -34,7 +34,7 @@ test.describe('registration', () => {
   });
 
   test('an invitation link opens the professor form and a wrong code is refused at once', async ({ page }) => {
-    await page.goto('/registration?invitation=ZZZZ-ZZZZ-ZZZZ');
+    await page.goto('/registration#invitation=ZZZZ-ZZZZ-ZZZZ');
     await expect(page.getByRole('button', { name: 'Professor' })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByLabel('Invitation code')).toHaveValue('ZZZZ-ZZZZ-ZZZZ');
 
@@ -57,13 +57,37 @@ test.describe('registration', () => {
   });
 
   test('an unknown activation link is refused and the form stays', async ({ page }) => {
-    await page.goto('/activate-account?token=not-a-real-token');
+    await page.goto('/activate-account#token=not-a-real-token');
     await page.getByLabel('Password', { exact: true }).fill('E2e#Password2026');
     await page.getByLabel('Repeat the password').fill('E2e#Password2026');
     await page.getByRole('button', { name: 'Activate account' }).click();
 
     await expect(page.getByRole('alert')).toContainText('This activation link is invalid or has expired.');
     await expect(page.getByRole('button', { name: 'Activate account' })).toBeVisible();
+  });
+
+  test('the code of an e-mail link travels only in the request that uses it', async ({ page }) => {
+    const code = 'one-time-code-under-test';
+    const seen: string[] = [];
+    page.on('request', async (request) => {
+      if (JSON.stringify([request.url(), await request.allHeaders()]).includes(code)) seen.push(`url or header of ${request.url()}`);
+      if (request.postData()?.includes(code)) seen.push(`body of ${new URL(request.url()).pathname}`);
+    });
+
+    await page.goto(`/reset-password#token=${code}`);
+    await page.getByLabel('New password', { exact: true }).fill('E2e#Password2026');
+    await page.getByLabel('Repeat the new password').fill('E2e#Password2026');
+    await page.locator('form button[type=submit]').click();
+    await expect(page.getByRole('alert')).toContainText('Invalid token');
+    expect(seen).toEqual(['body of /api/v1/password/reset']);
+
+    // an invitation for an existing account: sign-in first, and its URL does not hold the code either
+    seen.length = 0;
+    await page.goto(`/account/professor-invitation#invitation=${code}`);
+    await expect(page).toHaveURL('/login?returnUrl=%2Faccount%2Fprofessor-invitation');
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+    expect(seen).toEqual([]);
   });
 
   test('an activation page without token asks to open the e-mail link again', async ({ page }) => {
