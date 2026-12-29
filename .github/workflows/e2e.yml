@@ -105,6 +105,13 @@ jobs:
           printf "subjectAltName=DNS:localhost,IP:127.0.0.1\nextendedKeyUsage=serverAuth\n" > backend.ext
           openssl x509 -req -in backend.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 1 -sha256 \
             -extfile backend.ext -out backend.crt
+          # the backend's identity towards Kafka: profile tls loads it at startup, also when the
+          # Kafka of this job (without TLS) never asks for it
+          openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc -subj "/CN=kafka-backend" \
+            -keyout kafka-backend.key -out kafka-backend.csr
+          printf "extendedKeyUsage=clientAuth\n" > client.ext
+          openssl x509 -req -in kafka-backend.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 1 -sha256 \
+            -extfile client.ext -out kafka-backend.crt
           echo "NODE_EXTRA_CA_CERTS=$PWD/ca.crt" >> "$GITHUB_ENV"
 
       - name: Start backend
