@@ -24,6 +24,7 @@ export class NotificationStore {
   readonly unread = computed(() => this.items().length);
 
   private connecting = false;
+  private connectedBefore = false;
 
   /** Loads the unread notifications and opens the live connection (idempotent). */
   connect(): void {
@@ -40,7 +41,10 @@ export class NotificationStore {
         brokerURL: webSocketUrl(`${WS_ENDPOINT}/websocket`),
         reconnectDelay: 5000,
         onWebSocketClose: (event: CloseEvent) => this.closed(event.code),
-        onConnect: () => Object.values(WS_TOPICS).forEach((topic) => client.subscribe(topic, (m) => this.receive(m))),
+        onConnect: () => {
+          Object.values(WS_TOPICS).forEach((topic) => client.subscribe(topic, (m) => this.receive(m)));
+          this.connected();
+        },
       });
       this.client = client;
       client.activate();
@@ -49,6 +53,7 @@ export class NotificationStore {
 
   disconnect(): void {
     this.connecting = false;
+    this.connectedBefore = false;
     void this.client?.deactivate();
     this.client = null;
     this.items.set([]);
@@ -69,8 +74,18 @@ export class NotificationStore {
   private load(): void {
     this.http.get<UserNotification[]>(API.notification.read_all).subscribe({
       next: (list) => this.items.set(list),
-      error: () => this.items.set([]),
+      // those already shown stay: the backend may be away for a moment
+      error: () => undefined,
     });
+  }
+
+  /**
+   * After a break (a new version going live, the network) the list is asked again: what arrived in the
+   * meantime was sent to nobody. Not at the first connection, which `connect` has just loaded it for.
+   */
+  private connected(): void {
+    if (this.connectedBefore) this.load();
+    this.connectedBefore = true;
   }
 
   /**
