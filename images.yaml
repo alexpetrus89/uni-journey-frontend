@@ -1,2 +1,2 @@
-# Written by .github/workflows/staging.yml from 5a091f83bdf5d768ee13f2701e86720de5839681
-image: ghcr.io/alexpetrus89/uni-journey-frontend@sha256:3914630dd8816fde9a529b3c715531d28a2b751984c6881e24fdd62b9e58e6f5
+# Written by .github/workflows/staging.yml from 34381f575846c56ecec579eb3a1dd0c550c9cca5
+image: ghcr.io/alexpetrus89/uni-journey-frontend@sha256:145b9226e945fdae4ce56d3d617af61c0b97ccaa5b62d2abca500aa64b387165
