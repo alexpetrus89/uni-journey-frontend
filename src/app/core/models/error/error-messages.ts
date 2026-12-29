@@ -17,6 +17,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   AUTHENTICATION_REQUIRED: $localize`Sign in to continue.`,
   INVALID_CREDENTIALS: $localize`The username or password is not correct.`,
   PASSWORD_EXPIRED: $localize`Your password has expired. Choose a new one.`,
+  CURRENT_PASSWORD_INVALID: $localize`The current password is not correct.`,
   ACCOUNT_LOCKED: $localize`The account is locked.`,
   ACCESS_DENIED: $localize`You do not have permission to perform this action.`,
   CSRF_TOKEN_INVALID: $localize`Your session has expired. Please reload the page and try again.`,
@@ -75,4 +76,13 @@ export function localErrorMessage(
 ): string | null {
   if (err?.shownGlobally) return null;
   return (err?.code ? messages?.[err.code] : undefined) ?? err?.message ?? fallback;
+}
+
+/**
+ * The new password was refused by a rule the page cannot check (the list of common passwords, the name of
+ * the application); null for any other error. The rules the page knows are checked before sending.
+ */
+export function refusedPassword(err: ApiError | null | undefined): string | null {
+  const refused = err?.code === 'VALIDATION_FAILED' && (err.errors?.['password'] ?? err.errors?.['newPassword']);
+  return refused ? $localize`This password is too common, or contains the name of UniJourney. Choose another one.` : null;
 }

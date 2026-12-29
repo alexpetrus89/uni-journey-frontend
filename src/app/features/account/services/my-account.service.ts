@@ -19,6 +19,11 @@ export class MyAccountService {
     return this.http.put<MyAccount>(API.me.contact, details);
   }
 
+  /** Ends every session of the account. 403 CURRENT_PASSWORD_INVALID, 409 PASSWORD_REUSED. */
+  changePassword(currentPassword: string, newPassword: string): Observable<void> {
+    return this.http.put<void>(API.me.password, { currentPassword, newPassword });
+  }
+
   /** Everything the university holds about this account (GDPR access and portability), as JSON. */
   exportData(): Observable<Blob> {
     return this.http.get(API.me.dataExport, { responseType: 'blob' });

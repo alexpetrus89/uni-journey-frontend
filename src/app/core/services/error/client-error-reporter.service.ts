@@ -2,6 +2,7 @@ import { HttpBackend, HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 
 import { API } from '../../config/api-endpoints';
+import { xsrfToken } from '../../session/xsrf-token';
 
 export interface ClientErrorReport {
   readonly kind: 'error' | 'http';
@@ -43,14 +44,9 @@ export class ClientErrorReporter {
       traceId: report.traceId?.slice(0, 64),
       url: location.pathname.slice(0, 300), // no query string or fragment: they may hold tokens
     };
-    const xsrf = readCookie('XSRF-TOKEN');
+    const xsrf = xsrfToken();
     this.http
       .post(API.clientErrors, body, { headers: xsrf ? { 'X-XSRF-TOKEN': xsrf } : {} })
       .subscribe({ error: () => undefined });
   }
-}
-
-function readCookie(name: string): string | undefined {
-  const match = document.cookie.split('; ').find((c) => c.startsWith(`${name}=`));
-  return match ? decodeURIComponent(match.substring(name.length + 1)) : undefined;
 }
