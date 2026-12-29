@@ -1,8 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import type { IMessage } from '@stomp/stompjs';
 
+import { API } from '../config/api-endpoints';
 import { UserNotification } from './notification.model';
 import { NotificationStore } from './notification.store';
 
@@ -48,5 +49,18 @@ describe('NotificationStore', () => {
     receive(store, frame({ deliveryId: 'd-3' }));
 
     expect(store.items()).toEqual([]);
+  });
+
+  it('asks the backend who is signed in when the connection is closed because the session ended', () => {
+    const http = TestBed.inject(HttpTestingController);
+    const internals = store as unknown as { client: unknown; closed(code: number): void };
+    internals.client = {};
+
+    internals.closed(1006); // network trouble: the client reconnects, nothing to ask
+    http.expectNone(API.notification.read_all);
+
+    internals.closed(1008);
+    http.expectOne(API.notification.read_all).flush([notification]);
+    expect(store.items()).toEqual([notification]);
   });
 });

@@ -6,6 +6,9 @@ import { API } from '../config/api-endpoints';
 import { WS_ENDPOINT, WS_TOPICS } from '../config/api-websockets';
 import { NotificationDeliveryMessage, UserNotification } from './notification.model';
 
+/** WebSocket close code "policy violation" (RFC 6455): LiveConnectionGuard in the backend. */
+const SESSION_ENDED = 1008;
+
 /**
  * Unread notifications of the logged-in user: loaded once, then kept up to date over STOMP.
  * Every user subscribes to every topic: the backend sends each event only to its recipient.
@@ -27,10 +30,7 @@ export class NotificationStore {
     if (this.client || this.connecting) return;
     this.connecting = true;
 
-    this.http.get<UserNotification[]>(API.notification.read_all).subscribe({
-      next: (list) => this.items.set(list),
-      error: () => this.items.set([]),
-    });
+    this.load();
 
     // STOMP is loaded only for signed-in users, outside the initial bundle. The backend endpoint
     // is a SockJS one: browsers with WebSocket use its raw transport at <endpoint>/websocket.
@@ -39,6 +39,7 @@ export class NotificationStore {
       const client = new stomp.Client({
         brokerURL: webSocketUrl(`${WS_ENDPOINT}/websocket`),
         reconnectDelay: 5000,
+        onWebSocketClose: (event: CloseEvent) => this.closed(event.code),
         onConnect: () => Object.values(WS_TOPICS).forEach((topic) => client.subscribe(topic, (m) => this.receive(m))),
       });
       this.client = client;
@@ -63,6 +64,22 @@ export class NotificationStore {
     this.http.post<void>(`${API.notification.notification}/${notification.id}/read`, null).subscribe({
       next: () => this.items.update((list) => list.filter((n) => n.id !== notification.id)),
     });
+  }
+
+  private load(): void {
+    this.http.get<UserNotification[]>(API.notification.read_all).subscribe({
+      next: (list) => this.items.set(list),
+      error: () => this.items.set([]),
+    });
+  }
+
+  /**
+   * The backend closes a connection whose session has ended. Any request tells which case it is: a 401
+   * leads to the sign-in page (error interceptor), an answer means that the session only changed its id
+   * and the client reconnects by itself.
+   */
+  private closed(code: number): void {
+    if (code === SESSION_ENDED && this.client) this.load();
   }
 
   private receive(message: IMessage): void {
