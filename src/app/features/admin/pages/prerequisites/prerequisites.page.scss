@@ -20,4 +20,6 @@
 @media (max-width: 640px) {
   .entry { flex-wrap: wrap; }
   .entry .what { flex-basis: 100%; }
+  .before .entry { flex-wrap: nowrap; }
+  .before .entry .what { flex-basis: auto; }
 }

@@ -398,7 +398,7 @@
       </notes>
       <segment>
         <source>This course can&apos;t come first: it is taught later, or it already needs this one and neither exam could ever be taken.</source>
-        <target>Questo corso non può venire prima: si tiene dopo, oppure richiede già l'altro e nessuno dei due esami si potrebbe mai sostenere.</target>
+        <target>Questo insegnamento non può venire prima: si tiene dopo, oppure richiede già l'altro e nessuno dei due esami si potrebbe mai sostenere.</target>
       </segment>
     </unit>
     <unit id="425547431685086167">
@@ -5223,7 +5223,7 @@
       </notes>
       <segment>
         <source>Missing here: the courses taught later, and those that already need this one.</source>
-        <target>Non sono in elenco i corsi che si tengono dopo e quelli che richiedono già questo.</target>
+        <target>Non sono in elenco gli insegnamenti che si tengono dopo e quelli che richiedono già questo.</target>
       </segment>
     </unit>
     <unit id="1419286252641776119">
@@ -5232,7 +5232,7 @@
       </notes>
       <segment>
         <source>No course has prerequisites</source>
-        <target>Nessun corso ha propedeuticità</target>
+        <target>Nessun insegnamento ha propedeuticità</target>
       </segment>
     </unit>
     <unit id="544662815511353210">
@@ -5241,7 +5241,7 @@
       </notes>
       <segment>
         <source>The course no longer exists. Reload the page.</source>
-        <target>Il corso non esiste più. Ricarica la pagina.</target>
+        <target>L'insegnamento non esiste più. Ricarica la pagina.</target>
       </segment>
     </unit>
     <unit id="585013983477644971">
