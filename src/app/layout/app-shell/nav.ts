@@ -32,6 +32,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
         { label: $localize`Study plan`, icon: 'fa-list-check', link: '/study_plan/read' },
         { label: $localize`Booklet`, icon: 'fa-book', link: '/user_student/examinations/booklet' },
         { label: $localize`Careers`, icon: 'fa-graduation-cap', link: '/user_student/careers' },
+        { label: $localize`My requests`, icon: 'fa-folder-open', link: '/user_student/requests' },
       ],
     },
     {

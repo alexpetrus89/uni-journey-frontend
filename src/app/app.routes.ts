@@ -96,6 +96,21 @@ export const routes: Routes = [
         loadComponent: () => import('./features/careers/pages/careers/careers.page').then((m) => m.CareersPage),
       },
       {
+        path: 'requests',
+        title: $localize`My requests`,
+        loadComponent: () => import('./features/requests/pages/my-requests/my-requests.page').then((m) => m.MyRequestsPage),
+      },
+      {
+        path: 'requests/degree-change',
+        title: $localize`Change of degree course`,
+        loadComponent: () => import('./features/requests/pages/degree-change-form/degree-change-form.page').then((m) => m.DegreeChangeFormPage),
+      },
+      {
+        path: 'requests/degree-change/:id',
+        title: $localize`Change of degree course`,
+        loadComponent: () => import('./features/requests/pages/degree-change-form/degree-change-form.page').then((m) => m.DegreeChangeFormPage),
+      },
+      {
         path: 'examinations',
         loadChildren: () => import('./features/examinations/examinations.routes').then((m) => m.EXAMINATIONS_ROUTES),
       },

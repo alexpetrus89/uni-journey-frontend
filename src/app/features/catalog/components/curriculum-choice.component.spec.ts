@@ -60,6 +60,17 @@ describe('CurriculumChoiceComponent', () => {
     expect(control.valid).toBe(false);
   });
 
+  it('keeps the choice a draft comes with', async () => {
+    TestBed.configureTestingModule({ providers: [{ provide: CurriculumService, useValue: { getCurricula: () => of(TWO) } }] });
+    const fixture = TestBed.createComponent(CurriculumChoiceComponent);
+    const control = new FormControl('Automation', { nonNullable: true });
+    fixture.componentRef.setInput('degreeCourse', 'INFORMATICA');
+    fixture.componentRef.setInput('control', control);
+    await fixture.whenStable();
+
+    expect(control.value).toBe('Automation');
+  });
+
   it('does not let the form go when the curricula cannot be loaded', async () => {
     const { control, page } = await render(() => throwError(() => ({ status: 500 })));
 

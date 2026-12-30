@@ -1,0 +1,81 @@
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { Observable } from 'rxjs';
+
+import { hasLink, Rels } from '../../../../core/hal/hal.model';
+import { ApiError } from '../../../../core/models/error/api-error.model';
+import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
+import { valueOf } from '../../../../shared/resource';
+import { ToastService } from '../../../../shared/services/toast.service';
+import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
+import { LoadingComponent } from '../../../../shared/ui/loading.component';
+import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { AttachmentListComponent } from '../../components/attachment-list.component';
+import { DegreeChange, STATUS_TEXT } from '../../models/degree-change.model';
+import { DegreeChangesService } from '../../services/degree-changes.service';
+
+/** /user_student/requests: every request the student has made, closed ones too, and the way to a new one. */
+@Component({
+  selector: 'app-my-requests',
+  imports: [DatePipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, DegreeTitlePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './my-requests.page.html',
+  styleUrl: './my-requests.page.scss',
+})
+export class MyRequestsPage {
+  private readonly service = inject(DegreeChangesService);
+  private readonly confirm = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+
+  protected readonly requests = rxResource({ stream: () => this.service.mine() });
+  protected readonly loaded = computed(() => valueOf(this.requests));
+  protected readonly canAsk = computed(() => hasLink(this.loaded(), Rels.REQUEST_CHANGE));
+
+  protected readonly status = STATUS_TEXT;
+  protected readonly busy = signal(false);
+  protected readonly error = signal<{ readonly id: string; readonly text: string | null } | null>(null);
+
+  protected can(request: DegreeChange, rel: 'edit' | 'delete' | 'withdraw-request'): boolean {
+    return hasLink(request, rel);
+  }
+
+  protected async withdraw(request: DegreeChange): Promise<void> {
+    const sure = await this.confirm.confirm({
+      title: $localize`Withdraw the request?`,
+      message: $localize`Nobody will evaluate it. It stays among your requests, and you can write a new one.`,
+      confirmLabel: $localize`Withdraw the request`,
+      danger: true,
+    });
+    if (sure) this.run(request, this.service.withdraw(request), $localize`The request has been withdrawn.`);
+  }
+
+  protected async delete(request: DegreeChange): Promise<void> {
+    const sure = await this.confirm.confirm({
+      title: $localize`Delete the draft?`,
+      message: $localize`What you wrote and the files you attached are lost.`,
+      confirmLabel: $localize`Delete the draft`,
+      danger: true,
+    });
+    if (sure) this.run(request, this.service.delete(request), $localize`The draft has been deleted.`);
+  }
+
+  private run(request: DegreeChange, action: Observable<unknown>, done: string): void {
+    this.error.set(null);
+    this.busy.set(true);
+    action.subscribe({
+      next: () => {
+        this.busy.set(false);
+        this.toast.success(done);
+        this.requests.reload();
+      },
+      error: (err: ApiError) => {
+        this.busy.set(false);
+        this.error.set({ id: request.id, text: localErrorMessage(err, $localize`The operation could not be completed.`) });
+      },
+    });
+  }
+}

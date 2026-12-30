@@ -1,0 +1,66 @@
+<div class="page page--narrow">
+  <ui-page-header i18n-title i18n-description title="My requests"
+                  description="The requests you have made to the university, and what became of them.">
+    @if (canAsk()) {
+      <a i18n class="btn btn--primary" routerLink="/user_student/requests/degree-change">Ask to change degree course</a>
+    }
+  </ui-page-header>
+
+  @if (requests.isLoading() && !loaded()) {
+    <ui-loading [rows]="4" />
+  } @else if (requests.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="Your requests couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (loaded(); as list) {
+    @for (request of list.items; track request.id) {
+      <article class="panel stack" [attr.aria-labelledby]="'request-' + request.id">
+        <header class="spread">
+          <h2 [id]="'request-' + request.id"><ng-container i18n>Change to {{ request.destination | degreeTitle }}</ng-container></h2>
+          <span class="badge {{ status[request.status].badge }}">{{ status[request.status].label }}</span>
+        </header>
+        <p class="muted small dates">
+          @if (request.submittedAt) {
+            <ng-container i18n>Submitted on {{ request.submittedAt | date: 'longDate' }}</ng-container>
+          } @else {
+            <ng-container i18n>Started on {{ request.createdAt | date: 'longDate' }}</ng-container>
+          }
+          @if (request.closedAt) { · <ng-container i18n>closed on {{ request.closedAt | date: 'longDate' }}</ng-container> }
+        </p>
+        @if (status[request.status].hint; as hint) { <p class="muted">{{ hint }}</p> }
+
+        <dl class="facts">
+          <div><dt i18n>From</dt><dd>{{ request.from | degreeTitle }} · <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ request.register }}</span></dd></div>
+          @if (request.curriculum) { <div><dt i18n="curriculum choice|One of the study plans of a degree course">Curriculum</dt><dd>{{ request.curriculum }}</dd></div> }
+          @if (request.motivation) { <div><dt i18n>Reasons</dt><dd class="text">{{ request.motivation }}</dd></div> }
+          @if (request.notes) { <div><dt i18n>Notes</dt><dd class="text">{{ request.notes }}</dd></div> }
+        </dl>
+
+        @if (request.attachments.length) {
+          <section [attr.aria-labelledby]="'files-' + request.id">
+            <h3 i18n [id]="'files-' + request.id">Attachments</h3>
+            <app-attachment-list [attachments]="request.attachments" [removing]="false" />
+          </section>
+        }
+
+        @if (error()?.id === request.id && error()?.text) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error()?.text }}</div>
+        }
+        @if (can(request, 'edit') || can(request, 'delete') || can(request, 'withdraw-request')) {
+          <div class="form-actions">
+            @if (can(request, 'edit')) {
+              <a i18n class="btn btn--primary" [routerLink]="['/user_student/requests/degree-change', request.id]">Continue the draft</a>
+            }
+            @if (can(request, 'delete')) {
+              <button i18n class="btn" type="button" [disabled]="busy()" (click)="delete(request)">Delete the draft</button>
+            }
+            @if (can(request, 'withdraw-request')) {
+              <button i18n class="btn" type="button" [disabled]="busy()" (click)="withdraw(request)">Withdraw the request</button>
+            }
+          </div>
+        }
+      </article>
+    } @empty {
+      <ui-empty-state i18n-title i18n-text icon="fa-folder-open" title="No requests yet"
+                      text="From here you can ask to move to another degree course of the same level." />
+    }
+  }
+</div>

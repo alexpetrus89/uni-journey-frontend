@@ -12,6 +12,7 @@ const MESSAGES: Record<ErrorCode, string> = {
   DOMAIN_VALIDATION: $localize`The data entered is not valid.`,
   INVALID_REQUEST: $localize`The request is not valid.`,
   INVALID_INVITATION: $localize`The invitation code is invalid or has expired.`,
+  ATTACHMENT_REJECTED: $localize`This file can't be attached: only PDF, JPG and PNG up to 5 MB, five at most.`,
   BUSINESS_RULE_VIOLATION: $localize`This operation is not allowed.`,
   MANDATORY_COURSE: $localize`A mandatory course cannot be replaced.`,
   AUTHENTICATION_REQUIRED: $localize`Sign in to continue.`,

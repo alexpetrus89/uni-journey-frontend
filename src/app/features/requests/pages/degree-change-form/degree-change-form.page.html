@@ -1,0 +1,77 @@
+<div class="page page--narrow">
+  <ui-page-header i18n-title i18n-description i18n-backLabel title="Change of degree course" [back]="list" backLabel="My requests"
+                  description="Ask to move to another degree course of the same level. A professor of that course evaluates the request and decides which of your exams are recognised." />
+
+  @if (requests.error() || destinations.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The form couldn't be loaded" text="Reload the page in a moment. You need an active career to ask for a change." />
+  } @else if (!ready()) {
+    <ui-loading [rows]="5" />
+  } @else if (!allowed() && !draft()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-folder-open" title="This request can't be written now"
+                    text="You can have one open request at a time, and only with an active career.">
+      <a i18n class="btn" [routerLink]="list">Go to my requests</a>
+    </ui-empty-state>
+  } @else if (id() && !allowed()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-folder-open" title="This request can no longer be changed" text="It has already been submitted.">
+      <a i18n class="btn" [routerLink]="list">Go to my requests</a>
+    </ui-empty-state>
+  } @else if (choices().length === 0) {
+    <ui-empty-state i18n-title i18n-text icon="fa-building-columns" title="No degree course to move to"
+                    text="No other degree course of your level accepts requests at the moment." />
+  } @else {
+    <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate i18n-aria-label aria-label="Request to change degree course">
+      <section class="panel stack" aria-labelledby="destination-title">
+        <h2 i18n id="destination-title">Where you want to go</h2>
+        @if (destinationGone()) {
+          <div class="alert alert--warning" role="status"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span i18n>{{ draft()?.destination | degreeTitle }} no longer accepts requests: choose another degree course.</span></div>
+        }
+        <div class="field">
+          <label i18n for="destinationId">Degree course</label>
+          <select id="destinationId" formControlName="destinationId">
+            <option i18n value="">Choose a degree course</option>
+            @for (choice of choices(); track choice.id) { <option [value]="choice.id">{{ choice.name | degreeTitle }}</option> }
+          </select>
+          @if (form.controls.destinationId.touched && form.controls.destinationId.invalid) { <span i18n class="field__error">Required.</span> }
+        </div>
+        <app-curriculum-choice [degreeCourse]="destination()" [control]="form.controls.curriculum" [missing]="form.controls.curriculum.touched" />
+      </section>
+
+      <section class="panel stack" aria-labelledby="reasons-title">
+        <h2 i18n id="reasons-title">Your request</h2>
+        <div class="field">
+          <label i18n for="motivation">Reasons</label>
+          <textarea id="motivation" formControlName="motivation" rows="5" [attr.maxlength]="maxLength" aria-describedby="motivation-hint"
+                    [attr.aria-invalid]="reasonsMissing()"></textarea>
+          <span i18n class="field__hint" id="motivation-hint">Why you want to change. Up to 2000 characters.</span>
+          @if (reasonsMissing()) { <span i18n class="field__error" role="alert">Write the reasons before you submit.</span> }
+        </div>
+        <div class="field">
+          <label i18n for="notes">Notes (optional)</label>
+          <textarea id="notes" formControlName="notes" rows="4" [attr.maxlength]="maxLength" aria-describedby="notes-hint"></textarea>
+          <span i18n class="field__hint" id="notes-hint">Anything else the professor should know, for example about the exams you would like to keep.</span>
+        </div>
+      </section>
+
+      <section class="panel stack" aria-labelledby="files-title">
+        <h2 i18n id="files-title">Attachments (optional)</h2>
+        @if (attachments().length) { <app-attachment-list [attachments]="attachments()" [busy]="busy()" (remove)="detach($event)" /> }
+        <div class="field">
+          <label i18n for="files">Add files</label>
+          <input id="files" type="file" multiple [accept]="accept" [disabled]="busy() || full()" aria-describedby="files-hint" (change)="attach($event)" />
+          <span i18n class="field__hint" id="files-hint">Course programmes, certificates. PDF, JPG or PNG, up to 5 MB each, five at most.</span>
+        </div>
+        @if (fileError(); as e) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+        }
+      </section>
+
+      @if (error(); as e) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+      }
+      <div class="form-actions">
+        <button i18n class="btn btn--primary" type="submit" [disabled]="busy()">Submit the request</button>
+        <button i18n class="btn" type="button" [disabled]="busy()" (click)="saveDraft()">Save the draft</button>
+      </div>
+    </form>
+  }
+</div>

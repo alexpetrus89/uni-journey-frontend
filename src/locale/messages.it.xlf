@@ -10154,5 +10154,617 @@
         <target>Convalidato da <ph id="0" equiv="INTERPOLATION" disp="{{ exam.recognizedFrom }}"/></target>
       </segment>
     </unit>
+    <unit id="4203383087993236458">
+      <notes>
+        <note category="location">src/app/app.routes.ts:100</note>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:2,3</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:2,3</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:35</note>
+      </notes>
+      <segment>
+        <source>My requests</source>
+        <target>Le mie pratiche</target>
+      </segment>
+    </unit>
+    <unit id="799783341588296886">
+      <notes>
+        <note category="location">src/app/app.routes.ts:105</note>
+        <note category="location">src/app/app.routes.ts:110</note>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:2</note>
+      </notes>
+      <segment>
+        <source>Change of degree course</source>
+        <target>Cambio di corso di laurea</target>
+      </segment>
+    </unit>
+    <unit id="6125460445387372282">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:15</note>
+      </notes>
+      <segment>
+        <source>This file can&apos;t be attached: only PDF, JPG and PNG up to 5 MB, five at most.</source>
+        <target>Questo file non si può allegare: solo PDF, JPG e PNG fino a 5 MB, cinque al massimo.</target>
+      </segment>
+    </unit>
+    <unit id="7056503533727914694">
+      <notes>
+        <note category="location">src/app/features/requests/components/attachment-list.component.ts:60</note>
+      </notes>
+      <segment>
+        <source>The file could not be downloaded.</source>
+        <target>Non è stato possibile scaricare il file.</target>
+      </segment>
+    </unit>
+    <unit id="8554378591408733070">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:56</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="file.name"/> is not a PDF, JPG or PNG file.</source>
+        <target><ph id="0" equiv="name" disp="file.name"/> non è un file PDF, JPG o PNG.</target>
+      </segment>
+    </unit>
+    <unit id="8026972582249849872">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:57</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="name" disp="file.name"/> is larger than 5 MB.</source>
+        <target><ph id="0" equiv="name" disp="file.name"/> supera i 5 MB.</target>
+      </segment>
+    </unit>
+    <unit id="4808589666930368915">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:72</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Draft</source>
+        <target>Bozza</target>
+      </segment>
+    </unit>
+    <unit id="793546990207450922">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:72</note>
+      </notes>
+      <segment>
+        <source>Only you can see it until you submit it.</source>
+        <target>La vedi solo tu finché non la invii.</target>
+      </segment>
+    </unit>
+    <unit id="1612722476211621614">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:73</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Submitted</source>
+        <target>Inviata</target>
+      </segment>
+    </unit>
+    <unit id="1878269880363146081">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:73</note>
+      </notes>
+      <segment>
+        <source>A professor of the degree course you chose will evaluate it.</source>
+        <target>La valuterà un docente del corso di laurea che hai scelto.</target>
+      </segment>
+    </unit>
+    <unit id="7317290694079257887">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:74</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Accepted</source>
+        <target>Accolta</target>
+      </segment>
+    </unit>
+    <unit id="4188654437346976139">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:75</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Rejected</source>
+        <target>Respinta</target>
+      </segment>
+    </unit>
+    <unit id="2171420900172240739">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:76</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Withdrawn</source>
+        <target>Ritirata</target>
+      </segment>
+    </unit>
+    <unit id="1902234206836707099">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:77</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Confirmed</source>
+        <target>Confermata</target>
+      </segment>
+    </unit>
+    <unit id="464749780222721589">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:78</note>
+        <note category="description">state of a request</note>
+      </notes>
+      <segment>
+        <source>Expired</source>
+        <target>Scaduta</target>
+      </segment>
+    </unit>
+    <unit id="5517338836043259315">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>Ask to move to another degree course of the same level. A professor of that course evaluates the request and decides which of your exams are recognised.</source>
+        <target>Chiedi di passare a un altro corso di laurea dello stesso livello. Un docente di quel corso valuta la domanda e decide quali dei tuoi esami convalidare.</target>
+      </segment>
+    </unit>
+    <unit id="8067725536207521434">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:6</note>
+      </notes>
+      <segment>
+        <source>The form couldn&apos;t be loaded</source>
+        <target>Non è stato possibile caricare il modulo</target>
+      </segment>
+    </unit>
+    <unit id="1065853682303866517">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:6,7</note>
+      </notes>
+      <segment>
+        <source>Reload the page in a moment. You need an active career to ask for a change.</source>
+        <target>Ricarica la pagina tra poco. Per chiedere il cambio serve una carriera attiva.</target>
+      </segment>
+    </unit>
+    <unit id="8498549164460657959">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>This request can&apos;t be written now</source>
+        <target>Ora non puoi compilare questa domanda</target>
+      </segment>
+    </unit>
+    <unit id="7723684616553322432">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:11,12</note>
+      </notes>
+      <segment>
+        <source>You can have one open request at a time, and only with an active career.</source>
+        <target>Puoi avere una sola domanda aperta alla volta, e solo con una carriera attiva.</target>
+      </segment>
+    </unit>
+    <unit id="8938374165048278312">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:12,13</note>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:16,17</note>
+      </notes>
+      <segment>
+        <source>Go to my requests</source>
+        <target>Vai alle mie pratiche</target>
+      </segment>
+    </unit>
+    <unit id="5059745451094858945">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:15</note>
+      </notes>
+      <segment>
+        <source>This request can no longer be changed</source>
+        <target>Questa domanda non si può più modificare</target>
+      </segment>
+    </unit>
+    <unit id="1263832224750900949">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:15,16</note>
+      </notes>
+      <segment>
+        <source>It has already been submitted.</source>
+        <target>È già stata inviata.</target>
+      </segment>
+    </unit>
+    <unit id="8301229020318552932">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:19,20</note>
+      </notes>
+      <segment>
+        <source>No degree course to move to</source>
+        <target>Nessun corso di laurea in cui passare</target>
+      </segment>
+    </unit>
+    <unit id="5003914662298723272">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>No other degree course of your level accepts requests at the moment.</source>
+        <target>Al momento nessun altro corso di laurea del tuo livello accetta domande.</target>
+      </segment>
+    </unit>
+    <unit id="4741434787802921318">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Request to change degree course</source>
+        <target>Domanda di cambio di corso di laurea</target>
+      </segment>
+    </unit>
+    <unit id="6474610697373075527">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Where you want to go</source>
+        <target>Dove vuoi andare</target>
+      </segment>
+    </unit>
+    <unit id="4002744583929519926">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:26,27</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ draft()?.destination | degreeTitle }}"/> no longer accepts requests: choose another degree course.</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ draft()?.destination | degreeTitle }}"/> non accetta più domande: scegli un altro corso di laurea.</target>
+      </segment>
+    </unit>
+    <unit id="3431635760386344363">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:40,41</note>
+      </notes>
+      <segment>
+        <source>Your request</source>
+        <target>La tua domanda</target>
+      </segment>
+    </unit>
+    <unit id="6978944936873238853">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:42,43</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:33</note>
+      </notes>
+      <segment>
+        <source>Reasons</source>
+        <target>Motivazione</target>
+      </segment>
+    </unit>
+    <unit id="5815067854285031923">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Why you want to change. Up to 2000 characters.</source>
+        <target>Perché vuoi cambiare. Al massimo 2000 caratteri.</target>
+      </segment>
+    </unit>
+    <unit id="1287868331805272279">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:46,47</note>
+      </notes>
+      <segment>
+        <source>Write the reasons before you submit.</source>
+        <target>Scrivi la motivazione prima di inviare.</target>
+      </segment>
+    </unit>
+    <unit id="4548360208745588539">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:49,50</note>
+      </notes>
+      <segment>
+        <source>Notes (optional)</source>
+        <target>Note (facoltative)</target>
+      </segment>
+    </unit>
+    <unit id="3211118592241286626">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Anything else the professor should know, for example about the exams you would like to keep.</source>
+        <target>Altro che il docente dovrebbe sapere, per esempio sugli esami che vorresti conservare.</target>
+      </segment>
+    </unit>
+    <unit id="833589863599709757">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>Attachments (optional)</source>
+        <target>Allegati (facoltativi)</target>
+      </segment>
+    </unit>
+    <unit id="5922763713765351514">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:59,60</note>
+      </notes>
+      <segment>
+        <source>Add files</source>
+        <target>Aggiungi file</target>
+      </segment>
+    </unit>
+    <unit id="6558241603471700912">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>Course programmes, certificates. PDF, JPG or PNG, up to 5 MB each, five at most.</source>
+        <target>Programmi dei corsi, certificati. PDF, JPG o PNG, fino a 5 MB ciascuno, cinque al massimo.</target>
+      </segment>
+    </unit>
+    <unit id="7655588086028075008">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:72,73</note>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:117</note>
+      </notes>
+      <segment>
+        <source>Submit the request</source>
+        <target>Invia la domanda</target>
+      </segment>
+    </unit>
+    <unit id="5469688291484963330">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:73,74</note>
+      </notes>
+      <segment>
+        <source>Save the draft</source>
+        <target>Salva la bozza</target>
+      </segment>
+    </unit>
+    <unit id="7434318032559433772">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:105</note>
+      </notes>
+      <segment>
+        <source>Draft saved.</source>
+        <target>Bozza salvata.</target>
+      </segment>
+    </unit>
+    <unit id="3739652476810255632">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:115</note>
+      </notes>
+      <segment>
+        <source>Submit the request?</source>
+        <target>Inviare la domanda?</target>
+      </segment>
+    </unit>
+    <unit id="122932160253698129">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:116</note>
+      </notes>
+      <segment>
+        <source>After that you can no longer change it: you can only withdraw it. Nothing changes in your career until it is accepted and you confirm.</source>
+        <target>Dopo l'invio non potrai più modificarla, solo ritirarla. Nella tua carriera non cambia nulla finché la domanda non è accolta e tu non confermi.</target>
+      </segment>
+    </unit>
+    <unit id="5210293878316136101">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:121</note>
+      </notes>
+      <segment>
+        <source>The request has been submitted.</source>
+        <target>La domanda è stata inviata.</target>
+      </segment>
+    </unit>
+    <unit id="6477639176545700448">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:133</note>
+      </notes>
+      <segment>
+        <source>First choose where you want to go, then add the files.</source>
+        <target>Scegli prima dove vuoi andare, poi aggiungi i file.</target>
+      </segment>
+    </unit>
+    <unit id="6119381278101196024">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:137</note>
+      </notes>
+      <segment>
+        <source>A request can have at most five files.</source>
+        <target>Una domanda può avere al massimo cinque file.</target>
+      </segment>
+    </unit>
+    <unit id="4510184823841200652">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.ts:178</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:77</note>
+      </notes>
+      <segment>
+        <source>The operation could not be completed.</source>
+        <target>Non è stato possibile completare l'operazione.</target>
+      </segment>
+    </unit>
+    <unit id="3461405006368554892">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:3,4</note>
+      </notes>
+      <segment>
+        <source>The requests you have made to the university, and what became of them.</source>
+        <target>Le domande che hai presentato all'ateneo e il loro esito.</target>
+      </segment>
+    </unit>
+    <unit id="2347573040743334257">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:5,7</note>
+      </notes>
+      <segment>
+        <source>Ask to change degree course</source>
+        <target>Chiedi il cambio di corso</target>
+      </segment>
+    </unit>
+    <unit id="1773523164959981456">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:12</note>
+      </notes>
+      <segment>
+        <source>Your requests couldn&apos;t be loaded</source>
+        <target>Non è stato possibile caricare le tue pratiche</target>
+      </segment>
+    </unit>
+    <unit id="1892533477915693356">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:17</note>
+      </notes>
+      <segment>
+        <source>Change to <ph id="0" equiv="INTERPOLATION" disp="{{ request.destination | degreeTitle }}"/></source>
+        <target>Passaggio a <ph id="0" equiv="INTERPOLATION" disp="{{ request.destination | degreeTitle }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4029135240959719471">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Submitted on <ph id="0" equiv="INTERPOLATION" disp="{{ request.submittedAt | date: &apos;longDate&apos; }}"/></source>
+        <target>Inviata il <ph id="0" equiv="INTERPOLATION" disp="{{ request.submittedAt | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="1018828582442463303">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Started on <ph id="0" equiv="INTERPOLATION" disp="{{ request.createdAt | date: &apos;longDate&apos; }}"/></source>
+        <target>Iniziata il <ph id="0" equiv="INTERPOLATION" disp="{{ request.createdAt | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4617726040871048459">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:26</note>
+      </notes>
+      <segment>
+        <source>closed on <ph id="0" equiv="INTERPOLATION" disp="{{ request.closedAt | date: &apos;longDate&apos; }}"/></source>
+        <target>chiusa il <ph id="0" equiv="INTERPOLATION" disp="{{ request.closedAt | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="8104421162933956065">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:34</note>
+      </notes>
+      <segment>
+        <source>Notes</source>
+        <target>Note</target>
+      </segment>
+    </unit>
+    <unit id="6467497495941707625">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>Attachments</source>
+        <target>Allegati</target>
+      </segment>
+    </unit>
+    <unit id="1060888891517093705">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:50,51</note>
+      </notes>
+      <segment>
+        <source>Continue the draft</source>
+        <target>Continua la bozza</target>
+      </segment>
+    </unit>
+    <unit id="6460603409898985144">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:53,54</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:60</note>
+      </notes>
+      <segment>
+        <source>Delete the draft</source>
+        <target>Elimina la bozza</target>
+      </segment>
+    </unit>
+    <unit id="8894638174649139001">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:56,57</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:50</note>
+      </notes>
+      <segment>
+        <source>Withdraw the request</source>
+        <target>Ritira la domanda</target>
+      </segment>
+    </unit>
+    <unit id="1449645803904783050">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:62,63</note>
+      </notes>
+      <segment>
+        <source>No requests yet</source>
+        <target>Ancora nessuna pratica</target>
+      </segment>
+    </unit>
+    <unit id="8800649736579909084">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:63,65</note>
+      </notes>
+      <segment>
+        <source>From here you can ask to move to another degree course of the same level.</source>
+        <target>Da qui puoi chiedere di passare a un altro corso di laurea dello stesso livello.</target>
+      </segment>
+    </unit>
+    <unit id="333384509150045815">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:48</note>
+      </notes>
+      <segment>
+        <source>Withdraw the request?</source>
+        <target>Ritirare la domanda?</target>
+      </segment>
+    </unit>
+    <unit id="7474720843041490742">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:49</note>
+      </notes>
+      <segment>
+        <source>Nobody will evaluate it. It stays among your requests, and you can write a new one.</source>
+        <target>Nessuno la valuterà. Resta tra le tue pratiche e potrai scriverne una nuova.</target>
+      </segment>
+    </unit>
+    <unit id="2100276043979485133">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:53</note>
+      </notes>
+      <segment>
+        <source>The request has been withdrawn.</source>
+        <target>La domanda è stata ritirata.</target>
+      </segment>
+    </unit>
+    <unit id="2629436121697727056">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:58</note>
+      </notes>
+      <segment>
+        <source>Delete the draft?</source>
+        <target>Eliminare la bozza?</target>
+      </segment>
+    </unit>
+    <unit id="3975406100780433716">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:59</note>
+      </notes>
+      <segment>
+        <source>What you wrote and the files you attached are lost.</source>
+        <target>Quello che hai scritto e i file allegati andranno persi.</target>
+      </segment>
+    </unit>
+    <unit id="6265636846287328720">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:63</note>
+      </notes>
+      <segment>
+        <source>The draft has been deleted.</source>
+        <target>La bozza è stata eliminata.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>
