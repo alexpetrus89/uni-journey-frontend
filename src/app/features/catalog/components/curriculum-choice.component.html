@@ -1,0 +1,52 @@
+@if (curricula.error()) {
+  <p i18n class="field__error" role="alert">The curricula couldn't be loaded. Reload the page.</p>
+} @else if (items().length > 0) {
+  <fieldset>
+    <legend i18n="curriculum choice|One of the study plans of a degree course">Curriculum</legend>
+    <p i18n class="field__hint">The study plan you start with. You choose the courses of its elective slots later, from the study plan page.</p>
+    <div class="options">
+      @for (curriculum of items(); track curriculum.name) {
+        <label class="option" [class.is-selected]="selected() === curriculum">
+          <input type="radio" name="curriculum" [formControl]="control()" [value]="curriculum.name" />
+          <span class="text">
+            <span class="name">{{ curriculum.name }}</span>
+            @if (curriculum.description) { <span class="muted small">{{ curriculum.description }}</span> }
+          </span>
+        </label>
+      }
+    </div>
+    @if (missing() && !selected()) { <span i18n class="field__error">Choose a curriculum.</span> }
+  </fieldset>
+
+  @if (selected(); as curriculum) {
+    <section class="preview" aria-labelledby="curriculum-preview">
+      <h3 id="curriculum-preview"><ng-container i18n>Study plan of {{ curriculum.name }}</ng-container> <span i18n class="muted small">{{ curriculum.cfu }} CFU</span></h3>
+      @for (year of years(); track year) {
+        <!-- what the curricula have in common is folded: the difference is what the choice is about -->
+        <details class="fold" [open]="!year.shared">
+          <summary>
+            <span i18n class="year">Year {{ year.year }}</span>
+            @if (year.shared) { <span i18n class="badge">Same in every curriculum</span> }
+            <span i18n class="cfu muted small">{{ year.cfu }} CFU</span>
+          </summary>
+          <ul>
+            @for (course of year.courses; track course.name) {
+              <li><span class="course-name">{{ course.name }}</span> <span i18n class="muted small">{{ course.cfu }} CFU · semester {{ course.semester }}</span></li>
+            }
+            @for (slot of year.slots; track $index) {
+              <li class="slot">
+                <span>
+                  <strong i18n>Elective course</strong>
+                  <span class="muted small">
+                    @if (slot.options.length) {<ng-container i18n>one of: {{ slot.options.join(', ') }}</ng-container>} @else {<ng-container i18n>free choice</ng-container>}
+                  </span>
+                </span>
+                <span i18n class="muted small">{{ slot.cfu }} CFU · semester {{ slot.semester }}</span>
+              </li>
+            }
+          </ul>
+        </details>
+      }
+    </section>
+  }
+}

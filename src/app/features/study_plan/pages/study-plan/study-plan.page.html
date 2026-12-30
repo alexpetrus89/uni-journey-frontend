@@ -19,15 +19,24 @@
           <dd>{{ booklet.error() ? '–' : totals().passed }}<small> / {{ totals().courses }}</small></dd>
         </div>
         <div>
-          <dt i18n>Courses you can replace</dt>
-          <dd>{{ totals().replaceable }}</dd>
+          @if (valueOf(plan)?.curriculum) {
+            <dt i18n>Electives to choose</dt>
+            <dd>{{ totals().open }}</dd>
+          } @else {
+            <dt i18n>Courses you can replace</dt>
+            <dd>{{ totals().replaceable }}</dd>
+          }
         </div>
       </dl>
       @if (valueOf(booklet)) { <app-journey-bars [years]="years()" /> }
       @if (booklet.error()) { <p i18n>Your grades couldn't be loaded: the courses you passed aren't marked.</p> }
     </section>
 
-    <p i18n class="muted">Mandatory courses are fixed. You can replace an elective course with another one worth the same CFU, from any degree course.</p>
+    @if (valueOf(plan)?.curriculum) {
+      <p i18n class="muted">Your curriculum sets the courses. The elective ones are up to you: you can change them until you pass their exam.</p>
+    } @else {
+      <p i18n class="muted">Mandatory courses are fixed. You can replace an elective course with another one worth the same CFU, from any degree course.</p>
+    }
 
     @for (year of years(); track year.year) {
       <!-- a finished year is folded: what is still to do comes first -->
@@ -51,7 +60,7 @@
               <span class="what">
                 <strong class="course-name">{{ course.name }}</strong>
                 <span class="muted small">
-                  <ng-container i18n>{{ course.cfu }} CFU</ng-container> · @if (course.mandatoryCourse) {<ng-container i18n>Mandatory</ng-container>} @else {{{ course.type | courseType }}}
+                  <ng-container i18n>{{ course.cfu }} CFU</ng-container> · @if (step.slot) {<ng-container i18n>Your elective choice</ng-container>} @else if (course.mandatoryCourse || valueOf(plan)?.curriculum) {<ng-container i18n>Mandatory</ng-container>} @else {{{ course.type | courseType }}}
                   @if (step.exam; as exam) { · <ng-container i18n>passed on {{ exam.date | date: 'longDate' }}</ng-container> }
                 </span>
                 @if (course.modules?.length) {
@@ -63,11 +72,36 @@
                 }
                 @if (course.degreeCourse !== ownDegree()) { <span class="muted small">{{ course.degreeCourse | degreeTitle }}</span> }
               </span>
+              @if (canChoose(step.slot)) {
+                <span class="row-end">
+                  <button i18n class="btn btn--sm" type="button" (click)="choose(step.slot)" i18n-ariaLabel ariaLabel="Change {{ course.name }}">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i> Change
+                  </button>
+                </span>
+              }
               @if (canReplace(course)) {
                 <span class="row-end">
                   <button i18n class="btn btn--sm" type="button" (click)="replace(course)" i18n-ariaLabel ariaLabel="Replace {{ course.name }}">
                     <i class="fa-solid fa-right-left" aria-hidden="true"></i> Replace
                   </button>
+                </span>
+              }
+            </li>
+          }
+          @for (slot of year.openSlots; track slot.id) {
+            <li>
+              <span class="tile tile--open" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+              <span class="what">
+                <strong i18n>Elective course to choose</strong>
+                <span class="muted small">
+                  <ng-container i18n>{{ slot.cfu }} CFU · semester {{ slot.semester }}</ng-container> ·
+                  @if (slot.options.length) {<ng-container i18n>one of: {{ slot.options.join(', ') }}</ng-container>} @else {<ng-container i18n>free choice</ng-container>}
+                </span>
+              </span>
+              @if (canChoose(slot)) {
+                <span class="row-end">
+                  <button class="btn btn--primary btn--sm" type="button" (click)="choose(slot)"
+                          i18n-ariaLabel ariaLabel="Choose an elective course, year {{ slot.yearOfStudy }}, semester {{ slot.semester }}" i18n>Choose</button>
                 </span>
               }
             </li>

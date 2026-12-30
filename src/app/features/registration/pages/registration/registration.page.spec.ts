@@ -50,6 +50,11 @@ describe('RegistrationPage', () => {
   it('sends the form and tells to check the e-mail, whatever is already registered', async () => {
     const { fixture, http, page } = await render();
     set(page, 'degreeCourse', 'INGEGNERIA INFORMATICA');
+    fixture.detectChanges();
+    http.expectOne((r) => r.url === '/api/v1/curricula' && r.params.get('degreeCourse') === 'INGEGNERIA INFORMATICA')
+      .flush([{ name: 'Automation', description: null, cfu: 180, courses: [], slots: [] }]);
+    await fixture.whenStable();
+    page.querySelector<HTMLInputElement>('input[name="curriculum"]')!.click();
     set(page, 'username', 'New.Student@example.com');
     set(page, 'firstName', 'Anna');
     set(page, 'lastName', 'Verdi');
@@ -64,7 +69,7 @@ describe('RegistrationPage', () => {
 
     const req = http.expectOne('/api/v1/registration');
     expect(req.request.body).toEqual(expect.objectContaining({
-      role: 'STUDENT', username: 'New.Student@example.com', taxCode: 'VRDNNA04E46H501X', degreeCourse: 'INGEGNERIA INFORMATICA',
+      role: 'STUDENT', username: 'New.Student@example.com', taxCode: 'VRDNNA04E46H501X', degreeCourse: 'INGEGNERIA INFORMATICA', curriculum: 'Automation',
     }));
     expect(req.request.body).not.toHaveProperty('password');
     req.flush({ message: 'Check your e-mail' }, { status: 202, statusText: 'Accepted' });

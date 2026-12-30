@@ -4,6 +4,8 @@ import { AppRole } from '../../../core/session/session.model';
 export interface StudentProfileRequest {
   readonly degreeCourseName: string;
   readonly ordering: string;
+  /** Name of the curriculum; null when the degree course has none. */
+  readonly curriculum: string | null;
 }
 
 /** POST /api/v1/me/profiles/professor */

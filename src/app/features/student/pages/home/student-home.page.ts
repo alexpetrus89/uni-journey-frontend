@@ -16,7 +16,7 @@ import { ExaminationAppealService } from '../../../examinations/services/examina
 import { ExaminationOutcomeService } from '../../../examinations/services/examination-outcome.service';
 import { ExaminationService } from '../../../examinations/services/examination.service';
 import { JourneyBarsComponent } from '../../../study_plan/journey-bars.component';
-import { journey } from '../../../study_plan/models/journey.model';
+import { journey, planCfu } from '../../../study_plan/models/journey.model';
 import { StudyPlanService } from '../../../study_plan/services/study-plan.service';
 import { currentCareer, finalGradeLabel } from '../../../careers/models/career.model';
 import { CareersService } from '../../../careers/services/careers.service';
@@ -60,10 +60,14 @@ export class StudentHomePage {
   protected readonly finalGrade = finalGradeLabel;
 
   protected readonly summary = computed(() => computeBookletSummary(valueOf(this.booklet) ?? []));
-  protected readonly planCfu = computed(() => (valueOf(this.plan)?.courses ?? []).reduce((sum, c) => sum + c.cfu, 0));
+  protected readonly planCfu = computed(() => {
+    const plan = valueOf(this.plan);
+    return plan ? planCfu(plan) : 0;
+  });
   protected readonly years = computed(() => {
     const booklet = valueOf(this.booklet);
-    return booklet ? journey(valueOf(this.plan)?.courses ?? [], booklet) : [];
+    const plan = valueOf(this.plan);
+    return booklet && plan ? journey(plan, booklet) : [];
   });
   /** The backend keeps past bookings in the list: only the exams from today on are "next". */
   protected readonly nextBookings = computed(() =>

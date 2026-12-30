@@ -61,6 +61,8 @@ export const AccountRels = {
 export interface AddStudentProfileRequest {
   readonly degreeCourseName: string;
   readonly ordering: string;
+  /** Name of the curriculum; null when the degree course has none. */
+  readonly curriculum: string | null;
 }
 
 /** Roles of an account without the ROLE_ prefix (accepts both spellings). */

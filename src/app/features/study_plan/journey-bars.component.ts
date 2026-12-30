@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { JourneyYear } from './models/journey.model';
 
-/** The years of the plan inside a hero: one block per course, as wide as its CFU, filled once passed. */
+/** The years of the plan inside a hero: one block per course, as wide as its CFU, filled once passed; an elective slot without a course is an outline. */
 @Component({
   selector: 'app-journey-bars',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +16,7 @@ import { JourneyYear } from './models/journey.model';
             @for (step of year.steps; track step.course.name) {
               <span [style.flex-grow]="step.course.cfu" [class.passed]="step.exam" [class.honours]="step.exam?.withHonors" [title]="step.course.name"></span>
             }
+            @for (slot of year.openSlots; track slot.id) { <span class="open" [style.flex-grow]="slot.cfu" i18n-title title="Elective course to choose"></span> }
           </div>
         </li>
       }

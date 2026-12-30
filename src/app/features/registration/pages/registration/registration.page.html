@@ -55,6 +55,7 @@
             <span i18n class="field__hint">Leave {{ form.controls.ordering.defaultValue }} unless your faculty says otherwise.</span>
             @if (fieldError('ordering'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
+          <app-curriculum-choice class="field--wide" [degreeCourse]="form.controls.degreeCourse.value" [control]="form.controls.curriculum" [missing]="form.controls.curriculum.touched" />
         } @else {
           <div class="field field--wide">
             <label i18n for="invitationCode">Invitation code</label>
