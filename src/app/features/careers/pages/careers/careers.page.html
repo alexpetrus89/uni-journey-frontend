@@ -116,6 +116,7 @@
                   @if (career.degreeCourse?.graduationClass | degreeLevel; as degree) { {{ degree }} · }
                   <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ career.register }}</span>
                   @if (career.graduatedOn) { · <ng-container i18n>graduated on {{ career.graduatedOn | date: 'longDate' }}</ng-container> }
+                  @if (career.transferredOn) { · <ng-container i18n>closed on {{ career.transferredOn | date: 'longDate' }} by a change of degree course</ng-container> }
                 </span>
               </span>
               @if (hasBooklet(career)) {

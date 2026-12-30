@@ -49,9 +49,9 @@ export class CareersPage {
   private readonly catalogService = inject(CatalogService);
   private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
   protected readonly catalogFailed = computed(() => serverFailed(this.catalog));
-  /** Master degree courses the student has never been enrolled in. */
+  /** Master degree courses the student has not taken: one left for another can be taken again. */
   protected readonly masters = computed(() => {
-    const taken = new Set(this.items().map((c) => c.degreeCourse?.name));
+    const taken = new Set(this.items().filter((c) => c.status !== 'TRANSFERRED').map((c) => c.degreeCourse?.name));
     return (valueOf(this.catalog) ?? [])
       .filter((dc) => dc.graduationClass === 'MASTER' && !taken.has(dc.name))
       .sort((a, b) => a.name.localeCompare(b.name));

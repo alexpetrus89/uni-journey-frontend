@@ -17,6 +17,8 @@ export interface Examination extends HalResource {
   readonly withHonors: boolean;
   readonly date: string; // ISO date (yyyy-MM-dd)
   readonly degreeCourseName: string;
+  /** The exams of a previous career this entry was recognised from; missing for an exam passed in this one. */
+  readonly recognizedFrom?: string;
   /** For an integrated course, the modules whose grades made up the entry. */
   readonly modules?: readonly ModuleEntry[];
 }
