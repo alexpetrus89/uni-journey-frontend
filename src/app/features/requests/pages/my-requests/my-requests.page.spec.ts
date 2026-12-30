@@ -9,7 +9,7 @@ import { MyRequestsPage } from './my-requests.page';
 const request = (status: string, links: string[]) => ({
   id: status, status, register: '100003', from: 'INGEGNERIA INFORMATICA', destinationId: 'd1', destination: 'INGEGNERIA GESTIONALE', curriculum: 'Industriale',
   motivation: 'I like it more', notes: 'See the file', createdAt: '2026-12-30T10:00:00Z', submittedAt: status === 'DRAFT' ? null : '2026-12-30T11:00:00Z',
-  closedAt: status === 'WITHDRAWN' ? '2026-12-31T11:00:00Z' : null,
+  closedAt: status === 'WITHDRAWN' ? '2026-12-31T11:00:00Z' : null, evaluation: null as unknown,
   attachments: [{ id: 'f1', fileName: 'transcript.pdf', mediaType: 'application/pdf', size: 2_621_440, uploadedAt: '', _links: { self: { href: '/f1' }, delete: { href: '/f1' } } }],
   _links: Object.fromEntries(links.map((rel) => [rel, { href: `/${rel}` }])),
 });
@@ -62,6 +62,17 @@ describe('MyRequestsPage', () => {
     await press('Withdraw the request');
     expect(service.withdraw).toHaveBeenCalledOnce();
     expect(service.mine).toHaveBeenCalledTimes(2);
+  });
+
+  it('shows the answer of the professor with the recognised exams', async () => {
+    const accepted = { ...request('ACCEPTED', ['withdraw-request']), evaluation: { at: '2026-12-31T10:00:00Z', note: 'Welcome', entryYear: 2,
+      recognized: [{ course: 'macchine', cfu: 12, grade: 30, honors: true, exams: ['fisica', 'elettrotecnica'] }] } };
+    const { page, actions } = await render([accepted]);
+    expect(page.textContent).toContain('Welcome');
+    expect(page.textContent).toContain('You would start from year 2.');
+    expect(page.textContent).toContain('from fisica, elettrotecnica');
+    expect(page.textContent).toMatch(/30\s+with honours/);
+    expect(actions()).toEqual(['Withdraw the request']);
   });
 
   it('goes on with a draft or deletes it, and says when it could not', async () => {

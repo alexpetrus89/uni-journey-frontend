@@ -25,6 +25,26 @@ export interface DegreeChange extends HalResource {
   readonly submittedAt: string | null;
   readonly closedAt: string | null;
   readonly attachments: readonly Attachment[];
+  /** The professor's answer, null while there is none. */
+  readonly evaluation: Evaluation | null;
+}
+
+export interface Evaluation {
+  readonly at: string;
+  /** The reasons of a refusal, a comment on an acceptance or null. */
+  readonly note: string | null;
+  /** Year of course the new career would start from, null for a refusal. */
+  readonly entryYear: number | null;
+  readonly recognized: readonly RecognizedCourse[];
+}
+
+/** A course of the new study plan that counts as passed, and the exams it comes from. */
+export interface RecognizedCourse {
+  readonly course: string;
+  readonly cfu: number;
+  readonly grade: number;
+  readonly honors: boolean;
+  readonly exams: readonly string[];
 }
 
 /** The student's requests; `request-change` when a new one can be written. */
@@ -71,7 +91,7 @@ interface StatusText { readonly label: string; readonly badge: string; readonly 
 export const STATUS_TEXT: Readonly<Record<RequestStatus, StatusText>> = {
   DRAFT: { label: $localize`:state of a request:Draft`, badge: '', hint: $localize`Only you can see it until you submit it.` },
   SUBMITTED: { label: $localize`:state of a request:Submitted`, badge: 'badge--primary', hint: $localize`A professor of the degree course you chose will evaluate it.` },
-  ACCEPTED: { label: $localize`:state of a request:Accepted`, badge: 'badge--success', hint: null },
+  ACCEPTED: { label: $localize`:state of a request:Accepted`, badge: 'badge--success', hint: $localize`Nothing has changed in your career yet.` },
   REJECTED: { label: $localize`:state of a request:Rejected`, badge: 'badge--danger', hint: null },
   WITHDRAWN: { label: $localize`:state of a request:Withdrawn`, badge: '', hint: null },
   CONFIRMED: { label: $localize`:state of a request:Confirmed`, badge: 'badge--success', hint: null },

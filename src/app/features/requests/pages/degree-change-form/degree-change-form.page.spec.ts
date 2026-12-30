@@ -10,7 +10,7 @@ import { DegreeChangeFormPage } from './degree-change-form.page';
 
 const DRAFT: DegreeChange = {
   id: 'r1', status: 'DRAFT', register: '100003', from: 'INGEGNERIA INFORMATICA', destinationId: 'd1', destination: 'INGEGNERIA GESTIONALE',
-  curriculum: 'Industriale', motivation: 'I like it more', notes: null, createdAt: '2026-12-30T10:00:00Z', submittedAt: null, closedAt: null, attachments: [],
+  curriculum: 'Industriale', motivation: 'I like it more', notes: null, createdAt: '2026-12-30T10:00:00Z', submittedAt: null, closedAt: null, evaluation: null, attachments: [],
   _links: { edit: { href: '/r1' }, submit: { href: '/r1/submission' }, attach: { href: '/r1/attachments' }, delete: { href: '/r1' } },
 };
 const pdf = (name: string, size = 10) => new File([new Uint8Array(size)], name);

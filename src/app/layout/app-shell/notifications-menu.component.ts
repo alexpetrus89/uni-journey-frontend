@@ -37,7 +37,7 @@ import { NotificationStore } from '../../core/notifications/notification.store';
   styles: `
     .bell { position: relative; }
     .count { position: absolute; top: 2px; right: 0; min-width: 1.1rem; height: 1.1rem; padding: 0 4px; border-radius: var(--radius-pill);
-             background: var(--color-seal); color: #fff; font-size: 0.7rem; font-weight: 700; line-height: 1.1rem; }
+             background: var(--color-primary); color: var(--color-on-primary); font-size: 0.7rem; font-weight: 700; line-height: 1.1rem; }
     .menu { width: min(24rem, calc(100vw - 2rem)); max-height: 26rem; overflow-y: auto; box-shadow: var(--shadow-overlay); margin-top: var(--space-2); }
     .list li span { font-size: var(--text-sm); }
   `,

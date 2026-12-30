@@ -30,4 +30,14 @@ export const PROFESSOR_ROUTES: Routes = [
     loadComponent: () => import('./pages/curriculum-editor/curriculum-editor.page').then(m => m.CurriculumEditorPage),
     title: $localize`Write a curriculum`,
   },
+  {
+    path: 'degree-changes',
+    loadComponent: () => import('../requests/pages/evaluations/evaluations.page').then(m => m.EvaluationsPage),
+    title: $localize`Changes of degree course`,
+  },
+  {
+    path: 'degree-changes/:id',
+    loadComponent: () => import('../requests/pages/evaluation/evaluation.page').then(m => m.EvaluationPage),
+    title: $localize`Evaluate a request`,
+  },
 ];

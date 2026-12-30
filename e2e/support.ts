@@ -12,6 +12,8 @@ export const PASSWORD = 'UniJourney2026!';
  */
 export const ADMIN = 'ops.admin@unijourney.test';
 export const STUDENT = 'brant.bjork@unijourney.test';
+/** Evaluates the requests to move to the degree course the student may ask for (dev seed V1025). */
+export const EVALUATOR = 'chiara.colombo@unijourney.test';
 /** Enrolled in a master with a curriculum: her plan has elective slots (dev seed V1023). */
 export const CURRICULUM_STUDENT = 'sofia.marchetti@unijourney.test';
 /** Looks after the curricula of two bachelors, one of them with a draft (dev seed V1024). */

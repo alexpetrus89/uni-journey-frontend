@@ -15,13 +15,14 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AttachmentListComponent } from '../../components/attachment-list.component';
+import { EvaluationAnswerComponent } from '../../components/evaluation-answer.component';
 import { DegreeChange, STATUS_TEXT } from '../../models/degree-change.model';
 import { DegreeChangesService } from '../../services/degree-changes.service';
 
 /** /user_student/requests: every request the student has made, closed ones too, and the way to a new one. */
 @Component({
   selector: 'app-my-requests',
-  imports: [DatePipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, DegreeTitlePipe],
+  imports: [DatePipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, EvaluationAnswerComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-requests.page.html',
   styleUrl: './my-requests.page.scss',
