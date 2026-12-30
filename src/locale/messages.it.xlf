@@ -11190,5 +11190,41 @@
         <target>Esami dal <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.opensOn | date: &apos;longDate&apos; }}"/></target>
       </segment>
     </unit>
+    <unit id="2433190715871929997">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:50</note>
+      </notes>
+      <segment>
+        <source>Closed on <ph id="0" equiv="INTERPOLATION" disp="{{ career.transferredOn | date: &apos;longDate&apos; }}"/></source>
+        <target>Chiusa il <ph id="0" equiv="INTERPOLATION" disp="{{ career.transferredOn | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="854659231020374752">
+      <notes>
+        <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:50,51</note>
+      </notes>
+      <segment>
+        <source>Changed degree course</source>
+        <target>Passaggio ad altro corso</target>
+      </segment>
+    </unit>
+    <unit id="8292471854623661974">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:119</note>
+      </notes>
+      <segment>
+        <source>closed on <ph id="0" equiv="INTERPOLATION" disp="{{ career.transferredOn | date: &apos;longDate&apos; }}"/> by a change of degree course</source>
+        <target>chiusa il <ph id="0" equiv="INTERPOLATION" disp="{{ career.transferredOn | date: &apos;longDate&apos; }}"/> per cambio di corso di laurea</target>
+      </segment>
+    </unit>
+    <unit id="8451654262863353485">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:98,99</note>
+      </notes>
+      <segment>
+        <source>Recognised from <ph id="0" equiv="INTERPOLATION" disp="{{ exam.recognizedFrom }}"/></source>
+        <target>Convalidato da <ph id="0" equiv="INTERPOLATION" disp="{{ exam.recognizedFrom }}"/></target>
+      </segment>
+    </unit>
   </file>
 </xliff>

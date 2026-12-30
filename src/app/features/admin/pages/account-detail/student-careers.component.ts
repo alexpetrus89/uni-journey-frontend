@@ -46,6 +46,8 @@ import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
                 @if (career.current) { <span i18n class="badge badge--primary">Current</span> }
                 @if (career.status === 'GRADUATED') {
                   <span i18n class="badge badge--seal" i18n-title title="Graduated on {{ career.graduatedOn | date: 'longDate' }}">Graduated · {{ finalGrade(career) }}</span>
+                } @else if (career.status === 'TRANSFERRED') {
+                  <span i18n class="badge" i18n-title title="Closed on {{ career.transferredOn | date: 'longDate' }}">Changed degree course</span>
                 } @else {
                   <span i18n class="badge badge--success">Enrolled</span>
                 }
