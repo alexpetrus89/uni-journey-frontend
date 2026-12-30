@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 
@@ -18,7 +19,7 @@ import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 /** Exam sessions of the courses in the student's plan; "Book" appears while the backend allows it. */
 @Component({
   selector: 'app-appeals-available',
-  imports: [AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DateTileComponent, DaysLeftComponent],
+  imports: [DatePipe, AppealLabelPipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DateTileComponent, DaysLeftComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './appeals-available.component.html',
 })
@@ -30,6 +31,9 @@ export class AppealsAvailableComponent {
 
   protected readonly appeals = rxResource({ stream: () => this.service.getAvailableAppeals() });
   protected readonly sorted = computed(() => [...(this.appeals.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)));
+  protected readonly open = computed(() => this.sorted().filter((appeal) => !appeal.opensOn));
+  /** Before the end of the lectures of their semester, in this student's plan: shown with the reason. */
+  protected readonly notOpenYet = computed(() => this.sorted().filter((appeal) => appeal.opensOn));
   protected readonly busyId = signal<number | null>(null);
 
   protected canBook(appeal: ExaminationAppeal): boolean {

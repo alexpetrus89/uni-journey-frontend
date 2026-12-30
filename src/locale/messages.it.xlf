@@ -9559,5 +9559,59 @@
         <target>Questa password è troppo comune, o contiene il nome di UniJourney. Scegline un'altra.</target>
       </segment>
     </unit>
+    <unit id="8206130809770718065">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+      </notes>
+      <segment>
+        <source>You can sit this exam only after the lectures of its semester.</source>
+        <target>Puoi sostenere questo esame solo dopo la fine delle lezioni del suo semestre.</target>
+      </segment>
+    </unit>
+    <unit id="1974290116987465782">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:38</note>
+      </notes>
+      <segment>
+        <source>Nothing to book for now</source>
+        <target>Per ora niente da prenotare</target>
+      </segment>
+    </unit>
+    <unit id="5575879640499709719">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:38,40</note>
+      </notes>
+      <segment>
+        <source>The sessions scheduled so far are for courses whose lectures you haven&apos;t finished.</source>
+        <target>Gli appelli fissati finora sono di corsi di cui non hai ancora finito le lezioni.</target>
+      </segment>
+    </unit>
+    <unit id="4188352711229916310">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:42,43</note>
+      </notes>
+      <segment>
+        <source>Not open to you yet</source>
+        <target>Non ancora aperti per te</target>
+      </segment>
+    </unit>
+    <unit id="7186203951305036672">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:43,44</note>
+      </notes>
+      <segment>
+        <source>You can sit an exam once the lectures of its semester are over, in the year your study plan gives it.</source>
+        <target>Puoi sostenere un esame quando sono finite le lezioni del suo semestre, nell'anno in cui è previsto dal tuo piano di studi.</target>
+      </segment>
+    </unit>
+    <unit id="5490062245280988962">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:52,53</note>
+      </notes>
+      <segment>
+        <source>Exams from <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.opensOn | date: &apos;longDate&apos; }}"/></source>
+        <target>Esami dal <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.opensOn | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
   </file>
 </xliff>

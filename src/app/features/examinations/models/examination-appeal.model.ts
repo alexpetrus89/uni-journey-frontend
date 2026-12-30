@@ -29,6 +29,8 @@ export interface ExaminationAppeal extends HalResource {
   readonly professorFullName: string;
   readonly description: string;
   readonly date: string; // ISO date (yyyy-MM-dd)
+  /** The student cannot sit this exam yet: the first day they can (ISO date). Absent when nothing stops them. */
+  readonly opensOn?: string | null;
   /** Filled only for the professor who manages the appeal. */
   readonly students: readonly AppealStudent[];
 }
