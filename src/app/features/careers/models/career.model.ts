@@ -1,6 +1,6 @@
 import { HalResource } from '../../../core/hal/hal.model';
 
-export type CareerStatus = 'ACTIVE' | 'GRADUATED';
+export type CareerStatus = 'ACTIVE' | 'GRADUATED' | 'TRANSFERRED';
 
 /**
  * One enrollment of the student in a degree course, with its own register, study plan and
@@ -16,6 +16,8 @@ export interface Career extends HalResource {
   readonly current: boolean;
   readonly enrolledOn: string;
   readonly graduatedOn: string | null;
+  /** When the student left for another degree course: only a TRANSFERRED career has it. */
+  readonly transferredOn?: string | null;
   readonly finalGrade: number | null;
   readonly finalHonors: boolean;
   /** CFU registered in the booklet out of the CFU of the study plan (null in summaries). */
@@ -46,7 +48,7 @@ export function careerProgress(career: Career): number {
   return Math.min(100, Math.round(((career.earnedCfu ?? 0) / career.totalCfu) * 100));
 }
 
-/** "110 e lode" style final grade, or null while the career is active. */
+/** "110 e lode" style final grade, or null for a career without a degree. */
 export function finalGradeLabel(career: Career): string | null {
   if (career.finalGrade == null) return null;
   return career.finalHonors ? $localize`${career.finalGrade}/110 cum laude` : `${career.finalGrade}/110`;

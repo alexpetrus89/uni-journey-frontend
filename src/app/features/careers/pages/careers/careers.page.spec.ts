@@ -48,4 +48,14 @@ describe('CareersPage', () => {
     expect(title).toContain('Start another master degree');
     expect(masters.slice(1)).toEqual(['INGEGNERIA CIVILE MAGISTRALE']);
   });
+
+  it('offers again a master left for another one', async () => {
+    const { masters } = await render([
+      career('100016', 'INGEGNERIA CIVILE MAGISTRALE', 'MASTER', true),
+      { ...career('100015', 'INGEGNERIA INFORMATICA MAGISTRALE', 'MASTER', false), status: 'TRANSFERRED', transferredOn: '2023-02-01', graduatedOn: null, finalGrade: null },
+      career('100014', 'INGEGNERIA INFORMATICA', 'BACHELOR', false),
+    ]);
+
+    expect(masters.slice(1)).toEqual(['INGEGNERIA INFORMATICA MAGISTRALE']);
+  });
 });

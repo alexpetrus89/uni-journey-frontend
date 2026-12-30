@@ -95,6 +95,7 @@
             <div class="course">
               <span class="name course-name">{{ exam.courseName }}</span>
               <span i18n class="muted">{{ exam.degreeCourseName | degreeTitle }} · {{ exam.courseCfu }} CFU</span>
+              @if (exam.recognizedFrom) { <span i18n class="muted">Recognised from {{ exam.recognizedFrom }}</span> }
               @if (exam.modules?.length) {
                 <span class="muted module-list">
                   @for (module of exam.modules; track module.name; let last = $last) {
