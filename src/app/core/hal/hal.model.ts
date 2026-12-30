@@ -53,6 +53,11 @@ export const Rels = {
   CAREERS: 'careers',               // GET
   ENROLL: 'enroll',                 // POST
   GRADUATE: 'graduate',             // POST
+  REQUEST_CHANGE: 'request-change',     // POST (student, a new request to change degree course)
+  EDIT: 'edit',                         // PUT (a draft)
+  SUBMIT: 'submit',                     // POST (a draft)
+  ATTACH: 'attach',                     // POST, multipart, part `file` (a draft)
+  WITHDRAW_REQUEST: 'withdraw-request', // POST (student, a request already submitted)
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
   ASSIGN_PROFESSOR: 'assign-professor',     // PUT (admin, a course or one of its modules)

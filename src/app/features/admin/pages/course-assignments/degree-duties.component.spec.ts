@@ -26,14 +26,15 @@ describe('DegreeDutiesComponent', () => {
     fixture.componentRef.setInput('degreeCourse', 'INGEGNERIA');
     fixture.componentRef.setInput('professors', PROFESSORS);
     const http = TestBed.inject(HttpTestingController);
-    const page = fixture.nativeElement as HTMLElement;
+    const host = fixture.nativeElement as HTMLElement;
     const settle = async () => { await fixture.whenStable(); fixture.detectChanges(); };
     fixture.detectChanges();
     http.expectOne((r) => r.url === URL && r.params.get('degreeCourse') === 'INGEGNERIA').flush(duties());
     await settle();
 
-    // the duty whose pages do not exist yet is not offered
-    expect(page.querySelectorAll('form')).toHaveLength(1);
+    expect([...host.querySelectorAll('h3')].map((title) => title.textContent)).toEqual(['Curricula', 'Changes of degree course']);
+    // from here on the first duty
+    const page = host.querySelector('section section')!;
     expect(page.textContent).toContain('Nobody holds this duty yet.');
 
     const select = page.querySelector('select')!;

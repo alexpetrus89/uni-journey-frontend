@@ -6,36 +6,38 @@
     <p i18n class="muted">The duties couldn't be loaded. Reload the page in a moment.</p>
   } @else {
     @for (item of items(); track item.duty.duty) {
-      <h3>{{ item.name }}</h3>
-      <p class="muted">{{ item.hint }}</p>
-      <ul class="list">
-        @for (holder of item.duty.professors; track holder.professorCode) {
-          <li>
-            <span class="what">
-              <strong>{{ holder.firstName }} {{ holder.lastName }}</strong>
-              <span class="muted small code">{{ holder.professorCode }}</span>
-            </span>
-            <button i18n="duty|" class="btn btn--sm btn--danger" type="button" [disabled]="busy()" (click)="withdraw(holder)"
-                    i18n-ariaLabel ariaLabel="Take back the duty of {{ holder.firstName }} {{ holder.lastName }}">Take back</button>
-          </li>
-        } @empty {
-          <li i18n class="muted">Nobody holds this duty yet.</li>
+      <section [attr.aria-labelledby]="'title-' + item.duty.duty">
+        <h3 [id]="'title-' + item.duty.duty">{{ item.name }}</h3>
+        <p class="muted">{{ item.hint }}</p>
+        <ul class="list">
+          @for (holder of item.duty.professors; track holder.professorCode) {
+            <li>
+              <span class="what">
+                <strong>{{ holder.firstName }} {{ holder.lastName }}</strong>
+                <span class="muted small code">{{ holder.professorCode }}</span>
+              </span>
+              <button i18n="duty|" class="btn btn--sm btn--danger" type="button" [disabled]="busy()" (click)="withdraw(holder)"
+                      i18n-ariaLabel ariaLabel="Take back the duty of {{ holder.firstName }} {{ holder.lastName }}">Take back</button>
+            </li>
+          } @empty {
+            <li i18n class="muted">Nobody holds this duty yet.</li>
+          }
+        </ul>
+        @if (item.canEntrust) {
+          <form class="entrust" (submit)="$event.preventDefault(); entrust(item.duty)">
+            <div class="field">
+              <label i18n [attr.for]="'duty-' + item.duty.duty">Entrust it to</label>
+              <select [id]="'duty-' + item.duty.duty" (change)="choose(item.duty.duty, $any($event.target).value)">
+                <option i18n value="" [selected]="!choices()[item.duty.duty]">Choose a professor</option>
+                @for (p of item.others; track p.professorCode) {
+                  <option [value]="p.professorCode" [selected]="p.professorCode === choices()[item.duty.duty]">{{ p.lastName }} {{ p.firstName }} ({{ p.professorCode }})</option>
+                }
+              </select>
+            </div>
+            <button i18n class="btn btn--primary" type="submit" [disabled]="busy() || !choices()[item.duty.duty]">Entrust</button>
+          </form>
         }
-      </ul>
-      @if (item.canEntrust) {
-        <form class="entrust" (submit)="$event.preventDefault(); entrust(item.duty)">
-          <div class="field">
-            <label i18n [attr.for]="'duty-' + item.duty.duty">Entrust it to</label>
-            <select [id]="'duty-' + item.duty.duty" (change)="choose(item.duty.duty, $any($event.target).value)">
-              <option i18n value="" [selected]="!choices()[item.duty.duty]">Choose a professor</option>
-              @for (p of item.others; track p.professorCode) {
-                <option [value]="p.professorCode" [selected]="p.professorCode === choices()[item.duty.duty]">{{ p.lastName }} {{ p.firstName }} ({{ p.professorCode }})</option>
-              }
-            </select>
-          </div>
-          <button i18n class="btn btn--primary" type="submit" [disabled]="busy() || !choices()[item.duty.duty]">Entrust</button>
-        </form>
-      }
+      </section>
     }
   }
 </section>

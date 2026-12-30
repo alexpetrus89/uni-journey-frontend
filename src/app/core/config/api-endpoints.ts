@@ -27,6 +27,11 @@ export const API = {
   accounts: `${BASE}/accounts`,
   /** Student careers: the logged-in student's (GET, POST to enroll in a master). */
   careers: `${BASE}/student/careers`,
+  /** The student's requests to change degree course, and where they may ask to go. */
+  degreeChanges: {
+    mine:         `${BASE}/student/degree-changes`,
+    destinations: `${BASE}/student/degree-changes/destinations`,
+  },
   /** Admin: students; careers of one at `${students}/{id}/careers`. */
   students: `${BASE}/students`,
   auditEvents: `${BASE}/audit-events`,

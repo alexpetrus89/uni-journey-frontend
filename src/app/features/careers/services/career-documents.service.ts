@@ -4,6 +4,7 @@ import { map, Observable, throwError } from 'rxjs';
 
 import { actionUnavailable } from '../../../core/hal/hal-client.service';
 import { linkPath } from '../../../core/hal/hal.model';
+import { saveFile } from '../../../shared/save-file';
 import { Career, CareerDocumentType, documentRel } from '../models/career.model';
 
 /** A generated PDF and the file name the backend gave it. */
@@ -32,7 +33,7 @@ export class CareerDocumentsService {
 
   /** Fetches the document and hands it to the browser as a download. */
   download(career: Career, type: CareerDocumentType): Observable<void> {
-    return this.fetch(career, type).pipe(map((file) => save(file)));
+    return this.fetch(career, type).pipe(map((file) => saveFile(file.blob, file.fileName)));
   }
 }
 
@@ -41,17 +42,4 @@ export function fileName(response: HttpResponse<unknown>, fallback: string): str
   const header = response.headers.get('Content-Disposition') ?? '';
   const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(header);
   return match ? decodeURIComponent(match[1]) : fallback;
-}
-
-function save(file: CareerDocumentFile): void {
-  const url = URL.createObjectURL(file.blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = file.fileName;
-  anchor.rel = 'noopener';
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  // the browser has started the download: the object URL can go once the click is processed
-  setTimeout(() => URL.revokeObjectURL(url), 0);
 }

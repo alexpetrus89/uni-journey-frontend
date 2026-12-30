@@ -1,0 +1,74 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of, throwError } from 'rxjs';
+
+import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { DegreeChangesService } from '../../services/degree-changes.service';
+import { MyRequestsPage } from './my-requests.page';
+
+const request = (status: string, links: string[]) => ({
+  id: status, status, register: '100003', from: 'INGEGNERIA INFORMATICA', destinationId: 'd1', destination: 'INGEGNERIA GESTIONALE', curriculum: 'Industriale',
+  motivation: 'I like it more', notes: 'See the file', createdAt: '2026-12-30T10:00:00Z', submittedAt: status === 'DRAFT' ? null : '2026-12-30T11:00:00Z',
+  closedAt: status === 'WITHDRAWN' ? '2026-12-31T11:00:00Z' : null,
+  attachments: [{ id: 'f1', fileName: 'transcript.pdf', mediaType: 'application/pdf', size: 2_621_440, uploadedAt: '', _links: { self: { href: '/f1' }, delete: { href: '/f1' } } }],
+  _links: Object.fromEntries(links.map((rel) => [rel, { href: `/${rel}` }])),
+});
+
+describe('MyRequestsPage', () => {
+  const service = { mine: vi.fn(), withdraw: vi.fn(), delete: vi.fn(), download: vi.fn() };
+  const confirm = vi.fn();
+
+  async function render(items: unknown[], links: Record<string, unknown> = {}) {
+    service.mine.mockReturnValue(of({ items, _links: links }));
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), { provide: DegreeChangesService, useValue: service }, { provide: ConfirmService, useValue: { confirm } }],
+    });
+    const fixture = TestBed.createComponent(MyRequestsPage);
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const press = async (label: string) => {
+      [...page.querySelectorAll('button')].find((button) => button.textContent.includes(label))!.click();
+      await fixture.whenStable();
+    };
+    return { page, press, actions: () => [...page.querySelectorAll('.form-actions .btn')].map((button) => button.textContent.trim()) };
+  }
+
+  beforeEach(() => {
+    [service.mine, service.withdraw, service.delete, service.download, confirm].forEach((mock) => mock.mockReset());
+    confirm.mockResolvedValue(true);
+  });
+
+  it('shows every request with its files, and the way to a new one', async () => {
+    const { page, actions } = await render([request('WITHDRAWN', [])], { 'request-change': { href: '/r' } });
+    expect(page.textContent).toContain('Change to Ingegneria gestionale');
+    expect(page.textContent).toContain('Withdrawn');
+    expect(page.textContent).toContain('I like it more');
+    expect(page.textContent).toContain('transcript.pdf');
+    expect(page.textContent).toContain('2.5 MB');
+    expect(page.textContent).not.toContain('Remove');
+    expect(actions()).toEqual([]);
+    expect(page.querySelector('a.btn--primary')!.getAttribute('href')).toBe('/user_student/requests/degree-change');
+  });
+
+  it('offers what the links allow, and asks before withdrawing', async () => {
+    service.withdraw.mockReturnValue(of({}));
+    const { page, press, actions } = await render([request('SUBMITTED', ['withdraw-request'])]);
+    expect(actions()).toEqual(['Withdraw the request']);
+    expect(page.querySelector('ui-page-header a')).toBeNull();
+
+    confirm.mockResolvedValueOnce(false);
+    await press('Withdraw the request');
+    expect(service.withdraw).not.toHaveBeenCalled();
+    await press('Withdraw the request');
+    expect(service.withdraw).toHaveBeenCalledOnce();
+    expect(service.mine).toHaveBeenCalledTimes(2);
+  });
+
+  it('goes on with a draft or deletes it, and says when it could not', async () => {
+    service.delete.mockReturnValue(throwError(() => ({ status: 409, code: 'STATE_CONFLICT', message: 'Not possible now.' })));
+    const { page, press, actions } = await render([request('DRAFT', ['edit', 'delete', 'submit', 'attach'])]);
+    expect(actions()).toEqual(['Continue the draft', 'Delete the draft']);
+    await press('Delete the draft');
+    expect(page.querySelector('[role="alert"]')!.textContent).toContain('Not possible now.');
+  });
+});

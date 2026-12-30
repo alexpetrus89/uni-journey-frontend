@@ -44,10 +44,14 @@ export class CurriculumChoiceComponent {
 
   constructor() {
     // the curriculum of one degree course means nothing in another
+    let previous = '';
     effect(() => {
-      this.degreeCourse();
+      const degreeCourse = this.degreeCourse();
       const control = this.control();
-      untracked(() => { if (control.value) control.reset(''); });
+      // the first one may come with its curriculum: a draft opened again
+      const changed = previous !== '' && previous !== degreeCourse;
+      previous = degreeCourse;
+      if (changed) untracked(() => { if (control.value) control.reset(''); });
     });
     effect(() => {
       // while they load, or if they cannot be loaded, the form does not leave without the choice

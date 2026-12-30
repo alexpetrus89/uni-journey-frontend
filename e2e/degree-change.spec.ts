@@ -1,0 +1,62 @@
+import { expect, Page, test } from '@playwright/test';
+
+import { expectAccessible, signIn, STUDENT } from './support';
+
+const PDF = { name: 'course programme.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\n%%EOF\n') };
+const FAKE = { name: 'page.pdf', mimeType: 'application/pdf', buffer: Buffer.from('<html></html>') };
+
+/** One open request for each student: what an interrupted run left behind goes away first. */
+async function closeOpenRequest(page: Page): Promise<void> {
+  await page.goto('/user_student/requests');
+  await expect(page.getByRole('heading', { name: 'My requests' })).toBeVisible();
+  const ask = page.getByRole('link', { name: 'Ask to change degree course' });
+  const close = page.getByRole('button', { name: /^(Delete the draft|Withdraw the request)$/ });
+  await expect(ask.or(close)).toBeVisible();
+  if (await close.isVisible()) {
+    await close.click();
+    await page.getByRole('dialog').getByRole('button', { name: /^(Delete the draft|Withdraw the request)$/ }).click();
+  }
+  await expect(ask).toBeVisible();
+}
+
+test('a student asks to change degree course, with a file, and withdraws the request', async ({ page }) => {
+  await signIn(page, STUDENT);
+  await closeOpenRequest(page);
+  await expectAccessible(page);
+
+  await page.getByRole('link', { name: 'Ask to change degree course' }).click();
+  await page.getByRole('combobox', { name: 'Degree course' }).selectOption({ index: 1 });
+  await page.getByRole('radio').first().check();
+  await page.getByLabel('Notes (optional)').fill('I would like to keep the exams of the first year.');
+  await expectAccessible(page);
+
+  // the content decides, not the name
+  await page.getByLabel('Add files').setInputFiles(FAKE);
+  await expect(page.getByRole('alert')).toContainText("This file can't be attached");
+  await page.getByLabel('Add files').setInputFiles(PDF);
+  await expect(page.getByRole('listitem').filter({ hasText: PDF.name })).toBeVisible();
+
+  // the draft is on the server: a reload finds it as it was
+  await expect(page).toHaveURL(/degree-change\/[0-9a-f-]{36}$/);
+  await page.reload();
+  await expect(page.getByLabel('Notes (optional)')).toHaveValue('I would like to keep the exams of the first year.');
+  await expect(page.getByRole('radio').first()).toBeChecked();
+
+  await page.getByRole('button', { name: 'Submit the request' }).click();
+  await expect(page.getByRole('alert')).toContainText('Write the reasons');
+  await page.getByLabel('Reasons').fill('My interests have changed.');
+  await expectAccessible(page);
+  await page.getByRole('button', { name: 'Submit the request' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit the request' }).click();
+
+  const request = page.getByRole('article').first();
+  await expect(request.getByText('Submitted', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask to change degree course' })).toBeHidden();
+  await expectAccessible(page);
+  const download = page.waitForEvent('download');
+  await request.getByRole('button', { name: 'Download' }).click();
+  expect((await download).suggestedFilename()).toBe(PDF.name);
+
+  await closeOpenRequest(page);
+  await expect(page.getByRole('article').first().getByText('Withdrawn', { exact: true })).toBeVisible();
+});

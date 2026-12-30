@@ -147,7 +147,7 @@ test.describe('administration', () => {
 
   test('entrusts the curricula of a degree course to a professor, then takes them back', async ({ page }) => {
     await page.goto('/user_admin/courses?degree=INGEGNERIA%20AMBIENTALE');
-    const duties = page.getByRole('region', { name: 'Duties entrusted to professors' });
+    const duties = page.getByRole('region', { name: 'Duties entrusted to professors' }).getByRole('region', { name: 'Curricula' });
     const professor = duties.getByLabel('Entrust it to');
     await professor.selectOption({ index: 1 });
     const holder = duties.getByRole('listitem').filter({ hasText: await professor.inputValue() });
