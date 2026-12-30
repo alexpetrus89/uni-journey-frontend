@@ -12,7 +12,8 @@ import { Evaluation } from '../models/degree-change.model';
     <h3 i18n>Answer of {{ evaluation().at | date: 'longDate' }}</h3>
     @if (evaluation().note; as note) { <p class="note">{{ note }}</p> }
     @if (evaluation().entryYear; as year) {
-      @if (forStudent()) { <p i18n>You would start from year {{ year }}.</p> } @else { <p i18n>The student would start from year {{ year }}.</p> }
+      @if (forStudent()) { <p i18n>You start from year {{ year }}.</p> } @else { <p i18n>The student starts from year {{ year }}.</p> }
+      @if (evaluation().confirmBy; as day) { <p><strong i18n>To be confirmed by {{ day | date: 'longDate' }}.</strong></p> }
       @if (evaluation().recognized.length) {
         <p i18n class="caption">Recognised exams</p>
         <ul class="list">

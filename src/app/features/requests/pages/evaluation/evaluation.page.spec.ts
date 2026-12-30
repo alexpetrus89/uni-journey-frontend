@@ -31,7 +31,7 @@ describe('EvaluationPage', () => {
     confirm.mockResolvedValue(true);
     service.accept.mockReturnValue(of({
       ...SHEET, exams: [], plan: [], _links: {},
-      request: { ...SHEET.request, status: 'ACCEPTED', evaluation: { at: '2026-12-31T10:00:00Z', note: null, entryYear: 2, recognized: [{ course: 'analisi', cfu: 12, grade: 28, honors: false, exams: ['analisi'] }] } },
+      request: { ...SHEET.request, status: 'ACCEPTED', evaluation: { at: '2026-12-31T10:00:00Z', note: null, entryYear: 2, confirmBy: '2027-01-29T10:00:00Z', recognized: [{ course: 'analisi', cfu: 12, grade: 28, honors: false, exams: ['analisi'] }] } },
     }));
   });
 
@@ -77,7 +77,7 @@ describe('EvaluationPage', () => {
     expect(year()).toBe('2');
     await press('Accept the request');
     expect(service.accept).toHaveBeenCalledWith(SHEET, 2, null, { c1: ['e1'], c2: ['e3', 'e2'] });
-    expect(page.textContent).toContain('The student would start from year 2.');
+    expect(page.textContent).toContain('The student starts from year 2.');
     expect(page.textContent).not.toContain('Your answer');
   });
 

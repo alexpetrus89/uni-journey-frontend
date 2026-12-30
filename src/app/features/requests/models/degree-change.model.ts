@@ -10,7 +10,7 @@ export interface Attachment extends HalResource {
   readonly uploadedAt: string;
 }
 
-/** A request to change degree course. Links: `edit`, `delete`, `submit`, `attach` (draft), `withdraw-request`. */
+/** A request to change degree course. Links: `edit`, `delete`, `submit`, `attach` (draft), `confirm`, `withdraw-request`. */
 export interface DegreeChange extends HalResource {
   readonly id: string;
   readonly status: RequestStatus;
@@ -35,6 +35,8 @@ export interface Evaluation {
   readonly note: string | null;
   /** Year of course the new career would start from, null for a refusal. */
   readonly entryYear: number | null;
+  /** Until when the student can confirm, null unless the request waits for that. */
+  readonly confirmBy: string | null;
   readonly recognized: readonly RecognizedCourse[];
 }
 
@@ -91,9 +93,9 @@ interface StatusText { readonly label: string; readonly badge: string; readonly 
 export const STATUS_TEXT: Readonly<Record<RequestStatus, StatusText>> = {
   DRAFT: { label: $localize`:state of a request:Draft`, badge: '', hint: $localize`Only you can see it until you submit it.` },
   SUBMITTED: { label: $localize`:state of a request:Submitted`, badge: 'badge--primary', hint: $localize`A professor of the degree course you chose will evaluate it.` },
-  ACCEPTED: { label: $localize`:state of a request:Accepted`, badge: 'badge--success', hint: $localize`Nothing has changed in your career yet.` },
+  ACCEPTED: { label: $localize`:state of a request:Accepted`, badge: 'badge--success', hint: $localize`Nothing changes in your career until you confirm.` },
   REJECTED: { label: $localize`:state of a request:Rejected`, badge: 'badge--danger', hint: null },
   WITHDRAWN: { label: $localize`:state of a request:Withdrawn`, badge: '', hint: null },
-  CONFIRMED: { label: $localize`:state of a request:Confirmed`, badge: 'badge--success', hint: null },
-  EXPIRED: { label: $localize`:state of a request:Expired`, badge: 'badge--warning', hint: null },
+  CONFIRMED: { label: $localize`:state of a request:Confirmed`, badge: 'badge--success', hint: $localize`You have moved to the new degree course.` },
+  EXPIRED: { label: $localize`:state of a request:Expired`, badge: 'badge--warning', hint: $localize`It was not confirmed in time.` },
 };

@@ -46,13 +46,16 @@
         @if (error()?.id === request.id && error()?.text) {
           <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error()?.text }}</div>
         }
-        @if (can(request, 'edit') || can(request, 'delete') || can(request, 'withdraw-request')) {
+        @if (can(request, 'edit') || can(request, 'delete') || can(request, 'confirm') || can(request, 'withdraw-request')) {
           <div class="form-actions">
             @if (can(request, 'edit')) {
               <a i18n class="btn btn--primary" [routerLink]="['/user_student/requests/degree-change', request.id]">Continue the draft</a>
             }
             @if (can(request, 'delete')) {
               <button i18n class="btn" type="button" [disabled]="busy()" (click)="delete(request)">Delete the draft</button>
+            }
+            @if (can(request, 'confirm')) {
+              <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="move(request)">Confirm the change</button>
             }
             @if (can(request, 'withdraw-request')) {
               <button i18n class="btn" type="button" [disabled]="busy()" (click)="withdraw(request)">Withdraw the request</button>

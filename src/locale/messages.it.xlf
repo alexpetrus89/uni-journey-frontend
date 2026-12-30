@@ -11874,24 +11874,6 @@
         <target>Risposta del <ph id="0" equiv="INTERPOLATION" disp="{{ evaluation().at | date: &apos;longDate&apos; }}"/></target>
       </segment>
     </unit>
-    <unit id="2843007334540450703">
-      <notes>
-        <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:15</note>
-      </notes>
-      <segment>
-        <source>You would start from year <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</source>
-        <target>Partiresti dall'anno <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</target>
-      </segment>
-    </unit>
-    <unit id="3217837445976304168">
-      <notes>
-        <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:15,16</note>
-      </notes>
-      <segment>
-        <source>The student would start from year <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</source>
-        <target>Lo studente partirebbe dall'anno <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</target>
-      </segment>
-    </unit>
     <unit id="2264536192350716893">
       <notes>
         <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:17,18</note>
@@ -12284,13 +12266,96 @@
         <target>Già valutate</target>
       </segment>
     </unit>
-    <unit id="6803389696565249456">
+    <unit id="5710851364580831735">
       <notes>
-        <note category="location">src/app/features/requests/models/degree-change.model.ts:94</note>
+        <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:15</note>
       </notes>
       <segment>
-        <source>Nothing has changed in your career yet.</source>
-        <target>Per ora nella tua carriera non è cambiato nulla.</target>
+        <source>You start from year <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</source>
+        <target>Parti dall'anno <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="4974991935593527085">
+      <notes>
+        <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:15,16</note>
+      </notes>
+      <segment>
+        <source>The student starts from year <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</source>
+        <target>Lo studente parte dall'anno <ph id="0" equiv="INTERPOLATION" disp="{{ year }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="1282637030556505041">
+      <notes>
+        <note category="location">src/app/features/requests/components/evaluation-answer.component.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>To be confirmed by <ph id="0" equiv="INTERPOLATION" disp="{{ day | date: &apos;longDate&apos; }}"/>.</source>
+        <target>Da confermare entro il <ph id="0" equiv="INTERPOLATION" disp="{{ day | date: &apos;longDate&apos; }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="2999598665120574539">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:96</note>
+      </notes>
+      <segment>
+        <source>Nothing changes in your career until you confirm.</source>
+        <target>Nella tua carriera non cambia nulla finché non confermi.</target>
+      </segment>
+    </unit>
+    <unit id="1791589554058566277">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:99</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:54</note>
+      </notes>
+      <segment>
+        <source>You have moved to the new degree course.</source>
+        <target>Sei passato al nuovo corso di laurea.</target>
+      </segment>
+    </unit>
+    <unit id="422453351295830002">
+      <notes>
+        <note category="location">src/app/features/requests/models/degree-change.model.ts:100</note>
+      </notes>
+      <segment>
+        <source>It was not confirmed in time.</source>
+        <target>Non è stata confermata in tempo.</target>
+      </segment>
+    </unit>
+    <unit id="2364615819668572503">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:58,59</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:51</note>
+      </notes>
+      <segment>
+        <source>Confirm the change</source>
+        <target>Conferma il passaggio</target>
+      </segment>
+    </unit>
+    <unit id="1831549912236279624">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:49</note>
+      </notes>
+      <segment>
+        <source>Move to the new degree course?</source>
+        <target>Passare al nuovo corso di laurea?</target>
+      </segment>
+    </unit>
+    <unit id="7346188712645121969">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:50</note>
+      </notes>
+      <segment>
+        <source>Your current career is closed, its exam bookings are cancelled and results not published yet no longer count. A new career starts, with a new register, a new study plan and the recognised exams. You can&apos;t go back.</source>
+        <target>La carriera attuale si chiude, le prenotazioni agli esami vengono disdette e i risultati non ancora pubblicati non contano più. Inizia una nuova carriera, con una nuova matricola, un nuovo piano di studi e gli esami convalidati. Non si può tornare indietro.</target>
+      </segment>
+    </unit>
+    <unit id="1329407239187232770">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.ts:61</note>
+      </notes>
+      <segment>
+        <source>You stay in your degree course, and the answer you were given no longer counts. The request stays among yours, and you can write a new one.</source>
+        <target>Resti nel tuo corso di laurea e la risposta ricevuta non vale più. La domanda resta tra le tue pratiche e puoi scriverne una nuova.</target>
       </segment>
     </unit>
   </file>
