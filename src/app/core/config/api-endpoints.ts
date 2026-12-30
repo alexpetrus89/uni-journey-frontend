@@ -72,6 +72,7 @@ export const API = {
     /** What the administrators entrusted to the professor, and the desk where they write the curricula. */
     duties: `${BASE}/teaching/duties`,
     curricula: `${BASE}/teaching/curricula`,
+    degreeChanges: `${BASE}/teaching/degree-changes`,
   },
   admin: {
     students:   `${BASE}/students`,

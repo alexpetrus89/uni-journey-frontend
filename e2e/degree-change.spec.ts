@@ -1,6 +1,6 @@
 import { expect, Page, test } from '@playwright/test';
 
-import { expectAccessible, signIn, STUDENT } from './support';
+import { EVALUATOR, expectAccessible, signIn, STUDENT } from './support';
 
 const PDF = { name: 'course programme.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\n%%EOF\n') };
 const FAKE = { name: 'page.pdf', mimeType: 'application/pdf', buffer: Buffer.from('<html></html>') };
@@ -59,4 +59,43 @@ test('a student asks to change degree course, with a file, and withdraws the req
 
   await closeOpenRequest(page);
   await expect(page.getByRole('article').first().getByText('Withdrawn', { exact: true })).toBeVisible();
+});
+
+test('a professor accepts a request, and the student reads which exams are recognised', async ({ page, browser }) => {
+  await signIn(page, STUDENT);
+  await closeOpenRequest(page);
+  await page.getByRole('link', { name: 'Ask to change degree course' }).click();
+  await page.getByRole('combobox', { name: 'Degree course' }).selectOption({ index: 1 });
+  await page.getByRole('radio').first().check();
+  await page.getByLabel('Reasons').fill('My interests have changed.');
+  await page.getByRole('button', { name: 'Submit the request' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit the request' }).click();
+  await expect(page.getByRole('article').first().getByText('Submitted', { exact: true })).toBeVisible();
+
+  const context = await browser.newContext();
+  const professor = await context.newPage();
+  await signIn(professor, EVALUATOR);
+  await professor.getByRole('link', { name: 'Changes of degree course' }).click();
+  await expect(professor.getByRole('heading', { name: 'To evaluate' })).toBeVisible();
+  await expectAccessible(professor);
+  await professor.getByRole('link', { name: /^Evaluate the request of/ }).first().click();
+  await expect(professor.getByRole('heading', { name: 'Exams to recognise' })).toBeVisible();
+  // every seeded exam is worth at least 6 CFU
+  await professor.getByRole('listitem').filter({ hasText: '6 CFU' }).getByRole('combobox').first().selectOption({ index: 1 });
+  await expect(professor.getByRole('button', { name: /^Remove / }).first()).toBeVisible();
+  await expectAccessible(professor);
+  await professor.getByLabel('Message for the student').fill('Welcome among us.');
+  await professor.getByRole('button', { name: 'Accept the request' }).click();
+  await professor.getByRole('dialog').getByRole('button', { name: 'Accept the request' }).click();
+  await expect(professor.getByText('The student would start from year')).toBeVisible();
+  await expectAccessible(professor);
+  await context.close();
+
+  await page.reload();
+  const request = page.getByRole('article').first();
+  await expect(request.getByText('Accepted', { exact: true })).toBeVisible();
+  await expect(request.getByText('Welcome among us.')).toBeVisible();
+  await expect(request.getByText('Recognised exams')).toBeVisible();
+  await expectAccessible(page);
+  await closeOpenRequest(page);
 });

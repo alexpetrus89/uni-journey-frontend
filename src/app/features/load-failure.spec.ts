@@ -16,6 +16,8 @@ import { ProfessorHomePage } from './professor/pages/professor-home/professor-ho
 import { StudentHomePage } from './student/pages/home/student-home.page';
 import { CareersPage } from './careers/pages/careers/careers.page';
 import { DegreeChangeFormPage } from './requests/pages/degree-change-form/degree-change-form.page';
+import { EvaluationPage } from './requests/pages/evaluation/evaluation.page';
+import { EvaluationsPage } from './requests/pages/evaluations/evaluations.page';
 import { MyRequestsPage } from './requests/pages/my-requests/my-requests.page';
 import { StudyPlanPage } from './study_plan/pages/study-plan/study-plan.page';
 import { SwapCourseDialogComponent } from './study_plan/pages/study-plan/swap-course-dialog.component';
@@ -65,6 +67,8 @@ describe('pages whose data cannot be loaded', () => {
     ['study plan', StudyPlanPage, {}, ["Your study plan couldn't be loaded"]],
     ['careers', CareersPage, {}, ["Your careers couldn't be loaded"]],
     ['my requests', MyRequestsPage, {}, ["Your requests couldn't be loaded"]],
+    ['requests to evaluate', EvaluationsPage, {}, ["The requests couldn't be loaded"]],
+    ['request to evaluate', EvaluationPage, { id: 'r1' }, ["This request couldn't be opened"]],
     ['degree change', DegreeChangeFormPage, {}, ["The form couldn't be loaded"]],
     ['outcome detail', OutcomeDetailComponent, { id: '1' }, ["This result couldn't be loaded"]],
     ['professor home', ProfessorHomePage, {}, ["Your sessions couldn't be loaded", "Your courses couldn't be loaded"]],

@@ -1,0 +1,110 @@
+<div class="page">
+  @if (resource.isLoading() && !sheet()) {
+    <ui-loading [rows]="8" />
+  } @else if (sheet(); as sheet) {
+    <ui-page-header i18n-backLabel [title]="sheet.request.firstName + ' ' + sheet.request.lastName" back="/user_professor/degree-changes" backLabel="Changes of degree course"
+                    i18n-description description="From {{ sheet.request.from | degreeTitle }} to {{ sheet.request.destination | degreeTitle }}">
+      <span class="badge {{ status[sheet.request.status].badge }}">{{ status[sheet.request.status].label }}</span>
+    </ui-page-header>
+
+    <section class="panel stack" aria-labelledby="request-title">
+      <h2 i18n id="request-title">The request</h2>
+      <dl class="facts">
+        <div><dt i18n>Register</dt><dd class="code">{{ sheet.request.register }}</dd></div>
+        @if (sheet.request.curriculum) { <div><dt i18n="curriculum choice|One of the study plans of a degree course">Curriculum</dt><dd>{{ sheet.request.curriculum }}</dd></div> }
+        <div><dt i18n>Reasons</dt><dd class="text">{{ sheet.request.motivation }}</dd></div>
+        @if (sheet.request.notes) { <div><dt i18n>Notes</dt><dd class="text">{{ sheet.request.notes }}</dd></div> }
+      </dl>
+      @if (sheet.request.attachments.length) {
+        <h3 i18n>Attachments</h3>
+        <app-attachment-list [attachments]="sheet.request.attachments" [removing]="false" />
+      }
+    </section>
+
+    @if (sheet.request.evaluation; as evaluation) {
+      <section class="panel"><app-evaluation-answer [evaluation]="evaluation" [forStudent]="false" /></section>
+    }
+
+    @if (canAccept()) {
+      <section class="panel stack" aria-labelledby="exams-title">
+        <h2 i18n id="exams-title">Exams to recognise</h2>
+        <p i18n class="muted">Choose which exams count for each course of the new study plan. Those with the same name are already chosen. One exam keeps its
+          grade; from several, the grade is their mean weighted by CFU.</p>
+        @for (group of years(); track group.year) {
+          <h3 i18n>Year {{ group.year }}</h3>
+          <ul class="list list--wrap">
+            @for (row of group.rows; track row.course.id) {
+              <li>
+                <span class="what">
+                  <strong>{{ row.course.name }}</strong>
+                  <span i18n class="muted small">{{ row.course.cfu }} CFU</span>
+                </span>
+                <div class="match field">
+                  @for (exam of row.chosen; track exam.id) {
+                    <span class="chosen">
+                      <span>{{ exam.name }} <span class="muted small num"><ng-container i18n>{{ exam.cfu }} CFU</ng-container> · {{ exam.grade }}@if (exam.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}</span></span>
+                      <button class="btn btn--sm btn--ghost" type="button" i18n-ariaLabel ariaLabel="Remove {{ exam.name }} from {{ row.course.name }}" (click)="remove(row.course, exam)">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                      </button>
+                    </span>
+                  }
+                  @if (row.chosen.length && row.cfu < row.course.cfu) {
+                    <span i18n class="field__error">{{ row.cfu }} of {{ row.course.cfu }} CFU: add another exam or remove this one.</span>
+                  }
+                  @if (row.sameSubject.length || row.others.length) {
+                    <select #exams i18n-ariaLabel ariaLabel="Add an exam for {{ row.course.name }}" (change)="add(row.course, exams)">
+                      <option value="">@if (row.chosen.length) {<ng-container i18n>Add another exam</ng-container>} @else {<ng-container i18n>Choose an exam</ng-container>}</option>
+                      @if (row.sameSubject.length) {
+                        <optgroup i18n-label label="Same subject">
+                          @for (exam of row.sameSubject; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                        </optgroup>
+                      }
+                      @if (row.others.length) {
+                        <optgroup i18n-label label="Other exams">
+                          @for (exam of row.others; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                        </optgroup>
+                      }
+                    </select>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+
+    @if (canReject()) {
+      <section class="panel stack" aria-labelledby="answer-title">
+        <h2 i18n id="answer-title">Your answer</h2>
+        @if (canAccept()) {
+          <p role="status"><strong i18n>{{ recognizedCfu() }} CFU recognised.</strong></p>
+          <div class="field">
+            <label i18n for="entry-year">Year to start from</label>
+            <select id="entry-year" aria-describedby="entry-year-hint" (change)="entryYear.set(+$any($event.target).value)">
+              @for (year of entryYears(); track year) { <option i18n [value]="year" [selected]="year === entryYear()">Year {{ year }}</option> }
+            </select>
+            <span i18n class="field__hint" id="entry-year-hint">Year {{ suggested() }} is suggested from the recognised CFU. The student waits only for the lectures from that year on.</span>
+          </div>
+        } @else {
+          <p i18n class="alert alert--warning">This request can only be rejected: the student's career or the curriculum asked for is no longer there.</p>
+        }
+        <div class="field">
+          <label i18n for="note">Message for the student</label>
+          <textarea id="note" rows="4" maxlength="2000" aria-describedby="note-hint" [attr.aria-invalid]="noteMissing()" [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+          <span i18n class="field__hint" id="note-hint">Required to reject the request.</span>
+          @if (noteMissing()) { <span i18n class="field__error" role="alert">Write the reasons before you reject.</span> }
+        </div>
+        @if (error(); as e) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+        }
+        <div class="form-actions">
+          @if (canAccept()) { <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="accept(sheet)">Accept the request</button> }
+          <button i18n class="btn btn--danger" type="button" [disabled]="busy()" (click)="reject(sheet)">Reject the request</button>
+        </div>
+      </section>
+    }
+  } @else {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="This request couldn't be opened" text="It may have been withdrawn. Go back to the list and try again." />
+  }
+</div>

@@ -34,6 +34,8 @@
           @if (request.notes) { <div><dt i18n>Notes</dt><dd class="text">{{ request.notes }}</dd></div> }
         </dl>
 
+        @if (request.evaluation; as evaluation) { <app-evaluation-answer [evaluation]="evaluation" /> }
+
         @if (request.attachments.length) {
           <section [attr.aria-labelledby]="'files-' + request.id">
             <h3 i18n [id]="'files-' + request.id">Attachments</h3>

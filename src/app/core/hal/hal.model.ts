@@ -58,6 +58,8 @@ export const Rels = {
   SUBMIT: 'submit',                     // POST (a draft)
   ATTACH: 'attach',                     // POST, multipart, part `file` (a draft)
   WITHDRAW_REQUEST: 'withdraw-request', // POST (student, a request already submitted)
+  APPROVE: 'approve',                   // POST (professor, a request to change degree course)
+  REJECT: 'reject',                     // POST (professor, body {reasons})
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
   ASSIGN_PROFESSOR: 'assign-professor',     // PUT (admin, a course or one of its modules)
