@@ -1,10 +1,10 @@
 name: Frontend CI
 
-# A change is checked on its pull request, and once more when it reaches main (uni-journey-frontend-v2 and main
-# are aligned to the same commit: checking both pushes would run everything twice).
+# A change is checked on its pull request and again when it reaches uni-journey-frontend-v2: a small one is pushed there
+# directly and has no other check, and two pull requests, each good alone, meet there for the first time.
 on:
   push:
-    branches: [main]
+    branches: [main, uni-journey-frontend-v2]
   pull_request:
   workflow_dispatch:
 
