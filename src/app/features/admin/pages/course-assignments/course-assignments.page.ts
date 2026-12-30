@@ -16,6 +16,7 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { AssignedProfessor, CourseAssignment, CourseModuleAssignment, missingProfessors, needsProfessor } from '../../models/course-assignment.model';
+import { DegreeDutiesComponent } from './degree-duties.component';
 import { CourseAssignmentsService } from '../../services/course-assignments.service';
 
 type Taught = CourseAssignment | CourseModuleAssignment;
@@ -31,7 +32,7 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-course-assignments',
-  imports: [NgTemplateOutlet, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [NgTemplateOutlet, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeDutiesComponent, DegreeLevelPipe, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './course-assignments.page.html',
   styleUrl: './course-assignments.page.scss',

@@ -10,6 +10,7 @@ import { ErrorService } from '../../core/services/error/error.service';
 import { ThemeService } from '../../core/services/theme/theme.service';
 import { AppRole, SECOND_FACTOR_URL, secondFactorFirst } from '../../core/session/session.model';
 import { AdminAccessStore } from '../../core/session/admin-access.store';
+import { ProfessorDutiesStore } from '../../core/session/professor-duties.store';
 import { SessionStore } from '../../core/session/session.store';
 import { SessionSync } from '../../core/session/session-sync.service';
 import { ToastService } from '../../shared/services/toast.service';
@@ -48,12 +49,12 @@ export class AppShellComponent {
   protected readonly switching = signal(false);
   protected readonly roleLabels = ROLE_LABEL;
   private readonly adminAccess = inject(AdminAccessStore);
+  private readonly duties = inject(ProfessorDutiesStore);
   protected readonly nav = computed(() => {
     const role = this.session.activeRole();
     if (!role) return [];
-    if (role !== 'ROLE_ADMIN') return NAV_BY_ROLE[role];
     this.adminAccess.access(); // recompute when the admin's access arrives
-    return visibleNav(NAV_BY_ROLE[role], (r) => this.adminAccess.can(r));
+    return visibleNav(NAV_BY_ROLE[role], (r) => this.adminAccess.can(r), (duty) => this.duties.holds(duty));
   });
   protected readonly roleLabel = computed(() => {
     const role = this.session.activeRole();

@@ -83,9 +83,9 @@
       <notes>
         <note category="location">src/app/app.routes.ts:90</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:3,5</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:28</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:48</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:53</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:31</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:51</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:62</note>
       </notes>
       <segment>
         <source>Overview</source>
@@ -97,7 +97,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:28,29</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:3</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:3,4</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:34</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:37</note>
       </notes>
       <segment>
         <source>Careers</source>
@@ -474,9 +474,33 @@
         <source>You can sit this exam only after the lectures of its semester.</source>
       </segment>
     </unit>
-    <unit id="425547431685086167">
+    <unit id="9105781627580164105">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:50</note>
+      </notes>
+      <segment>
+        <source>The curriculum does not respect every rule yet.</source>
+      </segment>
+    </unit>
+    <unit id="7600557638720642448">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+      </notes>
+      <segment>
+        <source>This degree course already has a curriculum or a draft with this name.</source>
+      </segment>
+    </unit>
+    <unit id="6219204027141276213">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
+      </notes>
+      <segment>
+        <source>At least one curriculum must stay available.</source>
+      </segment>
+    </unit>
+    <unit id="425547431685086167">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -484,7 +508,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:54</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -492,10 +516,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:54</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
         <note category="location">src/app/core/models/error/error-messages.ts:56</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:59</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -503,7 +527,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:58</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -511,7 +535,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:60</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -519,7 +543,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:58</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:61</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -527,7 +551,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:59</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:62</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -535,8 +559,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:60</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:61</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:63</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:64</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -544,7 +568,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:62</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:65</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -552,7 +576,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:63</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:66</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -560,7 +584,7 @@
     </unit>
     <unit id="5627438655812915913">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:90</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:93</note>
       </notes>
       <segment>
         <source>This password is too common, or contains the name of UniJourney. Choose another one.</source>
@@ -597,7 +621,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:35</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:8</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:45,46</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:57</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
       </notes>
       <segment>
         <source>Students</source>
@@ -616,7 +640,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:36</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:9</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:50,51</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:58</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:67</note>
       </notes>
       <segment>
         <source>Professors</source>
@@ -636,7 +660,7 @@
         <note category="location">src/app/features/admin/admin.routes.ts:54</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:2</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:30</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:68</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:77</note>
       </notes>
       <segment>
         <source>Prerequisites</source>
@@ -673,7 +697,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3,4</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6,7</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:9,10</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:55</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:64</note>
       </notes>
       <segment>
         <source>Accounts</source>
@@ -694,7 +718,7 @@
         <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:48,49</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:14,15</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:74</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:83</note>
       </notes>
       <segment>
         <source>Blocked IPs</source>
@@ -713,7 +737,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:41</note>
         <note category="location">src/app/features/admin/admin.routes.ts:24</note>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:77</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:86</note>
       </notes>
       <segment>
         <source>Audit log</source>
@@ -732,7 +756,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:42</note>
         <note category="location">src/app/features/admin/admin.routes.ts:30</note>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:75</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:84</note>
       </notes>
       <segment>
         <source>Monitoring</source>
@@ -751,7 +775,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:43</note>
         <note category="location">src/app/features/admin/admin.routes.ts:60</note>
         <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:76</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:85</note>
       </notes>
       <segment>
         <source>Message broker</source>
@@ -770,7 +794,7 @@
         <note category="location">src/app/core/session/admin-access.model.ts:44</note>
         <note category="location">src/app/features/admin/admin.routes.ts:66</note>
         <note category="location">src/app/features/admin/pages/server/server.page.html:3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:78</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:87</note>
       </notes>
       <segment>
         <source>Server</source>
@@ -962,6 +986,7 @@
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:38</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:41</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:47</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:111</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:46</note>
       </notes>
       <segment>
@@ -984,8 +1009,9 @@
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:134,135</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:108,109</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:109,110</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:85,86</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:44,45</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:44,45</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
         <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:14,15</note>
@@ -1056,6 +1082,7 @@
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:24</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:84,85</note>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:42,43</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:136</note>
       </notes>
       <segment>
@@ -1403,7 +1430,7 @@
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:25</note>
         <note category="location">src/app/features/admin/models/account.model.ts:9</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:87</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:96</note>
       </notes>
       <segment>
         <source>Student</source>
@@ -1421,8 +1448,8 @@
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:26</note>
         <note category="location">src/app/features/admin/models/account.model.ts:8</note>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:93,94</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:88</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:94,95</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:97</note>
       </notes>
       <segment>
         <source>Professor</source>
@@ -1440,7 +1467,7 @@
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:27</note>
         <note category="location">src/app/features/admin/models/account.model.ts:7</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:89</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:98</note>
       </notes>
       <segment>
         <source>Administrator</source>
@@ -1511,6 +1538,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:112,113</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:9,10</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:9,10</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:13,14</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:42,43</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:9,10</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:5,6</note>
@@ -1638,7 +1666,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:86</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:80</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:101</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:102</note>
       </notes>
       <segment>
         <source>The role could not be switched.</source>
@@ -2168,7 +2196,7 @@
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:36</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:60</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:69</note>
       </notes>
       <segment>
         <source>New staff account</source>
@@ -2180,7 +2208,7 @@
         <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:35,36</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:2,3</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:14,15</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:61</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:70</note>
       </notes>
       <segment>
         <source>Locked accounts</source>
@@ -2190,7 +2218,7 @@
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:48</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:67</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:76</note>
       </notes>
       <segment>
         <source>Course management</source>
@@ -2200,7 +2228,7 @@
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:72</note>
         <note category="location">src/app/features/admin/pages/vault/vault.page.ts:21</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:79</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:88</note>
       </notes>
       <segment>
         <source>Secrets (Vault)</source>
@@ -2230,7 +2258,7 @@
         <note category="location">src/app/features/admin/models/admin.model.ts:10</note>
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:3,5</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:55,56</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:68</note>
       </notes>
       <segment>
         <source>Administrators</source>
@@ -3611,6 +3639,9 @@
         <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:12,13</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:8,9</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:55,56</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:7,8</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:105,107</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:5,6</note>
       </notes>
       <segment>
         <source>Reload the page in a moment.</source>
@@ -3868,6 +3899,7 @@
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:37,38</note>
         <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:28,29</note>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:34,35</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:35,36</note>
         <note category="location">src/app/features/study_plan/journey-bars.component.ts:13</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:45,46</note>
       </notes>
@@ -3894,11 +3926,13 @@
     </unit>
     <unit id="8763398056602115625">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:71</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:72</note>
         <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:23,24</note>
         <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:30,31</note>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:36,37</note>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:48,49</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:58,59</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:36,37</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:31,32</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:47,48</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:63</note>
@@ -3909,7 +3943,7 @@
     </unit>
     <unit id="8771083653394950280">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:72</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:73</note>
       </notes>
       <segment>
         <source>Coordinator:</source>
@@ -3917,7 +3951,7 @@
     </unit>
     <unit id="6460707698673115485">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:75,76</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:76,77</note>
       </notes>
       <segment>
         <source>Professor <ph id="0" equiv="INTERPOLATION" disp="{{ professor.professorCode }}"/>, profile removed</source>
@@ -3925,7 +3959,7 @@
     </unit>
     <unit id="8470588587707628945">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:76</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:77</note>
       </notes>
       <segment>
         <source>nobody</source>
@@ -3933,7 +3967,7 @@
     </unit>
     <unit id="3093019413361674495">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:79,80</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:80,81</note>
       </notes>
       <segment>
         <source>To assign</source>
@@ -3941,7 +3975,7 @@
     </unit>
     <unit id="6381465801334106368">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:83</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:84</note>
       </notes>
       <segment>
         <source>Change the professor of <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
@@ -3949,7 +3983,7 @@
     </unit>
     <unit id="1230154438678955604">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:83,84</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:84,85</note>
       </notes>
       <segment>
         <source>Change</source>
@@ -3957,7 +3991,7 @@
     </unit>
     <unit id="2316967543900085065">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:86</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:87</note>
       </notes>
       <segment>
         <source>Assign a professor to <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
@@ -3965,7 +3999,7 @@
     </unit>
     <unit id="584754872792429089">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:86,87</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:87,88</note>
       </notes>
       <segment>
         <source>Assign</source>
@@ -3973,7 +4007,7 @@
     </unit>
     <unit id="7668715229214025701">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:91,92</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:92,93</note>
       </notes>
       <segment>
         <source>Professor of <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/></source>
@@ -3981,7 +4015,8 @@
     </unit>
     <unit id="4722427210256190192">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:95,96</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:96,97</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:30,31</note>
       </notes>
       <segment>
         <source>Choose a professor</source>
@@ -3989,7 +4024,7 @@
     </unit>
     <unit id="3037083337706671162">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:100,101</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:101,102</note>
       </notes>
       <segment>
         <source>The professors couldn&apos;t be loaded. Reload the page.</source>
@@ -3997,7 +4032,7 @@
     </unit>
     <unit id="6462868776984808163">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:101,102</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:102,103</note>
       </notes>
       <segment>
         <source>Exams already scheduled stay with the professor who created them.</source>
@@ -4005,7 +4040,7 @@
     </unit>
     <unit id="3768927257183755959">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:107,108</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:108,109</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:84,85</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:47</note>
       </notes>
@@ -4015,8 +4050,8 @@
     </unit>
     <unit id="6007481294831753148">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:110,112</note>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:121</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:111,113</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:122</note>
         <note category="meaning">course assignment</note>
       </notes>
       <segment>
@@ -4025,7 +4060,7 @@
     </unit>
     <unit id="5244263606479908588">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:24</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:25</note>
       </notes>
       <segment>
         <source>This professor is also a student with this course in their study plan: they can&apos;t teach it.</source>
@@ -4033,7 +4068,7 @@
     </unit>
     <unit id="5254451991767849556">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:25</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:26</note>
       </notes>
       <segment>
         <source>The course or the professor no longer exists. Reload the page.</source>
@@ -4041,7 +4076,7 @@
     </unit>
     <unit id="8234089153213792728">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:106</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:107</note>
       </notes>
       <segment>
         <source>Choose a professor.</source>
@@ -4049,7 +4084,7 @@
     </unit>
     <unit id="7599525390648236495">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:114</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:115</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="professor?.firstName"/> <ph id="1" equiv="PH_1" disp="professor?.lastName"/> now teaches <ph id="2" equiv="PH_2" disp="taught.name"/>.</source>
@@ -4057,7 +4092,7 @@
     </unit>
     <unit id="6214011260703308356">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:119</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:120</note>
       </notes>
       <segment>
         <source>Leave <ph id="0" equiv="PH" disp="taught.name"/> without a professor?</source>
@@ -4065,7 +4100,7 @@
     </unit>
     <unit id="1337658610277905321">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:120</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:121</note>
       </notes>
       <segment>
         <source>Nobody can schedule new exams for it until you assign another professor. Exams already scheduled stay with the professor who created them.</source>
@@ -4073,7 +4108,7 @@
     </unit>
     <unit id="8811053940950325328">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:124</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:125</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="taught.name"/> has no professor now.</source>
@@ -4081,10 +4116,115 @@
     </unit>
     <unit id="3758404245197763437">
       <notes>
-        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:139</note>
+        <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.ts:140</note>
       </notes>
       <segment>
         <source>The professor could not be changed.</source>
+      </segment>
+    </unit>
+    <unit id="9208501517097496138">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:2</note>
+      </notes>
+      <segment>
+        <source>Duties entrusted to professors</source>
+      </segment>
+    </unit>
+    <unit id="5868099665813621435">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:6,7</note>
+      </notes>
+      <segment>
+        <source>The duties couldn&apos;t be loaded. Reload the page in a moment.</source>
+      </segment>
+    </unit>
+    <unit id="997695934725906488">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:19</note>
+      </notes>
+      <segment>
+        <source>Take back the duty of <ph id="0" equiv="INTERPOLATION" disp="{{ holder.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ holder.lastName }}"/></source>
+      </segment>
+    </unit>
+    <unit id="5207832099661397078">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:19,20</note>
+        <note category="meaning">duty</note>
+      </notes>
+      <segment>
+        <source>Take back</source>
+      </segment>
+    </unit>
+    <unit id="3649190383826309866">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Nobody holds this duty yet.</source>
+      </segment>
+    </unit>
+    <unit id="4033741938561280158">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:28,29</note>
+      </notes>
+      <segment>
+        <source>Entrust it to</source>
+      </segment>
+    </unit>
+    <unit id="5831632188228501403">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Entrust</source>
+      </segment>
+    </unit>
+    <unit id="4212745605553300229">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:19</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:15</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:24,25</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:2</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:3,4</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:12,14</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:126,127</note>
+        <note category="location">src/app/features/professor/professor.routes.ts:26</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:56</note>
+      </notes>
+      <segment>
+        <source>Curricula</source>
+      </segment>
+    </unit>
+    <unit id="8637422041647112272">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:20</note>
+      </notes>
+      <segment>
+        <source>Writes the curricula of this degree course and publishes them for the students who enroll.</source>
+      </segment>
+    </unit>
+    <unit id="4166746212764950546">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:60</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="professor.firstName"/> <ph id="1" equiv="PH_1" disp="professor.lastName"/> now holds this duty.</source>
+      </segment>
+    </unit>
+    <unit id="6789802552281158299">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:65</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="holder.firstName"/> <ph id="1" equiv="PH_1" disp="holder.lastName"/> no longer holds this duty.</source>
+      </segment>
+    </unit>
+    <unit id="2240857282896455882">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:79</note>
+      </notes>
+      <segment>
+        <source>The duty could not be changed.</source>
       </segment>
     </unit>
     <unit id="7006631676323519493">
@@ -5907,9 +6047,9 @@
         <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:2</note>
         <note category="location">src/app/features/catalog/pages/catalog/catalog.page.html:15</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:85,86</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:50</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:82</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:48</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:91</note>
       </notes>
       <segment>
         <source>Degree courses</source>
@@ -5918,6 +6058,8 @@
     <unit id="3728134980898171800">
       <notes>
         <note category="location">src/app/features/catalog/catalog.routes.ts:11</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:3</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:126</note>
       </notes>
       <segment>
         <source>Curriculum</source>
@@ -6136,15 +6278,6 @@
         <source>CFU in total</source>
       </segment>
     </unit>
-    <unit id="4212745605553300229">
-      <notes>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:15</note>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:24,25</note>
-      </notes>
-      <segment>
-        <source>Curricula</source>
-      </segment>
-    </unit>
     <unit id="5945046467747586810">
       <notes>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:17</note>
@@ -6183,7 +6316,7 @@
         <note category="location">src/app/features/examinations/examinations.routes.ts:10</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:5</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:22,23</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:33</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:36</note>
       </notes>
       <segment>
         <source>Booklet</source>
@@ -6197,7 +6330,7 @@
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:16,17</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:15,16</note>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:75,76</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:40</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:43</note>
       </notes>
       <segment>
         <source>Book an exam</source>
@@ -6207,7 +6340,7 @@
       <notes>
         <note category="location">src/app/features/examinations/examinations.routes.ts:26</note>
         <note category="location">src/app/features/examinations/pages/appeals-booked/appeals-booked.component.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:41</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:44</note>
       </notes>
       <segment>
         <source>My bookings</source>
@@ -6217,7 +6350,7 @@
       <notes>
         <note category="location">src/app/features/examinations/examinations.routes.ts:34</note>
         <note category="location">src/app/features/examinations/pages/outcomes-list/outcomes-list.component.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:42</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
       </notes>
       <segment>
         <source>Results</source>
@@ -7340,7 +7473,7 @@
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:2,3</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:2</note>
         <note category="location">src/app/features/professor/professor.routes.ts:15</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:49</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:55</note>
       </notes>
       <segment>
         <source>Exam appeals</source>
@@ -7720,6 +7853,848 @@
         <source>The session could not be deleted.</source>
       </segment>
     </unit>
+    <unit id="4669335622287095456">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Write the study plans that students choose when they enroll. A draft stays yours to complete: students see it only when you publish it.</source>
+      </segment>
+    </unit>
+    <unit id="1490174598999011734">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:7</note>
+      </notes>
+      <segment>
+        <source>Your duties couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="3889018447081561232">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:9</note>
+      </notes>
+      <segment>
+        <source>You don&apos;t look after any curricula</source>
+      </segment>
+    </unit>
+    <unit id="4713624822407069714">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:9,10</note>
+      </notes>
+      <segment>
+        <source>An administrator can entrust you with those of a degree course.</source>
+      </segment>
+    </unit>
+    <unit id="5641773084383976698">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:29</note>
+      </notes>
+      <segment>
+        <source>Drafts</source>
+      </segment>
+    </unit>
+    <unit id="6581413384549841398">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:36</note>
+      </notes>
+      <segment>
+        <source>Changes to a published curriculum</source>
+      </segment>
+    </unit>
+    <unit id="3238012476966399554">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:36</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:83</note>
+      </notes>
+      <segment>
+        <source>New curriculum</source>
+      </segment>
+    </unit>
+    <unit id="4293556050354605298">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>saved on <ph id="0" equiv="INTERPOLATION" disp="{{ draft.updatedAt | date: &apos;medium&apos; }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4853764686483955343">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:42,43</note>
+      </notes>
+      <segment>
+        <source>Continue the draft <ph id="0" equiv="INTERPOLATION" disp="{{ draft.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4058575476871566236">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:51</note>
+      </notes>
+      <segment>
+        <source>Published</source>
+      </segment>
+    </unit>
+    <unit id="4315753877557768669">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:61,62</note>
+      </notes>
+      <segment>
+        <source>Not offered</source>
+      </segment>
+    </unit>
+    <unit id="3862497674553063473">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:64,65</note>
+      </notes>
+      <segment>
+        <source>Edit <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="7585826646011739428">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:64,65</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>Edit</source>
+      </segment>
+    </unit>
+    <unit id="7733192795170549866">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:68</note>
+      </notes>
+      <segment>
+        <source>Stop offering <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="5348272412163214619">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:68,69</note>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:86</note>
+      </notes>
+      <segment>
+        <source>Stop offering</source>
+      </segment>
+    </unit>
+    <unit id="3851076943700706421">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:72</note>
+      </notes>
+      <segment>
+        <source>Offer again <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="7776884112626765381">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:72,73</note>
+      </notes>
+      <segment>
+        <source>Offer again</source>
+      </segment>
+    </unit>
+    <unit id="5254007880288689968">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:77,78</note>
+      </notes>
+      <segment>
+        <source>No curriculum yet: whoever enrolls gets every course of the degree course.</source>
+      </segment>
+    </unit>
+    <unit id="8953033926734869941">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:86,87</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Name</source>
+      </segment>
+    </unit>
+    <unit id="7658309418582911028">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:90,91</note>
+      </notes>
+      <segment>
+        <source>Start from</source>
+      </segment>
+    </unit>
+    <unit id="5343015137958408115">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:92,93</note>
+      </notes>
+      <segment>
+        <source>An empty curriculum</source>
+      </segment>
+    </unit>
+    <unit id="7724584376174735735">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:94,95</note>
+      </notes>
+      <segment>
+        <source>A copy of <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="5629992853238028868">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:101</note>
+      </notes>
+      <segment>
+        <source>Start the draft</source>
+      </segment>
+    </unit>
+    <unit id="7801055756797597279">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.html:105</note>
+      </notes>
+      <segment>
+        <source>The curricula couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="4426958343025695335">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:71</note>
+      </notes>
+      <segment>
+        <source>Give the curriculum a name.</source>
+      </segment>
+    </unit>
+    <unit id="4982169433100133396">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:84</note>
+      </notes>
+      <segment>
+        <source>Stop offering <ph id="0" equiv="PH" disp="curriculum.name"/>?</source>
+      </segment>
+    </unit>
+    <unit id="6013259543667893730">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:85</note>
+      </notes>
+      <segment>
+        <source>New students can no longer choose it. Those already enrolled keep their study plan. You can offer it again at any time.</source>
+      </segment>
+    </unit>
+    <unit id="6377912388008436702">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:89</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="curriculum.name"/> is no longer offered.</source>
+      </segment>
+    </unit>
+    <unit id="5793435057828313255">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:93</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="curriculum.name"/> is offered again.</source>
+      </segment>
+    </unit>
+    <unit id="6057540571946132802">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:102</note>
+      </notes>
+      <segment>
+        <source>The draft could not be opened.</source>
+      </segment>
+    </unit>
+    <unit id="5192988678214837821">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curricula/curricula.page.ts:117</note>
+      </notes>
+      <segment>
+        <source>The curriculum could not be changed.</source>
+      </segment>
+    </unit>
+    <unit id="4181983904016366857">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:5</note>
+      </notes>
+      <segment>
+        <source>The draft couldn&apos;t be loaded</source>
+      </segment>
+    </unit>
+    <unit id="7698842674884103195">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:7</note>
+      </notes>
+      <segment>
+        <source>This draft isn&apos;t here</source>
+      </segment>
+    </unit>
+    <unit id="5042605576887994447">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:7,9</note>
+      </notes>
+      <segment>
+        <source>It may have been published or deleted, or its degree course is no longer entrusted to you.</source>
+      </segment>
+    </unit>
+    <unit id="7519832501831015388">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:17</note>
+      </notes>
+      <segment>
+        <source>Name and description</source>
+      </segment>
+    </unit>
+    <unit id="5281394111046464499">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>A curriculum needs a name.</source>
+      </segment>
+    </unit>
+    <unit id="5675416514579810942">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>The name of a published curriculum stays the same: study plans carry it.</source>
+      </segment>
+    </unit>
+    <unit id="8127698473605396046">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:26,27</note>
+      </notes>
+      <segment>
+        <source>What students read when they choose</source>
+      </segment>
+    </unit>
+    <unit id="2391689553158301539">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:38,39</note>
+      </notes>
+      <segment>
+        <source>Courses of year <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/></source>
+      </segment>
+    </unit>
+    <unit id="194912223634396216">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:45,46</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>Semester <ph id="0" equiv="INTERPOLATION" disp="{{ course.semester }}"/> · <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.cfu }}"/> CFU</source>
+      </segment>
+    </unit>
+    <unit id="7657832718558123361">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:48,49</note>
+      </notes>
+      <segment>
+        <source>Internship</source>
+      </segment>
+    </unit>
+    <unit id="1406254062897784150">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:49,50</note>
+      </notes>
+      <segment>
+        <source>Final exam</source>
+      </segment>
+    </unit>
+    <unit id="3945989647842538952">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>Choices left to the student</source>
+      </segment>
+    </unit>
+    <unit id="3890816345236712356">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:61</note>
+      </notes>
+      <segment>
+        <source>One of a group</source>
+      </segment>
+    </unit>
+    <unit id="5244331837161590732">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:61</note>
+      </notes>
+      <segment>
+        <source>Free choice</source>
+      </segment>
+    </unit>
+    <unit id="105017602380472534">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:66,67</note>
+      </notes>
+      <segment>
+        <source>Edit the choice of <ph id="0" equiv="INTERPOLATION" disp="{{ item.slot.cfu }}"/> CFU, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.slot.semester }}"/></source>
+      </segment>
+    </unit>
+    <unit id="1149654983077095926">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:68</note>
+      </notes>
+      <segment>
+        <source>Remove the choice of <ph id="0" equiv="INTERPOLATION" disp="{{ item.slot.cfu }}"/> CFU, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.slot.semester }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4560825769512732888">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>None in this year.</source>
+      </segment>
+    </unit>
+    <unit id="5542518629202356144">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:74,75</note>
+      </notes>
+      <segment>
+        <source>Add a choice to year <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3125084918353815484">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:75</note>
+      </notes>
+      <segment>
+        <source>Add a choice</source>
+      </segment>
+    </unit>
+    <unit id="4645345687322304891">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:83,84</note>
+      </notes>
+      <segment>
+        <source>Rules</source>
+      </segment>
+    </unit>
+    <unit id="1811907612634114773">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:85</note>
+      </notes>
+      <segment>
+        <source>Everything is in order.</source>
+      </segment>
+    </unit>
+    <unit id="707326780762245031">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:86</note>
+      </notes>
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 rule still to respect} other {<ph id="0" equiv="INTERPOLATION"/> rules still to respect}}</source>
+      </segment>
+    </unit>
+    <unit id="8045628701662949393">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:92,93</note>
+      </notes>
+      <segment>
+        <source>Respected</source>
+      </segment>
+    </unit>
+    <unit id="7876725859216284319">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:93,94</note>
+      </notes>
+      <segment>
+        <source>To fix</source>
+      </segment>
+    </unit>
+    <unit id="6759205696902713848">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:94,95</note>
+      </notes>
+      <segment>
+        <source>Warning</source>
+      </segment>
+    </unit>
+    <unit id="6834796058976227750">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:98,99</note>
+      </notes>
+      <segment>
+        <source>Only a warning: you can publish all the same.</source>
+      </segment>
+    </unit>
+    <unit id="6007741375673620406">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:109</note>
+      </notes>
+      <segment>
+        <source>Draft saved</source>
+      </segment>
+    </unit>
+    <unit id="4007403871857119460">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:110</note>
+      </notes>
+      <segment>
+        <source>Not saved</source>
+      </segment>
+    </unit>
+    <unit id="1748406329164878094">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:116,117</note>
+      </notes>
+      <segment>
+        <source>Read it again</source>
+      </segment>
+    </unit>
+    <unit id="6650633628037596693">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:118,119</note>
+        <note category="location">src/app/shared/session-unavailable/session-unavailable.component.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>Try again</source>
+      </segment>
+    </unit>
+    <unit id="7430416142942514215">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:120,121</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:143</note>
+      </notes>
+      <segment>
+        <source>Publish</source>
+      </segment>
+    </unit>
+    <unit id="6460603409898985144">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.html:121,122</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:159</note>
+      </notes>
+      <segment>
+        <source>Delete the draft</source>
+      </segment>
+    </unit>
+    <unit id="4612976689445949211">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:141</note>
+      </notes>
+      <segment>
+        <source>Publish <ph id="0" equiv="PH" disp="draft.name"/>?</source>
+      </segment>
+    </unit>
+    <unit id="834433489084844756">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:142</note>
+      </notes>
+      <segment>
+        <source>From now on students can choose it when they enroll. Those already enrolled keep the study plan they have.</source>
+      </segment>
+    </unit>
+    <unit id="8092131056158162830">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:148</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="draft.name"/> is published.</source>
+      </segment>
+    </unit>
+    <unit id="1261082846460791442">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:149</note>
+      </notes>
+      <segment>
+        <source>The curriculum could not be published.</source>
+      </segment>
+    </unit>
+    <unit id="3152092976849521444">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:155</note>
+      </notes>
+      <segment>
+        <source>Delete the draft <ph id="0" equiv="PH" disp="draft.name"/>?</source>
+      </segment>
+    </unit>
+    <unit id="1762070937144955314">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:157</note>
+      </notes>
+      <segment>
+        <source>The changes are lost. The published curriculum stays as it is.</source>
+      </segment>
+    </unit>
+    <unit id="2235930349024632256">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:158</note>
+      </notes>
+      <segment>
+        <source>What you wrote is lost.</source>
+      </segment>
+    </unit>
+    <unit id="8590246200251491479">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:166</note>
+      </notes>
+      <segment>
+        <source>The draft was deleted.</source>
+      </segment>
+    </unit>
+    <unit id="7464685689074766701">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:168</note>
+      </notes>
+      <segment>
+        <source>The draft could not be deleted.</source>
+      </segment>
+    </unit>
+    <unit id="5553763239393647590">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:202</note>
+      </notes>
+      <segment>
+        <source>Your last changes could not be saved.</source>
+      </segment>
+    </unit>
+    <unit id="392168118659290821">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/curriculum-editor.page.ts:212</note>
+      </notes>
+      <segment>
+        <source>Somebody else changed this draft in the meantime. Read it again to go on from their version: your last change is lost.</source>
+      </segment>
+    </unit>
+    <unit id="8342213777611798279">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:15</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="min"/> CFU in all</source>
+      </segment>
+    </unit>
+    <unit id="3792767294800077587">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:15</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:17</note>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:23</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="value"/> so far</source>
+      </segment>
+    </unit>
+    <unit id="463014057130456830">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:17</note>
+      </notes>
+      <segment>
+        <source>From <ph id="0" equiv="PH" disp="min"/> to <ph id="1" equiv="PH_1" disp="max"/> CFU in year <ph id="2" equiv="PH_2" disp="check.year"/></source>
+      </segment>
+    </unit>
+    <unit id="6617674521233950361">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:19</note>
+      </notes>
+      <segment>
+        <source>The internship</source>
+      </segment>
+    </unit>
+    <unit id="7722637515593334444">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:21</note>
+      </notes>
+      <segment>
+        <source>The final exam</source>
+      </segment>
+    </unit>
+    <unit id="5852830418232973892">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:23</note>
+      </notes>
+      <segment>
+        <source>At least <ph id="0" equiv="PH" disp="min"/> CFU of the student&apos;s free choice</source>
+      </segment>
+    </unit>
+    <unit id="1322479889902958296">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:25</note>
+      </notes>
+      <segment>
+        <source>Every course comes after its prerequisites</source>
+      </segment>
+    </unit>
+    <unit id="5226615257541431799">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:25</note>
+      </notes>
+      <segment>
+        <source>Too early: <ph id="0" equiv="PH" disp="courses"/></source>
+      </segment>
+    </unit>
+    <unit id="5116847628585138026">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:27</note>
+      </notes>
+      <segment>
+        <source>The courses of a group fit its place</source>
+      </segment>
+    </unit>
+    <unit id="1913516074796001029">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:27</note>
+      </notes>
+      <segment>
+        <source>Wrong CFU, year or semester: <ph id="0" equiv="PH" disp="courses"/></source>
+      </segment>
+    </unit>
+    <unit id="5508800361687172084">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:29</note>
+      </notes>
+      <segment>
+        <source>No group offers a course everybody takes</source>
+      </segment>
+    </unit>
+    <unit id="2052834407224194575">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:29</note>
+      </notes>
+      <segment>
+        <source>Already in the plan: <ph id="0" equiv="PH" disp="courses"/></source>
+      </segment>
+    </unit>
+    <unit id="7111264729169967634">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:31</note>
+      </notes>
+      <segment>
+        <source>The groups have enough different courses</source>
+      </segment>
+    </unit>
+    <unit id="5282518321473646348">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:31</note>
+      </notes>
+      <segment>
+        <source>Only <ph id="0" equiv="PH" disp="value"/> of <ph id="1" equiv="PH_1" disp="min"/> places can be filled</source>
+      </segment>
+    </unit>
+    <unit id="4628259305153144836">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:33</note>
+      </notes>
+      <segment>
+        <source>No more than <ph id="0" equiv="PH" disp="max"/> exams</source>
+      </segment>
+    </unit>
+    <unit id="1331771887389810950">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:33</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="value"/> now, with the free choices counted as one</source>
+      </segment>
+    </unit>
+    <unit id="5992050445976273402">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:39</note>
+      </notes>
+      <segment>
+        <source>There can be only one</source>
+      </segment>
+    </unit>
+    <unit id="5428454702447505852">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/rule-text.ts:39</note>
+      </notes>
+      <segment>
+        <source>Missing</source>
+      </segment>
+    </unit>
+    <unit id="1651317185839694121">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:1,3</note>
+      </notes>
+      <segment>
+        <source>A choice for year <ph id="0" equiv="INTERPOLATION" disp="{{ data.year }}"/></source>
+      </segment>
+    </unit>
+    <unit id="8183338968769074848">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:6,7</note>
+      </notes>
+      <segment>
+        <source>Semester</source>
+      </segment>
+    </unit>
+    <unit id="86976523953579788">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:12,13</note>
+      </notes>
+      <segment>
+        <source>CFU</source>
+      </segment>
+    </unit>
+    <unit id="9197396456726300497">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:14,15</note>
+      </notes>
+      <segment>
+        <source>A whole number from 1 to 60.</source>
+      </segment>
+    </unit>
+    <unit id="3049995401779134142">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:19,20</note>
+      </notes>
+      <segment>
+        <source>What the student can choose</source>
+      </segment>
+    </unit>
+    <unit id="3595405866643719884">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:20</note>
+      </notes>
+      <segment>
+        <source>Any elective course</source>
+      </segment>
+    </unit>
+    <unit id="3723507864407697935">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:21</note>
+      </notes>
+      <segment>
+        <source>One course of a group</source>
+      </segment>
+    </unit>
+    <unit id="1801617186813347064">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:26,27</note>
+      </notes>
+      <segment>
+        <source>Courses of the group</source>
+      </segment>
+    </unit>
+    <unit id="5510098425710602045">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Only courses of this year with the same CFU, over by this semester and not already in the plan. Pick at least two.</source>
+      </segment>
+    </unit>
+    <unit id="2802060230193295278">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:37,38</note>
+      </notes>
+      <segment>
+        <source>No course fits. Change the CFU or the semester.</source>
+      </segment>
+    </unit>
+    <unit id="5241201069725057148">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:46</note>
+      </notes>
+      <segment>
+        <source>Save the choice</source>
+      </segment>
+    </unit>
+    <unit id="311064432217343356">
+      <notes>
+        <note category="location">src/app/features/professor/pages/curriculum-editor/slot-dialog.component.html:46</note>
+      </notes>
+      <segment>
+        <source>Add the choice</source>
+      </segment>
+    </unit>
     <unit id="1448910847161908670">
       <notes>
         <note category="location">src/app/features/professor/pages/professor-home/professor-home.page.html:4,6</note>
@@ -7815,6 +8790,14 @@
       </notes>
       <segment>
         <source>Appeal report</source>
+      </segment>
+    </unit>
+    <unit id="7093583340479402571">
+      <notes>
+        <note category="location">src/app/features/professor/professor.routes.ts:31</note>
+      </notes>
+      <segment>
+        <source>Write a curriculum</source>
       </segment>
     </unit>
     <unit id="5355914751109344171">
@@ -8243,7 +9226,7 @@
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:2,3</note>
         <note category="location">src/app/features/study_plan/study_plan.routes.ts:6</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:32</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:35</note>
       </notes>
       <segment>
         <source>Study plan</source>
@@ -8567,7 +9550,7 @@
     </unit>
     <unit id="6998887300160305812">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:37</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:38</note>
       </notes>
       <segment>
         <source>Switch to light theme</source>
@@ -8575,7 +9558,7 @@
     </unit>
     <unit id="182622205717568263">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:37</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:38</note>
       </notes>
       <segment>
         <source>Switch to dark theme</source>
@@ -8583,7 +9566,7 @@
     </unit>
     <unit id="5446574097494403490">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:60</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:61</note>
       </notes>
       <segment>
         <source>No role chosen</source>
@@ -8591,7 +9574,7 @@
     </unit>
     <unit id="5388679646800183922">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:99</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:100</note>
       </notes>
       <segment>
         <source>You are now acting as <ph id="0" equiv="PH" disp="ROLE_LABEL[role].toLowerCase()"/>.</source>
@@ -8599,7 +9582,7 @@
     </unit>
     <unit id="5131957192309504453">
       <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.ts:111</note>
+        <note category="location">src/app/layout/app-shell/app-shell.component.ts:112</note>
       </notes>
       <segment>
         <source>You could not be signed out: your session may still be open. Try again.</source>
@@ -8607,7 +9590,7 @@
     </unit>
     <unit id="8846437459005249553">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:30</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:33</note>
       </notes>
       <segment>
         <source>Studies</source>
@@ -8615,7 +9598,7 @@
     </unit>
     <unit id="3620668876378879803">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:38</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:41</note>
       </notes>
       <segment>
         <source>Exams</source>
@@ -8623,9 +9606,9 @@
     </unit>
     <unit id="4371440829475265358">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:45</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:50</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:82</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:48</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:91</note>
       </notes>
       <segment>
         <source>University</source>
@@ -8633,8 +9616,8 @@
     </unit>
     <unit id="5764079100090156871">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:49</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:65</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:53</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:74</note>
       </notes>
       <segment>
         <source>Teaching</source>
@@ -8642,7 +9625,7 @@
     </unit>
     <unit id="29832309535656200">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:81</note>
       </notes>
       <segment>
         <source>System</source>
@@ -9095,14 +10078,6 @@
       </notes>
       <segment>
         <source>The server didn&apos;t answer as expected: you may still be signed in. Try again in a moment.</source>
-      </segment>
-    </unit>
-    <unit id="6650633628037596693">
-      <notes>
-        <note category="location">src/app/shared/session-unavailable/session-unavailable.component.ts:16,17</note>
-      </notes>
-      <segment>
-        <source>Try again</source>
       </segment>
     </unit>
     <unit id="4537206516838118453">
