@@ -8,30 +8,52 @@
   } @else if (sorted().length === 0) {
     <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="No exam session open right now" text="Sessions appear here as soon as your professors schedule them." />
   } @else {
-    <section i18n-aria-label class="panel" aria-label="Open exam sessions">
-      <ul class="list list--wrap">
-        @for (appeal of sorted(); track appeal.id) {
-          <li>
-            <ui-date-tile [date]="appeal.date" />
-            <span class="what">
-              <strong class="course-name" [id]="'appeal-' + appeal.id">{{ appeal | appealLabel }}</strong>
-              <span i18n class="muted small">{{ appealCfu(appeal) }} CFU · {{ appeal.professorFullName }}</span>
-              @if (appeal.description) { <span class="muted small">{{ appeal.description }}</span> }
-            </span>
-            <span class="row-end">
-              @if (canBook(appeal)) {
-                <ui-days-left [date]="appeal.date" />
-                <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="book(appeal)"
-                        [attr.aria-describedby]="'appeal-' + appeal.id">
-                  @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
-                </button>
-              } @else {
-                <span i18n class="badge">Bookings closed</span>
-              }
-            </span>
-          </li>
-        }
-      </ul>
-    </section>
+    @if (open().length > 0) {
+      <section i18n-aria-label class="panel" aria-label="Open exam sessions">
+        <ul class="list list--wrap">
+          @for (appeal of open(); track appeal.id) {
+            <li>
+              <ui-date-tile [date]="appeal.date" />
+              <span class="what">
+                <strong class="course-name" [id]="'appeal-' + appeal.id">{{ appeal | appealLabel }}</strong>
+                <span i18n class="muted small">{{ appealCfu(appeal) }} CFU · {{ appeal.professorFullName }}</span>
+                @if (appeal.description) { <span class="muted small">{{ appeal.description }}</span> }
+              </span>
+              <span class="row-end">
+                @if (canBook(appeal)) {
+                  <ui-days-left [date]="appeal.date" />
+                  <button class="btn btn--primary btn--sm" type="button" [disabled]="busyId() === appeal.id" (click)="book(appeal)"
+                          [attr.aria-describedby]="'appeal-' + appeal.id">
+                    @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
+                  </button>
+                } @else {
+                  <span i18n class="badge">Bookings closed</span>
+                }
+              </span>
+            </li>
+          }
+        </ul>
+      </section>
+    } @else {
+      <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="Nothing to book for now" text="The sessions scheduled so far are for courses whose lectures you haven't finished." />
+    }
+    @if (notOpenYet().length > 0) {
+      <section class="panel" aria-labelledby="not-open-title">
+        <h2 i18n id="not-open-title">Not open to you yet</h2>
+        <p i18n class="muted small">You can sit an exam once the lectures of its semester are over, in the year your study plan gives it.</p>
+        <ul class="list list--wrap">
+          @for (appeal of notOpenYet(); track appeal.id) {
+            <li>
+              <ui-date-tile [date]="appeal.date" />
+              <span class="what">
+                <strong class="course-name">{{ appeal | appealLabel }}</strong>
+                <span i18n class="muted small">{{ appealCfu(appeal) }} CFU · {{ appeal.professorFullName }}</span>
+              </span>
+              <span class="row-end"><span i18n class="badge">Exams from {{ appeal.opensOn | date: 'longDate' }}</span></span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
   }
 </div>
