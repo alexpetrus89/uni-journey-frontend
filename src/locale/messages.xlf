@@ -449,9 +449,26 @@
         <source>The last profile of an account cannot be removed.</source>
       </segment>
     </unit>
-    <unit id="8206130809770718065">
+    <unit id="5177862176681202139">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+      </notes>
+      <segment>
+        <source>You must pass the prerequisites of this exam first.</source>
+      </segment>
+    </unit>
+    <unit id="5521732839879278877">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:20</note>
+      </notes>
+      <segment>
+        <source>This course can&apos;t come first: it is taught later, or it already needs this one and neither exam could ever be taken.</source>
+      </segment>
+    </unit>
+    <unit id="8206130809770718065">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
       </notes>
       <segment>
         <source>You can sit this exam only after the lectures of its semester.</source>
@@ -459,7 +476,7 @@
     </unit>
     <unit id="425547431685086167">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
       </notes>
       <segment>
         <source>A professor cannot study the courses they teach.</source>
@@ -467,7 +484,7 @@
     </unit>
     <unit id="239834020041997233">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:49</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
       </notes>
       <segment>
         <source>An account with these details already exists.</source>
@@ -475,10 +492,10 @@
     </unit>
     <unit id="5569345784317699778">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:50</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
         <note category="location">src/app/core/models/error/error-messages.ts:52</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
         <note category="location">src/app/core/models/error/error-messages.ts:54</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
       </notes>
       <segment>
         <source>The request was rejected.</source>
@@ -486,7 +503,7 @@
     </unit>
     <unit id="129684811650477803">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:53</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
       </notes>
       <segment>
         <source>The data sent is too large.</source>
@@ -494,7 +511,7 @@
     </unit>
     <unit id="1740266498117735359">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:55</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
       </notes>
       <segment>
         <source>Too many requests. Please wait and try again.</source>
@@ -502,7 +519,7 @@
     </unit>
     <unit id="6764166361199204217">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:56</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:58</note>
       </notes>
       <segment>
         <source>An external service is not responding. Try again later.</source>
@@ -510,7 +527,7 @@
     </unit>
     <unit id="6150774192577488740">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:57</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:59</note>
       </notes>
       <segment>
         <source>The service is temporarily unavailable. Try again in a few moments.</source>
@@ -518,8 +535,8 @@
     </unit>
     <unit id="6535843187241538775">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:58</note>
-        <note category="location">src/app/core/models/error/error-messages.ts:59</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:60</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:61</note>
       </notes>
       <segment>
         <source>An unexpected error occurred.</source>
@@ -527,7 +544,7 @@
     </unit>
     <unit id="2809319655818288560">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:60</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:62</note>
       </notes>
       <segment>
         <source>Cannot reach the server.</source>
@@ -535,7 +552,7 @@
     </unit>
     <unit id="234637517718528730">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:61</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:63</note>
       </notes>
       <segment>
         <source>Unexpected error occurred</source>
@@ -543,7 +560,7 @@
     </unit>
     <unit id="5627438655812915913">
       <notes>
-        <note category="location">src/app/core/models/error/error-messages.ts:88</note>
+        <note category="location">src/app/core/models/error/error-messages.ts:90</note>
       </notes>
       <segment>
         <source>This password is too common, or contains the name of UniJourney. Choose another one.</source>
@@ -577,7 +594,7 @@
     </unit>
     <unit id="2562531496877210322">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:34</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:8</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:45,46</note>
         <note category="location">src/app/layout/app-shell/nav.ts:57</note>
@@ -588,7 +605,7 @@
     </unit>
     <unit id="7587599426062164991">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:34</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
       </notes>
       <segment>
         <source>List, careers, graduation, removal</source>
@@ -596,7 +613,7 @@
     </unit>
     <unit id="6598985516910432061">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
         <note category="location">src/app/features/admin/models/admin.model.ts:9</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:50,51</note>
         <note category="location">src/app/layout/app-shell/nav.ts:58</note>
@@ -607,15 +624,35 @@
     </unit>
     <unit id="2224231344571737228">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:35</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
       </notes>
       <segment>
         <source>List, removal and the courses they teach</source>
       </segment>
     </unit>
+    <unit id="4605864425009617908">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:54</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:2</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:30</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:68</note>
+      </notes>
+      <segment>
+        <source>Prerequisites</source>
+      </segment>
+    </unit>
+    <unit id="160377974452162304">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Which exams come before which others</source>
+      </segment>
+    </unit>
     <unit id="2954145785792528965">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
       </notes>
       <segment>
         <source>Account creation</source>
@@ -623,7 +660,7 @@
     </unit>
     <unit id="4115856770215902307">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:36</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
       </notes>
       <segment>
         <source>New professors and students, invitations</source>
@@ -631,8 +668,8 @@
     </unit>
     <unit id="5016419499983434110">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:90</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:96</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3,4</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6,7</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:9,10</note>
@@ -644,7 +681,7 @@
     </unit>
     <unit id="8154702383670041542">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
       </notes>
       <segment>
         <source>Profiles, locked accounts, passwords</source>
@@ -652,12 +689,12 @@
     </unit>
     <unit id="8847639182828358964">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:78</note>
         <note category="location">src/app/features/admin/pages/admin-home/admin-home.page.html:48,49</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:2,3</note>
         <note category="location">src/app/features/admin/pages/blocked-ips/blocked-ips.page.html:14,15</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:71</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:74</note>
       </notes>
       <segment>
         <source>Blocked IPs</source>
@@ -665,7 +702,7 @@
     </unit>
     <unit id="4858134556261169849">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:38</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
       </notes>
       <segment>
         <source>Unblock addresses</source>
@@ -673,10 +710,10 @@
     </unit>
     <unit id="3071051343671085363">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
         <note category="location">src/app/features/admin/admin.routes.ts:24</note>
         <note category="location">src/app/features/admin/pages/audit-log/audit-log.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:74</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:77</note>
       </notes>
       <segment>
         <source>Audit log</source>
@@ -684,7 +721,7 @@
     </unit>
     <unit id="8147645704363874201">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
       </notes>
       <segment>
         <source>Who did what</source>
@@ -692,10 +729,10 @@
     </unit>
     <unit id="3338661424985495365">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
         <note category="location">src/app/features/admin/admin.routes.ts:30</note>
         <note category="location">src/app/features/admin/pages/monitoring/monitoring.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:75</note>
       </notes>
       <segment>
         <source>Monitoring</source>
@@ -703,7 +740,7 @@
     </unit>
     <unit id="5958611375434388321">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:40</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
       </notes>
       <segment>
         <source>Grafana, Prometheus, Kafka UI, RabbitMQ UI</source>
@@ -711,10 +748,10 @@
     </unit>
     <unit id="2930776383958129909">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:54</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:43</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
         <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:2,3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:73</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:76</note>
       </notes>
       <segment>
         <source>Message broker</source>
@@ -722,7 +759,7 @@
     </unit>
     <unit id="7834144370814880910">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:43</note>
       </notes>
       <segment>
         <source>WebSocket broker status</source>
@@ -730,10 +767,10 @@
     </unit>
     <unit id="2188854519574316630">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
-        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:44</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
         <note category="location">src/app/features/admin/pages/server/server.page.html:3</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:75</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:78</note>
       </notes>
       <segment>
         <source>Server</source>
@@ -741,7 +778,7 @@
     </unit>
     <unit id="6962916337171592503">
       <notes>
-        <note category="location">src/app/core/session/admin-access.model.ts:42</note>
+        <note category="location">src/app/core/session/admin-access.model.ts:44</note>
       </notes>
       <segment>
         <source>Restart and shutdown (with the PIN)</source>
@@ -947,6 +984,7 @@
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:133,134</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:108,109</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:85,86</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
         <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:14,15</note>
         <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
@@ -1091,6 +1129,7 @@
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:56</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:69</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:151</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:63,64</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:54,55</note>
       </notes>
       <segment>
@@ -1362,7 +1401,7 @@
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:23</note>
         <note category="location">src/app/features/admin/models/account.model.ts:9</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:84</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:87</note>
       </notes>
       <segment>
         <source>Student</source>
@@ -1381,7 +1420,7 @@
         <note category="location">src/app/features/account/models/account.model.ts:24</note>
         <note category="location">src/app/features/admin/models/account.model.ts:8</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:93,94</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:85</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:88</note>
       </notes>
       <segment>
         <source>Professor</source>
@@ -1399,7 +1438,7 @@
       <notes>
         <note category="location">src/app/features/account/models/account.model.ts:25</note>
         <note category="location">src/app/features/admin/models/account.model.ts:7</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:86</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:89</note>
       </notes>
       <segment>
         <source>Administrator</source>
@@ -1469,6 +1508,7 @@
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:21,22</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:112,113</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:9,10</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:9,10</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:42,43</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:5,6</note>
       </notes>
@@ -2147,7 +2187,7 @@
       <notes>
         <note category="location">src/app/features/admin/admin.routes.ts:48</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:2</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:66</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:67</note>
       </notes>
       <segment>
         <source>Course management</source>
@@ -2155,9 +2195,9 @@
     </unit>
     <unit id="7592058298410023217">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:72</note>
         <note category="location">src/app/features/admin/pages/vault/vault.page.ts:21</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:76</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:79</note>
       </notes>
       <segment>
         <source>Secrets (Vault)</source>
@@ -2165,7 +2205,7 @@
     </unit>
     <unit id="4086606389696938932">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:78</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:84</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:3</note>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:6</note>
       </notes>
@@ -2175,7 +2215,7 @@
     </unit>
     <unit id="920549555985366649">
       <notes>
-        <note category="location">src/app/features/admin/admin.routes.ts:84</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:90</note>
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:2</note>
       </notes>
       <segment>
@@ -2242,9 +2282,17 @@
         <source>Add my student profile</source>
       </segment>
     </unit>
-    <unit id="8586956230632670691">
+    <unit id="4506786004240128185">
       <notes>
         <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Add prerequisite</source>
+      </segment>
+    </unit>
+    <unit id="8586956230632670691">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:41</note>
       </notes>
       <segment>
         <source>Assign professor to course</source>
@@ -2252,7 +2300,7 @@
     </unit>
     <unit id="6512415530027499581">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:41</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:42</note>
       </notes>
       <segment>
         <source>Book exam</source>
@@ -2260,7 +2308,7 @@
     </unit>
     <unit id="3896565596656876178">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:42</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:43</note>
       </notes>
       <segment>
         <source>Cancel exam booking</source>
@@ -2268,7 +2316,7 @@
     </unit>
     <unit id="7916053868400922456">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:43</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:44</note>
       </notes>
       <segment>
         <source>Set up authenticator app</source>
@@ -2276,7 +2324,7 @@
     </unit>
     <unit id="3390017554083280009">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:44</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:45</note>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:36</note>
       </notes>
       <segment>
@@ -2285,7 +2333,7 @@
     </unit>
     <unit id="5732117048932629650">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:45</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:46</note>
       </notes>
       <segment>
         <source>Create professor account</source>
@@ -2293,7 +2341,7 @@
     </unit>
     <unit id="559769334775464977">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:46</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:47</note>
       </notes>
       <segment>
         <source>Invite professor</source>
@@ -2301,7 +2349,7 @@
     </unit>
     <unit id="2084070885602458501">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:47</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:48</note>
       </notes>
       <segment>
         <source>Remove administrator</source>
@@ -2309,7 +2357,7 @@
     </unit>
     <unit id="7441463518826172280">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:48</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
       </notes>
       <segment>
         <source>Delete exam session</source>
@@ -2317,7 +2365,7 @@
     </unit>
     <unit id="1110603493946695580">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
       </notes>
       <segment>
         <source>Remove professor</source>
@@ -2325,7 +2373,7 @@
     </unit>
     <unit id="8191326862170373493">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:51</note>
       </notes>
       <segment>
         <source>Remove student</source>
@@ -2333,7 +2381,7 @@
     </unit>
     <unit id="3210330282675107119">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:51</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
       </notes>
       <segment>
         <source>Enroll in degree course</source>
@@ -2341,7 +2389,7 @@
     </unit>
     <unit id="894198440234880495">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
       </notes>
       <segment>
         <source>Award degree</source>
@@ -2349,7 +2397,7 @@
     </unit>
     <unit id="2500344994466201794">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:54</note>
       </notes>
       <segment>
         <source>Record exam result</source>
@@ -2357,7 +2405,7 @@
     </unit>
     <unit id="7600933398195258194">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:54</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:55</note>
       </notes>
       <segment>
         <source>Create administrator account</source>
@@ -2365,7 +2413,7 @@
     </unit>
     <unit id="4088051516084572595">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:55</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
       </notes>
       <segment>
         <source>Register invited professor</source>
@@ -2373,7 +2421,7 @@
     </unit>
     <unit id="1034041527811898238">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
       </notes>
       <segment>
         <source>Register student</source>
@@ -2381,7 +2429,7 @@
     </unit>
     <unit id="6987391277674468010">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:57</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
       </notes>
       <segment>
         <source>Remove account profile</source>
@@ -2389,7 +2437,7 @@
     </unit>
     <unit id="4585900447556036519">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:58</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
       </notes>
       <segment>
         <source>Add passkey</source>
@@ -2397,15 +2445,23 @@
     </unit>
     <unit id="1438315753448408507">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
       </notes>
       <segment>
         <source>Remove passkey</source>
       </segment>
     </unit>
+    <unit id="96860253968644159">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+      </notes>
+      <segment>
+        <source>Remove prerequisite</source>
+      </segment>
+    </unit>
     <unit id="5985127215353844377">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:60</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
       </notes>
       <segment>
         <source>Remove authenticator app</source>
@@ -2413,7 +2469,7 @@
     </unit>
     <unit id="6957748854767965895">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
       </notes>
       <segment>
         <source>Replace recovery codes</source>
@@ -2421,7 +2477,7 @@
     </unit>
     <unit id="1636934520301910285">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:62</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
       </notes>
       <segment>
         <source>Reset password</source>
@@ -2429,7 +2485,7 @@
     </unit>
     <unit id="1585487826194861720">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:63</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
       </notes>
       <segment>
         <source>Reset two-step verification</source>
@@ -2437,7 +2493,7 @@
     </unit>
     <unit id="6866423192623634164">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
       </notes>
       <segment>
         <source>Accept or refuse grade</source>
@@ -2445,7 +2501,7 @@
     </unit>
     <unit id="7636156584522234144">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:65</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
       </notes>
       <segment>
         <source>Restart server</source>
@@ -2453,7 +2509,7 @@
     </unit>
     <unit id="7472549091655371200">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:66</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:68</note>
       </notes>
       <segment>
         <source>Request password reset</source>
@@ -2461,7 +2517,7 @@
     </unit>
     <unit id="543667809456510673">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:67</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
       </notes>
       <segment>
         <source>Reset account password</source>
@@ -2469,7 +2525,7 @@
     </unit>
     <unit id="3084110849979170661">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:68</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
       </notes>
       <segment>
         <source>Set account password</source>
@@ -2477,7 +2533,7 @@
     </unit>
     <unit id="6982471675827355014">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:69</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
       </notes>
       <segment>
         <source>Stop server</source>
@@ -2485,7 +2541,7 @@
     </unit>
     <unit id="2278458262367635329">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:70</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:72</note>
       </notes>
       <segment>
         <source>Start authenticator app setup</source>
@@ -2493,7 +2549,7 @@
     </unit>
     <unit id="3247352361344476888">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:71</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
       </notes>
       <segment>
         <source>Replace course</source>
@@ -2501,7 +2557,7 @@
     </unit>
     <unit id="7281409991479836454">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:72</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:74</note>
       </notes>
       <segment>
         <source>Remove professor from course</source>
@@ -2509,7 +2565,7 @@
     </unit>
     <unit id="7138837809896967506">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:73</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -2518,7 +2574,7 @@
     </unit>
     <unit id="8331320487810732757">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:74</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
         <note category="meaning">audit action</note>
       </notes>
       <segment>
@@ -2527,7 +2583,7 @@
     </unit>
     <unit id="750612024781799280">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:75</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
       </notes>
       <segment>
         <source>Change administrator permissions</source>
@@ -2535,7 +2591,7 @@
     </unit>
     <unit id="4104639464578284308">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:76</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:78</note>
       </notes>
       <segment>
         <source>Second step with a passkey</source>
@@ -2543,7 +2599,7 @@
     </unit>
     <unit id="6529530377497904412">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:77</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:79</note>
       </notes>
       <segment>
         <source>Second sign-in step</source>
@@ -2551,7 +2607,7 @@
     </unit>
     <unit id="2498035177009081897">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:78</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:80</note>
       </notes>
       <segment>
         <source>Change contact details</source>
@@ -2559,7 +2615,7 @@
     </unit>
     <unit id="8733230138899795898">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:82</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:84</note>
       </notes>
       <segment>
         <source>account</source>
@@ -2567,7 +2623,7 @@
     </unit>
     <unit id="6421595198118190639">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:83</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:85</note>
       </notes>
       <segment>
         <source>exam session</source>
@@ -2575,7 +2631,7 @@
     </unit>
     <unit id="8119945996939128298">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:84</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:86</note>
       </notes>
       <segment>
         <source>server</source>
@@ -2583,7 +2639,7 @@
     </unit>
     <unit id="2762019826978432378">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:85</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:87</note>
       </notes>
       <segment>
         <source>course</source>
@@ -2591,7 +2647,7 @@
     </unit>
     <unit id="6036496861941227405">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:86</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:88</note>
       </notes>
       <segment>
         <source>invitation</source>
@@ -2599,7 +2655,7 @@
     </unit>
     <unit id="2483018961011868950">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:87</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:89</note>
       </notes>
       <segment>
         <source>IP address</source>
@@ -2607,7 +2663,7 @@
     </unit>
     <unit id="4272082065754507467">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:88</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:90</note>
       </notes>
       <segment>
         <source>exam result</source>
@@ -2615,7 +2671,7 @@
     </unit>
     <unit id="4992971168963925364">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:89</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:91</note>
       </notes>
       <segment>
         <source>password reset</source>
@@ -2623,7 +2679,7 @@
     </unit>
     <unit id="8066562879192184833">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:90</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:92</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:22</note>
       </notes>
       <segment>
@@ -2632,7 +2688,7 @@
     </unit>
     <unit id="9018235549290671750">
       <notes>
-        <note category="location">src/app/features/admin/models/audit.model.ts:91</note>
+        <note category="location">src/app/features/admin/models/audit.model.ts:93</note>
       </notes>
       <segment>
         <source>study plan</source>
@@ -3541,6 +3597,8 @@
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:5,6</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:25,26</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.html:12,13</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:5,6</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:25,26</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.html:23,24</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:8,9</note>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:7,8</note>
@@ -3742,6 +3800,7 @@
     <unit id="7667074064511429092">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:5</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:5</note>
       </notes>
       <segment>
         <source>The degree courses couldn&apos;t be loaded</source>
@@ -3750,6 +3809,7 @@
     <unit id="7266924230108804276">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:16,17</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:16,17</note>
       </notes>
       <segment>
         <source>Courses to show</source>
@@ -3758,6 +3818,7 @@
     <unit id="5749270743673576331">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:17,18</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:17,18</note>
       </notes>
       <segment>
         <source>All courses</source>
@@ -3774,6 +3835,7 @@
     <unit id="4558661622007174826">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:25</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:25</note>
       </notes>
       <segment>
         <source>The courses couldn&apos;t be loaded</source>
@@ -3790,6 +3852,7 @@
     <unit id="1368388923673520351">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:31</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:31</note>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:13</note>
       </notes>
       <segment>
@@ -3799,6 +3862,7 @@
     <unit id="2372824808840475478">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:37,38</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:37,38</note>
         <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:21,22</note>
         <note category="location">src/app/features/study_plan/journey-bars.component.ts:13</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:36,37</note>
@@ -3818,6 +3882,7 @@
     <unit id="1073886490951399133">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:58,59</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:98,99</note>
       </notes>
       <segment>
         <source>This degree course has no courses</source>
@@ -3934,6 +3999,7 @@
     <unit id="3768927257183755959">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:107,108</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:84,85</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:47</note>
       </notes>
       <segment>
@@ -4850,6 +4916,168 @@
         <source>Some tools don&apos;t answer</source>
       </segment>
     </unit>
+    <unit id="6030758018085057350">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Choose which exams a student must pass before booking another one. A change is valid from the next booking: those already made stay.</source>
+      </segment>
+    </unit>
+    <unit id="6265643420350948400">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>With prerequisites</source>
+      </segment>
+    </unit>
+    <unit id="405751150473576715">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ course.cfu }}"/> CFU · semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.semester }}"/></source>
+      </segment>
+    </unit>
+    <unit id="927318726657686056">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:46</note>
+      </notes>
+      <segment>
+        <source> · no prerequisites</source>
+      </segment>
+    </unit>
+    <unit id="1239532896654802622">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Add a prerequisite to <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3249513483374643425">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Add</source>
+      </segment>
+    </unit>
+    <unit id="5993525683708643687">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:55,56</note>
+      </notes>
+      <segment>
+        <source>To pass before <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3478404926548413233">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>Year <ph id="0" equiv="INTERPOLATION" disp="{{ item.yearOfStudy }}"/>, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.semester }}"/></source>
+      </segment>
+    </unit>
+    <unit id="7697994613140850086">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/> from the prerequisites of <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="3882532059270594850">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:69,70</note>
+      </notes>
+      <segment>
+        <source>New prerequisite of <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="2639371795660676754">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>Exam to pass first</source>
+      </segment>
+    </unit>
+    <unit id="5506544609671169711">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:73,74</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Choose a course</source>
+      </segment>
+    </unit>
+    <unit id="6737840736063792968">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:75,76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ c.name }}"/> (year <ph id="1" equiv="INTERPOLATION_1" disp="{{ c.yearOfStudy }}"/>, semester <ph id="2" equiv="INTERPOLATION_2" disp="{{ c.semester }}"/>)</source>
+      </segment>
+    </unit>
+    <unit id="679885023824843321">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>Missing here: the courses taught later, and those that already need this one.</source>
+      </segment>
+    </unit>
+    <unit id="1419286252641776119">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:96,97</note>
+      </notes>
+      <segment>
+        <source>No course has prerequisites</source>
+      </segment>
+    </unit>
+    <unit id="544662815511353210">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:19</note>
+      </notes>
+      <segment>
+        <source>The course no longer exists. Reload the page.</source>
+      </segment>
+    </unit>
+    <unit id="585013983477644971">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:82</note>
+        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Choose a course.</source>
+      </segment>
+    </unit>
+    <unit id="3055984127034287839">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:85</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="candidate.name"/> now comes before <ph id="1" equiv="PH_1" disp="course.name"/>.</source>
+      </segment>
+    </unit>
+    <unit id="2616025492085666287">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:90</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="prerequisite.name"/> is no longer needed before <ph id="1" equiv="PH_1" disp="course.name"/>.</source>
+      </segment>
+    </unit>
+    <unit id="1622077377728401970">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:105</note>
+      </notes>
+      <segment>
+        <source>The prerequisites could not be changed.</source>
+      </segment>
+    </unit>
     <unit id="3814138384857618488">
       <notes>
         <note category="location">src/app/features/admin/pages/server/server.page.html:3,5</note>
@@ -5671,7 +5899,7 @@
         <note category="location">src/app/layout/app-shell/app-shell.component.html:85,86</note>
         <note category="location">src/app/layout/app-shell/nav.ts:45</note>
         <note category="location">src/app/layout/app-shell/nav.ts:50</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:79</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:82</note>
       </notes>
       <segment>
         <source>Degree courses</source>
@@ -6009,12 +6237,12 @@
         <source>Nothing to book for now</source>
       </segment>
     </unit>
-    <unit id="5575879640499709719">
+    <unit id="5407630155873979598">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:38,40</note>
       </notes>
       <segment>
-        <source>The sessions scheduled so far are for courses whose lectures you haven&apos;t finished.</source>
+        <source>The sessions scheduled so far are for courses whose lectures or prerequisites you haven&apos;t finished.</source>
       </segment>
     </unit>
     <unit id="4188352711229916310">
@@ -6025,17 +6253,25 @@
         <source>Not open to you yet</source>
       </segment>
     </unit>
-    <unit id="7186203951305036672">
+    <unit id="728505021125423801">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:43,44</note>
       </notes>
       <segment>
-        <source>You can sit an exam once the lectures of its semester are over, in the year your study plan gives it.</source>
+        <source>You can sit an exam once the lectures of its semester are over, in the year your study plan gives it, and its prerequisites are in your booklet.</source>
+      </segment>
+    </unit>
+    <unit id="978891783931206204">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:52,53</note>
+      </notes>
+      <segment>
+        <source>To pass first: <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.missingPrerequisites?.join(&apos;, &apos;) }}"/></source>
       </segment>
     </unit>
     <unit id="5490062245280988962">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:52,53</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:56,57</note>
       </notes>
       <segment>
         <source>Exams from <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.opensOn | date: &apos;longDate&apos; }}"/></source>
@@ -6043,7 +6279,7 @@
     </unit>
     <unit id="723442200786592893">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:50</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:54</note>
       </notes>
       <segment>
         <source>Booked: <ph id="0" equiv="PH" disp="appealLabel(appeal)"/>, <ph id="1" equiv="PH_1" disp="this.longDate(appeal.date)"/>.</source>
@@ -6051,7 +6287,7 @@
     </unit>
     <unit id="4244340310517038736">
       <notes>
-        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:54</note>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.ts:58</note>
       </notes>
       <segment>
         <source>The booking failed. Try again.</source>
@@ -7195,22 +7431,6 @@
         <source>Course</source>
       </segment>
     </unit>
-    <unit id="5506544609671169711">
-      <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:17,18</note>
-      </notes>
-      <segment>
-        <source>Choose a course</source>
-      </segment>
-    </unit>
-    <unit id="585013983477644971">
-      <notes>
-        <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:24,25</note>
-      </notes>
-      <segment>
-        <source>Choose a course.</source>
-      </segment>
-    </unit>
     <unit id="3973931101896534797">
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:27,28</note>
@@ -8147,7 +8367,7 @@
       <notes>
         <note category="location">src/app/layout/app-shell/nav.ts:45</note>
         <note category="location">src/app/layout/app-shell/nav.ts:50</note>
-        <note category="location">src/app/layout/app-shell/nav.ts:79</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:82</note>
       </notes>
       <segment>
         <source>University</source>
@@ -8164,7 +8384,7 @@
     </unit>
     <unit id="29832309535656200">
       <notes>
-        <note category="location">src/app/layout/app-shell/nav.ts:69</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:72</note>
       </notes>
       <segment>
         <source>System</source>

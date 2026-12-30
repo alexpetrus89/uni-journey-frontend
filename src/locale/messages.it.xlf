@@ -383,6 +383,24 @@
         <target>L'ultimo profilo di un account non può essere rimosso.</target>
       </segment>
     </unit>
+    <unit id="5177862176681202139">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:47</note>
+      </notes>
+      <segment>
+        <source>You must pass the prerequisites of this exam first.</source>
+        <target>Prima devi superare gli esami propedeutici a questo.</target>
+      </segment>
+    </unit>
+    <unit id="5521732839879278877">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:48</note>
+      </notes>
+      <segment>
+        <source>This course can&apos;t come first: it is taught later, or it already needs this one and neither exam could ever be taken.</source>
+        <target>Questo corso non può venire prima: si tiene dopo, oppure richiede già l'altro e nessuno dei due esami si potrebbe mai sostenere.</target>
+      </segment>
+    </unit>
     <unit id="425547431685086167">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:37</note>
@@ -5190,6 +5208,42 @@
         <target>Scegli un insegnamento</target>
       </segment>
     </unit>
+    <unit id="6737840736063792968">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:75,76</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ c.name }}"/> (year <ph id="1" equiv="INTERPOLATION_1" disp="{{ c.yearOfStudy }}"/>, semester <ph id="2" equiv="INTERPOLATION_2" disp="{{ c.semester }}"/>)</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ c.name }}"/> (anno <ph id="1" equiv="INTERPOLATION_1" disp="{{ c.yearOfStudy }}"/>, semestre <ph id="2" equiv="INTERPOLATION_2" disp="{{ c.semester }}"/>)</target>
+      </segment>
+    </unit>
+    <unit id="679885023824843321">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:78,79</note>
+      </notes>
+      <segment>
+        <source>Missing here: the courses taught later, and those that already need this one.</source>
+        <target>Non sono in elenco i corsi che si tengono dopo e quelli che richiedono già questo.</target>
+      </segment>
+    </unit>
+    <unit id="1419286252641776119">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:96,97</note>
+      </notes>
+      <segment>
+        <source>No course has prerequisites</source>
+        <target>Nessun corso ha propedeuticità</target>
+      </segment>
+    </unit>
+    <unit id="544662815511353210">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:19</note>
+      </notes>
+      <segment>
+        <source>The course no longer exists. Reload the page.</source>
+        <target>Il corso non esiste più. Ricarica la pagina.</target>
+      </segment>
+    </unit>
     <unit id="585013983477644971">
       <notes>
         <note category="location">src/app/features/professor/pages/appeals/professor-appeals.page.html:16,17</note>
@@ -5197,6 +5251,33 @@
       <segment>
         <source>Choose a course.</source>
         <target>Scegli un insegnamento.</target>
+      </segment>
+    </unit>
+    <unit id="3055984127034287839">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:84</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="candidate.name"/> now comes before <ph id="1" equiv="PH_1" disp="course.name"/>.</source>
+        <target>Ora <ph id="0" equiv="PH" disp="candidate.name"/> viene prima di <ph id="1" equiv="PH_1" disp="course.name"/>.</target>
+      </segment>
+    </unit>
+    <unit id="2616025492085666287">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:89</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="prerequisite.name"/> is no longer needed before <ph id="1" equiv="PH_1" disp="course.name"/>.</source>
+        <target><ph id="0" equiv="PH" disp="prerequisite.name"/> non serve più prima di <ph id="1" equiv="PH_1" disp="course.name"/>.</target>
+      </segment>
+    </unit>
+    <unit id="1622077377728401970">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.ts:104</note>
+      </notes>
+      <segment>
+        <source>The prerequisites could not be changed.</source>
+        <target>Non è stato possibile modificare le propedeuticità.</target>
       </segment>
     </unit>
     <unit id="7856317441208693491">
@@ -7196,6 +7277,15 @@
         <target>Aggiunta del proprio profilo studente</target>
       </segment>
     </unit>
+    <unit id="4506786004240128185">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Add prerequisite</source>
+        <target>Aggiunta propedeuticità</target>
+      </segment>
+    </unit>
     <unit id="6512415530027499581">
       <notes>
         <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
@@ -7626,6 +7716,105 @@
       <segment>
         <source>Some tools don&apos;t answer</source>
         <target>Alcuni strumenti non rispondono</target>
+      </segment>
+    </unit>
+    <unit id="6030758018085057350">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Choose which exams a student must pass before booking another one. A change is valid from the next booking: those already made stay.</source>
+        <target>Scegli quali esami uno studente deve superare prima di prenotarne un altro. Una modifica vale dalla prossima prenotazione: quelle già fatte restano.</target>
+      </segment>
+    </unit>
+    <unit id="6265643420350948400">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>With prerequisites</source>
+        <target>Con propedeuticità</target>
+      </segment>
+    </unit>
+    <unit id="405751150473576715">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ course.cfu }}"/> CFU · semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.semester }}"/></source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ course.cfu }}"/> CFU · semestre <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.semester }}"/></target>
+      </segment>
+    </unit>
+    <unit id="927318726657686056">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:46</note>
+      </notes>
+      <segment>
+        <source> · no prerequisites</source>
+        <target> · nessuna propedeuticità</target>
+      </segment>
+    </unit>
+    <unit id="1239532896654802622">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Add a prerequisite to <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+        <target>Aggiungi una propedeuticità a <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3249513483374643425">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Add</source>
+        <target>Aggiungi</target>
+      </segment>
+    </unit>
+    <unit id="5993525683708643687">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:55,56</note>
+      </notes>
+      <segment>
+        <source>To pass before <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+        <target>Da superare prima di <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3478404926548413233">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>Year <ph id="0" equiv="INTERPOLATION" disp="{{ item.yearOfStudy }}"/>, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.semester }}"/></source>
+        <target>Anno <ph id="0" equiv="INTERPOLATION" disp="{{ item.yearOfStudy }}"/>, semestre <ph id="1" equiv="INTERPOLATION_1" disp="{{ item.semester }}"/></target>
+      </segment>
+    </unit>
+    <unit id="7697994613140850086">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:63,64</note>
+      </notes>
+      <segment>
+        <source>Remove <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/> from the prerequisites of <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.name }}"/></source>
+        <target>Rimuovi <ph id="0" equiv="INTERPOLATION" disp="{{ item.name }}"/> dalle propedeuticità di <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="3882532059270594850">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:69,70</note>
+      </notes>
+      <segment>
+        <source>New prerequisite of <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+        <target>Nuova propedeuticità di <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="2639371795660676754">
+      <notes>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>Exam to pass first</source>
+        <target>Esame da superare prima</target>
       </segment>
     </unit>
     <unit id="5425126078898185253">
@@ -8934,6 +9123,15 @@
         <target>Rimozione passkey</target>
       </segment>
     </unit>
+    <unit id="96860253968644159">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:61</note>
+      </notes>
+      <segment>
+        <source>Remove prerequisite</source>
+        <target>Rimozione propedeuticità</target>
+      </segment>
+    </unit>
     <unit id="5985127215353844377">
       <notes>
         <note category="location">src/app/features/admin/models/audit.model.ts:59</note>
@@ -9022,6 +9220,28 @@
       <segment>
         <source>List, removal and the courses they teach</source>
         <target>Elenco, rimozione e insegnamenti affidati</target>
+      </segment>
+    </unit>
+    <unit id="4605864425009617908">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:54</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:2</note>
+        <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:30</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:68</note>
+      </notes>
+      <segment>
+        <source>Prerequisites</source>
+        <target>Propedeuticità</target>
+      </segment>
+    </unit>
+    <unit id="160377974452162304">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:37</note>
+      </notes>
+      <segment>
+        <source>Which exams come before which others</source>
+        <target>Quali esami vengono prima di quali altri</target>
       </segment>
     </unit>
     <unit id="3556633073738817061">
@@ -9577,13 +9797,13 @@
         <target>Per ora niente da prenotare</target>
       </segment>
     </unit>
-    <unit id="5575879640499709719">
+    <unit id="5407630155873979598">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:38,40</note>
       </notes>
       <segment>
-        <source>The sessions scheduled so far are for courses whose lectures you haven&apos;t finished.</source>
-        <target>Gli appelli fissati finora sono di corsi di cui non hai ancora finito le lezioni.</target>
+        <source>The sessions scheduled so far are for courses whose lectures or prerequisites you haven&apos;t finished.</source>
+        <target>Le sessioni programmate finora sono di corsi di cui non hai ancora completato le lezioni o le propedeuticità.</target>
       </segment>
     </unit>
     <unit id="4188352711229916310">
@@ -9595,13 +9815,22 @@
         <target>Non ancora aperti per te</target>
       </segment>
     </unit>
-    <unit id="7186203951305036672">
+    <unit id="728505021125423801">
       <notes>
         <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:43,44</note>
       </notes>
       <segment>
-        <source>You can sit an exam once the lectures of its semester are over, in the year your study plan gives it.</source>
-        <target>Puoi sostenere un esame quando sono finite le lezioni del suo semestre, nell'anno in cui è previsto dal tuo piano di studi.</target>
+        <source>You can sit an exam once the lectures of its semester are over, in the year your study plan gives it, and its prerequisites are in your booklet.</source>
+        <target>Puoi sostenere un esame quando sono finite le lezioni del suo semestre, nell'anno previsto dal tuo piano di studi, e quando i suoi esami propedeutici sono nel libretto.</target>
+      </segment>
+    </unit>
+    <unit id="978891783931206204">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:52,53</note>
+      </notes>
+      <segment>
+        <source>To pass first: <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.missingPrerequisites?.join(&apos;, &apos;) }}"/></source>
+        <target>Prima devi superare: <ph id="0" equiv="INTERPOLATION" disp="{{ appeal.missingPrerequisites?.join(&apos;, &apos;) }}"/></target>
       </segment>
     </unit>
     <unit id="5490062245280988962">

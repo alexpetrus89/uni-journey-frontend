@@ -37,6 +37,16 @@ describe('AppealsAvailableComponent', () => {
     expect(locked?.querySelector('button')).toBeNull();
   });
 
+  it('names the prerequisites still to pass', async () => {
+    const element = await page([bookable, appeal(3, 'impianti', { missingPrerequisites: ['chimica', 'fisica'] })]);
+
+    const locked = element.querySelector('section[aria-labelledby="not-open-title"]');
+    expect(locked?.textContent).toContain('impianti');
+    expect(locked?.textContent).toContain('To pass first: chimica, fisica');
+    expect(locked?.querySelector('button')).toBeNull();
+    expect(locked?.textContent).not.toContain('Exams from');
+  });
+
   it('says there is nothing to book when every session is for later', async () => {
     const element = await page([later]);
 

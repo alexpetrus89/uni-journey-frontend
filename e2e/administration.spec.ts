@@ -59,6 +59,22 @@ test.describe('administration', () => {
     await expect(page.getByRole('heading', { name: /monitoring/i })).toBeVisible();
   });
 
+  test('an admin adds a prerequisite and takes it away', async ({ page }) => {
+    await page.getByRole('link', { name: 'Prerequisites' }).click();
+    await page.getByLabel('Degree course').selectOption('INGEGNERIA INFORMATICA E DELL\'AUTOMAZIONE');
+    const course = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /to calcolo numerico/i }) }).first();
+    await expectAccessible(page);
+
+    await course.getByRole('button', { name: /^Add a prerequisite to/ }).click();
+    const first = page.getByLabel('Exam to pass first');
+    await first.selectOption(await first.getByRole('option', { name: /^geometria e algebra/i }).getAttribute('value') ?? '');
+    await expectAccessible(page);
+    await page.getByRole('button', { name: 'Save' }).click();
+    const remove = page.getByRole('button', { name: /^Remove geometria e algebra from the prerequisites of calcolo numerico/i });
+    await remove.click();
+    await expect(remove).toHaveCount(0);
+  });
+
   test('the overview shows the figures and what to check, the student list opens an account', async ({ page }) => {
     await expect(page.getByRole('region', { name: 'People in the university' })).toBeVisible();
     await expect(page.getByRole('region', { name: 'To check' }).getByText('Locked accounts')).toBeVisible();
