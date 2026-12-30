@@ -11838,5 +11838,23 @@
         <target>La bozza è stata eliminata.</target>
       </segment>
     </unit>
+    <unit id="6529589898573940765">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:23</note>
+      </notes>
+      <segment>
+        <source>Changes of degree course</source>
+        <target>Cambi di corso di laurea</target>
+      </segment>
+    </unit>
+    <unit id="2611563022537745676">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:24</note>
+      </notes>
+      <segment>
+        <source>Evaluates the requests of the students who want to move to this degree course. Without a professor nobody can ask for it.</source>
+        <target>Valuta le domande degli studenti che vogliono passare a questo corso di laurea. Senza un docente nessuno può chiederlo.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

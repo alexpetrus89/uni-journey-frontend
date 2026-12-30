@@ -19,6 +19,10 @@ const TEXTS: Partial<Record<Duty, { readonly name: string; readonly hint: string
     name: $localize`Curricula`,
     hint: $localize`Writes the curricula of this degree course and publishes them for the students who enroll.`,
   },
+  DEGREE_CHANGES: {
+    name: $localize`Changes of degree course`,
+    hint: $localize`Evaluates the requests of the students who want to move to this degree course. Without a professor nobody can ask for it.`,
+  },
 };
 
 /** Which professors look after something for the whole degree course: entrust a duty, or take it back. */
