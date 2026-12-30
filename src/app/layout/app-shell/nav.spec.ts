@@ -25,3 +25,14 @@ describe('admin sidebar', () => {
     expect(sections.every((s) => s.items.length > 0)).toBe(true);
   });
 });
+
+describe('professor sidebar', () => {
+  const links = (holds: (duty: string) => boolean) =>
+    visibleNav(NAV_BY_ROLE.ROLE_PROFESSOR, () => false, holds).flatMap((s) => s.items.map((i) => i.link));
+
+  it('shows the curricula only to who looks after them', () => {
+    expect(links(() => false)).not.toContain('/user_professor/curricula');
+    expect(links((duty) => duty === 'CURRICULA')).toContain('/user_professor/curricula');
+    expect(links(() => false)).toContain('/user_professor/appeals');
+  });
+});

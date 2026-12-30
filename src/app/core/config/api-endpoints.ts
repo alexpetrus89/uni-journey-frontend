@@ -69,6 +69,9 @@ export const API = {
   teaching: {
     courses: `${BASE}/teaching/courses`,
     appeals: `${BASE}/teaching/appeals`,
+    /** What the administrators entrusted to the professor, and the desk where they write the curricula. */
+    duties: `${BASE}/teaching/duties`,
+    curricula: `${BASE}/teaching/curricula`,
   },
   admin: {
     students:   `${BASE}/students`,
@@ -76,6 +79,7 @@ export const API = {
     admins:     `${BASE}/admins`,
     courses:    `${BASE}/courses`,
     prerequisites: `${BASE}/prerequisites`,
+    professorDuties: `${BASE}/professor-duties`,
   },
   study_plan: {
     study_plan: `${BASE}/study-plan`,

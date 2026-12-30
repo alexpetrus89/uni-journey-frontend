@@ -64,6 +64,15 @@ export const Rels = {
   ADD_PREREQUISITE: 'add-prerequisite',     // PUT (admin, a candidate)
   REMOVE_PREREQUISITE: 'remove-prerequisite', // DELETE (admin)
   UNASSIGN_PROFESSOR: 'unassign-professor', // DELETE (admin, only when there is a professor)
+  ENTRUST: 'entrust',               // POST (admin, a duty of a degree course)
+  WITHDRAW: 'withdraw',             // DELETE (admin, a professor who holds the duty)
+  CREATE_DRAFT: 'create-draft',     // POST (professor, a new curriculum)
+  REVISE: 'revise',                 // POST (the draft that changes a published curriculum)
+  DRAFT: 'draft',                   // GET
+  SAVE: 'save',                     // PUT
+  PUBLISH: 'publish',               // POST (only when every rule is respected)
+  RETIRE: 'retire',                 // PUT (absent on the last curriculum offered)
+  OFFER: 'offer',                   // DELETE (ends the withdrawal)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

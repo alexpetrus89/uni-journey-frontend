@@ -1,0 +1,129 @@
+<div class="page">
+  @if (failed()) {
+    <ui-page-header i18n-title title="Curriculum" back="/user_professor/curricula" i18n-backLabel backLabel="Curricula" />
+    @if (serverDown()) {
+      <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The draft couldn't be loaded" text="Reload the page in a moment." />
+    } @else {
+      <ui-empty-state i18n-title i18n-text icon="fa-layer-group" title="This draft isn't here" text="It may have been published or deleted, or its degree course is no longer entrusted to you." />
+    }
+  } @else if (years(); as years) {
+    @let draft = this.draft()!;
+    @let content = this.content()!;
+    <ui-page-header [title]="content.name" [description]="subtitle()" back="/user_professor/curricula" i18n-backLabel backLabel="Curricula" />
+
+    <div class="layout">
+      <div class="stack">
+        <section class="panel" aria-labelledby="about-title">
+          <header><h2 i18n id="about-title">Name and description</h2></header>
+          <div class="stack">
+            <div class="field">
+              <label i18n for="name">Name</label>
+              <input id="name" maxlength="100" [value]="content.name" [disabled]="draft.revision" aria-describedby="name-hint" (change)="rename($any($event.target).value)" />
+              @if (nameMissing()) { <span i18n class="field__error" id="name-hint" role="alert">A curriculum needs a name.</span> }
+              @else if (draft.revision) { <span i18n class="field__hint" id="name-hint">The name of a published curriculum stays the same: study plans carry it.</span> }
+            </div>
+            <div class="field">
+              <label i18n for="description">What students read when they choose</label>
+              <textarea id="description" rows="2" maxlength="500" [value]="content.description" (input)="describe($any($event.target).value)"></textarea>
+            </div>
+          </div>
+        </section>
+
+        @for (year of years; track year.year) {
+          <section class="panel" [attr.aria-labelledby]="'year-' + year.year">
+            <header class="spread">
+              <h2 i18n id="year-{{ year.year }}">Year {{ year.year }}</h2>
+              <span i18n class="badge badge--primary">{{ year.cfu }} CFU</span>
+            </header>
+            <ul class="courses" i18n-aria-label aria-label="Courses of year {{ year.year }}">
+              @for (course of year.courses; track course.id) {
+                <li>
+                  <label class="course" [class.is-chosen]="course.chosen">
+                    <input type="checkbox" [checked]="course.chosen" (change)="toggle(course.id, $any($event.target).checked)" />
+                    <span class="what">
+                      <span class="course-name">{{ course.name }}</span>
+                      <span i18n class="muted small">Semester {{ course.semester }} · {{ course.cfu }} CFU</span>
+                    </span>
+                    @switch (course.activity) {
+                      @case ('INTERNSHIP') { <span i18n class="badge badge--seal">Internship</span> }
+                      @case ('FINAL_EXAM') { <span i18n class="badge badge--seal">Final exam</span> }
+                    }
+                  </label>
+                </li>
+              }
+            </ul>
+
+            <h3 i18n>Choices left to the student</h3>
+            <ul class="list">
+              @for (item of year.slots; track item.index) {
+                <li>
+                  <span class="what">
+                    <strong>@if (item.options.length > 0) {<ng-container i18n>One of a group</ng-container>} @else {<ng-container i18n>Free choice</ng-container>}</strong>
+                    @if (item.options.length > 0) { <span class="muted small">{{ item.options.join(', ') }}</span> }
+                    <span i18n class="muted small">Semester {{ item.slot.semester }} · {{ item.slot.cfu }} CFU</span>
+                  </span>
+                  <button i18n class="btn btn--sm" type="button" (click)="editSlot(year.year, item.index)"
+                          i18n-ariaLabel ariaLabel="Edit the choice of {{ item.slot.cfu }} CFU, semester {{ item.slot.semester }}">Edit</button>
+                  <button class="btn btn--sm btn--icon btn--ghost" type="button" (click)="removeSlot(item.index)"
+                          i18n-ariaLabel ariaLabel="Remove the choice of {{ item.slot.cfu }} CFU, semester {{ item.slot.semester }}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+                </li>
+              } @empty {
+                <li i18n class="muted small">None in this year.</li>
+              }
+            </ul>
+            <button class="btn btn--sm" type="button" (click)="editSlot(year.year)" i18n-ariaLabel ariaLabel="Add a choice to year {{ year.year }}">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> <ng-container i18n>Add a choice</ng-container>
+            </button>
+          </section>
+        }
+      </div>
+
+      <aside class="panel rules" aria-labelledby="rules-title">
+        <header>
+          <h2 i18n id="rules-title">Rules</h2>
+          <p class="muted small" role="status">
+            @if (toFix() === 0) {<ng-container i18n>Everything is in order.</ng-container>}
+            @else {<ng-container i18n>{toFix(), plural, =1 {1 rule still to respect} other {{{ toFix() }} rules still to respect}}</ng-container>}
+          </p>
+        </header>
+        <ul class="checks">
+          @for (check of checks(); track check.rule + check.year) {
+            <li [class.is-broken]="!check.satisfied && check.blocking" [class.is-warning]="!check.satisfied && !check.blocking">
+              @if (check.satisfied) { <i class="fa-solid fa-circle-check" role="img" i18n-aria-label aria-label="Respected"></i> }
+              @else if (check.blocking) { <i class="fa-solid fa-circle-xmark" role="img" i18n-aria-label aria-label="To fix"></i> }
+              @else { <i class="fa-solid fa-triangle-exclamation" role="img" i18n-aria-label aria-label="Warning"></i> }
+              <span class="what">
+                <span>{{ check.title }}</span>
+                @if (check.detail) { <span class="muted small">{{ check.detail }}</span> }
+                @if (!check.satisfied && !check.blocking) { <span i18n class="muted small">Only a warning: you can publish all the same.</span> }
+              </span>
+            </li>
+          }
+        </ul>
+
+        @if (error(); as message) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+        }
+        <p class="muted small" aria-live="polite">
+          @switch (saving()) {
+            @case ('saved') { <i class="fa-solid fa-check" aria-hidden="true"></i>&ngsp;<ng-container i18n>Draft saved</ng-container> }
+            @case ('failed') { <ng-container i18n>Not saved</ng-container> }
+            @default { <ng-container i18n>Saving…</ng-container> }
+          }
+        </p>
+        <div class="form-actions">
+          @if (outdated()) {
+            <button i18n class="btn btn--primary" type="button" (click)="reload()">Read it again</button>
+          } @else if (saving() === 'failed') {
+            <button i18n class="btn" type="button" (click)="retry()">Try again</button>
+          }
+          <button i18n class="btn btn--primary" type="button" [disabled]="busy() || !canPublish()" (click)="publish(draft)">Publish</button>
+          <button i18n class="btn btn--danger" type="button" [disabled]="busy() || saving() === 'sending'" (click)="discard(draft)">Delete the draft</button>
+        </div>
+      </aside>
+    </div>
+  } @else {
+    <ui-page-header i18n-title title="Curriculum" back="/user_professor/curricula" i18n-backLabel backLabel="Curricula" />
+    <ui-loading [rows]="8" />
+  }
+</div>

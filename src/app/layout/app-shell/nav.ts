@@ -1,4 +1,5 @@
 import { AdminRequirement } from '../../core/session/admin-access.model';
+import { Duty } from '../../core/session/professor-duty.model';
 import { AppRole } from '../../core/session/session.model';
 
 export interface NavItem {
@@ -10,6 +11,8 @@ export interface NavItem {
   readonly exact?: boolean;
   /** Admin items: the permission (or 'SUPER') the item needs; hidden without it. */
   readonly requires?: AdminRequirement | readonly AdminRequirement[];
+  /** Professor items: the duty the item needs, for any degree course; hidden without it. */
+  readonly duty?: Duty;
   /** A page outside the Angular app (nginx), opened with a full load. */
   readonly external?: boolean;
 }
@@ -47,7 +50,13 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
   ],
   ROLE_PROFESSOR: [
     { title: null, items: [{ label: $localize`Overview`, icon: 'fa-house', link: '/user_professor/professor-home', exact: true }] },
-    { title: $localize`Teaching`, items: [{ label: $localize`Exam appeals`, icon: 'fa-calendar-days', link: '/user_professor/appeals' }] },
+    {
+      title: $localize`Teaching`,
+      items: [
+        { label: $localize`Exam appeals`, icon: 'fa-calendar-days', link: '/user_professor/appeals' },
+        { label: $localize`Curricula`, icon: 'fa-layer-group', link: '/user_professor/curricula', duty: 'CURRICULA' },
+      ],
+    },
     { title: $localize`University`, items: [{ label: $localize`Degree courses`, icon: 'fa-building-columns', link: '/catalog' }] },
   ],
   ROLE_ADMIN: [
@@ -90,15 +99,17 @@ export const ROLE_LABEL: Readonly<Record<AppRole, string>> = {
   ROLE_ADMIN: $localize`Administrator`,
 };
 
-/** The sections with only the items the admin's permissions open; sections left empty disappear. */
+/** The sections with only the items the admin's permissions or the professor's duties open; sections left empty disappear. */
 export function visibleNav(
   sections: readonly NavSection[],
   can: (requirement: AdminRequirement) => boolean,
+  holds: (duty: Duty) => boolean = () => false,
 ): readonly NavSection[] {
   return sections
     .map((section) => ({
       ...section,
       items: section.items.filter((item) => {
+        if (item.duty && !holds(item.duty)) return false;
         if (!item.requires) return true;
         const anyOf: readonly AdminRequirement[] = Array.isArray(item.requires) ? item.requires : [item.requires as AdminRequirement];
         return anyOf.some(can);

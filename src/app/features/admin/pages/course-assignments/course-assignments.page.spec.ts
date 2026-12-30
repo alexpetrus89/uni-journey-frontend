@@ -43,6 +43,7 @@ describe('CourseAssignmentsPage', () => {
     await Promise.resolve();
     TestBed.tick();
     http.expectOne((r) => r.url === COURSES && r.params.get('degreeCourse') === 'INGEGNERIA').flush({ _embedded: { courses } });
+    http.expectOne((r) => r.url === '/api/v1/professor-duties').flush({});
     await settle();
 
     const text = () => page.textContent.replace(/\s+/g, ' ');
