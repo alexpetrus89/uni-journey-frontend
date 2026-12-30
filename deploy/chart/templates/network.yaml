@@ -1,0 +1,13 @@
+# Files for the browser, handed to nginx: nobody else calls this pod, and it calls nobody. A page server that is broken
+# into leads nowhere. Theory: deploy/data/templates/network.yaml in the backend's repository
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend
+  labels: {{- include "uj.labels" . | nindent 4 }}
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: frontend } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/name: edge } } }]
+      ports: [{ port: 8080 }]

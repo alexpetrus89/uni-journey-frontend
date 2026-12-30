@@ -1,0 +1,8 @@
+apiVersion: v2
+name: uni-journey-frontend
+description: The UniJourney single-page application, static files served by nginx
+type: application
+# version: this chart. appVersion: informative only, what runs is the image digest in the values
+version: 0.1.0
+appVersion: "2"
+kubeVersion: ">=1.35.0-0"

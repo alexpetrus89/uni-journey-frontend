@@ -1,0 +1,8 @@
+# Installed next to the backend's chart (uni-journey-backend, deploy/chart), whose nginx is the only client:
+# TLS, security headers and limits are there.
+image: ""             # by digest: repository@sha256:...
+imagePullPolicy: IfNotPresent
+replicas: 1
+resources:
+  requests: { cpu: 10m, memory: 32Mi }
+  limits: { memory: 64Mi }
