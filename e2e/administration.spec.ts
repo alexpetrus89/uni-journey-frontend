@@ -144,4 +144,17 @@ test.describe('administration', () => {
     await expect(page.locator('.course').first()).toBeVisible();
     await expect(page.getByText('To assign', { exact: true })).toHaveCount(0);
   });
+
+  test('entrusts the curricula of a degree course to a professor, then takes them back', async ({ page }) => {
+    await page.goto('/user_admin/courses?degree=INGEGNERIA%20AMBIENTALE');
+    const duties = page.getByRole('region', { name: 'Duties entrusted to professors' });
+    const professor = duties.getByLabel('Entrust it to');
+    await professor.selectOption({ index: 1 });
+    const holder = duties.getByRole('listitem').filter({ hasText: await professor.inputValue() });
+    await duties.getByRole('button', { name: 'Entrust' }).click();
+    await expect(holder).toBeVisible();
+    await expectAccessible(page);
+    await holder.getByRole('button', { name: /^Take back the duty of/ }).click();
+    await expect(holder).toHaveCount(0);
+  });
 });

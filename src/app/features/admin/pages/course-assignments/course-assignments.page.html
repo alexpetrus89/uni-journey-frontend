@@ -60,6 +60,7 @@
         </section>
       }
     }
+    @if (selected(); as degreeCourse) { <app-degree-duties [degreeCourse]="degreeCourse" [professors]="professorItems()" /> }
   }
 </div>
 

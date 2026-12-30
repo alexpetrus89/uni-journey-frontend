@@ -1,0 +1,49 @@
+<h2 i18n id="slot-title">A choice for year {{ data.year }}</h2>
+
+<form (submit)="$event.preventDefault(); confirm()">
+  <div class="form-grid">
+    <div class="field">
+      <label i18n for="slot-semester">Semester</label>
+      <select id="slot-semester" (change)="semester.set(+$any($event.target).value)">
+        @for (s of [1, 2]; track s) { <option [value]="s" [selected]="s === semester()">{{ s }}</option> }
+      </select>
+    </div>
+    <div class="field">
+      <label i18n for="slot-cfu">CFU</label>
+      <input id="slot-cfu" type="number" min="1" max="60" step="1" [value]="cfu()" (input)="cfu.set($any($event.target).valueAsNumber)" />
+      @if (!validCfu()) { <span i18n class="field__error">A whole number from 1 to 60.</span> }
+    </div>
+  </div>
+
+  <fieldset>
+    <legend i18n class="field__label">What the student can choose</legend>
+    <label class="check"><input type="radio" name="kind" [checked]="!group()" (change)="group.set(false)" /> <span i18n>Any elective course</span></label>
+    <label class="check"><input type="radio" name="kind" [checked]="group()" (change)="group.set(true)" /> <span i18n>One course of a group</span></label>
+  </fieldset>
+
+  @if (group()) {
+    <fieldset>
+      <legend i18n class="field__label">Courses of the group</legend>
+      <p i18n class="muted small">Only courses of this year with the same CFU, over by this semester and not already in the plan. Pick at least two.</p>
+      <ul class="options">
+        @for (course of candidates(); track course.id) {
+          <li>
+            <label class="check">
+              <input type="checkbox" [checked]="course.picked" (change)="pick(course.id, $any($event.target).checked)" />
+              <span class="course-name">{{ course.name }}</span>
+            </label>
+          </li>
+        } @empty {
+          <li i18n class="muted">No course fits. Change the CFU or the semester.</li>
+        }
+      </ul>
+    </fieldset>
+  }
+
+  <div class="form-actions">
+    <button i18n class="btn" type="button" (click)="ref.close()">Cancel</button>
+    <button class="btn btn--primary" type="submit" [disabled]="!ready()">
+      @if (data.slot) {<ng-container i18n>Save the choice</ng-container>} @else {<ng-container i18n>Add the choice</ng-container>}
+    </button>
+  </div>
+</form>
