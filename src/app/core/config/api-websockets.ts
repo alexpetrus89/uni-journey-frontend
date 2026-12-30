@@ -3,6 +3,8 @@ export const WS_TOPICS = {
   examOutcome:'/user/topic/exam-outcome',
   examAppealScheduled:'/user/topic/exam-appeal-scheduled',
   courseProfessorChanged:'/user/topic/course-professor-changed',
+  degreeChangeSubmitted:'/user/topic/degree-change-submitted',
+  degreeChangeEvaluated:'/user/topic/degree-change-evaluated',
   facultyNews:'/user/topic/faculty-news',
   passwordReset:'/user/topic/password-reset',
   passwordChanged:'/user/topic/password-changed',
