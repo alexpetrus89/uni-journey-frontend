@@ -1,7 +1,7 @@
 <div class="page">
   <ui-page-header i18n-description i18n-backLabel [title]="degreeCourseName() | degreeTitle" description="Courses of the degree, year by year." back="/catalog" backLabel="All degree courses" />
 
-  @if (courses.isLoading()) {
+  @if (courses.isLoading() || curriculaOfDegree.isLoading()) {
     <ui-loading [rows]="8" />
   } @else if (failed()) {
     <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The curriculum couldn't be loaded" text="Check your connection and reload the page." />
@@ -11,15 +11,29 @@
       <dl class="hero__numbers">
         <div class="main-number"><dt i18n>CFU in total</dt><dd>{{ totalCfu() }}</dd></div>
         <div><dt i18n>Courses</dt><dd>{{ items().length }}</dd></div>
-        <div><dt i18n>Courses you can replace</dt><dd>{{ replaceable() }}</dd></div>
+        @if (curricula().length) {
+          <div><dt i18n>Curricula</dt><dd>{{ curricula().length }}</dd></div>
+        } @else {
+          <div><dt i18n>Courses you can replace</dt><dd>{{ replaceable() }}</dd></div>
+        }
       </dl>
     </section>
+
+    @if (curricula().length) {
+      <section class="panel stack" aria-labelledby="curricula-title">
+        <h2 i18n id="curricula-title">Curricula</h2>
+        <p i18n class="muted">Open one to read its study plan. You choose yours when you enroll.</p>
+        <app-curriculum-choice [degreeCourse]="degreeCourseName()" [control]="shown" />
+      </section>
+      <h2 i18n>Every course of the degree</h2>
+    }
 
     @for (year of years(); track year.year) {
       <details class="panel fold" open>
         <summary>
           <h2 i18n id="year-{{ year.year }}">Year {{ year.year }}</h2>
-          <span i18n class="cfu muted">{{ year.cfu }} CFU</span>
+          <!-- the courses of all the curricula together: their sum is nobody's year -->
+          @if (!curricula().length) { <span i18n class="cfu muted">{{ year.cfu }} CFU</span> }
         </summary>
         <ul class="list" [attr.aria-labelledby]="'year-' + year.year">
           @for (course of year.courses; track course.name) {

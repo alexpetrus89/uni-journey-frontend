@@ -34,6 +34,7 @@
             <span i18n class="field__hint">Leave {{ defaultOrdering }} unless your faculty says otherwise.</span>
             @if (invalid('ordering')) { <span i18n class="field__error">Required.</span> }
           </div>
+          <app-curriculum-choice class="field--wide" [degreeCourse]="form.controls.degreeCourseName.value" [control]="form.controls.curriculum" [missing]="form.controls.curriculum.touched" />
 
           @if (error(); as error) {
             <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>

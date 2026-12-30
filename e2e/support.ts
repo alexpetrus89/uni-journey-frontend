@@ -12,6 +12,8 @@ export const PASSWORD = 'UniJourney2026!';
  */
 export const ADMIN = 'ops.admin@unijourney.test';
 export const STUDENT = 'brant.bjork@unijourney.test';
+/** Enrolled in a master with a curriculum: her plan has elective slots (dev seed V1023). */
+export const CURRICULUM_STUDENT = 'sofia.marchetti@unijourney.test';
 
 export async function signIn(page: Page, username: string, password = PASSWORD): Promise<void> {
   await page.goto('/login');

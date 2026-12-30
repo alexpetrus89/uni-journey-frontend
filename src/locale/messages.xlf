@@ -435,7 +435,7 @@
     <unit id="381566435440767838">
       <notes>
         <note category="location">src/app/core/models/error/error-messages.ts:45</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:33</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:34</note>
       </notes>
       <segment>
         <source>The account already has this profile.</source>
@@ -797,7 +797,7 @@
       <notes>
         <note category="location">src/app/features/account/account.routes.ts:12</note>
         <note category="location">src/app/features/account/pages/become-student/become-student.page.html:2</note>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:43</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:44</note>
       </notes>
       <segment>
         <source>Become a student</source>
@@ -962,6 +962,7 @@
         <note category="location">src/app/features/admin/pages/admin-permissions/admin-permissions.page.html:38</note>
         <note category="location">src/app/features/password/pages/reset-password/reset-password.page.html:41</note>
         <note category="location">src/app/features/professor/pages/appeal-results/appeal-results.page.html:47</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:46</note>
       </notes>
       <segment>
         <source>Saving…</source>
@@ -981,10 +982,11 @@
         <note category="location">src/app/features/account/components/password-panel.component.ts:51,52</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:35</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:38,39</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:133,134</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:134,135</note>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:82,83</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:108,109</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:85,86</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:44,45</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:40,41</note>
         <note category="location">src/app/shared/second-factor/step-up-dialog.component.ts:14,15</note>
         <note category="location">src/app/shared/ui/confirm-dialog.component.ts:36</note>
@@ -1054,7 +1056,7 @@
         <note category="location">src/app/features/account/components/recovery-codes.component.ts:24</note>
         <note category="location">src/app/features/account/components/second-factor-panel.component.ts:84,85</note>
         <note category="location">src/app/features/account/pages/choose-role/choose-role.page.html:21</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:135</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:136</note>
       </notes>
       <segment>
         <source>Continue</source>
@@ -1399,7 +1401,7 @@
     </unit>
     <unit id="1951089763019042037">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:23</note>
+        <note category="location">src/app/features/account/models/account.model.ts:25</note>
         <note category="location">src/app/features/admin/models/account.model.ts:9</note>
         <note category="location">src/app/layout/app-shell/nav.ts:87</note>
       </notes>
@@ -1409,7 +1411,7 @@
     </unit>
     <unit id="6533342654693172584">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:23</note>
+        <note category="location">src/app/features/account/models/account.model.ts:25</note>
       </notes>
       <segment>
         <source>Study plan, exam bookings and results.</source>
@@ -1417,7 +1419,7 @@
     </unit>
     <unit id="1951990390156602647">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:24</note>
+        <note category="location">src/app/features/account/models/account.model.ts:26</note>
         <note category="location">src/app/features/admin/models/account.model.ts:8</note>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:93,94</note>
         <note category="location">src/app/layout/app-shell/nav.ts:88</note>
@@ -1428,7 +1430,7 @@
     </unit>
     <unit id="8184709853673227553">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:24</note>
+        <note category="location">src/app/features/account/models/account.model.ts:26</note>
       </notes>
       <segment>
         <source>Your courses, exam appeals and results to record.</source>
@@ -1436,7 +1438,7 @@
     </unit>
     <unit id="2149300564474427551">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:25</note>
+        <note category="location">src/app/features/account/models/account.model.ts:27</note>
         <note category="location">src/app/features/admin/models/account.model.ts:7</note>
         <note category="location">src/app/layout/app-shell/nav.ts:89</note>
       </notes>
@@ -1446,7 +1448,7 @@
     </unit>
     <unit id="7306492057862621495">
       <notes>
-        <note category="location">src/app/features/account/models/account.model.ts:25</note>
+        <note category="location">src/app/features/account/models/account.model.ts:27</note>
       </notes>
       <segment>
         <source>Accounts of students, professors and administrators.</source>
@@ -1510,6 +1512,7 @@
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:9,10</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:9,10</note>
         <note category="location">src/app/features/registration/pages/registration/registration.page.html:42,43</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:9,10</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:5,6</note>
       </notes>
       <segment>
@@ -1545,7 +1548,7 @@
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:84</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:71,72</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:78,79</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:104</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
       </notes>
       <segment>
         <source>Required.</source>
@@ -1573,9 +1576,9 @@
     </unit>
     <unit id="3800206726824128324">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:43</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:44</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:32</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:132</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:133</note>
       </notes>
       <segment>
         <source>Adding…</source>
@@ -1583,7 +1586,7 @@
     </unit>
     <unit id="8152129961221476728">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:50,51</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:51,52</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:39,40</note>
       </notes>
       <segment>
@@ -1592,7 +1595,7 @@
     </unit>
     <unit id="2922368267244185981">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:54,55</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:55,56</note>
       </notes>
       <segment>
         <source>You get a register number and the study plan of the degree course you choose.</source>
@@ -1600,7 +1603,7 @@
     </unit>
     <unit id="1546935637883545646">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:58,59</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:59,60</note>
       </notes>
       <segment>
         <source>You can book exams and follow your grades in the booklet.</source>
@@ -1608,7 +1611,7 @@
     </unit>
     <unit id="7858191139492940566">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:62,63</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.html:63,64</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:51,52</note>
       </notes>
       <segment>
@@ -1617,7 +1620,7 @@
     </unit>
     <unit id="7016599341809964017">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:18</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:19</note>
       </notes>
       <segment>
         <source>Your account already has a student profile.</source>
@@ -1625,7 +1628,7 @@
     </unit>
     <unit id="1697798788354001251">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:72</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:74</note>
       </notes>
       <segment>
         <source>The student profile could not be created.</source>
@@ -1633,7 +1636,7 @@
     </unit>
     <unit id="5504875714975081172">
       <notes>
-        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:84</note>
+        <note category="location">src/app/features/account/pages/become-student/become-student.page.ts:86</note>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.ts:80</note>
         <note category="location">src/app/layout/app-shell/app-shell.component.ts:101</note>
       </notes>
@@ -1746,7 +1749,7 @@
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:23,24</note>
         <note category="location">src/app/features/admin/pages/message-broker/message-broker.page.html:30</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:71,72</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:100,101</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:101,102</note>
       </notes>
       <segment>
         <source>Address</source>
@@ -1756,7 +1759,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:29,30</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:78,79</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:107,108</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:108,109</note>
       </notes>
       <segment>
         <source>City</source>
@@ -1766,7 +1769,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:35,36</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:84,85</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:113,114</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:114,115</note>
       </notes>
       <segment>
         <source>Postcode</source>
@@ -1784,7 +1787,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:50,51</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:66,67</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:95,96</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:96,97</note>
       </notes>
       <segment>
         <source>Phone</source>
@@ -1818,7 +1821,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:79,80</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:44,45</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:67,68</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:68,69</note>
       </notes>
       <segment>
         <source>Personal data</source>
@@ -1836,7 +1839,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:83</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:56,57</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:85,86</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:86,87</note>
       </notes>
       <segment>
         <source>Date of birth</source>
@@ -1846,7 +1849,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.html:84</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:61,62</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:90,91</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:91,92</note>
       </notes>
       <segment>
         <source>Tax code</source>
@@ -1912,7 +1915,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:25</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:117</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:24</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:25</note>
       </notes>
       <segment>
         <source>The postcode has 5 digits.</source>
@@ -1938,7 +1941,7 @@
       <notes>
         <note category="location">src/app/features/account/pages/my-account/my-account.page.ts:28</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:116</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:25</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:26</note>
       </notes>
       <segment>
         <source>Use 7 to 15 digits, optionally starting with +.</source>
@@ -2003,7 +2006,7 @@
     <unit id="3162618503659948317">
       <notes>
         <note category="location">src/app/features/account/pages/professor-invitation/professor-invitation.page.html:21,22</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:60,61</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:61,62</note>
       </notes>
       <segment>
         <source>Invitation code</source>
@@ -2883,7 +2886,7 @@
     <unit id="1920789735314866115">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:98,99</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:179</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:181</note>
         <note category="location">src/app/features/admin/pages/user-list/admin-user-list.page.ts:121</note>
       </notes>
       <segment>
@@ -2909,7 +2912,7 @@
     <unit id="5423798222945533553">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:110,111</note>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:132</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:133</note>
       </notes>
       <segment>
         <source>Add student profile</source>
@@ -2926,7 +2929,7 @@
     </unit>
     <unit id="1401308575200267979">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:31</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:32</note>
       </notes>
       <segment>
         <source>This is the only profile of the account: delete the account from its list instead.</source>
@@ -2934,7 +2937,7 @@
     </unit>
     <unit id="6622085977766647943">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:32</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:33</note>
       </notes>
       <segment>
         <source>You can&apos;t change the profiles of your own account.</source>
@@ -2942,7 +2945,7 @@
     </unit>
     <unit id="5804086774528339018">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:37</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:38</note>
       </notes>
       <segment>
         <source>Change your own password from the sign-in page with &quot;Forgot password&quot;.</source>
@@ -2950,7 +2953,7 @@
     </unit>
     <unit id="3781020984850362761">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:103</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:105</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:47</note>
       </notes>
       <segment>
@@ -2959,7 +2962,7 @@
     </unit>
     <unit id="4489426012669151437">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:104</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:106</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will be able to sign in again with the current password. The failed attempts are cleared.</source>
@@ -2967,7 +2970,7 @@
     </unit>
     <unit id="2049046928032425291">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:105</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:107</note>
         <note category="location">src/app/features/admin/pages/locked-accounts/locked-accounts.page.ts:49</note>
       </notes>
       <segment>
@@ -2976,7 +2979,7 @@
     </unit>
     <unit id="563048577751212571">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:108</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:110</note>
       </notes>
       <segment>
         <source>Account unlocked.</source>
@@ -2984,7 +2987,7 @@
     </unit>
     <unit id="7873541681021687999">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:114</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:116</note>
       </notes>
       <segment>
         <source>Send a reset link?</source>
@@ -2992,7 +2995,7 @@
     </unit>
     <unit id="7581455372061047452">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:115</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:117</note>
       </notes>
       <segment>
         <source>The current password of <ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> stops working now and their sessions end. They get an e-mail with a link, valid for 24 hours, to choose a new one.</source>
@@ -3000,7 +3003,7 @@
     </unit>
     <unit id="5050495160403929537">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:116</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:118</note>
       </notes>
       <segment>
         <source>Send a reset link</source>
@@ -3008,7 +3011,7 @@
     </unit>
     <unit id="5886961707442698096">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:119</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:121</note>
       </notes>
       <segment>
         <source>Password reset. The holder gets the link by e-mail.</source>
@@ -3016,7 +3019,7 @@
     </unit>
     <unit id="6152352454802083008">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:133</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:135</note>
       </notes>
       <segment>
         <source>The change could not be saved.</source>
@@ -3024,7 +3027,7 @@
     </unit>
     <unit id="8648705433181236905">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:156</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:158</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile added.</source>
@@ -3032,7 +3035,7 @@
     </unit>
     <unit id="7495019127258466815">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:167</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:169</note>
       </notes>
       <segment>
         <source>Student profile added.</source>
@@ -3040,7 +3043,7 @@
     </unit>
     <unit id="4317806202190987042">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:177</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:179</note>
       </notes>
       <segment>
         <source>Remove the <ph id="0" equiv="PH" disp="label(role).toLowerCase()"/> profile?</source>
@@ -3048,7 +3051,7 @@
     </unit>
     <unit id="3430692130163600783">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:178</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:180</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="account.firstName"/> <ph id="1" equiv="PH_1" disp="account.lastName"/> will no longer be able to act as <ph id="2" equiv="PH_2" disp="label(role).toLowerCase()"/>. The account and its other profiles stay.</source>
@@ -3056,7 +3059,7 @@
     </unit>
     <unit id="8703047337846026723">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:183</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:185</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="label(role)"/> profile removed.</source>
@@ -3064,7 +3067,7 @@
     </unit>
     <unit id="2488613244803431801">
       <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:199</note>
+        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.ts:201</note>
       </notes>
       <segment>
         <source>The profile could not be changed.</source>
@@ -3082,7 +3085,7 @@
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/student-careers.component.ts:40</note>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:17</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:116</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:117</note>
       </notes>
       <segment>
         <source>Register</source>
@@ -3863,9 +3866,10 @@
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:37,38</note>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:37,38</note>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:21,22</note>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:28,29</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:34,35</note>
         <note category="location">src/app/features/study_plan/journey-bars.component.ts:13</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:36,37</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:45,46</note>
       </notes>
       <segment>
         <source>Year <ph id="0" equiv="INTERPOLATION" disp="{{ year.year }}"/></source>
@@ -3891,10 +3895,13 @@
     <unit id="8763398056602115625">
       <notes>
         <note category="location">src/app/features/admin/pages/course-assignments/course-assignments.page.html:71</note>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:22,23</note>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:34,35</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:38,39</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:54</note>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:23,24</note>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:30,31</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:36,37</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:48,49</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:31,32</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:47,48</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:63</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ item.cfu }}"/> CFU</source>
@@ -4134,7 +4141,7 @@
         <note category="location">src/app/features/admin/pages/invite-professor/invite-professor.component.ts:52</note>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:112</note>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:23,24</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:105</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:108</note>
       </notes>
       <segment>
         <source>Enter a valid e-mail address.</source>
@@ -4935,6 +4942,9 @@
     <unit id="405751150473576715">
       <notes>
         <note category="location">src/app/features/admin/pages/prerequisites/prerequisites.page.html:45,46</note>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:34,35</note>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:44,45</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:97,98</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ course.cfu }}"/> CFU · semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.semester }}"/></source>
@@ -5541,7 +5551,7 @@
     <unit id="5342432350421167093">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:46,47</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:75,76</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:76,77</note>
       </notes>
       <segment>
         <source>First name</source>
@@ -5550,7 +5560,7 @@
     <unit id="3586674587150281199">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:51,52</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:80,81</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:81,82</note>
       </notes>
       <segment>
         <source>Last name</source>
@@ -5559,7 +5569,7 @@
     <unit id="1489529088540992154">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:73,74</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:102,103</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:103,104</note>
       </notes>
       <segment>
         <source>Street address</source>
@@ -5568,7 +5578,7 @@
     <unit id="516176798986294299">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:91,92</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:120,121</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:121,122</note>
       </notes>
       <segment>
         <source>Country</source>
@@ -5577,7 +5587,7 @@
     <unit id="8122799995985237115">
       <notes>
         <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.html:93,94</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:122,123</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:123,124</note>
       </notes>
       <segment>
         <source>Choose a country</source>
@@ -5642,7 +5652,7 @@
     </unit>
     <unit id="2922254558355303801">
       <notes>
-        <note category="location">src/app/features/careers/models/career.model.ts:50</note>
+        <note category="location">src/app/features/careers/models/career.model.ts:52</note>
       </notes>
       <segment>
         <source><ph id="0" equiv="PH" disp="career.finalGrade"/>/110 cum laude</source>
@@ -5650,7 +5660,7 @@
     </unit>
     <unit id="8875062141134122860">
       <notes>
-        <note category="location">src/app/features/careers/models/career.model.ts:80</note>
+        <note category="location">src/app/features/careers/models/career.model.ts:82</note>
       </notes>
       <segment>
         <source>Booklet printout</source>
@@ -5658,7 +5668,7 @@
     </unit>
     <unit id="1236675548020608902">
       <notes>
-        <note category="location">src/app/features/careers/models/career.model.ts:82</note>
+        <note category="location">src/app/features/careers/models/career.model.ts:84</note>
       </notes>
       <segment>
         <source>Transcript of records</source>
@@ -5666,7 +5676,7 @@
     </unit>
     <unit id="7953184749293002084">
       <notes>
-        <note category="location">src/app/features/careers/models/career.model.ts:84</note>
+        <note category="location">src/app/features/careers/models/career.model.ts:86</note>
       </notes>
       <segment>
         <source>Enrollment certificate</source>
@@ -5674,7 +5684,7 @@
     </unit>
     <unit id="3771400067057785749">
       <notes>
-        <note category="location">src/app/features/careers/models/career.model.ts:86</note>
+        <note category="location">src/app/features/careers/models/career.model.ts:88</note>
       </notes>
       <segment>
         <source>Degree certificate</source>
@@ -5716,13 +5726,13 @@
     <unit id="2150575425498505005">
       <notes>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:26</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:108</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:109</note>
         <note category="location">src/app/features/examinations/grade-tile.component.ts:12</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:68</note>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:108</note>
         <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:11</note>
         <note category="location">src/app/features/home/pages/home/home.page.html:30</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:46</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:55</note>
       </notes>
       <segment>
         <source>cum laude</source>
@@ -5757,7 +5767,7 @@
     <unit id="6022409485085668757">
       <notes>
         <note category="location">src/app/features/careers/pages/careers/careers.page.html:44,45</note>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:117</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:118</note>
       </notes>
       <segment>
         <source>graduated on <ph id="0" equiv="INTERPOLATION" disp="{{ career.graduatedOn | date: &apos;longDate&apos; }}"/></source>
@@ -5829,7 +5839,7 @@
     </unit>
     <unit id="5680175011793547528">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:82</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:83</note>
       </notes>
       <segment>
         <source>Enrolling…</source>
@@ -5837,7 +5847,7 @@
     </unit>
     <unit id="5409908137253431046">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:82</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:83</note>
       </notes>
       <segment>
         <source>Enroll</source>
@@ -5845,7 +5855,7 @@
     </unit>
     <unit id="4733307402565258070">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:94,95</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:95,96</note>
       </notes>
       <segment>
         <source>Documents</source>
@@ -5853,7 +5863,7 @@
     </unit>
     <unit id="6674834476775306230">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:102,103</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:103,104</note>
       </notes>
       <segment>
         <source>Previous careers</source>
@@ -5861,7 +5871,7 @@
     </unit>
     <unit id="4836631095208056202">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:109,110</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:110,111</note>
       </notes>
       <segment>
         <source>out of 110</source>
@@ -5869,7 +5879,7 @@
     </unit>
     <unit id="7672921161537720332">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.html:123,124</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:124,125</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-book&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Open the booklet </source>
@@ -5877,7 +5887,7 @@
     </unit>
     <unit id="7173444563262157871">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:88</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:90</note>
       </notes>
       <segment>
         <source>You are enrolled in <ph id="0" equiv="PH" disp="degreeTitle(career.degreeCourse?.name ?? v.degreeCourseName)"/>. Your new register is <ph id="1" equiv="PH_1" disp="career.register"/>.</source>
@@ -5885,7 +5895,7 @@
     </unit>
     <unit id="1816965777079061836">
       <notes>
-        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:93</note>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.ts:95</note>
       </notes>
       <segment>
         <source>The enrollment could not be completed.</source>
@@ -5911,6 +5921,82 @@
       </notes>
       <segment>
         <source>Curriculum</source>
+      </segment>
+    </unit>
+    <unit id="3677333501528127081">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:2,3</note>
+      </notes>
+      <segment>
+        <source>The curricula couldn&apos;t be loaded. Reload the page.</source>
+      </segment>
+    </unit>
+    <unit id="6608638322504301306">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:5,6</note>
+        <note category="description">One of the study plans of a degree course</note>
+        <note category="meaning">curriculum choice</note>
+      </notes>
+      <segment>
+        <source>Curriculum</source>
+      </segment>
+    </unit>
+    <unit id="7720654523186877322">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:6,7</note>
+      </notes>
+      <segment>
+        <source>The study plan you start with. You choose the courses of its elective slots later, from the study plan page.</source>
+      </segment>
+    </unit>
+    <unit id="4567002058869316189">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Choose a curriculum.</source>
+      </segment>
+    </unit>
+    <unit id="493127707530991548">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:23</note>
+      </notes>
+      <segment>
+        <source>Study plan of <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="196045589930700836">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:29,30</note>
+      </notes>
+      <segment>
+        <source>Same in every curriculum</source>
+      </segment>
+    </unit>
+    <unit id="975496067471403185">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:39,40</note>
+      </notes>
+      <segment>
+        <source>Elective course</source>
+      </segment>
+    </unit>
+    <unit id="400891235567420520">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:41</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:98</note>
+      </notes>
+      <segment>
+        <source>one of: <ph id="0" equiv="INTERPOLATION" disp="{{ slot.options.join(&apos;, &apos;) }}"/></source>
+      </segment>
+    </unit>
+    <unit id="8965573198101328295">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:41</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:98</note>
+      </notes>
+      <segment>
+        <source>free choice</source>
       </segment>
     </unit>
     <unit id="6509313058437004897">
@@ -6050,18 +6136,43 @@
         <source>CFU in total</source>
       </segment>
     </unit>
+    <unit id="4212745605553300229">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:15</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Curricula</source>
+      </segment>
+    </unit>
     <unit id="5945046467747586810">
       <notes>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:14</note>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:22,23</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:17</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:26,27</note>
       </notes>
       <segment>
         <source>Courses you can replace</source>
       </segment>
     </unit>
+    <unit id="4041899301582702302">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>Open one to read its study plan. You choose yours when you enroll.</source>
+      </segment>
+    </unit>
+    <unit id="9049598894691031806">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:28,29</note>
+      </notes>
+      <segment>
+        <source>Every course of the degree</source>
+      </segment>
+    </unit>
     <unit id="9143687672511440610">
       <notes>
-        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:33,34</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:47,48</note>
       </notes>
       <segment>
         <source>Elective</source>
@@ -7119,7 +7230,7 @@
     <unit id="7606672167560356784">
       <notes>
         <note category="location">src/app/features/password/pages/forgot-password/forgot-password.page.html:27</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:135</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:136</note>
       </notes>
       <segment>
         <source>Sending…</source>
@@ -7892,7 +8003,7 @@
     </unit>
     <unit id="6665016807758908722">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:62,63</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:63,64</note>
       </notes>
       <segment>
         <source>It&apos;s in the invitation e-mail. It works once, with the address that received it.</source>
@@ -7900,7 +8011,7 @@
     </unit>
     <unit id="5217039073228924923">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:69,70</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:70,71</note>
       </notes>
       <segment>
         <source>E-mail (you&apos;ll sign in with it)</source>
@@ -7908,7 +8019,7 @@
     </unit>
     <unit id="4806835648552379794">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:71,72</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:72,73</note>
       </notes>
       <segment>
         <source>We&apos;ll send you a link to confirm it and choose your password.</source>
@@ -7916,7 +8027,7 @@
     </unit>
     <unit id="4155606867351787079">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.html:142,144</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:143,145</note>
       </notes>
       <segment>
         <source>Already registered? <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/login&quot;&gt;" dispEnd="&lt;/a&gt;">Sign in</pc></source>
@@ -7924,7 +8035,7 @@
     </unit>
     <unit id="6002319401370573399">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:110</note>
       </notes>
       <segment>
         <source>The tax code has 16 characters.</source>
@@ -7932,7 +8043,7 @@
     </unit>
     <unit id="5467034716675865689">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:107</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:110</note>
       </notes>
       <segment>
         <source>Too long.</source>
@@ -7940,8 +8051,8 @@
     </unit>
     <unit id="791330019174254259">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:109</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:110</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:112</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:113</note>
       </notes>
       <segment>
         <source>Invalid value.</source>
@@ -7949,8 +8060,8 @@
     </unit>
     <unit id="7102332350443862363">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:116</note>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:134</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:119</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:137</note>
       </notes>
       <segment>
         <source>Some fields need your attention.</source>
@@ -7958,7 +8069,7 @@
     </unit>
     <unit id="6885907068000996853">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:132</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:135</note>
       </notes>
       <segment>
         <source>This code is not valid for this e-mail, has expired or was already used. Check both, or ask for a new invitation.</source>
@@ -7966,7 +8077,7 @@
     </unit>
     <unit id="5321104880516030969">
       <notes>
-        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:139</note>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.ts:142</note>
       </notes>
       <segment>
         <source>Registration failed. Try again.</source>
@@ -8037,6 +8148,97 @@
         <source><ph id="0" equiv="INTERPOLATION" disp="{{ year.earnedCfu }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ year.totalCfu }}"/> CFU</source>
       </segment>
     </unit>
+    <unit id="1695265773076234287">
+      <notes>
+        <note category="location">src/app/features/study_plan/journey-bars.component.ts:19</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:95,96</note>
+      </notes>
+      <segment>
+        <source>Elective course to choose</source>
+      </segment>
+    </unit>
+    <unit id="6258942417508043324">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:1,2</note>
+      </notes>
+      <segment>
+        <source>Choose an elective course</source>
+      </segment>
+    </unit>
+    <unit id="1229848742685973892">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:3,4</note>
+      </notes>
+      <segment>
+        <source>A course worth <ph id="0" equiv="INTERPOLATION" disp="{{ slot.cfu }}"/> CFU, for year <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.yearOfStudy }}"/>, semester <ph id="2" equiv="INTERPOLATION_2" disp="{{ slot.semester }}"/>.</source>
+      </segment>
+    </unit>
+    <unit id="1710229025615181949">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:4</note>
+      </notes>
+      <segment>
+        <source>It takes the place of <ph id="0" equiv="INTERPOLATION" disp="{{ slot.course }}"/>, and your bookings for its exams will be cancelled.</source>
+      </segment>
+    </unit>
+    <unit id="2401841746843363079">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:17,18</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:12,13</note>
+      </notes>
+      <segment>
+        <source>Course to add</source>
+      </segment>
+    </unit>
+    <unit id="647331938841482188">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:19,20</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:14,15</note>
+      </notes>
+      <segment>
+        <source>Loading courses…</source>
+      </segment>
+    </unit>
+    <unit id="2301917648941845719">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:21,22</note>
+      </notes>
+      <segment>
+        <source>The courses couldn&apos;t be loaded. Close this window and try again.</source>
+      </segment>
+    </unit>
+    <unit id="3812358412148128752">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:23</note>
+      </notes>
+      <segment>
+        <source>No course of this degree can fill this place. Try another degree course.</source>
+      </segment>
+    </unit>
+    <unit id="166690240058290485">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:23</note>
+      </notes>
+      <segment>
+        <source>You already have every course of this group.</source>
+      </segment>
+    </unit>
+    <unit id="901743016187285266">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:46</note>
+      </notes>
+      <segment>
+        <source>Choose this course</source>
+      </segment>
+    </unit>
+    <unit id="88769926927340612">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.ts:65</note>
+      </notes>
+      <segment>
+        <source>The course could not be saved. Try again.</source>
+      </segment>
+    </unit>
     <unit id="5976055077329258028">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:2,3</note>
@@ -8063,17 +8265,33 @@
         <source>Courses passed</source>
       </segment>
     </unit>
+    <unit id="6035702164945561778">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Electives to choose</source>
+      </segment>
+    </unit>
     <unit id="7484629982014553274">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:27,28</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:32,33</note>
       </notes>
       <segment>
         <source>Your grades couldn&apos;t be loaded: the courses you passed aren&apos;t marked.</source>
       </segment>
     </unit>
+    <unit id="4737524386633183240">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Your curriculum sets the courses. The elective ones are up to you: you can change them until you pass their exam.</source>
+      </segment>
+    </unit>
     <unit id="6809949399332380890">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:30,32</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:38,40</note>
       </notes>
       <segment>
         <source>Mandatory courses are fixed. You can replace an elective course with another one worth the same CFU, from any degree course.</source>
@@ -8081,15 +8299,23 @@
     </unit>
     <unit id="1161299114153631702">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:37,38</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:46,47</note>
       </notes>
       <segment>
         <source>Completed</source>
       </segment>
     </unit>
+    <unit id="7807199395846276417">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:63</note>
+      </notes>
+      <segment>
+        <source>Your elective choice</source>
+      </segment>
+    </unit>
     <unit id="1764745039962678086">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:54</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:63</note>
       </notes>
       <segment>
         <source>Mandatory</source>
@@ -8097,7 +8323,7 @@
     </unit>
     <unit id="3601393547255059371">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:55</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:64</note>
       </notes>
       <segment>
         <source>passed on <ph id="0" equiv="INTERPOLATION" disp="{{ exam.date | date: &apos;longDate&apos; }}"/></source>
@@ -8105,15 +8331,31 @@
     </unit>
     <unit id="3760156990244833937">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:58</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:67</note>
       </notes>
       <segment>
         <source>Integrated course:</source>
       </segment>
     </unit>
+    <unit id="1390346420192046604">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:77,78</note>
+      </notes>
+      <segment>
+        <source>Change <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+      </segment>
+    </unit>
+    <unit id="4374719134790289953">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:78,79</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Change </source>
+      </segment>
+    </unit>
     <unit id="8558852310153632223">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:68,69</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:84,85</note>
         <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:1,2</note>
       </notes>
       <segment>
@@ -8122,23 +8364,55 @@
     </unit>
     <unit id="4889680780875214126">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:69,70</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:85,86</note>
       </notes>
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Replace </source>
       </segment>
     </unit>
+    <unit id="7244424666358212785">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:104</note>
+      </notes>
+      <segment>
+        <source>Choose an elective course, year <ph id="0" equiv="INTERPOLATION" disp="{{ slot.yearOfStudy }}"/>, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.semester }}"/></source>
+      </segment>
+    </unit>
+    <unit id="5698046514233867599">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:104,105</note>
+      </notes>
+      <segment>
+        <source>Choose</source>
+      </segment>
+    </unit>
     <unit id="6519739564398538547">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:46</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:51</note>
       </notes>
       <segment>
         <source>Regulation <ph id="0" equiv="ordering" disp="plan.ordering"/></source>
       </segment>
     </unit>
+    <unit id="7198856921067750411">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:52</note>
+      </notes>
+      <segment>
+        <source>Curriculum <ph id="0" equiv="curriculum" disp="plan.curriculum"/></source>
+      </segment>
+    </unit>
+    <unit id="1399196377279474468">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:84</note>
+      </notes>
+      <segment>
+        <source>Elective course saved in your study plan.</source>
+      </segment>
+    </unit>
     <unit id="4783047352501252258">
       <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:73</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:96</note>
       </notes>
       <segment>
         <source>&quot;<ph id="0" equiv="PH" disp="course.name"/>&quot; replaced. Bookings for its exams were cancelled.</source>
@@ -8150,22 +8424,6 @@
       </notes>
       <segment>
         <source>Choose a course worth <ph id="0" equiv="INTERPOLATION" disp="{{ course.cfu }}"/> CFU. Your bookings for exams of <ph id="1" equiv="INTERPOLATION_1" disp="{{ course.name }}"/> will be cancelled.</source>
-      </segment>
-    </unit>
-    <unit id="2401841746843363079">
-      <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:12,13</note>
-      </notes>
-      <segment>
-        <source>Course to add</source>
-      </segment>
-    </unit>
-    <unit id="647331938841482188">
-      <notes>
-        <note category="location">src/app/features/study_plan/pages/study-plan/swap-course-dialog.component.html:14,15</note>
-      </notes>
-      <segment>
-        <source>Loading courses…</source>
       </segment>
     </unit>
     <unit id="1876787255975506267">

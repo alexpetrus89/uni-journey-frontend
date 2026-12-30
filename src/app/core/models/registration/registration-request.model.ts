@@ -18,6 +18,8 @@ export interface StudentRegistrationRequest extends BaseRegistrationRequest {
   role: 'STUDENT';
   degreeCourse: string | null;
   ordering: string;
+  /** Name of the curriculum; null when the degree course has none. */
+  curriculum: string | null;
 }
 
 /** Il professore si registra solo con il codice monouso ricevuto da un admin. */

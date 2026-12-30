@@ -10,7 +10,10 @@ test.describe('registration', () => {
     // a unique address and tax code per run: the answer must be the same anyway
     const run = Date.now().toString().slice(-6);
     const email = `e2e.reg.${run}@example.com`;
-    await page.getByLabel('Degree course').selectOption({ index: 1 });
+    await page.getByLabel('Degree course').selectOption('INGEGNERIA GESTIONALE');
+    // the curriculum is asked for because this degree course has some; its study plan is shown before the choice is sent
+    await page.getByRole('radio', { name: /^Infrastrutture/ }).check();
+    await expect(page.getByRole('region', { name: /^Study plan of Infrastrutture/ })).toContainText('free choice');
     await page.getByLabel(/^E-mail/).fill(email);
     await page.getByLabel('First name').fill('Anna');
     await page.getByLabel('Last name').fill('Verdi');

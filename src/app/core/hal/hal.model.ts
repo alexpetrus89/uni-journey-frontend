@@ -48,6 +48,7 @@ export const Rels = {
   BOOKLET: 'booklet',               // GET
   REPLACE: 'replace',               // GET (swap candidates)
   SWAP: 'swap',                     // PUT
+  CHOOSE: 'choose',                 // GET (from an elective slot), PUT (from a course that can fill it)
   CREATE_APPEAL: 'create-appeal',   // POST
   CAREERS: 'careers',               // GET
   ENROLL: 'enroll',                 // POST

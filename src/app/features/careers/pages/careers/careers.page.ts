@@ -12,6 +12,7 @@ import { serverFailed, valueOf } from '../../../../shared/resource';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { CareerDocumentsComponent } from '../../components/career-documents.component';
 import { Career, careerDocuments, careerProgress, currentCareer } from '../../models/career.model';
@@ -26,7 +27,7 @@ import { DegreeLevelPipe, degreeTitle, DegreeTitlePipe } from '../../../../share
  */
 @Component({
   selector: 'app-careers',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './careers.page.html',
   styleUrl: './careers.page.scss',
@@ -61,6 +62,7 @@ export class CareersPage {
   protected readonly form = inject(NonNullableFormBuilder).group({
     degreeCourseName: ['', Validators.required],
     ordering: ['ORD270', Validators.required],
+    curriculum: [''],
   });
 
   protected readonly progress = careerProgress;
@@ -81,7 +83,7 @@ export class CareersPage {
     const v = this.form.getRawValue();
     this.error.set(null);
     this.busy.set(true);
-    this.service.enroll(careers, { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase() }).subscribe({
+    this.service.enroll(careers, { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase(), curriculum: v.curriculum || null }).subscribe({
       next: (career) => {
         this.busy.set(false);
         this.form.reset();

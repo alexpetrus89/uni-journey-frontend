@@ -10,6 +10,7 @@ import { ConfirmService } from '../../../../shared/ui/confirm.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
 import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import {
   AccountRels,
@@ -43,7 +44,7 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
@@ -83,6 +84,7 @@ export class AccountDetailPage {
   protected readonly studentForm = inject(NonNullableFormBuilder).group({
     degreeCourseName: ['', Validators.required],
     ordering: ['ORD270', Validators.required],
+    curriculum: [''],
   });
 
   // --- sign-in security ---------------------------------------------------------------------
@@ -163,7 +165,7 @@ export class AccountDetailPage {
     }
     const v = this.studentForm.getRawValue();
     this.run(
-      this.accounts.addProfile(account, 'STUDENT', { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase() }),
+      this.accounts.addProfile(account, 'STUDENT', { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase(), curriculum: v.curriculum || null }),
       $localize`Student profile added.`,
       () => {
         this.addingStudent.set(false);

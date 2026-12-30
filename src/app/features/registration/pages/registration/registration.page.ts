@@ -11,6 +11,7 @@ import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { CountriesService } from '../../../../shared/countries/countries.service';
 import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
+import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { RegistrationStepsComponent } from '../../components/registration-steps.component';
 import { RegistrationService } from '../../services/registration.service';
@@ -27,7 +28,7 @@ const PATTERN_MESSAGES: Record<string, string> = {
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe, MunicipalityInputComponent],
+  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe, MunicipalityInputComponent, CurriculumChoiceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
@@ -61,6 +62,7 @@ export class RegistrationPage implements OnInit {
     phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
     degreeCourse: [''],
     ordering: [DEFAULT_ORDERING],
+    curriculum: [''],
     invitationCode: [''],
   });
 
@@ -84,6 +86,7 @@ export class RegistrationPage implements OnInit {
       const professor = value === 'PROFESSOR';
       setRequired(this.form.controls.degreeCourse, student);
       setRequired(this.form.controls.ordering, student);
+      if (!student) setRequired(this.form.controls.curriculum, false);
       this.form.controls.invitationCode.setValidators(professor ? [Validators.required, Validators.maxLength(32)] : []);
       this.form.controls.invitationCode.updateValueAndValidity({ emitEvent: false });
     });
@@ -156,7 +159,7 @@ export class RegistrationPage implements OnInit {
       phone: v.phone.trim(),
     };
     return v.role === 'STUDENT'
-      ? { ...common, role: 'STUDENT', degreeCourse: v.degreeCourse.trim() || null, ordering: v.ordering.trim() }
+      ? { ...common, role: 'STUDENT', degreeCourse: v.degreeCourse.trim() || null, ordering: v.ordering.trim(), curriculum: v.curriculum || null }
       : { ...common, role: 'PROFESSOR', invitationCode: v.invitationCode.trim().toUpperCase() };
   }
 

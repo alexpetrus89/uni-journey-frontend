@@ -57,6 +57,7 @@ export const API = {
   degreeCourse: {
     catalog: `${BASE}/degree-course/catalog`,
   },
+  curricula: `${BASE}/curricula`,
   course: {
     readPublic: `${BASE}/course/read/public`,
   },

@@ -12,7 +12,8 @@ const isoDay = (offset: number) => {
 const appeal = (id: number, course: string, offset: number) => ({ id, course, degreeCourse: 'D', description: '', date: isoDay(offset), students: [] });
 
 describe('StudentHomePage', () => {
-  async function render(answers: Record<string, object>) {
+  async function render(given: Record<string, object>) {
+    const answers: Record<string, object> = { '/study-plan': { courses: [], slots: [] }, ...given };
     TestBed.configureTestingModule({ providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()] });
     const fixture = TestBed.createComponent(StudentHomePage);
     fixture.detectChanges();

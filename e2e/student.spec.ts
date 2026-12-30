@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { expectAccessible, signIn, STUDENT } from './support';
+import { CURRICULUM_STUDENT, expectAccessible, signIn, STUDENT } from './support';
 
 test.describe('student', () => {
   test.beforeEach(async ({ page }) => signIn(page, STUDENT));
@@ -41,4 +41,23 @@ test.describe('student', () => {
     await page.getByRole('button', { name: 'Enrollment certificate' }).click();
     expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
   });
+});
+
+test('a student with a curriculum fills an elective slot of the study plan', async ({ page }) => {
+  await signIn(page, CURRICULUM_STUDENT);
+  await page.goto('/study_plan/read');
+  await expect(page.getByText('Curriculum Gestione delle operations')).toBeVisible();
+  await expectAccessible(page);
+
+  // empty the first time; on a database already used by this test it holds a course, which can be changed
+  await page.getByRole('button', { name: /^(Choose an elective course|Change )/ }).first().click();
+  const dialog = page.getByRole('dialog', { name: 'Choose an elective course' });
+  const course = dialog.getByRole('listitem').first();
+  const name = (await course.locator('.course-name').innerText()).trim();
+  await course.getByRole('radio').check();
+  await expectAccessible(page);
+  await dialog.getByRole('button', { name: 'Choose this course' }).click();
+
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('button', { name: new RegExp(`^Change ${name}$`, 'i') })).toBeVisible();
 });

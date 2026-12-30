@@ -27,6 +27,8 @@ export interface Career extends HalResource {
 export interface EnrollRequest {
   readonly degreeCourseName: string;
   readonly ordering: string;
+  /** Name of the curriculum; null when the degree course has none. */
+  readonly curriculum: string | null;
 }
 
 /** Body of POST graduate (admin): final grade out of 110, honours only with 110. */

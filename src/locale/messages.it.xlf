@@ -3782,6 +3782,91 @@
         <target>Piano didattico</target>
       </segment>
     </unit>
+    <unit id="3677333501528127081">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:2,3</note>
+      </notes>
+      <segment>
+        <source>The curricula couldn&apos;t be loaded. Reload the page.</source>
+        <target>Non è stato possibile caricare i curricula. Ricarica la pagina.</target>
+      </segment>
+    </unit>
+    <unit id="6608638322504301306">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:5,6</note>
+        <note category="description">One of the study plans of a degree course</note>
+        <note category="meaning">curriculum choice</note>
+      </notes>
+      <segment>
+        <source>Curriculum</source>
+        <target>Curriculum</target>
+      </segment>
+    </unit>
+    <unit id="7720654523186877322">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:6,7</note>
+      </notes>
+      <segment>
+        <source>The study plan you start with. You choose the courses of its elective slots later, from the study plan page.</source>
+        <target>Il piano di studi con cui cominci. Gli esami a scelta li indichi più avanti, dalla pagina del piano di studi.</target>
+      </segment>
+    </unit>
+    <unit id="4567002058869316189">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Choose a curriculum.</source>
+        <target>Scegli un curriculum.</target>
+      </segment>
+    </unit>
+    <unit id="493127707530991548">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:23</note>
+      </notes>
+      <segment>
+        <source>Study plan of <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></source>
+        <target>Piano di studi di <ph id="0" equiv="INTERPOLATION" disp="{{ curriculum.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="196045589930700836">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:29,30</note>
+      </notes>
+      <segment>
+        <source>Same in every curriculum</source>
+        <target>Uguale in tutti i curricula</target>
+      </segment>
+    </unit>
+    <unit id="975496067471403185">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:39,40</note>
+      </notes>
+      <segment>
+        <source>Elective course</source>
+        <target>Esame a scelta</target>
+      </segment>
+    </unit>
+    <unit id="400891235567420520">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:41</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:98</note>
+      </notes>
+      <segment>
+        <source>one of: <ph id="0" equiv="INTERPOLATION" disp="{{ slot.options.join(&apos;, &apos;) }}"/></source>
+        <target>uno tra: <ph id="0" equiv="INTERPOLATION" disp="{{ slot.options.join(&apos;, &apos;) }}"/></target>
+      </segment>
+    </unit>
+    <unit id="8965573198101328295">
+      <notes>
+        <note category="location">src/app/features/catalog/components/curriculum-choice.component.html:41</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:98</note>
+      </notes>
+      <segment>
+        <source>free choice</source>
+        <target>scelta libera</target>
+      </segment>
+    </unit>
     <unit id="8317457230285174180">
       <notes>
         <note category="location">src/app/features/catalog/components/course-table.component.ts:24,25</note>
@@ -5950,6 +6035,24 @@
         <target>Esame integrato:</target>
       </segment>
     </unit>
+    <unit id="1390346420192046604">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:77,78</note>
+      </notes>
+      <segment>
+        <source>Change <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></source>
+        <target>Cambia <ph id="0" equiv="INTERPOLATION" disp="{{ course.name }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4374719134790289953">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:78,79</note>
+      </notes>
+      <segment>
+        <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Change </source>
+        <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Cambia </target>
+      </segment>
+    </unit>
     <unit id="8558852310153632223">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:45,46</note>
@@ -5967,6 +6070,24 @@
       <segment>
         <source><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Replace </source>
         <target><pc id="0" equivStart="START_ITALIC_TEXT" equivEnd="CLOSE_ITALIC_TEXT" type="fmt" dispStart="&lt;i class=&quot;fa-solid fa-right-left&quot; aria-hidden=&quot;true&quot;&gt;" dispEnd="&lt;/i&gt;"></pc> Sostituisci </target>
+      </segment>
+    </unit>
+    <unit id="7244424666358212785">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:104</note>
+      </notes>
+      <segment>
+        <source>Choose an elective course, year <ph id="0" equiv="INTERPOLATION" disp="{{ slot.yearOfStudy }}"/>, semester <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.semester }}"/></source>
+        <target>Scegli un esame, anno <ph id="0" equiv="INTERPOLATION" disp="{{ slot.yearOfStudy }}"/>, semestre <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.semester }}"/></target>
+      </segment>
+    </unit>
+    <unit id="5698046514233867599">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:104,105</note>
+      </notes>
+      <segment>
+        <source>Choose</source>
+        <target>Scegli</target>
       </segment>
     </unit>
     <unit id="4783047352501252258">
@@ -6003,6 +6124,51 @@
       <segment>
         <source>Loading courses…</source>
         <target>Caricamento degli insegnamenti…</target>
+      </segment>
+    </unit>
+    <unit id="2301917648941845719">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:21,22</note>
+      </notes>
+      <segment>
+        <source>The courses couldn&apos;t be loaded. Close this window and try again.</source>
+        <target>Non è stato possibile caricare gli insegnamenti. Chiudi questa finestra e riprova.</target>
+      </segment>
+    </unit>
+    <unit id="3812358412148128752">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:23</note>
+      </notes>
+      <segment>
+        <source>No course of this degree can fill this place. Try another degree course.</source>
+        <target>Nessun insegnamento di questo corso di laurea può occupare questo posto. Prova con un altro corso di laurea.</target>
+      </segment>
+    </unit>
+    <unit id="166690240058290485">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:23</note>
+      </notes>
+      <segment>
+        <source>You already have every course of this group.</source>
+        <target>Hai già tutti gli insegnamenti di questo gruppo.</target>
+      </segment>
+    </unit>
+    <unit id="901743016187285266">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:46</note>
+      </notes>
+      <segment>
+        <source>Choose this course</source>
+        <target>Scegli questo insegnamento</target>
+      </segment>
+    </unit>
+    <unit id="88769926927340612">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.ts:65</note>
+      </notes>
+      <segment>
+        <source>The course could not be saved. Try again.</source>
+        <target>Non è stato possibile salvare l'insegnamento. Riprova.</target>
       </segment>
     </unit>
     <unit id="4163149378864149672">
@@ -6771,6 +6937,43 @@
         <target><ph id="0" equiv="INTERPOLATION" disp="{{ year.earnedCfu }}"/> di <ph id="1" equiv="INTERPOLATION_1" disp="{{ year.totalCfu }}"/> CFU</target>
       </segment>
     </unit>
+    <unit id="1695265773076234287">
+      <notes>
+        <note category="location">src/app/features/study_plan/journey-bars.component.ts:19</note>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:95,96</note>
+      </notes>
+      <segment>
+        <source>Elective course to choose</source>
+        <target>Esame a scelta da indicare</target>
+      </segment>
+    </unit>
+    <unit id="6258942417508043324">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:1,2</note>
+      </notes>
+      <segment>
+        <source>Choose an elective course</source>
+        <target>Scegli un esame</target>
+      </segment>
+    </unit>
+    <unit id="1229848742685973892">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:3,4</note>
+      </notes>
+      <segment>
+        <source>A course worth <ph id="0" equiv="INTERPOLATION" disp="{{ slot.cfu }}"/> CFU, for year <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.yearOfStudy }}"/>, semester <ph id="2" equiv="INTERPOLATION_2" disp="{{ slot.semester }}"/>.</source>
+        <target>Un insegnamento da <ph id="0" equiv="INTERPOLATION" disp="{{ slot.cfu }}"/> CFU, per l'anno <ph id="1" equiv="INTERPOLATION_1" disp="{{ slot.yearOfStudy }}"/>, semestre <ph id="2" equiv="INTERPOLATION_2" disp="{{ slot.semester }}"/>.</target>
+      </segment>
+    </unit>
+    <unit id="1710229025615181949">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/elective-dialog.component.html:4</note>
+      </notes>
+      <segment>
+        <source>It takes the place of <ph id="0" equiv="INTERPOLATION" disp="{{ slot.course }}"/>, and your bookings for its exams will be cancelled.</source>
+        <target>Prende il posto di <ph id="0" equiv="INTERPOLATION" disp="{{ slot.course }}"/>: le prenotazioni per i suoi appelli saranno annullate.</target>
+      </segment>
+    </unit>
     <unit id="1252586773750016995">
       <notes>
         <note category="location">src/app/features/student/pages/home/student-home.page.html:80</note>
@@ -6960,6 +7163,15 @@
         <target>Insegnamenti superati</target>
       </segment>
     </unit>
+    <unit id="6035702164945561778">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Electives to choose</source>
+        <target>Esami a scelta da indicare</target>
+      </segment>
+    </unit>
     <unit id="5945046467747586810">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:22,23</note>
@@ -6969,6 +7181,24 @@
         <target>Insegnamenti sostituibili</target>
       </segment>
     </unit>
+    <unit id="4041899301582702302">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>Open one to read its study plan. You choose yours when you enroll.</source>
+        <target>Aprine uno per leggere il suo piano di studi. Il tuo lo scegli quando ti iscrivi.</target>
+      </segment>
+    </unit>
+    <unit id="9049598894691031806">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:28,29</note>
+      </notes>
+      <segment>
+        <source>Every course of the degree</source>
+        <target>Tutti gli insegnamenti del corso di laurea</target>
+      </segment>
+    </unit>
     <unit id="1161299114153631702">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:37,38</note>
@@ -6976,6 +7206,15 @@
       <segment>
         <source>Completed</source>
         <target>Completato</target>
+      </segment>
+    </unit>
+    <unit id="7807199395846276417">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:63</note>
+      </notes>
+      <segment>
+        <source>Your elective choice</source>
+        <target>A tua scelta</target>
       </segment>
     </unit>
     <unit id="3601393547255059371">
@@ -6996,6 +7235,24 @@
         <target>Ordinamento <ph id="0" equiv="ordering" disp="plan.ordering"/></target>
       </segment>
     </unit>
+    <unit id="7198856921067750411">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:52</note>
+      </notes>
+      <segment>
+        <source>Curriculum <ph id="0" equiv="curriculum" disp="plan.curriculum"/></source>
+        <target>Curriculum <ph id="0" equiv="curriculum" disp="plan.curriculum"/></target>
+      </segment>
+    </unit>
+    <unit id="1399196377279474468">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.ts:84</note>
+      </notes>
+      <segment>
+        <source>Elective course saved in your study plan.</source>
+        <target>Esame a scelta salvato nel piano di studi.</target>
+      </segment>
+    </unit>
     <unit id="7484629982014553274">
       <notes>
         <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:27,28</note>
@@ -7003,6 +7260,15 @@
       <segment>
         <source>Your grades couldn&apos;t be loaded: the courses you passed aren&apos;t marked.</source>
         <target>Non è stato possibile caricare i tuoi voti: i corsi superati non sono indicati.</target>
+      </segment>
+    </unit>
+    <unit id="4737524386633183240">
+      <notes>
+        <note category="location">src/app/features/study_plan/pages/study-plan/study-plan.page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Your curriculum sets the courses. The elective ones are up to you: you can change them until you pass their exam.</source>
+        <target>Gli insegnamenti li stabilisce il tuo curriculum. Gli esami a scelta li decidi tu: puoi cambiarli finché non li superi.</target>
       </segment>
     </unit>
     <unit id="7927804512011688777">
@@ -8055,6 +8321,16 @@
       <segment>
         <source>CFU in total</source>
         <target>CFU in totale</target>
+      </segment>
+    </unit>
+    <unit id="4212745605553300229">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:15</note>
+        <note category="location">src/app/features/catalog/pages/curriculum/curriculum.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Curricula</source>
+        <target>Curricula</target>
       </segment>
     </unit>
     <unit id="1368388923673520351">

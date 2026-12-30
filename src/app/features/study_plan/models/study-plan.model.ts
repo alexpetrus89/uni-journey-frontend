@@ -17,7 +17,30 @@ export interface StudyPlanCourse extends HalResource {
 
 export interface StudyPlan extends HalResource {
   readonly ordering: string;
+  /** The curriculum the plan was copied from; null for a plan with every course of the degree course. */
+  readonly curriculum: string | null;
   readonly courses: readonly StudyPlanCourse[];
+  readonly slots: readonly PlanSlot[];
+}
+
+/**
+ * An elective slot of a plan with a curriculum. `course` is the name of the chosen course (also among
+ * the courses of the plan), null while the slot is empty. No `options` means a free choice. Link
+ * `choose` (GET, the courses that can fill it) until the exam of the course is passed.
+ */
+export interface PlanSlot extends HalResource {
+  readonly id: string;
+  readonly yearOfStudy: number;
+  readonly semester: number;
+  readonly cfu: number;
+  readonly options: readonly string[];
+  readonly course: string | null;
+}
+
+/** Body of PUT /study-plan/slots/{id}. */
+export interface ChooseElectiveRequest {
+  readonly course: string;
+  readonly degreeCourse: string;
 }
 
 /** Body of PUT /study-plan/swap (field names as in the backend SwapCoursesRequest). */

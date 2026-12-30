@@ -1,0 +1,48 @@
+<h2 i18n id="elective-title">Choose an elective course</h2>
+<p class="muted">
+  <ng-container i18n>A course worth {{ slot.cfu }} CFU, for year {{ slot.yearOfStudy }}, semester {{ slot.semester }}.</ng-container>
+  @if (slot.course) { <ng-container i18n>It takes the place of {{ slot.course }}, and your bookings for its exams will be cancelled.</ng-container> }
+</p>
+
+@if (free) {
+  <div class="field">
+    <label i18n for="degree">Degree course</label>
+    <select id="degree" [value]="degreeCourse()" (change)="degreeCourse.set($any($event.target).value)">
+      @for (name of degreeCourses(); track name) { <option [value]="name" [selected]="name === degreeCourse()">{{ name }}</option> }
+    </select>
+  </div>
+}
+
+<fieldset>
+  <legend i18n class="field__label">Course to add</legend>
+  @if (candidates.isLoading()) {
+    <p i18n class="muted">Loading courses…</p>
+  } @else if (candidates.error()) {
+    <p i18n class="muted">The courses couldn't be loaded. Close this window and try again.</p>
+  } @else if (items().length === 0) {
+    <p class="muted">@if (free) {<ng-container i18n>No course of this degree can fill this place. Try another degree course.</ng-container>} @else {<ng-container i18n>You already have every course of this group.</ng-container>}</p>
+  } @else {
+    <ul class="options">
+      @for (course of items(); track course.name) {
+        <li>
+          <label class="option" [class.is-selected]="selected() === course">
+            <input type="radio" name="elective" [checked]="selected() === course" (change)="selected.set(course)" />
+            <span class="name course-name">{{ course.name }}</span>
+            <span i18n class="muted">{{ course.cfu }} CFU</span>
+          </label>
+        </li>
+      }
+    </ul>
+  }
+</fieldset>
+
+@if (error(); as error) {
+  <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ error }}</div>
+}
+
+<div class="form-actions">
+  <button i18n class="btn" type="button" (click)="ref.close()">Cancel</button>
+  <button class="btn btn--primary" type="button" [disabled]="!selected() || saving()" (click)="confirm()">
+    @if (saving()) {<ng-container i18n>Saving…</ng-container>} @else {<ng-container i18n>Choose this course</ng-container>}
+  </button>
+</div>

@@ -8,6 +8,7 @@ import { SessionStore } from '../../../../core/session/session.store';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
+import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { DEFAULT_ORDERING } from '../../models/account.model';
 import { MyProfilesService } from '../../services/my-profiles.service';
@@ -21,7 +22,7 @@ const MESSAGES: Partial<Record<ApiError['code'], string>> = {
 /** /account/become-student: adds a student profile (and its study plan) to the signed-in account. */
 @Component({
   selector: 'app-become-student',
-  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, DegreeLevelPipe, DegreeTitlePipe],
+  imports: [ReactiveFormsModule, RouterLink, PageHeaderComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './become-student.page.html',
 })
@@ -40,6 +41,7 @@ export class BecomeStudentPage {
   protected readonly form = inject(NonNullableFormBuilder).group({
     degreeCourseName: ['', Validators.required],
     ordering: [DEFAULT_ORDERING, [Validators.required, Validators.maxLength(20)]],
+    curriculum: [''],
   });
 
   protected readonly saving = signal(false);
@@ -60,7 +62,7 @@ export class BecomeStudentPage {
     }
     const v = this.form.getRawValue();
     this.saving.set(true);
-    this.profiles.becomeStudent({ degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase() }).subscribe({
+    this.profiles.becomeStudent({ degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase(), curriculum: v.curriculum || null }).subscribe({
       next: async () => {
         await this.session.refresh();
         this.saving.set(false);

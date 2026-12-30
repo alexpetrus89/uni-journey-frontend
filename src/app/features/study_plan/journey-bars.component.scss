@@ -14,6 +14,7 @@ ol {
 .steps {
   display: flex; gap: 3px; height: 1.5rem;
   span { flex-basis: 0; min-width: 0; border-radius: 3px; background: var(--color-hero-empty); }
+  .open { background: none; border: 1px dashed var(--color-hero-muted); }
   .passed { background: var(--color-hero-ink); }
   .honours { background: var(--color-hero-seal); }
 }

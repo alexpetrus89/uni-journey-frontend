@@ -128,6 +128,7 @@
               <span i18n class="field__error">Required.</span>
             }
           </div>
+          <app-curriculum-choice class="field--wide" [degreeCourse]="studentForm.controls.degreeCourseName.value" [control]="studentForm.controls.curriculum" [missing]="studentForm.controls.curriculum.touched" />
           <div class="form-actions">
             <button class="btn btn--primary" type="submit" [disabled]="busy()">@if (busy()) {<ng-container i18n>Adding…</ng-container>} @else {<ng-container i18n>Add student profile</ng-container>}</button>
             <button i18n class="btn btn--ghost" type="button" (click)="addingStudent.set(false)">Cancel</button>
