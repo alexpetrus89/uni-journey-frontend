@@ -1,0 +1,49 @@
+name: Promote to production
+
+# From staging to production (deploy/gitops/promote.sh): checks the signatures of the images that staging runs, and
+# prepares a pull request into the branch "production". A person opens it, from the link in the summary, and merges it:
+# that merge is the decision. Going back is GitHub's "Revert" on the merged pull request.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Commit of the branch "staging" (empty = the last one)
+        required: false
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: promote
+
+jobs:
+  promote:
+    name: Prepare the pull request
+    if: github.ref == 'refs/heads/uni-journey-frontend-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      attestations: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      # every branch: the version may be an older commit of "staging"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: The images are signed by staging.yml
+        run: |
+          images=$(git show --end-of-options "${VERSION:-origin/staging}:images.yaml" | sed -n 's/^ *image: //p')
+          [ -n "$images" ] || { echo "::error::no image in images.yaml"; exit 1; }
+          for image in $images; do
+            gh attestation verify "oci://$image" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/staging.yml" \
+              --source-ref "$GITHUB_REF" --deny-self-hosted-runners
+          done
+
+      - name: Prepare the branch
+        run: deploy/gitops/promote.sh ${VERSION:+"$VERSION"}
