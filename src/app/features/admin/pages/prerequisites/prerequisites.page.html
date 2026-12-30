@@ -1,0 +1,104 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Prerequisites" description="Choose which exams a student must pass before booking another one. A change is valid from the next booking: those already made stay." />
+
+  @if (catalog.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The degree courses couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    <div class="filters">
+      <div class="field degree">
+        <label i18n for="degree">Degree course</label>
+        <select id="degree" (change)="show($any($event.target).value)">
+          @for (d of degreeCourses(); track d.name) {
+            <option [value]="d.name" [selected]="d.name === selected()">{{ d.name | degreeTitle }} ({{ d.graduationClass | degreeLevel }})</option>
+          }
+        </select>
+      </div>
+      <div class="segmented" role="group" i18n-aria-label aria-label="Courses to show">
+        <button i18n type="button" [attr.aria-pressed]="!onlyWith()" (click)="onlyWith.set(false)">All courses</button>
+        <button i18n type="button" [attr.aria-pressed]="onlyWith()" (click)="onlyWith.set(true)">With prerequisites</button>
+      </div>
+    </div>
+
+    @if (courses.isLoading() || catalog.isLoading()) {
+      <ui-loading [rows]="8" />
+    } @else if (courses.error()) {
+      <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The courses couldn't be loaded" text="Reload the page in a moment." />
+    } @else {
+      <section class="hero" aria-labelledby="numbers-title">
+        <h2 id="numbers-title">{{ selected() | degreeTitle }}</h2>
+        <dl class="hero__numbers">
+          <div class="main-number"><dt i18n>Prerequisites</dt><dd>{{ count() }}</dd></div>
+          <div><dt i18n>Courses</dt><dd>{{ courseCount() }}</dd></div>
+        </dl>
+      </section>
+
+      @for (year of years(); track year.year) {
+        <section class="panel" [attr.aria-labelledby]="'year-' + year.year">
+          <header><h2 i18n id="year-{{ year.year }}">Year {{ year.year }}</h2></header>
+          <ul class="list">
+            @for (course of year.courses; track course.id) {
+              <li class="course">
+                <div class="entry">
+                  <span class="what">
+                    <strong class="course-name">{{ course.name }}</strong>
+                    <span class="muted small">
+                      <ng-container i18n>{{ course.cfu }} CFU · semester {{ course.semester }}</ng-container>
+                      @if (course.prerequisites.length === 0) {<ng-container i18n> · no prerequisites</ng-container>}
+                    </span>
+                  </span>
+                  @if (course.candidates.length > 0 && editing() !== course.id) {
+                    <button i18n class="btn btn--sm" type="button" [disabled]="busy()" (click)="open(course)"
+                            i18n-ariaLabel ariaLabel="Add a prerequisite to {{ course.name }}">Add</button>
+                  }
+                </div>
+                @if (course.prerequisites.length > 0) {
+                  <ul class="before" i18n-ariaLabel ariaLabel="To pass before {{ course.name }}">
+                    @for (item of course.prerequisites; track item.id) {
+                      <li class="entry">
+                        <span class="what">
+                          <span class="course-name">{{ item.name }}</span>
+                          <span i18n class="muted small">Year {{ item.yearOfStudy }}, semester {{ item.semester }}</span>
+                        </span>
+                        <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="remove(course, item)"
+                                i18n-ariaLabel ariaLabel="Remove {{ item.name }} from the prerequisites of {{ course.name }}">Remove</button>
+                      </li>
+                    }
+                  </ul>
+                }
+                @if (editing() === course.id) {
+                  <form class="editor" (submit)="$event.preventDefault(); add(course)" i18n-ariaLabel ariaLabel="New prerequisite of {{ course.name }}">
+                    <div class="field">
+                      <label i18n [attr.for]="'prerequisite-' + course.id">Exam to pass first</label>
+                      <select [id]="'prerequisite-' + course.id" [attr.aria-describedby]="'hint-' + course.id" (change)="choice.set($any($event.target).value)">
+                        <option i18n value="" [selected]="!choice()">Choose a course</option>
+                        @for (c of course.candidates; track c.id) {
+                          <option i18n [value]="c.id" [selected]="c.id === choice()">{{ c.name }} (year {{ c.yearOfStudy }}, semester {{ c.semester }})</option>
+                        }
+                      </select>
+                      <span i18n class="field__hint" [id]="'hint-' + course.id">Missing here: the courses taught later, and those that already need this one.</span>
+                    </div>
+                    @if (error(); as message) {
+                      <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+                    }
+                    <div class="form-actions">
+                      <button i18n class="btn btn--primary btn--sm" type="submit" [disabled]="busy()">Save</button>
+                      <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="close()">Cancel</button>
+                    </div>
+                  </form>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      } @empty {
+        <section class="panel">
+          @if (onlyWith() && courseCount() > 0) {
+            <ui-empty-state i18n-title icon="fa-diagram-project" title="No course has prerequisites" />
+          } @else {
+            <ui-empty-state i18n-title title="This degree course has no courses" />
+          }
+        </section>
+      }
+    }
+  }
+</div>

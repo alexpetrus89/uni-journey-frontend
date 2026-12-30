@@ -44,6 +44,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   CONCURRENT_MODIFICATION: $localize`Someone else changed this item in the meantime. Reload the page to see the latest version, then try again.`,
   PROFILE_EXISTS: $localize`The account already has this profile.`,
   LAST_PROFILE: $localize`The last profile of an account cannot be removed.`,
+  PREREQUISITES_MISSING: $localize`You must pass the prerequisites of this exam first.`,
+  PREREQUISITE_NOT_ALLOWED: $localize`This course can't come first: it is taught later, or it already needs this one and neither exam could ever be taken.`,
   EXAM_NOT_OPEN: $localize`You can sit this exam only after the lectures of its semester.`,
   CONFLICT_OF_INTEREST: $localize`A professor cannot study the courses they teach.`,
   ACCOUNT_EXISTS: $localize`An account with these details already exists.`,

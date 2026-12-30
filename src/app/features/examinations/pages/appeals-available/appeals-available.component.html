@@ -35,12 +35,12 @@
         </ul>
       </section>
     } @else {
-      <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="Nothing to book for now" text="The sessions scheduled so far are for courses whose lectures you haven't finished." />
+      <ui-empty-state i18n-title i18n-text icon="fa-calendar" title="Nothing to book for now" text="The sessions scheduled so far are for courses whose lectures or prerequisites you haven't finished." />
     }
     @if (notOpenYet().length > 0) {
       <section class="panel" aria-labelledby="not-open-title">
         <h2 i18n id="not-open-title">Not open to you yet</h2>
-        <p i18n class="muted small">You can sit an exam once the lectures of its semester are over, in the year your study plan gives it.</p>
+        <p i18n class="muted small">You can sit an exam once the lectures of its semester are over, in the year your study plan gives it, and its prerequisites are in your booklet.</p>
         <ul class="list list--wrap">
           @for (appeal of notOpenYet(); track appeal.id) {
             <li>
@@ -48,8 +48,13 @@
               <span class="what">
                 <strong class="course-name">{{ appeal | appealLabel }}</strong>
                 <span i18n class="muted small">{{ appealCfu(appeal) }} CFU · {{ appeal.professorFullName }}</span>
+                @if (appeal.missingPrerequisites?.length) {
+                  <span i18n class="small">To pass first: {{ appeal.missingPrerequisites?.join(', ') }}</span>
+                }
               </span>
-              <span class="row-end"><span i18n class="badge">Exams from {{ appeal.opensOn | date: 'longDate' }}</span></span>
+              @if (appeal.opensOn) {
+                <span class="row-end"><span i18n class="badge">Exams from {{ appeal.opensOn | date: 'longDate' }}</span></span>
+              }
             </li>
           }
         </ul>

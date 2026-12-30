@@ -16,6 +16,10 @@ import { ExaminationAppealService } from '../../services/examination-appeal.serv
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
 import { AppealLabelPipe } from '../../pipes/appeal-label.pipe';
 
+function isLocked(appeal: ExaminationAppeal): boolean {
+  return !!appeal.opensOn || !!appeal.missingPrerequisites?.length;
+}
+
 /** Exam sessions of the courses in the student's plan; "Book" appears while the backend allows it. */
 @Component({
   selector: 'app-appeals-available',
@@ -31,9 +35,9 @@ export class AppealsAvailableComponent {
 
   protected readonly appeals = rxResource({ stream: () => this.service.getAvailableAppeals() });
   protected readonly sorted = computed(() => [...(this.appeals.value() ?? [])].sort((a, b) => a.date.localeCompare(b.date)));
-  protected readonly open = computed(() => this.sorted().filter((appeal) => !appeal.opensOn));
-  /** Before the end of the lectures of their semester, in this student's plan: shown with the reason. */
-  protected readonly notOpenYet = computed(() => this.sorted().filter((appeal) => appeal.opensOn));
+  protected readonly open = computed(() => this.sorted().filter((appeal) => !isLocked(appeal)));
+  /** Lectures not over in this student's plan, or prerequisites still to pass: shown with the reason. */
+  protected readonly notOpenYet = computed(() => this.sorted().filter(isLocked));
   protected readonly busyId = signal<number | null>(null);
 
   protected canBook(appeal: ExaminationAppeal): boolean {

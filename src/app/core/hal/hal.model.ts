@@ -55,6 +55,8 @@ export const Rels = {
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
   ASSIGN_PROFESSOR: 'assign-professor',     // PUT (admin, a course or one of its modules)
+  ADD_PREREQUISITE: 'add-prerequisite',     // PUT (admin, a candidate)
+  REMOVE_PREREQUISITE: 'remove-prerequisite', // DELETE (admin)
   UNASSIGN_PROFESSOR: 'unassign-professor', // DELETE (admin, only when there is a professor)
   FIRST: 'first',
   PREV: 'prev',
