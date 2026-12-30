@@ -6,10 +6,10 @@ name: End-to-end
 # While the backend repository is private, the secret BACKEND_REPO_TOKEN (fine-grained personal access
 # token, Contents: read on uni-journey-backend only) lets this job read it. A public one needs no
 # token: delete the secret then (pull requests from Dependabot and from forks never see it anyway).
-# A change is checked on its pull request, and once more when it reaches main.
+# A change is checked on its pull request, and again when it reaches uni-journey-frontend-v2, where small ones are pushed directly.
 on:
   push:
-    branches: [main]
+    branches: [main, uni-journey-frontend-v2]
   pull_request:
   workflow_dispatch:
 
