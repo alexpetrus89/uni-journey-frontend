@@ -40,14 +40,26 @@ export class MyRequestsPage {
   protected readonly busy = signal(false);
   protected readonly error = signal<{ readonly id: string; readonly text: string | null } | null>(null);
 
-  protected can(request: DegreeChange, rel: 'edit' | 'delete' | 'withdraw-request'): boolean {
+  protected can(request: DegreeChange, rel: 'edit' | 'delete' | 'confirm' | 'withdraw-request'): boolean {
     return hasLink(request, rel);
+  }
+
+  protected async move(request: DegreeChange): Promise<void> {
+    const sure = await this.confirm.confirm({
+      title: $localize`Move to the new degree course?`,
+      message: $localize`Your current career is closed, its exam bookings are cancelled and results not published yet no longer count. A new career starts, with a new register, a new study plan and the recognised exams. You can't go back.`,
+      confirmLabel: $localize`Confirm the change`,
+      danger: true,
+    });
+    if (sure) this.run(request, this.service.confirm(request), $localize`You have moved to the new degree course.`);
   }
 
   protected async withdraw(request: DegreeChange): Promise<void> {
     const sure = await this.confirm.confirm({
       title: $localize`Withdraw the request?`,
-      message: $localize`Nobody will evaluate it. It stays among your requests, and you can write a new one.`,
+      message: request.status === 'ACCEPTED'
+        ? $localize`You stay in your degree course, and the answer you were given no longer counts. The request stays among yours, and you can write a new one.`
+        : $localize`Nobody will evaluate it. It stays among your requests, and you can write a new one.`,
       confirmLabel: $localize`Withdraw the request`,
       danger: true,
     });

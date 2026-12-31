@@ -35,6 +35,10 @@ export class DegreeChangesService {
     return this.hal.follow(request, Rels.SUBMIT, 'POST');
   }
 
+  confirm(request: DegreeChange): Observable<DegreeChange> {
+    return this.hal.follow(request, Rels.CONFIRM, 'POST');
+  }
+
   withdraw(request: DegreeChange): Observable<DegreeChange> {
     return this.hal.follow(request, Rels.WITHDRAW_REQUEST, 'POST');
   }

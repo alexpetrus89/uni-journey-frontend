@@ -15,7 +15,7 @@ const request = (status: string, links: string[]) => ({
 });
 
 describe('MyRequestsPage', () => {
-  const service = { mine: vi.fn(), withdraw: vi.fn(), delete: vi.fn(), download: vi.fn() };
+  const service = { mine: vi.fn(), confirm: vi.fn(), withdraw: vi.fn(), delete: vi.fn(), download: vi.fn() };
   const confirm = vi.fn();
 
   async function render(items: unknown[], links: Record<string, unknown> = {}) {
@@ -34,7 +34,7 @@ describe('MyRequestsPage', () => {
   }
 
   beforeEach(() => {
-    [service.mine, service.withdraw, service.delete, service.download, confirm].forEach((mock) => mock.mockReset());
+    [service.mine, service.confirm, service.withdraw, service.delete, service.download, confirm].forEach((mock) => mock.mockReset());
     confirm.mockResolvedValue(true);
   });
 
@@ -65,14 +65,23 @@ describe('MyRequestsPage', () => {
   });
 
   it('shows the answer of the professor with the recognised exams', async () => {
-    const accepted = { ...request('ACCEPTED', ['withdraw-request']), evaluation: { at: '2026-12-31T10:00:00Z', note: 'Welcome', entryYear: 2,
+    const accepted = { ...request('ACCEPTED', ['confirm', 'withdraw-request']), evaluation: { at: '2026-12-31T10:00:00Z', note: 'Welcome', entryYear: 2, confirmBy: '2027-01-29T10:00:00Z',
       recognized: [{ course: 'macchine', cfu: 12, grade: 30, honors: true, exams: ['fisica', 'elettrotecnica'] }] } };
-    const { page, actions } = await render([accepted]);
+    service.confirm.mockReturnValue(throwError(() => ({ status: 409, code: 'STATE_CONFLICT', message: 'There is a grade to accept or refuse.' })));
+    const { page, press, actions } = await render([accepted]);
     expect(page.textContent).toContain('Welcome');
-    expect(page.textContent).toContain('You would start from year 2.');
+    expect(page.textContent).toContain('You start from year 2.');
     expect(page.textContent).toContain('from fisica, elettrotecnica');
     expect(page.textContent).toMatch(/30\s+with honours/);
-    expect(actions()).toEqual(['Withdraw the request']);
+    expect(page.textContent).toContain('To be confirmed by January 29, 2027.');
+    expect(actions()).toEqual(['Confirm the change', 'Withdraw the request']);
+
+    confirm.mockResolvedValueOnce(false);
+    await press('Confirm the change');
+    expect(service.confirm).not.toHaveBeenCalled();
+    await press('Confirm the change');
+    expect(service.confirm).toHaveBeenCalledWith(accepted);
+    expect(page.querySelector('[role="alert"]')!.textContent).toContain('There is a grade to accept or refuse.');
   });
 
   it('goes on with a draft or deletes it, and says when it could not', async () => {
