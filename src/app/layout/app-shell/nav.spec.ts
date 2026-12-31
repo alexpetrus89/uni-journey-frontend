@@ -33,6 +33,8 @@ describe('professor sidebar', () => {
   it('shows the curricula only to who looks after them', () => {
     expect(links(() => false)).not.toContain('/user_professor/curricula');
     expect(links((duty) => duty === 'CURRICULA')).toContain('/user_professor/curricula');
+    expect(links((duty) => duty === 'DEGREE_CHANGES')).not.toContain('/user_professor/credit-recognitions');
+    expect(links((duty) => duty === 'CREDIT_RECOGNITIONS')).toContain('/user_professor/credit-recognitions');
     expect(links(() => false)).toContain('/user_professor/appeals');
   });
 });

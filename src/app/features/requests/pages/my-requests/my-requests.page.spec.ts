@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
 import { ConfirmService } from '../../../../shared/ui/confirm.service';
+import { CreditRecognitionsService } from '../../services/credit-recognitions.service';
 import { DegreeChangesService } from '../../services/degree-changes.service';
 import { MyRequestsPage } from './my-requests.page';
 
@@ -18,10 +19,13 @@ describe('MyRequestsPage', () => {
   const service = { mine: vi.fn(), confirm: vi.fn(), withdraw: vi.fn(), delete: vi.fn(), download: vi.fn() };
   const confirm = vi.fn();
 
-  async function render(items: unknown[], links: Record<string, unknown> = {}) {
+  async function render(items: unknown[], links: Record<string, unknown> = {}, credits: unknown[] = []) {
     service.mine.mockReturnValue(of({ items, _links: links }));
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), { provide: DegreeChangesService, useValue: service }, { provide: ConfirmService, useValue: { confirm } }],
+      providers: [
+        provideRouter([]), { provide: DegreeChangesService, useValue: service }, { provide: ConfirmService, useValue: { confirm } },
+        { provide: CreditRecognitionsService, useValue: { mine: () => of(credits) } },
+      ],
     });
     const fixture = TestBed.createComponent(MyRequestsPage);
     await fixture.whenStable();
@@ -82,6 +86,22 @@ describe('MyRequestsPage', () => {
     await press('Confirm the change');
     expect(service.confirm).toHaveBeenCalledWith(accepted);
     expect(page.querySelector('[role="alert"]')!.textContent).toContain('There is a grade to accept or refuse.');
+  });
+
+  it('tells what becomes of the credits already earned', async () => {
+    const file = { id: 'f', status: 'OPEN', register: '100020', degreeCourse: 'INGEGNERIA ELETTRONICA MAGISTRALE', openedAt: '2026-12-31T10:00:00Z', hasEvaluator: true, evaluation: null };
+    const { page } = await render([], {}, [
+      file, { ...file, id: 'g', hasEvaluator: false },
+      { ...file, id: 'h', status: 'RECOGNIZED', evaluation: { at: '2026-12-31T11:00:00Z', note: null, recognized: [{ course: 'segnali', cfu: 9, grade: 25, honors: false, exams: ['segnali'] }] } },
+    ]);
+    const [waiting, nobody, recognized] = page.querySelectorAll('article');
+    expect(waiting.textContent).toContain('Ingegneria elettronica magistrale');
+    expect(waiting.textContent).toContain('A professor is evaluating which ones count');
+    expect(nobody.textContent).toContain('have yet to choose the professor');
+    expect(recognized.textContent).toContain('from segnali');
+    expect(recognized.textContent).toContain('in the booklet of your new career');
+    expect(page.textContent).not.toContain('You start from year');
+    expect(page.textContent).not.toContain('No requests yet');
   });
 
   it('goes on with a draft or deletes it, and says when it could not', async () => {

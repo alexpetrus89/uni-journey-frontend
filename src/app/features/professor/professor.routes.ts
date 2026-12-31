@@ -40,4 +40,14 @@ export const PROFESSOR_ROUTES: Routes = [
     loadComponent: () => import('../requests/pages/evaluation/evaluation.page').then(m => m.EvaluationPage),
     title: $localize`Evaluate a request`,
   },
+  {
+    path: 'credit-recognitions',
+    loadComponent: () => import('../requests/pages/credit-recognitions/credit-recognitions.page').then(m => m.CreditRecognitionsPage),
+    title: $localize`Credits already earned`,
+  },
+  {
+    path: 'credit-recognitions/:id',
+    loadComponent: () => import('../requests/pages/credit-recognition/credit-recognition.page').then(m => m.CreditRecognitionPage),
+    title: $localize`Evaluate the credits already earned`,
+  },
 ];

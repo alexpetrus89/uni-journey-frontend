@@ -6,6 +6,30 @@
     }
   </ui-page-header>
 
+  @for (file of creditFiles(); track file.id) {
+    <article class="panel stack" [attr.aria-labelledby]="'credits-' + file.id">
+      <header class="spread">
+        <h2 i18n [id]="'credits-' + file.id">Credits already earned</h2>
+        <span class="badge {{ creditStatus[file.status].badge }}">{{ creditStatus[file.status].label }}</span>
+      </header>
+      <p class="muted small dates"><ng-container i18n>Opened on {{ file.openedAt | date: 'longDate' }}</ng-container></p>
+      <dl class="facts">
+        <div><dt i18n>For</dt><dd>{{ file.degreeCourse | degreeTitle }} · <ng-container i18n>Register</ng-container>&ngsp;<span class="code">{{ file.register }}</span></dd></div>
+      </dl>
+      @if (file.evaluation; as evaluation) {
+        <app-evaluation-answer [evaluation]="evaluation" />
+        @if (file.status === 'RECOGNIZED') { <p i18n class="muted">These exams are in the booklet of your new career.</p> }
+      } @else if (file.hasEvaluator) {
+        <p i18n class="muted">This degree course has exams you have already passed in another master. A professor is evaluating which ones count: you have nothing to do.</p>
+      } @else {
+        <p i18n class="muted">This degree course has exams you have already passed in another master. The administrators have yet to choose the professor who evaluates them.</p>
+      }
+    </article>
+  }
+  @if (credits.error()) {
+    <p i18n class="alert alert--warning">The credits you had already earned couldn't be loaded. Reload the page in a moment.</p>
+  }
+
   @if (requests.isLoading() && !loaded()) {
     <ui-loading [rows]="4" />
   } @else if (requests.error()) {
@@ -64,8 +88,10 @@
         }
       </article>
     } @empty {
-      <ui-empty-state i18n-title i18n-text icon="fa-folder-open" title="No requests yet"
-                      text="From here you can ask to move to another degree course of the same level." />
+      @if (!creditFiles().length) {
+        <ui-empty-state i18n-title i18n-text icon="fa-folder-open" title="No requests yet"
+                        text="From here you can ask to move to another degree course of the same level." />
+      }
     }
   }
 </div>

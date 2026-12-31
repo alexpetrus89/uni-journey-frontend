@@ -16,6 +16,8 @@ function duties(...codes: string[]) {
     { duty: 'CURRICULA', professors: PROFESSORS.filter((p) => codes.includes(p.professorCode)).map((p) => ({ ...p, _links: { withdraw: { href: `${path}/${p.professorCode}` } } })),
       _links: { entrust: { href: path } } },
     { duty: 'DEGREE_CHANGES', professors: [], _links: { entrust: { href: `http://h${URL}/d-1/DEGREE_CHANGES/professors` } } },
+    { duty: 'CREDIT_RECOGNITIONS', professors: [], _links: {} },
+    { duty: 'A_DUTY_OF_A_LATER_VERSION', professors: [], _links: {} },
   ] } };
 }
 
@@ -32,7 +34,7 @@ describe('DegreeDutiesComponent', () => {
     http.expectOne((r) => r.url === URL && r.params.get('degreeCourse') === 'INGEGNERIA').flush(duties());
     await settle();
 
-    expect([...host.querySelectorAll('h3')].map((title) => title.textContent)).toEqual(['Curricula', 'Changes of degree course']);
+    expect([...host.querySelectorAll('h3')].map((title) => title.textContent)).toEqual(['Curricula', 'Changes of degree course', 'Credits already earned']);
     // from here on the first duty
     const page = host.querySelector('section section')!;
     expect(page.textContent).toContain('Nobody holds this duty yet.');

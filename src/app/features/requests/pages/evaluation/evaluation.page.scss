@@ -8,11 +8,4 @@ h3 { font-family: var(--font-sans); font-size: var(--text-sm); }
 }
 .text { white-space: pre-line; overflow-wrap: anywhere; }
 
-.match { display: flex; flex-direction: column; gap: var(--space-1); flex: 1 1 18rem; max-width: 28rem; }
-// on a phone the course stays above its exams
-@media (max-width: 40rem) {
-  li:has(> .match) { flex-direction: column; align-items: stretch; }
-  .match { flex: none; max-width: none; }
-}
-.chosen { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 textarea { resize: vertical; }

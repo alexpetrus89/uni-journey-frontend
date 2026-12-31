@@ -12358,5 +12358,311 @@
         <target>Resti nel tuo corso di laurea e la risposta ricevuta non vale più. La domanda resta tra le tue pratiche e puoi scriverne una nuova.</target>
       </segment>
     </unit>
+    <unit id="6437823129808091222">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:27</note>
+        <note category="location">src/app/features/professor/professor.routes.ts:46</note>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:5,6</note>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:2,3</note>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:12,13</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:59</note>
+      </notes>
+      <segment>
+        <source>Credits already earned</source>
+        <target>CFU già acquisiti</target>
+      </segment>
+    </unit>
+    <unit id="1858800662927055929">
+      <notes>
+        <note category="location">src/app/features/admin/pages/course-assignments/degree-duties.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>Evaluates which exams of another master count for who enrolls here. Without a professor these students wait.</source>
+        <target>Valuta quali esami di un'altra magistrale contano per chi si iscrive qui. Senza un docente questi studenti restano in attesa.</target>
+      </segment>
+    </unit>
+    <unit id="4007539455807400729">
+      <notes>
+        <note category="location">src/app/features/professor/professor.routes.ts:51</note>
+      </notes>
+      <segment>
+        <source>Evaluate the credits already earned</source>
+        <target>Valuta i CFU già acquisiti</target>
+      </segment>
+    </unit>
+    <unit id="5313417420519342815">
+      <notes>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:8</note>
+      </notes>
+      <segment>
+        <source>elective, takes an empty place in the plan</source>
+        <target>a scelta, occupa un posto libero nel piano</target>
+      </segment>
+    </unit>
+    <unit id="2028218033073659493">
+      <notes>
+        <note category="location">src/app/features/requests/models/credit-recognition.model.ts:33</note>
+        <note category="description">state of the credits already earned</note>
+      </notes>
+      <segment>
+        <source>Recognised</source>
+        <target>Convalidati</target>
+      </segment>
+    </unit>
+    <unit id="3420959182050368682">
+      <notes>
+        <note category="location">src/app/features/requests/models/credit-recognition.model.ts:34</note>
+        <note category="description">state of the credits already earned</note>
+      </notes>
+      <segment>
+        <source>Not recognised</source>
+        <target>Non convalidati</target>
+      </segment>
+    </unit>
+    <unit id="435378759869500258">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:6,7</note>
+      </notes>
+      <segment>
+        <source>Enrolled in <ph id="0" equiv="INTERPOLATION" disp="{{ sheet.file.degreeCourse | degreeTitle }}"/> on <ph id="1" equiv="INTERPOLATION_1" disp="{{ sheet.file.openedAt | date: &apos;longDate&apos; }}"/>, register <ph id="2" equiv="INTERPOLATION_2" disp="{{ sheet.file.register }}"/></source>
+        <target>Iscrizione a <ph id="0" equiv="INTERPOLATION" disp="{{ sheet.file.degreeCourse | degreeTitle }}"/> del <ph id="1" equiv="INTERPOLATION_1" disp="{{ sheet.file.openedAt | date: &apos;longDate&apos; }}"/>, matricola <ph id="2" equiv="INTERPOLATION_2" disp="{{ sheet.file.register }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4713433548560218180">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:17,18</note>
+      </notes>
+      <segment>
+        <source>Choose which exams of the other master count for each course of the new study plan. Those with the same name are already chosen. One exam keeps its grade; from several, the grade is their mean weighted by CFU.</source>
+        <target>Scegli quali esami dell'altra magistrale contano per ogni insegnamento del nuovo piano di studio. Quelli con lo stesso nome sono già scelti. Un solo esame mantiene il suo voto; con più esami il voto è la media pesata sui CFU.</target>
+      </segment>
+    </unit>
+    <unit id="1131120784282518354">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:29,30</note>
+      </notes>
+      <segment>
+        <source>Nothing can be recognised any more: the student&apos;s career is over. Close the file with a message.</source>
+        <target>Non si può più convalidare nulla: la carriera dello studente è conclusa. Chiudi la pratica con un messaggio.</target>
+      </segment>
+    </unit>
+    <unit id="3303577108010431571">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>Required to recognise nothing.</source>
+        <target>Obbligatorio per non convalidare nulla.</target>
+      </segment>
+    </unit>
+    <unit id="4165597821735224464">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Write the reasons first.</source>
+        <target>Scrivi prima le motivazioni.</target>
+      </segment>
+    </unit>
+    <unit id="7054910391678478303">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:41</note>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:67</note>
+      </notes>
+      <segment>
+        <source>Recognise the credits</source>
+        <target>Convalida i CFU</target>
+      </segment>
+    </unit>
+    <unit id="2173542518873913373">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:42,43</note>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:80</note>
+      </notes>
+      <segment>
+        <source>Recognise nothing</source>
+        <target>Non convalidare nulla</target>
+      </segment>
+    </unit>
+    <unit id="6335053772512574312">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.html:47</note>
+      </notes>
+      <segment>
+        <source>This file couldn&apos;t be opened</source>
+        <target>Impossibile aprire questa pratica</target>
+      </segment>
+    </unit>
+    <unit id="8829956098633464164">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:61</note>
+      </notes>
+      <segment>
+        <source>Choose at least one exam, or recognise nothing.</source>
+        <target>Scegli almeno un esame, oppure non convalidare nulla.</target>
+      </segment>
+    </unit>
+    <unit id="8974776026932773602">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:65</note>
+      </notes>
+      <segment>
+        <source>Recognise these credits?</source>
+        <target>Convalidare questi CFU?</target>
+      </segment>
+    </unit>
+    <unit id="8319128974340699777">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:66</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="cfu" disp="this.recognizedCfu()"/> CFU enter the student&apos;s booklet now, and the bookings for those exams are cancelled. The student is notified, and you can no longer change the answer.</source>
+        <target><ph id="0" equiv="cfu" disp="this.recognizedCfu()"/> CFU entrano subito nel libretto dello studente e le prenotazioni per quegli esami vengono annullate. Lo studente riceve una notifica e non potrai più cambiare la risposta.</target>
+      </segment>
+    </unit>
+    <unit id="3911734130761707118">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:69</note>
+      </notes>
+      <segment>
+        <source>The credits have been recognised.</source>
+        <target>I CFU sono stati convalidati.</target>
+      </segment>
+    </unit>
+    <unit id="1536657728740612124">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:78</note>
+      </notes>
+      <segment>
+        <source>Recognise nothing?</source>
+        <target>Non convalidare nulla?</target>
+      </segment>
+    </unit>
+    <unit id="1557274744922767935">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:79</note>
+      </notes>
+      <segment>
+        <source>The student will take every exam of the study plan. They read your reasons, and you can no longer change the answer.</source>
+        <target>Lo studente dovrà sostenere tutti gli esami del piano di studio. Leggerà le tue motivazioni e non potrai più cambiare la risposta.</target>
+      </segment>
+    </unit>
+    <unit id="8276926237184647513">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognition/credit-recognition.page.ts:83</note>
+      </notes>
+      <segment>
+        <source>The student has been told that no exam counts.</source>
+        <target>Lo studente è stato informato che nessun esame conta.</target>
+      </segment>
+    </unit>
+    <unit id="2950691895506940352">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:3,5</note>
+      </notes>
+      <segment>
+        <source>Students who enrolled in a second master entrusted to you and have passed some of its exams in another. You decide which ones count.</source>
+        <target>Studenti che si sono iscritti a una seconda magistrale affidata a te e ne hanno già superato alcuni esami in un'altra. Decidi tu quali contano.</target>
+      </segment>
+    </unit>
+    <unit id="3903978877223748576">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:8</note>
+      </notes>
+      <segment>
+        <source>The files couldn&apos;t be loaded</source>
+        <target>Impossibile caricare le pratiche</target>
+      </segment>
+    </unit>
+    <unit id="7902543414435493168">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Evaluate the credits of <ph id="0" equiv="INTERPOLATION" disp="{{ file.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ file.lastName }}"/></source>
+        <target>Valuta i CFU di <ph id="0" equiv="INTERPOLATION" disp="{{ file.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ file.lastName }}"/></target>
+      </segment>
+    </unit>
+    <unit id="2001529898161756670">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Open the credits of <ph id="0" equiv="INTERPOLATION" disp="{{ file.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ file.lastName }}"/></source>
+        <target>Apri i CFU di <ph id="0" equiv="INTERPOLATION" disp="{{ file.firstName }}"/> <ph id="1" equiv="INTERPOLATION_1" disp="{{ file.lastName }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4573684459509715040">
+      <notes>
+        <note category="location">src/app/features/requests/pages/credit-recognitions/credit-recognitions.page.html:32,33</note>
+      </notes>
+      <segment>
+        <source>Nobody is waiting for you.</source>
+        <target>Nessuno è in attesa della tua valutazione.</target>
+      </segment>
+    </unit>
+    <unit id="6898008458969187974">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:15</note>
+      </notes>
+      <segment>
+        <source>Opened on <ph id="0" equiv="INTERPOLATION" disp="{{ file.openedAt | date: &apos;longDate&apos; }}"/></source>
+        <target>Aperta il <ph id="0" equiv="INTERPOLATION" disp="{{ file.openedAt | date: &apos;longDate&apos; }}"/></target>
+      </segment>
+    </unit>
+    <unit id="5758092745052900088">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:17</note>
+      </notes>
+      <segment>
+        <source>For</source>
+        <target>Per</target>
+      </segment>
+    </unit>
+    <unit id="1828605786121291140">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:21,22</note>
+      </notes>
+      <segment>
+        <source>These exams are in the booklet of your new career.</source>
+        <target>Questi esami sono nel libretto della tua nuova carriera.</target>
+      </segment>
+    </unit>
+    <unit id="1827218523653154188">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>This degree course has exams you have already passed in another master. A professor is evaluating which ones count: you have nothing to do.</source>
+        <target>Questo corso di laurea prevede esami che hai già superato in un'altra magistrale. Un docente sta valutando quali contano: non devi fare nulla.</target>
+      </segment>
+    </unit>
+    <unit id="4939954221534355916">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>This degree course has exams you have already passed in another master. The administrators have yet to choose the professor who evaluates them.</source>
+        <target>Questo corso di laurea prevede esami che hai già superato in un'altra magistrale. Gli amministratori devono ancora scegliere il docente che li valuta.</target>
+      </segment>
+    </unit>
+    <unit id="2368232109656494712">
+      <notes>
+        <note category="location">src/app/features/requests/pages/my-requests/my-requests.page.html:30,33</note>
+      </notes>
+      <segment>
+        <source>The credits you had already earned couldn&apos;t be loaded. Reload the page in a moment.</source>
+        <target>Impossibile caricare i CFU già acquisiti. Ricarica la pagina tra poco.</target>
+      </segment>
+    </unit>
+    <unit id="8920148421602384988">
+      <notes>
+        <note category="location">src/app/features/careers/pages/careers/careers.page.html:56,57</note>
+      </notes>
+      <segment>
+        <source>If it has exams you have already passed in another master, a professor evaluates which ones count: you will read the answer in My requests.</source>
+        <target>Se prevede esami che hai già superato in un'altra magistrale, un docente valuta quali contano: leggerai la risposta in Le mie pratiche.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

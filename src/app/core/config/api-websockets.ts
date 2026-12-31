@@ -5,6 +5,8 @@ export const WS_TOPICS = {
   courseProfessorChanged:'/user/topic/course-professor-changed',
   degreeChangeSubmitted:'/user/topic/degree-change-submitted',
   degreeChangeEvaluated:'/user/topic/degree-change-evaluated',
+  creditRecognitionOpened:'/user/topic/credit-recognition-opened',
+  creditRecognitionEvaluated:'/user/topic/credit-recognition-evaluated',
   facultyNews:'/user/topic/faculty-news',
   passwordReset:'/user/topic/password-reset',
   passwordChanged:'/user/topic/password-changed',
