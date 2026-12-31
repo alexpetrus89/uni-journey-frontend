@@ -72,8 +72,10 @@
           <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() !== 'dark'" aria-hidden="true"></i>
         </button>
       </header>
+      <app-notices />
       <ng-container *ngTemplateOutlet="errorBanner" />
       <main id="main" tabindex="-1"><router-outlet /></main>
+      <app-university-footer />
     </div>
     <button i18n-aria-label class="scrim" type="button" aria-label="Close menu" tabindex="-1" (click)="menuOpen.set(false)"></button>
   </div>
@@ -95,12 +97,10 @@
         </button>
       </div>
     </header>
+    <app-notices />
     <ng-container *ngTemplateOutlet="errorBanner" />
     <main id="main" tabindex="-1"><router-outlet /></main>
-    <footer class="public-footer">
-      <span i18n>Uni Journey</span>
-      <a i18n href="mailto:info@universityapp.com">info&#64;universityapp.com</a>
-    </footer>
+    <app-university-footer />
   </div>
 }
 

@@ -54,6 +54,12 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`Prerequisites`,
   },
   {
+    path: 'institution',
+    canActivate: [adminPermissionGuard('INSTITUTION')],
+    loadComponent: () => import('./pages/institution/institution.page').then(m => m.InstitutionPage),
+    title: $localize`University profile`,
+  },
+  {
     path: 'message-broker',
     canActivate: [adminPermissionGuard('MESSAGE_BROKER')],
     loadComponent: () => import('./pages/message-broker/message-broker.page').then(m => m.MessageBrokerPage),

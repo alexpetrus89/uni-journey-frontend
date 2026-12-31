@@ -16,6 +16,8 @@ import { SessionSync } from '../../core/session/session-sync.service';
 import { ToastService } from '../../shared/services/toast.service';
 import { ToastContainerComponent } from '../../shared/toast-container/toast-container.component';
 import { BrandComponent } from '../brand/brand.component';
+import { NoticesComponent } from '../notices/notices.component';
+import { UniversityFooterComponent } from '../university-footer/university-footer.component';
 import { NotificationsMenuComponent } from './notifications-menu.component';
 import { NAV_BY_ROLE, ROLE_LABEL, visibleNav } from './nav';
 import { localErrorMessage } from '../../core/models/error/error-messages';
@@ -26,7 +28,7 @@ import { localErrorMessage } from '../../core/models/error/error-messages';
  */
 @Component({
   selector: 'app-shell',
-  imports: [NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, BrandComponent, NotificationsMenuComponent, ToastContainerComponent],
+  imports: [NgTemplateOutlet, RouterOutlet, RouterLink, RouterLinkActive, BrandComponent, NotificationsMenuComponent, NoticesComponent, UniversityFooterComponent, ToastContainerComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './app-shell.component.html',
   styleUrl: './app-shell.component.scss',

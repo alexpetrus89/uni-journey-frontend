@@ -64,6 +64,12 @@ export const API = {
   degreeCourse: {
     catalog: `${BASE}/degree-course/catalog`,
   },
+  /** The university: public, read before the first page. */
+  institution: {
+    profile: `${BASE}/institution`,
+    logo: `${BASE}/institution/logo`,
+    notices: `${BASE}/institution/notices`,
+  },
   curricula: `${BASE}/curricula`,
   course: {
     readPublic: `${BASE}/course/read/public`,
@@ -83,6 +89,8 @@ export const API = {
     admins:     `${BASE}/admins`,
     courses:    `${BASE}/courses`,
     prerequisites: `${BASE}/prerequisites`,
+    institution: `${BASE}/institution-settings`,
+    institutionNotices: `${BASE}/institution-settings/notices`,
     professorDuties: `${BASE}/professor-duties`,
   },
   study_plan: {

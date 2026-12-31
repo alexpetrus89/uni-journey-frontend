@@ -1,0 +1,72 @@
+<section class="panel" aria-labelledby="notices-title">
+  <header class="spread">
+    <h2 i18n id="notices-title">Notices</h2>
+    @if (canAdd() && editing() === null) {
+      <button i18n class="btn btn--sm" type="button" [disabled]="busy()" (click)="open('new')">New notice</button>
+    }
+  </header>
+  <p i18n class="muted">Short messages at the top of every page, for everybody, also before signing in.</p>
+
+  @if (editing()) {
+    <form class="form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate aria-labelledby="notices-title">
+      <div class="field field--wide">
+        <span i18n class="field__label" id="level-label">Kind</span>
+        <div class="segmented" role="group" aria-labelledby="level-label">
+          <button i18n type="button" [attr.aria-pressed]="form.controls.level.value === 'INFO'" (click)="form.controls.level.setValue('INFO')">Information</button>
+          <button i18n type="button" [attr.aria-pressed]="form.controls.level.value === 'WARNING'" (click)="form.controls.level.setValue('WARNING')">Important</button>
+        </div>
+      </div>
+      <div class="field field--wide">
+        <label i18n for="italian">Text in Italian</label>
+        <textarea id="italian" formControlName="italian" rows="2" maxlength="300"></textarea>
+      </div>
+      <div class="field field--wide">
+        <label i18n for="english">Text in English</label>
+        <textarea id="english" formControlName="english" rows="2" maxlength="300"></textarea>
+      </div>
+      <div class="field">
+        <label i18n for="startsOn">First day</label>
+        <input id="startsOn" type="date" formControlName="startsOn" />
+      </div>
+      <div class="field">
+        <label i18n for="endsOn">Last day (included)</label>
+        <input id="endsOn" type="date" formControlName="endsOn" [min]="form.controls.startsOn.value" />
+      </div>
+      @if (error(); as message) {
+        <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+      }
+      <div class="form-actions">
+        <button i18n class="btn btn--primary btn--sm" type="submit" [disabled]="busy()">Save the notice</button>
+        <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  }
+
+  @if (notices.isLoading()) {
+    <ui-loading [rows]="2" />
+  } @else if (notices.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The notices couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    <ul class="list">
+      @for (item of items(); track item.notice.id) {
+        <li>
+          <span class="what">
+            <span lang="it">{{ item.notice.italian }}</span>
+            <span class="muted small" lang="en">{{ item.notice.english }}</span>
+            <span i18n class="muted small">From {{ item.notice.startsOn | date: 'mediumDate' }} to {{ item.notice.endsOn | date: 'mediumDate' }}</span>
+          </span>
+          @if (item.notice.level === 'WARNING') { <span i18n class="badge badge--warning">Important</span> }
+          <span class="badge" [class.badge--success]="item.time === 'NOW'">{{ timeLabel[item.time] }}</span>
+          <span class="actions">
+            <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="open(item.notice)"
+                    i18n-ariaLabel ariaLabel="Change the notice: {{ item.notice.english }}">Change</button>
+            <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="remove(item.notice)"
+                    i18n-ariaLabel ariaLabel="Delete the notice: {{ item.notice.english }}">Delete</button>
+          </span>
+        </li>
+      } @empty {
+        <li><span i18n class="muted">No notices.</span></li>
+      }
+    </ul>
+  }
+</section>

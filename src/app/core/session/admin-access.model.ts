@@ -3,6 +3,7 @@ export type AdminPermission =
   | 'STUDENTS'
   | 'PROFESSORS'
   | 'PREREQUISITES'
+  | 'INSTITUTION'
   | 'ACCOUNT_CREATION'
   | 'ACCOUNTS'
   | 'BLOCKED_IPS'
@@ -35,6 +36,7 @@ export const ADMIN_PANELS: readonly { readonly permission: AdminPermission; read
   { permission: 'STUDENTS', label: $localize`Students`, hint: $localize`List, careers, graduation, removal` },
   { permission: 'PROFESSORS', label: $localize`Professors`, hint: $localize`List, removal and the courses they teach` },
   { permission: 'PREREQUISITES', label: $localize`Prerequisites`, hint: $localize`Which exams come before which others` },
+  { permission: 'INSTITUTION', label: $localize`University profile`, hint: $localize`Name, logo, contacts, colour and notices` },
   { permission: 'ACCOUNT_CREATION', label: $localize`Account creation`, hint: $localize`New professors and students, invitations` },
   { permission: 'ACCOUNTS', label: $localize`Accounts`, hint: $localize`Profiles, locked accounts, passwords` },
   { permission: 'BLOCKED_IPS', label: $localize`Blocked IPs`, hint: $localize`Unblock addresses` },

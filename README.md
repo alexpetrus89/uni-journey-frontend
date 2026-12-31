@@ -5,6 +5,8 @@ The backend lives in `uni-journey-backend`; its README explains how to start the
 
 - **Stack:** standalone components, signals and `rxResource`, zoneless change detection,
   HAL (HATEOAS) client: a button is shown only when the backend sends the link for that action.
+- **University:** name, logo, colour, contacts and notices are read from the backend before the first page
+  (`core/institution`); the palette is made from one colour, with a contrast that WCAG AA accepts.
 - **Quality:** ESLint, Vitest unit tests with coverage thresholds, Playwright end-to-end tests
   with axe accessibility checks (WCAG 2.1 A/AA), npm audit and CodeQL in CI.
 - **Errors:** uncaught errors and failed API calls (5xx, network) are reported to the backend

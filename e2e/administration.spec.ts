@@ -157,4 +157,47 @@ test.describe('administration', () => {
     await holder.getByRole('button', { name: /^Take back the duty of/ }).click();
     await expect(holder).toHaveCount(0);
   });
+
+  test('changes the profile of the university, and everybody sees it', async ({ page, browser }) => {
+    test.setTimeout(60_000);
+    await page.getByRole('link', { name: 'University profile' }).click();
+    await expect(page.getByRole('heading', { name: 'University profile' })).toBeVisible();
+    const phone = page.getByLabel('Phone (optional)');
+    const color = page.getByLabel('Colour', { exact: true });
+    const before = { phone: await phone.inputValue(), color: await color.inputValue() };
+    const text = `Offices closed (${Date.now()})`;
+
+    // the lightest colour that is accepted: everything made from it must still be readable
+    await phone.fill('+39 080 123 4567');
+    await color.fill('#767676');
+    await page.getByRole('button', { name: 'Save the profile' }).click();
+    await expect(page.getByText('Profile saved.')).toBeVisible();
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: '+39 080 123 4567' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'New notice' }).click();
+    await page.getByRole('button', { name: 'Important' }).click();
+    await page.getByLabel('Text in Italian').fill('Uffici chiusi');
+    await page.getByLabel('Text in English').fill(text);
+    await page.getByLabel('Last day (included)').fill('2099-12-31');
+    await page.getByRole('button', { name: 'Save the notice' }).click();
+    await expect(page.getByRole('region', { name: 'Notices from the university' })).toContainText(text);
+    await expectAccessible(page);
+
+    const outside = await browser.newContext({ reducedMotion: 'reduce' }); // the booklet of the home page fades in
+    const visitor = await outside.newPage();
+    await visitor.goto('/home');
+    await expect(visitor.getByRole('region', { name: 'Notices from the university' })).toContainText(text);
+    await expect(visitor.getByRole('contentinfo')).toContainText('+39 080 123 4567');
+    await expectAccessible(visitor);
+    await outside.close();
+
+    // as it was, for the next run
+    await phone.fill(before.phone);
+    await color.fill(before.color);
+    await page.getByRole('button', { name: 'Save the profile' }).click();
+    await expect(page.getByRole('contentinfo')).toContainText(before.phone);
+    await page.getByRole('button', { name: `Delete the notice: ${text}` }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Delete the notice' }).click();
+    await expect(page.getByText(text)).toHaveCount(0);
+  });
 });
