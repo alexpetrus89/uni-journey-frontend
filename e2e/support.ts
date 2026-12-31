@@ -17,6 +17,10 @@ export const EVALUATOR = 'chiara.colombo@unijourney.test';
 /** Second year of a bachelor, no grade waiting (dev seed V1026). Moves for good: at another run they ask to go back, and somebody else evaluates. */
 export const MOVING_STUDENT = 'nadia.greco@unijourney.test';
 export const EVALUATOR_OF_THE_OTHER = 'giulia.ferri@unijourney.test';
+/** Holds a master and can enroll in another that has one of its exams, evaluated by the professor below (dev seed V1027). */
+export const SECOND_MASTER_STUDENT = 'marta.leone@unijourney.test';
+export const SECOND_MASTER = 'INGEGNERIA ELETTRONICA MAGISTRALE';
+export const SECOND_MASTER_EVALUATOR = 'davide.ricci@unijourney.test';
 /** Enrolled in a master with a curriculum: her plan has elective slots (dev seed V1023). */
 export const CURRICULUM_STUDENT = 'sofia.marchetti@unijourney.test';
 /** Looks after the curricula of two bachelors, one of them with a draft (dev seed V1024). */

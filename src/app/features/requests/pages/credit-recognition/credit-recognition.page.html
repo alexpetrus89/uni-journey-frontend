@@ -1,0 +1,49 @@
+<div class="page">
+  @if (resource.isLoading() && !sheet()) {
+    <ui-loading [rows]="8" />
+  } @else if (sheet(); as sheet) {
+    <ui-page-header i18n-backLabel [title]="sheet.file.firstName + ' ' + sheet.file.lastName" back="/user_professor/credit-recognitions" backLabel="Credits already earned"
+                    i18n-description description="Enrolled in {{ sheet.file.degreeCourse | degreeTitle }} on {{ sheet.file.openedAt | date: 'longDate' }}, register {{ sheet.file.register }}">
+      <span class="badge {{ status[sheet.file.status].badge }}">{{ status[sheet.file.status].label }}</span>
+    </ui-page-header>
+
+    @if (sheet.file.evaluation; as evaluation) {
+      <section class="panel"><app-evaluation-answer [evaluation]="evaluation" [forStudent]="false" /></section>
+    }
+
+    @if (canRecognize()) {
+      <section class="panel stack" aria-labelledby="exams-title">
+        <h2 i18n id="exams-title">Exams to recognise</h2>
+        <p i18n class="muted">Choose which exams of the other master count for each course of the new study plan. Those with the same name are already
+          chosen. One exam keeps its grade; from several, the grade is their mean weighted by CFU.</p>
+        <app-exam-matcher [rows]="rows()" [(matches)]="matches" />
+      </section>
+    }
+
+    @if (canReject()) {
+      <section class="panel stack" aria-labelledby="answer-title">
+        <h2 i18n id="answer-title">Your answer</h2>
+        @if (canRecognize()) {
+          <p role="status"><strong i18n>{{ recognizedCfu() }} CFU recognised.</strong></p>
+        } @else {
+          <p i18n class="alert alert--warning">Nothing can be recognised any more: the student's career is over. Close the file with a message.</p>
+        }
+        <div class="field">
+          <label i18n for="note">Message for the student</label>
+          <textarea id="note" rows="4" maxlength="2000" aria-describedby="note-hint" [attr.aria-invalid]="noteMissing()" [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+          <span i18n class="field__hint" id="note-hint">Required to recognise nothing.</span>
+          @if (noteMissing()) { <span i18n class="field__error" role="alert">Write the reasons first.</span> }
+        </div>
+        @if (error(); as e) {
+          <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ e }}</div>
+        }
+        <div class="form-actions">
+          @if (canRecognize()) { <button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="recognize(sheet)">Recognise the credits</button> }
+          <button i18n class="btn btn--danger" type="button" [disabled]="busy()" (click)="reject(sheet)">Recognise nothing</button>
+        </div>
+      </section>
+    }
+  } @else {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="This file couldn't be opened" text="Go back to the list and try again." />
+  }
+</div>

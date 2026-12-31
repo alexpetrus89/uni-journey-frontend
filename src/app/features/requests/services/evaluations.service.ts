@@ -5,7 +5,7 @@ import { map, Observable } from 'rxjs';
 import { API } from '../../../core/config/api-endpoints';
 import { HalClient } from '../../../core/hal/hal-client.service';
 import { embedded, HalCollection, Rels } from '../../../core/hal/hal.model';
-import { EvaluationSheet, Matches, RequestToEvaluate } from '../models/evaluation.model';
+import { EvaluationSheet, Matches, RequestToEvaluate, toRecognitions } from '../models/evaluation.model';
 
 /** The requests to change degree course, for the professor who evaluates those of the destination. */
 @Injectable({ providedIn: 'root' })
@@ -22,8 +22,7 @@ export class EvaluationsService {
   }
 
   accept(sheet: EvaluationSheet, entryYear: number, note: string | null, matches: Matches): Observable<EvaluationSheet> {
-    const recognitions = Object.entries(matches).filter(([, exams]) => exams.length).map(([courseId, examIds]) => ({ courseId, examIds }));
-    return this.hal.follow(sheet, Rels.APPROVE, 'POST', { entryYear, note, recognitions });
+    return this.hal.follow(sheet, Rels.APPROVE, 'POST', { entryYear, note, recognitions: toRecognitions(matches) });
   }
 
   reject(sheet: EvaluationSheet, reasons: string): Observable<EvaluationSheet> {

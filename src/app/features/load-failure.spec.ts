@@ -15,6 +15,8 @@ import { ProfessorAppealsPage } from './professor/pages/appeals/professor-appeal
 import { ProfessorHomePage } from './professor/pages/professor-home/professor-home.page';
 import { StudentHomePage } from './student/pages/home/student-home.page';
 import { CareersPage } from './careers/pages/careers/careers.page';
+import { CreditRecognitionPage } from './requests/pages/credit-recognition/credit-recognition.page';
+import { CreditRecognitionsPage } from './requests/pages/credit-recognitions/credit-recognitions.page';
 import { DegreeChangeFormPage } from './requests/pages/degree-change-form/degree-change-form.page';
 import { EvaluationPage } from './requests/pages/evaluation/evaluation.page';
 import { EvaluationsPage } from './requests/pages/evaluations/evaluations.page';
@@ -66,9 +68,11 @@ describe('pages whose data cannot be loaded', () => {
     ['student home', StudentHomePage, {}, ["Your bookings couldn't be loaded", "Your results couldn't be loaded"]],
     ['study plan', StudyPlanPage, {}, ["Your study plan couldn't be loaded"]],
     ['careers', CareersPage, {}, ["Your careers couldn't be loaded"]],
-    ['my requests', MyRequestsPage, {}, ["Your requests couldn't be loaded"]],
+    ['my requests', MyRequestsPage, {}, ["Your requests couldn't be loaded", "The credits you had already earned couldn't be loaded"]],
     ['requests to evaluate', EvaluationsPage, {}, ["The requests couldn't be loaded"]],
     ['request to evaluate', EvaluationPage, { id: 'r1' }, ["This request couldn't be opened"]],
+    ['credits to evaluate', CreditRecognitionsPage, {}, ["The files couldn't be loaded"]],
+    ['credits of a student', CreditRecognitionPage, { id: 'f1' }, ["This file couldn't be opened"]],
     ['degree change', DegreeChangeFormPage, {}, ["The form couldn't be loaded"]],
     ['outcome detail', OutcomeDetailComponent, { id: '1' }, ["This result couldn't be loaded"]],
     ['professor home', ProfessorHomePage, {}, ["Your sessions couldn't be loaded", "Your courses couldn't be loaded"]],

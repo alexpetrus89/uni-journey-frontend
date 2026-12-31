@@ -3,6 +3,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { Evaluation } from '../models/degree-change.model';
 
+/** What both kinds of file share: the credits already earned have no year to start from and nothing to confirm. */
+type Answer = Pick<Evaluation, 'at' | 'note' | 'recognized'> & Partial<Pick<Evaluation, 'entryYear' | 'confirmBy'>>;
+
 /** What the professor answered: comment, year to start from and recognised exams. */
 @Component({
   selector: 'app-evaluation-answer',
@@ -14,22 +17,22 @@ import { Evaluation } from '../models/degree-change.model';
     @if (evaluation().entryYear; as year) {
       @if (forStudent()) { <p i18n>You start from year {{ year }}.</p> } @else { <p i18n>The student starts from year {{ year }}.</p> }
       @if (evaluation().confirmBy; as day) { <p><strong i18n>To be confirmed by {{ day | date: 'longDate' }}.</strong></p> }
-      @if (evaluation().recognized.length) {
-        <p i18n class="caption">Recognised exams</p>
-        <ul class="list">
-          @for (found of evaluation().recognized; track found.course) {
-            <li>
-              <span class="what">
-                <strong>{{ found.course }}</strong>
-                <span class="muted small"><ng-container i18n>{{ found.cfu }} CFU</ng-container> · <ng-container i18n>from {{ found.exams.join(', ') }}</ng-container></span>
-              </span>
-              <span class="row-end num">{{ found.grade }}@if (found.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}</span>
-            </li>
-          }
-        </ul>
-      } @else {
-        <p i18n class="muted">No exam is recognised.</p>
-      }
+    }
+    @if (evaluation().recognized.length) {
+      <p i18n class="caption">Recognised exams</p>
+      <ul class="list">
+        @for (found of evaluation().recognized; track found.course) {
+          <li>
+            <span class="what">
+              <strong>{{ found.course }}</strong>
+              <span class="muted small"><ng-container i18n>{{ found.cfu }} CFU</ng-container> · <ng-container i18n>from {{ found.exams.join(', ') }}</ng-container></span>
+            </span>
+            <span class="row-end num">{{ found.grade }}@if (found.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}</span>
+          </li>
+        }
+      </ul>
+    } @else if (evaluation().entryYear) {
+      <p i18n class="muted">No exam is recognised.</p>
     }
   `,
   styles: `
@@ -41,7 +44,7 @@ import { Evaluation } from '../models/degree-change.model';
   `,
 })
 export class EvaluationAnswerComponent {
-  readonly evaluation = input.required<Evaluation>();
+  readonly evaluation = input.required<Answer>();
   /** False on the professor's side. */
   readonly forStudent = input(true);
 }

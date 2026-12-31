@@ -56,6 +56,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
         { label: $localize`Exam appeals`, icon: 'fa-calendar-days', link: '/user_professor/appeals' },
         { label: $localize`Curricula`, icon: 'fa-layer-group', link: '/user_professor/curricula', duty: 'CURRICULA' },
         { label: $localize`Changes of degree course`, icon: 'fa-folder-open', link: '/user_professor/degree-changes', duty: 'DEGREE_CHANGES' },
+        { label: $localize`Credits already earned`, icon: 'fa-award', link: '/user_professor/credit-recognitions', duty: 'CREDIT_RECOGNITIONS' },
       ],
     },
     { title: $localize`University`, items: [{ label: $localize`Degree courses`, icon: 'fa-building-columns', link: '/catalog' }] },

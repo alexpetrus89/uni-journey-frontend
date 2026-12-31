@@ -1,0 +1,38 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Credits already earned"
+                  description="Students who enrolled in a second master entrusted to you and have passed some of its exams in another. You decide which ones count." />
+
+  @if (resource.isLoading() && !files()) {
+    <ui-loading [rows]="5" />
+  } @else if (resource.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The files couldn't be loaded" text="Reload the page in a moment." />
+  } @else {
+    @for (section of sections(); track section.id) {
+      <section class="panel" [attr.aria-labelledby]="section.id">
+        <header><h2 [id]="section.id">{{ section.title }}</h2></header>
+        <ul class="list list--wrap">
+          @for (file of section.files; track file.id) {
+            <li>
+              <span class="what">
+                <strong>{{ file.lastName }} {{ file.firstName }}</strong>
+                <span class="muted small">{{ file.degreeCourse | degreeTitle }} · <ng-container i18n>enrolled on {{ file.openedAt | date: 'longDate' }}</ng-container></span>
+              </span>
+              <span class="row-end cluster">
+                @if (file.status === 'OPEN') {
+                  <a i18n class="btn btn--sm btn--primary" [routerLink]="['/user_professor/credit-recognitions', file.id]"
+                     i18n-ariaLabel ariaLabel="Evaluate the credits of {{ file.firstName }} {{ file.lastName }}">Evaluate</a>
+                } @else {
+                  <span class="badge {{ status[file.status].badge }}">{{ status[file.status].label }}</span>
+                  <a i18n class="btn btn--sm" [routerLink]="['/user_professor/credit-recognitions', file.id]"
+                     i18n-ariaLabel ariaLabel="Open the credits of {{ file.firstName }} {{ file.lastName }}">Open</a>
+                }
+              </span>
+            </li>
+          } @empty {
+            <li i18n class="muted">Nobody is waiting for you.</li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</div>

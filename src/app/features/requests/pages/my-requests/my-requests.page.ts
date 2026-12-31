@@ -16,10 +16,15 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AttachmentListComponent } from '../../components/attachment-list.component';
 import { EvaluationAnswerComponent } from '../../components/evaluation-answer.component';
+import { CREDIT_STATUS_TEXT } from '../../models/credit-recognition.model';
 import { DegreeChange, STATUS_TEXT } from '../../models/degree-change.model';
+import { CreditRecognitionsService } from '../../services/credit-recognitions.service';
 import { DegreeChangesService } from '../../services/degree-changes.service';
 
-/** /user_student/requests: every request the student has made, closed ones too, and the way to a new one. */
+/**
+ * /user_student/requests: every request the student has made, closed ones too, and the way to a new one. With them the credits already
+ * earned in another master, whose file opens by itself.
+ */
 @Component({
   selector: 'app-my-requests',
   imports: [DatePipe, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, EvaluationAnswerComponent, DegreeTitlePipe],
@@ -29,6 +34,7 @@ import { DegreeChangesService } from '../../services/degree-changes.service';
 })
 export class MyRequestsPage {
   private readonly service = inject(DegreeChangesService);
+  private readonly creditsService = inject(CreditRecognitionsService);
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
 
@@ -36,7 +42,11 @@ export class MyRequestsPage {
   protected readonly loaded = computed(() => valueOf(this.requests));
   protected readonly canAsk = computed(() => hasLink(this.loaded(), Rels.REQUEST_CHANGE));
 
+  protected readonly credits = rxResource({ stream: () => this.creditsService.mine() });
+  protected readonly creditFiles = computed(() => valueOf(this.credits) ?? []);
+
   protected readonly status = STATUS_TEXT;
+  protected readonly creditStatus = CREDIT_STATUS_TEXT;
   protected readonly busy = signal(false);
   protected readonly error = signal<{ readonly id: string; readonly text: string | null } | null>(null);
 

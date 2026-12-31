@@ -1,0 +1,41 @@
+@for (group of years(); track group.year) {
+  <h3 i18n>Year {{ group.year }}</h3>
+  <ul class="list list--wrap">
+    @for (row of group.rows; track row.course.id) {
+      <li>
+        <span class="what">
+          <strong>{{ row.course.name }}</strong>
+          <span class="muted small"><ng-container i18n>{{ row.course.cfu }} CFU</ng-container>@if (row.course.elective) { · <ng-container i18n>elective, takes an empty place in the plan</ng-container>}</span>
+        </span>
+        <div class="match field">
+          @for (exam of row.chosen; track exam.id) {
+            <span class="chosen">
+              <span>{{ exam.name }} <span class="muted small num"><ng-container i18n>{{ exam.cfu }} CFU</ng-container> · {{ exam.grade }}@if (exam.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}@if (exam.degreeCourse; as from) { · {{ from | degreeTitle }}}</span></span>
+              <button class="btn btn--sm btn--ghost" type="button" i18n-ariaLabel ariaLabel="Remove {{ exam.name }} from {{ row.course.name }}" (click)="remove(row.course, exam)">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </span>
+          }
+          @if (row.chosen.length && row.cfu < row.course.cfu) {
+            <span i18n class="field__error">{{ row.cfu }} of {{ row.course.cfu }} CFU: add another exam or remove this one.</span>
+          }
+          @if (row.sameSubject.length || row.others.length) {
+            <select #exams i18n-ariaLabel ariaLabel="Add an exam for {{ row.course.name }}" (change)="add(row.course, exams)">
+              <option value="">@if (row.chosen.length) {<ng-container i18n>Add another exam</ng-container>} @else {<ng-container i18n>Choose an exam</ng-container>}</option>
+              @if (row.sameSubject.length) {
+                <optgroup i18n-label label="Same subject">
+                  @for (exam of row.sameSubject; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                </optgroup>
+              }
+              @if (row.others.length) {
+                <optgroup i18n-label label="Other exams">
+                  @for (exam of row.others; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                </optgroup>
+              }
+            </select>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}

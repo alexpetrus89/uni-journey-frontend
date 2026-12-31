@@ -14,18 +14,10 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { AttachmentListComponent } from '../../components/attachment-list.component';
 import { EvaluationAnswerComponent } from '../../components/evaluation-answer.component';
+import { ExamMatcherComponent } from '../../components/exam-matcher.component';
 import { STATUS_TEXT } from '../../models/degree-change.model';
-import { EvaluationSheet, Matches, PassedExam, PlanCourse, proposedMatches, suggestedYear } from '../../models/evaluation.model';
+import { EvaluationSheet, Matches, matchProblem, matchRows, proposedMatches, recognizedCfu, suggestedYear } from '../../models/evaluation.model';
 import { EvaluationsService } from '../../services/evaluations.service';
-
-/** A course of the plan with the exams chosen for it and those still free. */
-interface Row {
-  readonly course: PlanCourse;
-  readonly chosen: readonly PassedExam[];
-  readonly cfu: number;
-  readonly sameSubject: readonly PassedExam[];
-  readonly others: readonly PassedExam[];
-}
 
 /**
  * /user_professor/degree-changes/:id: the request, and next to each course of the study plan asked for the exams that count for it.
@@ -33,7 +25,7 @@ interface Row {
  */
 @Component({
   selector: 'app-evaluation',
-  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, EvaluationAnswerComponent, DegreeTitlePipe],
+  imports: [PageHeaderComponent, LoadingComponent, EmptyStateComponent, AttachmentListComponent, EvaluationAnswerComponent, ExamMatcherComponent, DegreeTitlePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './evaluation.page.html',
   styleUrl: './evaluation.page.scss',
@@ -56,24 +48,8 @@ export class EvaluationPage {
     source: this.sheet,
     computation: (sheet) => (sheet ? proposedMatches(sheet) : {}),
   });
-  private readonly rows = computed<readonly Row[]>(() => {
-    const sheet = this.sheet();
-    if (!sheet) return [];
-    const matches = this.matches();
-    const used = new Set(Object.values(matches).flat());
-    const free = sheet.exams.filter((exam) => !used.has(exam.id));
-    return sheet.plan.map((course) => {
-      const chosen = sheet.exams.filter((exam) => matches[course.id]?.includes(exam.id));
-      const isSame = (exam: PassedExam) => exam.subject !== null && exam.subject === course.subject;
-      return { course, chosen, cfu: cfuOf(chosen), sameSubject: free.filter(isSame), others: free.filter((exam) => !isSame(exam)) };
-    });
-  });
-  protected readonly years = computed(() => [...new Set(this.rows().map((row) => row.course.yearOfStudy))]
-    .map((year) => ({ year, rows: this.rows().filter((row) => row.course.yearOfStudy === year) })));
-
-  /** Courses with exams for fewer CFU than their own: the request cannot be accepted like this. */
-  protected readonly short = computed(() => this.rows().filter((row) => row.chosen.length && row.cfu < row.course.cfu));
-  protected readonly recognizedCfu = computed(() => this.rows().filter((row) => row.chosen.length).reduce((sum, row) => sum + row.course.cfu, 0));
+  protected readonly rows = computed(() => { const sheet = this.sheet(); return sheet ? matchRows(sheet, this.matches()) : []; });
+  protected readonly recognizedCfu = computed(() => recognizedCfu(this.rows()));
   protected readonly suggested = computed(() => { const sheet = this.sheet(); return sheet ? suggestedYear(sheet, this.recognizedCfu()) : 1; });
   /** Follows the suggestion until the professor chooses another. */
   protected readonly entryYear = linkedSignal(() => this.suggested());
@@ -84,23 +60,11 @@ export class EvaluationPage {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 
-  protected add(course: PlanCourse, select: HTMLSelectElement): void {
-    const exam = select.value;
-    select.value = '';
-    if (exam) this.matches.update((all) => ({ ...all, [course.id]: [...(all[course.id] ?? []), exam] }));
-  }
-
-  protected remove(course: PlanCourse, exam: PassedExam): void {
-    this.matches.update((all) => ({ ...all, [course.id]: (all[course.id] ?? []).filter((id) => id !== exam.id) }));
-  }
-
   protected async accept(sheet: EvaluationSheet): Promise<void> {
     this.noteMissing.set(false);
-    const short = this.short();
-    if (short.length) {
-      this.error.set($localize`Exams for too few CFU: ${short.map((row) => row.course.name).join(', ')}:courses:.`);
-      return;
-    }
+    const problem = matchProblem(this.rows());
+    this.error.set(problem);
+    if (problem) return;
     const sure = await this.confirm.confirm({
       title: $localize`Accept the request?`,
       message: $localize`${this.recognizedCfu()}:cfu: CFU are recognised and the student starts from year ${this.entryYear()}:year:. The student is notified, and you can no longer change the answer.`,
@@ -138,8 +102,4 @@ export class EvaluationPage {
       },
     });
   }
-}
-
-function cfuOf(exams: readonly PassedExam[]): number {
-  return exams.reduce((sum, exam) => sum + exam.cfu, 0);
 }

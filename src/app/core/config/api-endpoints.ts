@@ -32,6 +32,8 @@ export const API = {
     mine:         `${BASE}/student/degree-changes`,
     destinations: `${BASE}/student/degree-changes/destinations`,
   },
+  /** The files on the credits already earned, opened by enrolling in a second master. */
+  creditRecognitions: `${BASE}/student/credit-recognitions`,
   /** Admin: students; careers of one at `${students}/{id}/careers`. */
   students: `${BASE}/students`,
   auditEvents: `${BASE}/audit-events`,
@@ -73,6 +75,7 @@ export const API = {
     duties: `${BASE}/teaching/duties`,
     curricula: `${BASE}/teaching/curricula`,
     degreeChanges: `${BASE}/teaching/degree-changes`,
+    creditRecognitions: `${BASE}/teaching/credit-recognitions`,
   },
   admin: {
     students:   `${BASE}/students`,
