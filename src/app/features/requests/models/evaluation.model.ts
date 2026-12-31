@@ -7,6 +7,7 @@ export interface RequestToEvaluate extends DegreeChange {
   readonly lastName: string;
 }
 
+/** An exam passed in another career, or a module of an integrated one: each with its CFU and its grade. */
 export interface PassedExam {
   readonly id: string;
   readonly name: string;
@@ -26,7 +27,7 @@ export interface PlanCourse {
   readonly subject: string | null;
   readonly cfu: number;
   readonly yearOfStudy: number;
-  /** Ids of the exams the backend proposes: same name, CFU enough. */
+  /** Ids of the exams the backend proposes: same name or a part of it, CFU enough. An exam can be there for several courses. */
   readonly proposed: readonly string[];
   /** One the student could choose for a place still empty in the plan. */
   readonly elective?: boolean;
@@ -51,24 +52,48 @@ export interface ExamsAndPlan {
   readonly plan: readonly PlanCourse[];
 }
 
-/** A course of the plan with the exams chosen for it and those still free. */
+/** An exam with CFU that count for nothing yet. */
+export interface FreeExam extends PassedExam {
+  readonly left: number;
+}
+
+/** A course of the plan with the exams chosen for it and those it can still take. */
 export interface MatchRow {
   readonly course: PlanCourse;
   readonly chosen: readonly PassedExam[];
   readonly cfu: number;
-  readonly sameSubject: readonly PassedExam[];
-  readonly others: readonly PassedExam[];
+  readonly sameSubject: readonly FreeExam[];
+  readonly others: readonly FreeExam[];
 }
 
 export function proposedMatches(sheet: ExamsAndPlan): Matches {
   return Object.fromEntries(sheet.plan.filter((course) => course.proposed.length).map((course) => [course.id, course.proposed]));
 }
 
+/**
+ * The exams with CFU left. As in the backend, an exam that is the only one of a course gives it the CFU of the course and keeps the others;
+ * together with other exams it is used up.
+ */
+export function freeExams(sheet: ExamsAndPlan, matches: Matches): readonly FreeExam[] {
+  return sheet.exams.map((exam) => {
+    const courses = coursesOf(exam, sheet, matches);
+    const usedUp = courses.some((course) => matches[course.id].length > 1);
+    return { ...exam, left: usedUp ? 0 : exam.cfu - courses.reduce((sum, course) => sum + course.cfu, 0) };
+  }).filter((exam) => exam.left > 0);
+}
+
+function coursesOf(exam: PassedExam, sheet: ExamsAndPlan, matches: Matches): readonly PlanCourse[] {
+  return sheet.plan.filter((course) => matches[course.id]?.includes(exam.id));
+}
+
 export function matchRows(sheet: ExamsAndPlan, matches: Matches): readonly MatchRow[] {
-  const used = new Set(Object.values(matches).flat());
-  const free = sheet.exams.filter((exam) => !used.has(exam.id));
+  const allFree = freeExams(sheet, matches);
   return sheet.plan.map((course) => {
     const chosen = sheet.exams.filter((exam) => matches[course.id]?.includes(exam.id));
+    // an exam that counts for several courses is the only one of each
+    const isShared = chosen.some((exam) => coursesOf(exam, sheet, matches).length > 1);
+    const free = isShared ? [] : allFree.filter((exam) => !chosen.some((other) => other.id === exam.id)
+      && (exam.left === exam.cfu || (!chosen.length && exam.left >= course.cfu)));
     const isSame = (exam: PassedExam) => exam.subject !== null && exam.subject === course.subject;
     return {
       course, chosen, cfu: chosen.reduce((sum, exam) => sum + exam.cfu, 0),

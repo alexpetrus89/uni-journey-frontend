@@ -16,7 +16,7 @@ import { AttachmentListComponent } from '../../components/attachment-list.compon
 import { EvaluationAnswerComponent } from '../../components/evaluation-answer.component';
 import { ExamMatcherComponent } from '../../components/exam-matcher.component';
 import { STATUS_TEXT } from '../../models/degree-change.model';
-import { EvaluationSheet, Matches, matchProblem, matchRows, proposedMatches, recognizedCfu, suggestedYear } from '../../models/evaluation.model';
+import { EvaluationSheet, freeExams, Matches, matchProblem, matchRows, proposedMatches, recognizedCfu, suggestedYear } from '../../models/evaluation.model';
 import { EvaluationsService } from '../../services/evaluations.service';
 
 /**
@@ -49,6 +49,7 @@ export class EvaluationPage {
     computation: (sheet) => (sheet ? proposedMatches(sheet) : {}),
   });
   protected readonly rows = computed(() => { const sheet = this.sheet(); return sheet ? matchRows(sheet, this.matches()) : []; });
+  protected readonly free = computed(() => { const sheet = this.sheet(); return sheet ? freeExams(sheet, this.matches()) : []; });
   protected readonly recognizedCfu = computed(() => recognizedCfu(this.rows()));
   protected readonly suggested = computed(() => { const sheet = this.sheet(); return sheet ? suggestedYear(sheet, this.recognizedCfu()) : 1; });
   /** Follows the suggestion until the professor chooses another. */

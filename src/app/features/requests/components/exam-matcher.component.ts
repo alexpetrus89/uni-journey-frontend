@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 
 import { DegreeTitlePipe } from '../../../shared/pipes/degree.pipe';
-import { Matches, MatchRow, PassedExam, PlanCourse } from '../models/evaluation.model';
+import { FreeExam, Matches, MatchRow, PassedExam, PlanCourse } from '../models/evaluation.model';
 
-/** Next to each course of a study plan, the exams that count for it: chosen by the professor, each exam once. */
+/** Next to each course of a study plan, the exams that count for it, chosen by the professor; below, those with CFU still to use. */
 @Component({
   selector: 'app-exam-matcher',
   imports: [DegreeTitlePipe],
@@ -14,6 +14,8 @@ import { Matches, MatchRow, PassedExam, PlanCourse } from '../models/evaluation.
 export class ExamMatcherComponent {
   /** From `matchRows`, which the page needs too. */
   readonly rows = input.required<readonly MatchRow[]>();
+  /** From `freeExams`. */
+  readonly free = input.required<readonly FreeExam[]>();
   readonly matches = model.required<Matches>();
 
   protected readonly years = computed(() => [...new Set(this.rows().map((row) => row.course.yearOfStudy))].sort((a, b) => a - b)

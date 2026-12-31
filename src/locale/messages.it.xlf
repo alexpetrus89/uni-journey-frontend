@@ -11930,6 +11930,44 @@
         <target>Scegli quali esami valgono per ogni insegnamento del nuovo piano di studi. Quelli con lo stesso nome sono già scelti. Un esame solo conserva il suo voto; da più esami il voto è la media pesata sui CFU.</target>
       </segment>
     </unit>
+    <unit id="3151735755438609336">
+      <notes>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:1,3</note>
+      </notes>
+      <segment>
+        <source>The modules of an integrated exam count one by one, each with its grade. An exam can count for several courses, as long as it has CFU for all of them.</source>
+        <target>I moduli di un esame integrato valgono uno per uno, ciascuno con il suo voto. Un esame può valere per più insegnamenti, finché ha CFU per tutti.</target>
+      </segment>
+    </unit>
+    <unit id="4477272649138687344">
+      <notes>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:15</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ row.course.cfu }}"/> of its <ph id="1" equiv="INTERPOLATION_1" disp="{{ exam.cfu }}"/> CFU</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ row.course.cfu }}"/> dei suoi <ph id="1" equiv="INTERPOLATION_1" disp="{{ exam.cfu }}"/> CFU</target>
+      </segment>
+    </unit>
+    <unit id="1614373542639407996">
+      <notes>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:29</note>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:34</note>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:48</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ exam.name }}"/> (<ph id="1" equiv="INTERPOLATION_1" disp="{{ exam.left }}"/> of <ph id="2" equiv="INTERPOLATION_2" disp="{{ exam.cfu }}"/> CFU left)</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ exam.name }}"/> (<ph id="1" equiv="INTERPOLATION_1" disp="{{ exam.left }}"/> CFU liberi su <ph id="2" equiv="INTERPOLATION_2" disp="{{ exam.cfu }}"/>)</target>
+      </segment>
+    </unit>
+    <unit id="7380368351587629263">
+      <notes>
+        <note category="location">src/app/features/requests/components/exam-matcher.component.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Exams with CFU still to use</source>
+        <target>Esami con CFU ancora da usare</target>
+      </segment>
+    </unit>
     <unit id="8247763940557336107">
       <notes>
         <note category="location">src/app/features/requests/pages/evaluation/evaluation.page.html:46</note>

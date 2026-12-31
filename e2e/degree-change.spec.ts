@@ -125,6 +125,8 @@ test('a student confirms an accepted request and starts a new career', async ({ 
   await signIn(professor, /gestionale/i.test(destination) ? EVALUATOR_OF_THE_OTHER : EVALUATOR);
   await professor.goto('/user_professor/degree-changes');
   await professor.getByRole('link', { name: 'Evaluate the request of Nadia Greco' }).click();
+  // an integrated exam is there with its modules, both chosen for the course with its name
+  await expect(professor.getByRole('button', { name: /^Remove fisica generale \(modulo [AB]\) from fisica generale$/ })).toHaveCount(2);
   await professor.getByRole('button', { name: 'Accept the request' }).click();
   await professor.getByRole('dialog').getByRole('button', { name: 'Accept the request' }).click();
   await expect(professor.getByText('The student starts from year')).toBeVisible();

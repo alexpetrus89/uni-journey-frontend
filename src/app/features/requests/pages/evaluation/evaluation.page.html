@@ -30,7 +30,7 @@
         <h2 i18n id="exams-title">Exams to recognise</h2>
         <p i18n class="muted">Choose which exams count for each course of the new study plan. Those with the same name are already chosen. One exam keeps its
           grade; from several, the grade is their mean weighted by CFU.</p>
-        <app-exam-matcher [rows]="rows()" [(matches)]="matches" />
+        <app-exam-matcher [rows]="rows()" [free]="free()" [(matches)]="matches" />
       </section>
     }
 

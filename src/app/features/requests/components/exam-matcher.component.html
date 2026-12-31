@@ -1,3 +1,5 @@
+<p i18n class="muted">The modules of an integrated exam count one by one, each with its grade. An exam can count for several courses, as long as it has CFU
+  for all of them.</p>
 @for (group of years(); track group.year) {
   <h3 i18n>Year {{ group.year }}</h3>
   <ul class="list list--wrap">
@@ -10,7 +12,7 @@
         <div class="match field">
           @for (exam of row.chosen; track exam.id) {
             <span class="chosen">
-              <span>{{ exam.name }} <span class="muted small num"><ng-container i18n>{{ exam.cfu }} CFU</ng-container> · {{ exam.grade }}@if (exam.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}@if (exam.degreeCourse; as from) { · {{ from | degreeTitle }}}</span></span>
+              <span>{{ exam.name }} <span class="muted small num">@if (row.chosen.length === 1 && exam.cfu > row.course.cfu) {<ng-container i18n>{{ row.course.cfu }} of its {{ exam.cfu }} CFU</ng-container>} @else {<ng-container i18n>{{ exam.cfu }} CFU</ng-container>} · {{ exam.grade }}@if (exam.honors) {&ngsp;<ng-container i18n>with honours</ng-container>}@if (exam.degreeCourse; as from) { · {{ from | degreeTitle }}}</span></span>
               <button class="btn btn--sm btn--ghost" type="button" i18n-ariaLabel ariaLabel="Remove {{ exam.name }} from {{ row.course.name }}" (click)="remove(row.course, exam)">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
               </button>
@@ -24,18 +26,26 @@
               <option value="">@if (row.chosen.length) {<ng-container i18n>Add another exam</ng-container>} @else {<ng-container i18n>Choose an exam</ng-container>}</option>
               @if (row.sameSubject.length) {
                 <optgroup i18n-label label="Same subject">
-                  @for (exam of row.sameSubject; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                  @for (exam of row.sameSubject; track exam.id) { <option [value]="exam.id">@if (exam.left < exam.cfu) {<ng-container i18n>{{ exam.name }} ({{ exam.left }} of {{ exam.cfu }} CFU left)</ng-container>} @else {<ng-container i18n>{{ exam.name }} ({{ exam.cfu }} CFU)</ng-container>}</option> }
                 </optgroup>
               }
               @if (row.others.length) {
                 <optgroup i18n-label label="Other exams">
-                  @for (exam of row.others; track exam.id) { <option i18n [value]="exam.id">{{ exam.name }} ({{ exam.cfu }} CFU)</option> }
+                  @for (exam of row.others; track exam.id) { <option [value]="exam.id">@if (exam.left < exam.cfu) {<ng-container i18n>{{ exam.name }} ({{ exam.left }} of {{ exam.cfu }} CFU left)</ng-container>} @else {<ng-container i18n>{{ exam.name }} ({{ exam.cfu }} CFU)</ng-container>}</option> }
                 </optgroup>
               }
             </select>
           }
         </div>
       </li>
+    }
+  </ul>
+}
+@if (free().length) {
+  <h3 i18n id="free-exams">Exams with CFU still to use</h3>
+  <ul class="free muted" aria-labelledby="free-exams">
+    @for (exam of free(); track exam.id) {
+      <li>@if (exam.left < exam.cfu) {<ng-container i18n>{{ exam.name }} ({{ exam.left }} of {{ exam.cfu }} CFU left)</ng-container>} @else {<ng-container i18n>{{ exam.name }} ({{ exam.cfu }} CFU)</ng-container>}</li>
     }
   </ul>
 }
