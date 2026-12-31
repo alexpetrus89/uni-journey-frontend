@@ -25,7 +25,7 @@ test('a student asks to change degree course, with a file, and withdraws the req
   await expectAccessible(page);
 
   await page.getByRole('link', { name: 'Ask to change degree course' }).click();
-  await page.getByRole('combobox', { name: 'Degree course' }).selectOption({ index: 1 });
+  await chooseDestination(page);
   await page.getByRole('radio').first().check();
   await page.getByLabel('Notes (optional)').fill('I would like to keep the exams of the first year.');
   await expectAccessible(page);
@@ -61,18 +61,25 @@ test('a student asks to change degree course, with a file, and withdraws the req
   await expect(page.getByRole('article').first().getByText('Withdrawn', { exact: true })).toBeVisible();
 });
 
-/** To the first degree course the student may ask for, whose name it returns. */
+/** The degree courses whose requests the two professors of these tests evaluate, and which have curricula: never the student's own. */
+async function chooseDestination(page: Page): Promise<string> {
+  const destination = page.getByRole('combobox', { name: 'Degree course' });
+  const option = destination.locator('option').filter({ hasText: /^\s*Ingegneria (gestionale|informatica)/ }).first();
+  const name = ((await option.textContent()) ?? '').trim();
+  await destination.selectOption({ label: name });
+  return name;
+}
+
+/** Submits a request, and returns the name of the degree course it asks for. */
 async function submitRequest(page: Page): Promise<string> {
   await page.getByRole('link', { name: 'Ask to change degree course' }).click();
-  const destination = page.getByRole('combobox', { name: 'Degree course' });
-  await destination.selectOption({ index: 1 });
+  const name = await chooseDestination(page);
   await page.getByRole('radio').first().check();
   await page.getByLabel('Reasons').fill('My interests have changed.');
-  const name = (await destination.locator('option').nth(1).textContent()) ?? '';
   await page.getByRole('button', { name: 'Submit the request' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Submit the request' }).click();
   await expect(page.getByRole('article').first().getByText('Submitted', { exact: true })).toBeVisible();
-  return name.trim();
+  return name;
 }
 
 test('a professor accepts a request, and the student reads which exams are recognised', async ({ page, browser }) => {
@@ -117,7 +124,7 @@ test('a student confirms an accepted request and starts a new career', async ({ 
   const professor = await context.newPage();
   await signIn(professor, /gestionale/i.test(destination) ? EVALUATOR_OF_THE_OTHER : EVALUATOR);
   await professor.goto('/user_professor/degree-changes');
-  await professor.getByRole('link', { name: 'Evaluate the request of Dave Gahan' }).click();
+  await professor.getByRole('link', { name: 'Evaluate the request of Nadia Greco' }).click();
   await professor.getByRole('button', { name: 'Accept the request' }).click();
   await professor.getByRole('dialog').getByRole('button', { name: 'Accept the request' }).click();
   await expect(professor.getByText('The student starts from year')).toBeVisible();
@@ -135,4 +142,6 @@ test('a student confirms an accepted request and starts a new career', async ({ 
   await page.goto('/user_student/careers');
   await expect(page.getByRole('heading', { name: destination })).toBeVisible();
   await expect(page.getByText('by a change of degree course').first()).toBeVisible();
+  await page.getByRole('link', { name: 'Booklet', exact: true }).click();
+  await expect(page.getByText(/^Recognised from/).first()).toBeVisible();
 });
