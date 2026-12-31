@@ -81,6 +81,21 @@ describe('EvaluationPage', () => {
     expect(page.textContent).not.toContain('Your answer');
   });
 
+  it('lets an exam count for several courses while it has CFU for them, and shows what is left', async () => {
+    const plan = [course('c1', 'analisi 1', 'MATEMATICA', 6, 1, ['e1']), course('c2', 'analisi 2', 'MATEMATICA', 6, 1), course('c3', 'statistica', 'MATEMATICA', 6, 2)];
+    const { page, press, pick } = await render({ ...SHEET, plan });
+    const free = () => [...page.querySelectorAll('.free li')].map((item) => item.textContent.trim());
+    expect(page.textContent).toContain('6 of its 12 CFU');
+    expect(free()).toEqual(['analisi (6 of 12 CFU left)', 'elettrotecnica (6 CFU)', 'fisica (6 CFU)']);
+
+    await pick('analisi 2', 'e1');
+    expect(free()).toEqual(['elettrotecnica (6 CFU)', 'fisica (6 CFU)']);
+    expect(page.querySelector('select[aria-label="Add an exam for statistica"]')!.textContent).not.toContain('analisi');
+    expect(page.querySelector('select[aria-label="Add an exam for analisi 1"]'), 'a shared exam is the only one').toBeNull();
+    await press('Accept the request');
+    expect(service.accept).toHaveBeenCalledWith(expect.anything(), 1, null, { c1: ['e1'], c2: ['e1'] });
+  });
+
   it('takes a proposed exam away, which another course can then use', async () => {
     const { page, press } = await render();
     await press('Remove analisi from analisi');

@@ -16,7 +16,7 @@ import { PageHeaderComponent } from '../../../../shared/ui/page-header.component
 import { EvaluationAnswerComponent } from '../../components/evaluation-answer.component';
 import { ExamMatcherComponent } from '../../components/exam-matcher.component';
 import { CREDIT_STATUS_TEXT, CreditSheet } from '../../models/credit-recognition.model';
-import { Matches, matchProblem, matchRows, proposedMatches, recognizedCfu } from '../../models/evaluation.model';
+import { freeExams, Matches, matchProblem, matchRows, proposedMatches, recognizedCfu } from '../../models/evaluation.model';
 import { CreditRecognitionsService } from '../../services/credit-recognitions.service';
 
 /**
@@ -49,6 +49,7 @@ export class CreditRecognitionPage {
     computation: (sheet) => (sheet ? proposedMatches(sheet) : {}),
   });
   protected readonly rows = computed(() => { const sheet = this.sheet(); return sheet ? matchRows(sheet, this.matches()) : []; });
+  protected readonly free = computed(() => { const sheet = this.sheet(); return sheet ? freeExams(sheet, this.matches()) : []; });
   protected readonly recognizedCfu = computed(() => recognizedCfu(this.rows()));
 
   protected readonly note = signal('');
