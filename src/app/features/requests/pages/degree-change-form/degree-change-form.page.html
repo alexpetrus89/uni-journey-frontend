@@ -17,7 +17,7 @@
     </ui-empty-state>
   } @else if (choices().length === 0) {
     <ui-empty-state i18n-title i18n-text icon="fa-building-columns" title="No degree course to move to"
-                    text="No other degree course of your level accepts requests at the moment." />
+                    text="No other degree course of your level accepts requests at the moment, apart from those you already hold a degree in." />
   } @else {
     <form class="stack" [formGroup]="form" (ngSubmit)="submit()" novalidate i18n-aria-label aria-label="Request to change degree course">
       <section class="panel stack" aria-labelledby="destination-title">
@@ -27,10 +27,11 @@
         }
         <div class="field">
           <label i18n for="destinationId">Degree course</label>
-          <select id="destinationId" formControlName="destinationId">
+          <select id="destinationId" formControlName="destinationId" aria-describedby="destination-hint">
             <option i18n value="">Choose a degree course</option>
             @for (choice of choices(); track choice.id) { <option [value]="choice.id">{{ choice.name | degreeTitle }}</option> }
           </select>
+          <span i18n class="field__hint" id="destination-hint">The degree courses of your level where a professor evaluates the requests, without those you already hold a degree in.</span>
           @if (form.controls.destinationId.touched && form.controls.destinationId.invalid) { <span i18n class="field__error">Required.</span> }
         </div>
         <app-curriculum-choice [degreeCourse]="destination()" [control]="form.controls.curriculum" [missing]="form.controls.curriculum.touched" />
