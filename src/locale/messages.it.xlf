@@ -11455,15 +11455,6 @@
         <target>Nessun corso di laurea in cui passare</target>
       </segment>
     </unit>
-    <unit id="5003914662298723272">
-      <notes>
-        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:20,21</note>
-      </notes>
-      <segment>
-        <source>No other degree course of your level accepts requests at the moment.</source>
-        <target>Al momento nessun altro corso di laurea del tuo livello accetta domande.</target>
-      </segment>
-    </unit>
     <unit id="4741434787802921318">
       <notes>
         <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:22,23</note>
@@ -12662,6 +12653,24 @@
       <segment>
         <source>If it has exams you have already passed in another master, a professor evaluates which ones count: you will read the answer in My requests.</source>
         <target>Se prevede esami che hai già superato in un'altra magistrale, un docente valuta quali contano: leggerai la risposta in Le mie pratiche.</target>
+      </segment>
+    </unit>
+    <unit id="216097878694842024">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>No other degree course of your level accepts requests at the moment, apart from those you already hold a degree in.</source>
+        <target>Al momento nessun altro corso di laurea del tuo livello accetta domande, a parte quelli in cui hai già la laurea.</target>
+      </segment>
+    </unit>
+    <unit id="3840838254060357269">
+      <notes>
+        <note category="location">src/app/features/requests/pages/degree-change-form/degree-change-form.page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>The degree courses of your level where a professor evaluates the requests, without those you already hold a degree in.</source>
+        <target>I corsi di laurea del tuo livello in cui un docente valuta le domande, esclusi quelli in cui hai già la laurea.</target>
       </segment>
     </unit>
   </file>
