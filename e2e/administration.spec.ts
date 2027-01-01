@@ -200,4 +200,26 @@ test.describe('administration', () => {
     await page.getByRole('alertdialog').getByRole('button', { name: 'Delete the notice' }).click();
     await expect(page.getByText(text)).toHaveCount(0);
   });
+
+  test('writes a regulation for a year to come, and gives it up', async ({ page }) => {
+    await page.getByRole('link', { name: 'Regulations' }).click();
+    await expect(page.getByRole('region', { name: 'From 2000/2001' })).toContainText('In force');
+
+    await page.getByRole('button', { name: 'New regulation' }).click();
+    const year = Number(await page.getByLabel('Valid from the academic year that begins in').inputValue());
+    await page.getByLabel("Most exams in a bachelor's degree").fill('21');
+    await page.getByRole('button', { name: 'Save the regulation' }).click();
+    await expect(page.getByRole('alert')).toContainText('outside their limits');
+    await expectAccessible(page);
+
+    await page.getByLabel("Most exams in a bachelor's degree").fill('18');
+    await page.getByRole('button', { name: 'Save the regulation' }).click();
+    const next = page.getByRole('region', { name: `From ${year}/${year + 1}` });
+    await expect(next).toContainText('To come');
+    await expectAccessible(page);
+
+    await next.getByRole('button', { name: /^Delete the regulation/ }).click();
+    await page.getByRole('alertdialog').getByRole('button', { name: 'Delete the regulation' }).click();
+    await expect(next).toHaveCount(0);
+  });
 });

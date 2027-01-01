@@ -52,7 +52,7 @@
     @if (inProgress().length > 0) {
       <section i18n-aria-label class="partials" aria-label="Integrated courses in progress">
         <h2 i18n>Integrated courses in progress</h2>
-        <p i18n class="muted">An integrated course is recorded when you pass all its modules within the same academic year.</p>
+        <p i18n class="muted">An integrated course is recorded when you pass all its modules while each of them still counts.</p>
         <ul>
           @for (partial of inProgress(); track partial.courseId) {
             <li class="partial" [class.partial--lapsed]="partial.lapsed">

@@ -1,0 +1,94 @@
+<div class="page page--narrow">
+  <ui-page-header i18n-title i18n-description title="Regulations" description="The rules of the university, each set valid from an academic year on. Students already enrolled keep those of their own year; the calendar of the lectures is the same for everybody." />
+
+  @if (regulations.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The regulations couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (!regulations.hasValue()) {
+    <ui-loading [rows]="8" />
+  } @else {
+    @if (editing(); as edited) {
+      <section class="panel" aria-labelledby="form-title">
+        <form class="form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+          @if (edited === 'new') {
+            <h2 i18n class="field--wide" id="form-title">New regulation</h2>
+          } @else {
+            <h2 i18n class="field--wide" id="form-title">Regulation from {{ edited.academicYear }}</h2>
+          }
+          <div class="field field--wide">
+            <label i18n for="firstYear">Valid from the academic year that begins in</label>
+            <input id="firstYear" type="number" formControlName="firstYear" aria-describedby="year-hint" />
+            <span i18n class="field__hint" id="year-hint">It must still begin. It holds until the next regulation.</span>
+          </div>
+
+          <h3 i18n class="field--wide">Last days of the lectures</h3>
+          <div class="field" role="group" aria-labelledby="first-label">
+            <span i18n class="field__label" id="first-label">First semester</span>
+            <span class="days">
+              <input type="number" min="1" max="31" formControlName="firstDay" i18n-aria-label aria-label="Day, first semester" />
+              <select formControlName="firstMonth" i18n-aria-label aria-label="Month, first semester">
+                @for (month of months; track month.value) { <option [ngValue]="month.value">{{ month.name }}</option> }
+              </select>
+            </span>
+          </div>
+          <div class="field" role="group" aria-labelledby="second-label">
+            <span i18n class="field__label" id="second-label">Second semester</span>
+            <span class="days">
+              <input type="number" min="1" max="31" formControlName="secondDay" i18n-aria-label aria-label="Day, second semester" />
+              <select formControlName="secondMonth" i18n-aria-label aria-label="Month, second semester">
+                @for (month of months; track month.value) { <option [ngValue]="month.value">{{ month.name }}</option> }
+              </select>
+            </span>
+          </div>
+
+          <h3 i18n class="field--wide">Curricula and careers</h3>
+          @for (rule of rules; track rule.field) {
+            <div class="field">
+              <label [for]="rule.field">{{ rule.label }}</label>
+              <input type="number" [id]="rule.field" [formControlName]="rule.field" [min]="rule.min" [max]="rule.max" [attr.aria-describedby]="rule.field + '-hint'" />
+              <span i18n [class]="invalid(form.controls[rule.field]) ? 'field__error' : 'field__hint'" [id]="rule.field + '-hint'">From {{ rule.min }} to {{ rule.max }}</span>
+            </div>
+          }
+          <label class="check field--wide">
+            <input type="checkbox" formControlName="internshipRequired" />
+            <span i18n>Every curriculum has an internship</span>
+          </label>
+
+          @if (error(); as message) {
+            <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+          }
+          <div class="form-actions">
+            <button i18n class="btn btn--primary" type="submit" [disabled]="busy()">Save the regulation</button>
+            <button i18n class="btn btn--ghost" type="button" [disabled]="busy()" (click)="close()">Cancel</button>
+          </div>
+        </form>
+      </section>
+    } @else if (canAdd()) {
+      <p><button i18n class="btn btn--primary" type="button" [disabled]="busy()" (click)="open('new')">New regulation</button></p>
+    }
+
+    @for (item of items(); track item.firstYear) {
+      <section class="panel" [attr.aria-labelledby]="'from-' + item.firstYear">
+        <header class="spread">
+          <h2 i18n [id]="'from-' + item.firstYear">From {{ item.academicYear }}</h2>
+          <span class="badge" [class.badge--success]="item.state === 'IN_FORCE'">{{ stateLabel[item.state] }}</span>
+        </header>
+        <dl class="rules">
+          <div><dt i18n>Lectures of the first semester, last day</dt><dd>{{ day(item.firstSemesterEnd) }}</dd></div>
+          <div><dt i18n>Lectures of the second semester, last day</dt><dd>{{ day(item.secondSemesterEnd) }}</dd></div>
+          @for (rule of rules; track rule.field) {
+            <div><dt>{{ rule.label }}</dt><dd>{{ item[rule.field] }}</dd></div>
+          }
+          <div><dt i18n>Internship in every curriculum</dt><dd>@if (item.internshipRequired) { <ng-container i18n>Yes</ng-container> } @else { <ng-container i18n>No</ng-container> }</dd></div>
+        </dl>
+        @if (item._links?.['edit']) {
+          <div class="form-actions">
+            <button i18n class="btn btn--sm" type="button" [disabled]="busy()" (click)="open(item)"
+                    i18n-ariaLabel ariaLabel="Change the regulation from {{ item.academicYear }}">Change</button>
+            <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="remove(item)"
+                    i18n-ariaLabel ariaLabel="Delete the regulation from {{ item.academicYear }}">Delete</button>
+          </div>
+        }
+      </section>
+    }
+  }
+</div>
