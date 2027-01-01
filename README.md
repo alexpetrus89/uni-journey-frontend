@@ -7,6 +7,7 @@ The backend lives in `uni-journey-backend`; its README explains how to start the
   HAL (HATEOAS) client: a button is shown only when the backend sends the link for that action.
 - **University:** name, logo, colour, contacts and notices are read from the backend before the first page
   (`core/institution`); the palette is made from one colour, with a contrast that WCAG AA accepts.
+  Its rules (limits, thresholds, calendar) come from the backend too, and an administrator writes those of the years to come.
 - **Quality:** ESLint, Vitest unit tests with coverage thresholds, Playwright end-to-end tests
   with axe accessibility checks (WCAG 2.1 A/AA), npm audit and CodeQL in CI.
 - **Errors:** uncaught errors and failed API calls (5xx, network) are reported to the backend

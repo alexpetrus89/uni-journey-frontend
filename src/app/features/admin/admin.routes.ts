@@ -60,6 +60,12 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`University profile`,
   },
   {
+    path: 'regulations',
+    canActivate: [adminPermissionGuard('REGULATIONS')],
+    loadComponent: () => import('./pages/regulations/regulations.page').then(m => m.RegulationsPage),
+    title: $localize`Regulations`,
+  },
+  {
     path: 'message-broker',
     canActivate: [adminPermissionGuard('MESSAGE_BROKER')],
     loadComponent: () => import('./pages/message-broker/message-broker.page').then(m => m.MessageBrokerPage),

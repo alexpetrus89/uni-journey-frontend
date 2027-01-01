@@ -4301,15 +4301,6 @@
         <target>Esami integrati in corso</target>
       </segment>
     </unit>
-    <unit id="3085862771775277128">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:21,22</note>
-      </notes>
-      <segment>
-        <source>An integrated course is recorded when you pass all its modules within the same academic year.</source>
-        <target>Un esame integrato viene verbalizzato quando superi tutti i suoi moduli nello stesso anno accademico.</target>
-      </segment>
-    </unit>
     <unit id="2150575425498505005">
       <notes>
         <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:34</note>
@@ -4404,15 +4395,6 @@
       <segment>
         <source>Grade <ph id="0" equiv="INTERPOLATION" disp="{{ outcome.grade }}"/>, the pass mark is 18</source>
         <target>Voto <ph id="0" equiv="INTERPOLATION" disp="{{ outcome.grade }}"/>, la sufficienza è 18</target>
-      </segment>
-    </unit>
-    <unit id="105706210568663519">
-      <notes>
-        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:23,24</note>
-      </notes>
-      <segment>
-        <source>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module within the same academic year (by 31 August). Refuse it to take the module again.</source>
-        <target>Questo è un modulo di un esame integrato. Accetta il voto per conservarlo: l'esame viene verbalizzato nel libretto quando hai superato tutti i moduli nello stesso anno accademico (entro il 31 agosto). Rifiutalo per sostenere di nuovo il modulo.</target>
       </segment>
     </unit>
     <unit id="4750928429858636734">
@@ -13351,6 +13333,470 @@
       <segment>
         <source>notice</source>
         <target>avviso</target>
+      </segment>
+    </unit>
+    <unit id="1724666052690698102">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:66</note>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:2</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:81</note>
+      </notes>
+      <segment>
+        <source>Regulations</source>
+        <target>Regolamenti</target>
+      </segment>
+    </unit>
+    <unit id="932826164916978207">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:41</note>
+      </notes>
+      <segment>
+        <source>Limits, thresholds and calendar, from an academic year on</source>
+        <target>Limiti, soglie e calendario, a partire da un anno accademico</target>
+      </segment>
+    </unit>
+    <unit id="6214027812639227963">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
+      </notes>
+      <segment>
+        <source>Add regulation</source>
+        <target>Aggiungi regolamento</target>
+      </segment>
+    </unit>
+    <unit id="477786575613196649">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:52</note>
+      </notes>
+      <segment>
+        <source>Change regulation</source>
+        <target>Modifica regolamento</target>
+      </segment>
+    </unit>
+    <unit id="5991987366367920518">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:56</note>
+      </notes>
+      <segment>
+        <source>Delete regulation</source>
+        <target>Elimina regolamento</target>
+      </segment>
+    </unit>
+    <unit id="6845125191179722485">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:103</note>
+      </notes>
+      <segment>
+        <source>regulation</source>
+        <target>regolamento</target>
+      </segment>
+    </unit>
+    <unit id="2813064493132023964">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>The rules of the university, each set valid from an academic year on. Students already enrolled keep those of their own year; the calendar of the lectures is the same for everybody.</source>
+        <target>Le regole dell'ateneo, valide ciascuna a partire da un anno accademico. Chi è già iscritto mantiene quelle del proprio anno; il calendario delle lezioni è uguale per tutti.</target>
+      </segment>
+    </unit>
+    <unit id="8667724012631638814">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:5</note>
+      </notes>
+      <segment>
+        <source>The regulations couldn&apos;t be loaded</source>
+        <target>I regolamenti non possono essere caricati</target>
+      </segment>
+    </unit>
+    <unit id="168522994053285390">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:13,14</note>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:66</note>
+      </notes>
+      <segment>
+        <source>New regulation</source>
+        <target>Nuovo regolamento</target>
+      </segment>
+    </unit>
+    <unit id="7968043942068887465">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:15,16</note>
+      </notes>
+      <segment>
+        <source>Regulation from <ph id="0" equiv="INTERPOLATION" disp="{{ edited.academicYear }}"/></source>
+        <target>Regolamento dal <ph id="0" equiv="INTERPOLATION" disp="{{ edited.academicYear }}"/></target>
+      </segment>
+    </unit>
+    <unit id="1589528686184787416">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Valid from the academic year that begins in</source>
+        <target>Valido dall'anno accademico che inizia nel</target>
+      </segment>
+    </unit>
+    <unit id="7327352638814258512">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:20,21</note>
+      </notes>
+      <segment>
+        <source>It must still begin. It holds until the next regulation.</source>
+        <target>Deve ancora iniziare. Vale fino al regolamento successivo.</target>
+      </segment>
+    </unit>
+    <unit id="888304467212554125">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:23,24</note>
+      </notes>
+      <segment>
+        <source>Last days of the lectures</source>
+        <target>Ultimi giorni di lezione</target>
+      </segment>
+    </unit>
+    <unit id="5900338282859923930">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:25,26</note>
+      </notes>
+      <segment>
+        <source>First semester</source>
+        <target>Primo semestre</target>
+      </segment>
+    </unit>
+    <unit id="4964510519796215163">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:27,28</note>
+      </notes>
+      <segment>
+        <source>Day, first semester</source>
+        <target>Giorno, primo semestre</target>
+      </segment>
+    </unit>
+    <unit id="5631173080359794444">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:28,29</note>
+      </notes>
+      <segment>
+        <source>Month, first semester</source>
+        <target>Mese, primo semestre</target>
+      </segment>
+    </unit>
+    <unit id="6078184913127213279">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>Second semester</source>
+        <target>Secondo semestre</target>
+      </segment>
+    </unit>
+    <unit id="279246155414400918">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:36,37</note>
+      </notes>
+      <segment>
+        <source>Day, second semester</source>
+        <target>Giorno, secondo semestre</target>
+      </segment>
+    </unit>
+    <unit id="4768819725414401143">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:37,38</note>
+      </notes>
+      <segment>
+        <source>Month, second semester</source>
+        <target>Mese, secondo semestre</target>
+      </segment>
+    </unit>
+    <unit id="2012366977468170728">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:43,44</note>
+      </notes>
+      <segment>
+        <source>Curricula and careers</source>
+        <target>Curricula e carriere</target>
+      </segment>
+    </unit>
+    <unit id="4251381231312377521">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:53,54</note>
+      </notes>
+      <segment>
+        <source>Every curriculum has an internship</source>
+        <target>Ogni curriculum prevede un tirocinio</target>
+      </segment>
+    </unit>
+    <unit id="435170058369028614">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>Save the regulation</source>
+        <target>Salva il regolamento</target>
+      </segment>
+    </unit>
+    <unit id="7920454040515046293">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:72,73</note>
+      </notes>
+      <segment>
+        <source>From <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></source>
+        <target>Dal <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></target>
+      </segment>
+    </unit>
+    <unit id="5029390438953164513">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:76</note>
+      </notes>
+      <segment>
+        <source>Lectures of the first semester, last day</source>
+        <target>Lezioni del primo semestre, ultimo giorno</target>
+      </segment>
+    </unit>
+    <unit id="3481490323336879036">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:77</note>
+      </notes>
+      <segment>
+        <source>Lectures of the second semester, last day</source>
+        <target>Lezioni del secondo semestre, ultimo giorno</target>
+      </segment>
+    </unit>
+    <unit id="7039734825184447166">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:81</note>
+      </notes>
+      <segment>
+        <source>Internship in every curriculum</source>
+        <target>Tirocinio in ogni curriculum</target>
+      </segment>
+    </unit>
+    <unit id="2807800733729323332">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:81</note>
+      </notes>
+      <segment>
+        <source>Yes</source>
+        <target>Sì</target>
+      </segment>
+    </unit>
+    <unit id="3542042671420335679">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:81</note>
+      </notes>
+      <segment>
+        <source>No</source>
+        <target>No</target>
+      </segment>
+    </unit>
+    <unit id="5099349964608272116">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:86</note>
+      </notes>
+      <segment>
+        <source>Change the regulation from <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></source>
+        <target>Modifica il regolamento dal <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></target>
+      </segment>
+    </unit>
+    <unit id="1097270809495521275">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.html:88</note>
+      </notes>
+      <segment>
+        <source>Delete the regulation from <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></source>
+        <target>Elimina il regolamento dal <ph id="0" equiv="INTERPOLATION" disp="{{ item.academicYear }}"/></target>
+      </segment>
+    </unit>
+    <unit id="4058771758677847631">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:29</note>
+      </notes>
+      <segment>
+        <source>Most exams in a bachelor&apos;s degree</source>
+        <target>Massimo di esami in una triennale</target>
+      </segment>
+    </unit>
+    <unit id="8939261612681923746">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:30</note>
+      </notes>
+      <segment>
+        <source>Most exams in a master&apos;s degree</source>
+        <target>Massimo di esami in una magistrale</target>
+      </segment>
+    </unit>
+    <unit id="8279492385895224463">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:31</note>
+      </notes>
+      <segment>
+        <source>Least free-choice CFU in a bachelor&apos;s degree</source>
+        <target>Minimo di CFU a scelta in una triennale</target>
+      </segment>
+    </unit>
+    <unit id="2040636315869968200">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:32</note>
+      </notes>
+      <segment>
+        <source>Least free-choice CFU in a master&apos;s degree</source>
+        <target>Minimo di CFU a scelta in una magistrale</target>
+      </segment>
+    </unit>
+    <unit id="2644529281409469573">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:33</note>
+      </notes>
+      <segment>
+        <source>How far from 60 the CFU of a year may be</source>
+        <target>Scostamento ammesso dai 60 CFU di un anno</target>
+      </segment>
+    </unit>
+    <unit id="3571531070103756993">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:34</note>
+      </notes>
+      <segment>
+        <source>Academic years in which a passed module counts</source>
+        <target>Anni accademici in cui vale un modulo superato</target>
+      </segment>
+    </unit>
+    <unit id="1429488463079980454">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:35</note>
+      </notes>
+      <segment>
+        <source>Recognised CFU for the second year, when changing degree course</source>
+        <target>CFU riconosciuti per il secondo anno, nel cambio di corso</target>
+      </segment>
+    </unit>
+    <unit id="3906983481314672115">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:36</note>
+      </notes>
+      <segment>
+        <source>Recognised CFU for the third year, when changing degree course</source>
+        <target>CFU riconosciuti per il terzo anno, nel cambio di corso</target>
+      </segment>
+    </unit>
+    <unit id="4829269483835317423">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:68</note>
+      </notes>
+      <segment>
+        <source>In force</source>
+        <target>In vigore</target>
+      </segment>
+    </unit>
+    <unit id="8374358620159565609">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:68</note>
+      </notes>
+      <segment>
+        <source>Past</source>
+        <target>Passato</target>
+      </segment>
+    </unit>
+    <unit id="6330876475832666153">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:127</note>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:163</note>
+      </notes>
+      <segment>
+        <source>Some values are missing, or outside their limits.</source>
+        <target>Alcuni valori mancano o sono fuori dai limiti.</target>
+      </segment>
+    </unit>
+    <unit id="1401033232657705393">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:131</note>
+      </notes>
+      <segment>
+        <source>The third year must ask for more CFU than the second.</source>
+        <target>Il terzo anno deve chiedere più CFU del secondo.</target>
+      </segment>
+    </unit>
+    <unit id="3198062411264538582">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:136</note>
+      </notes>
+      <segment>
+        <source>Regulation saved.</source>
+        <target>Regolamento salvato.</target>
+      </segment>
+    </unit>
+    <unit id="6376951159499495224">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:141</note>
+      </notes>
+      <segment>
+        <source>Delete the regulation from <ph id="0" equiv="PH" disp="regulation.academicYear"/>?</source>
+        <target>Eliminare il regolamento dal <ph id="0" equiv="PH" disp="regulation.academicYear"/>?</target>
+      </segment>
+    </unit>
+    <unit id="5994354506914358041">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:142</note>
+      </notes>
+      <segment>
+        <source>The one before it goes on being valid.</source>
+        <target>Continua a valere quello precedente.</target>
+      </segment>
+    </unit>
+    <unit id="3921672973831017275">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:143</note>
+      </notes>
+      <segment>
+        <source>Delete the regulation</source>
+        <target>Elimina il regolamento</target>
+      </segment>
+    </unit>
+    <unit id="4548808302466927686">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:146</note>
+      </notes>
+      <segment>
+        <source>Regulation deleted.</source>
+        <target>Regolamento eliminato.</target>
+      </segment>
+    </unit>
+    <unit id="2989596523983746197">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:161</note>
+      </notes>
+      <segment>
+        <source>The regulations could not be changed.</source>
+        <target>I regolamenti non possono essere modificati.</target>
+      </segment>
+    </unit>
+    <unit id="913629614798833932">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:162</note>
+      </notes>
+      <segment>
+        <source>That academic year has already begun, or has a regulation already.</source>
+        <target>Quell'anno accademico è già iniziato o ha già un regolamento.</target>
+      </segment>
+    </unit>
+    <unit id="7765244592150956314">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/booklet/booklet.component.html:55,56</note>
+      </notes>
+      <segment>
+        <source>An integrated course is recorded when you pass all its modules while each of them still counts.</source>
+        <target>Un corso integrato viene registrato quando superi tutti i suoi moduli mentre ciascuno è ancora valido.</target>
+      </segment>
+    </unit>
+    <unit id="7393990771944650981">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/outcome-detail/outcome-detail.component.html:32,33</note>
+      </notes>
+      <segment>
+        <source>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module in time (the booklet shows by when). Refuse it to take the module again.</source>
+        <target>Questo è un modulo di un corso integrato. Accetta il voto per conservarlo: il corso viene registrato nel libretto quando hai superato tutti i moduli in tempo (il libretto indica entro quando). Rifiutalo per ripetere il modulo.</target>
       </segment>
     </unit>
   </file>

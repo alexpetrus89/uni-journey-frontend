@@ -79,6 +79,7 @@ export const Rels = {
   CHANGE_LOGO: 'change-logo',       // PUT, the body is the image (admin)
   REMOVE_LOGO: 'remove-logo',       // DELETE (admin, only when there is one)
   ADD_NOTICE: 'add-notice',         // POST (admin)
+  ADD_REGULATION: 'add-regulation', // POST (admin)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

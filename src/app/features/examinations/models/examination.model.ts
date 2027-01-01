@@ -25,7 +25,7 @@ export interface Examination extends HalResource {
 
 /**
  * An integrated course in progress: some modules passed, the others still to pass by
- * `validUntil` (31 August of the academic year of the passed modules). Once `lapsed`, the passed
+ * `validUntil` (the end of the last academic year in which the passed modules all count). Once `lapsed`, the passed
  * modules no longer count and must be taken again.
  */
 export interface PartialExam extends HalResource {
