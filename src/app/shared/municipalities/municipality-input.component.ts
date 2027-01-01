@@ -2,10 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 
+import { isItaly } from '../postcode';
 import { MunicipalitiesService, Municipality, MunicipalityIndex } from './municipalities.service';
-
-/** The country select holds ISO codes; older accounts may hold a name. */
-const ITALY = ['IT', 'ITALIA', 'ITALY'];
 
 /**
  * City field with suggestions (WAI-ARIA combobox with list autocomplete). Choosing an Italian
@@ -160,7 +158,7 @@ export class MunicipalityInputComponent implements OnInit {
   }
 
   private inItaly(): boolean {
-    return ITALY.includes(this.country().value.toUpperCase());
+    return isItaly(this.country().value);
   }
 }
 

@@ -1,6 +1,11 @@
 <div class="page">
   <ui-page-header i18n-title i18n-description title="Book an exam" description="Exam sessions for the courses in your study plan." />
 
+  @if (toVerify()) {
+    <p class="alert alert--warning"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+      <span i18n>You can book once the administration has verified the bachelor's degree you declared. <a routerLink="/user_student/careers">See how it stands</a></span></p>
+  }
+
   @if (appeals.isLoading()) {
     <ui-loading [rows]="6" />
   } @else if (appeals.error()) {
@@ -26,7 +31,7 @@
                           [attr.aria-describedby]="'appeal-' + appeal.id">
                     @if (busyId() === appeal.id) {<ng-container i18n>Booking…</ng-container>} @else {<ng-container i18n>Book</ng-container>}
                   </button>
-                } @else {
+                } @else if (!toVerify()) {
                   <span i18n class="badge">Bookings closed</span>
                 }
               </span>

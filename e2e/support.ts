@@ -23,6 +23,8 @@ export const SECOND_MASTER = 'INGEGNERIA ELETTRONICA MAGISTRALE';
 export const SECOND_MASTER_EVALUATOR = 'davide.ricci@unijourney.test';
 /** Enrolled in a master with a curriculum: her plan has elective slots (dev seed V1023). */
 export const CURRICULUM_STUDENT = 'sofia.marchetti@unijourney.test';
+/** Entered a master with a passport and a bachelor of another university, still to verify (dev seed V1029). */
+export const CONDITIONAL_STUDENT = 'sanne.devries@unijourney.test';
 /** Looks after the curricula of two bachelors, one of them with a draft (dev seed V1024). */
 export const CURRICULA_PROFESSOR = 'marco.esposito@unijourney.test';
 

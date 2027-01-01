@@ -48,6 +48,8 @@ const MESSAGES: Record<ErrorCode, string> = {
   PREREQUISITES_MISSING: $localize`You must pass the prerequisites of this exam first.`,
   PREREQUISITE_NOT_ALLOWED: $localize`This course can't come first: it is taught later, or it already needs this one and neither exam could ever be taken.`,
   EXAM_NOT_OPEN: $localize`You can sit this exam only after the lectures of its semester.`,
+  EXTERNAL_DEGREE_REQUIRED: $localize`A master needs a bachelor's degree: tell us which one you hold.`,
+  EXTERNAL_DEGREE_NOT_VERIFIED: $localize`The administration still has to verify the degree you declared.`,
   CURRICULUM_NOT_READY: $localize`The curriculum does not respect every rule yet.`,
   CURRICULUM_NAME_TAKEN: $localize`This degree course already has a curriculum or a draft with this name.`,
   LAST_CURRICULUM: $localize`At least one curriculum must stay available.`,

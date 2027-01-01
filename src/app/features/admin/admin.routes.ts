@@ -36,6 +36,12 @@ export const ADMIN_ROUTES: Routes = [
     title: $localize`New staff account`,
   },
   {
+    path: 'external-degrees',
+    canActivate: [adminPermissionGuard('STUDENTS')],
+    loadComponent: () => import('./pages/external-degrees/external-degrees.page').then(m => m.ExternalDegreesPage),
+    title: $localize`Degrees of other universities`,
+  },
+  {
     path: 'locked-accounts',
     canActivate: [adminPermissionGuard('ACCOUNTS')],
     loadComponent: () => import('./pages/locked-accounts/locked-accounts.page').then(m => m.LockedAccountsPage),

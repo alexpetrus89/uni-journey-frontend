@@ -14,6 +14,8 @@ export function degreeLevel(graduationClass: string | null | undefined): string 
       return $localize`Bachelor degree`;
     case 'MASTER':
       return $localize`Master degree`;
+    case 'SINGLE_CYCLE':
+      return $localize`Single-cycle master degree`;
     default:
       return graduationClass ?? '';
   }

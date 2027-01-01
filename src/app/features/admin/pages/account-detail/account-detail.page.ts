@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { hasLink } from '../../../../core/hal/hal.model';
@@ -25,6 +25,9 @@ import {
 import { AccountsService } from '../../services/accounts.service';
 import { StudentCareersComponent } from './student-careers.component';
 import { localErrorMessage } from '../../../../core/models/error/error-messages';
+import { ExternalDegreeFieldsComponent } from '../../../../shared/external-degree/external-degree-fields.component';
+import { askFor, asksForDegree, externalDegreeForm, externalDegreeOf } from '../../../../shared/external-degree/external-degree.model';
+import { PersonalIdLabelPipe, PersonalIdNumberPipe } from '../../../../shared/identity/personal-id';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { DegreeLevelPipe, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
@@ -44,7 +47,7 @@ const SECURITY_MESSAGES: Partial<Record<ApiError['code'], string>> = {
  */
 @Component({
   selector: 'app-account-detail',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, StudentCareersComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent, ExternalDegreeFieldsComponent, PersonalIdLabelPipe, PersonalIdNumberPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-detail.page.html',
   styles: `
@@ -85,7 +88,18 @@ export class AccountDetailPage {
     degreeCourseName: ['', Validators.required],
     ordering: ['ORD270', Validators.required],
     curriculum: [''],
+    externalDegree: externalDegreeForm(inject(NonNullableFormBuilder)),
   });
+  /** A master was chosen: the account may hold a bachelor of this university, or one of another. */
+  protected readonly asksForDegree = signal(false);
+
+  constructor() {
+    this.studentForm.controls.degreeCourseName.valueChanges.pipe(takeUntilDestroyed()).subscribe((name) => {
+      const needed = asksForDegree(this.sortedDegreeCourses().find((course) => course.name === name)?.graduationClass);
+      this.asksForDegree.set(needed);
+      askFor(this.studentForm.controls.externalDegree, needed);
+    });
+  }
 
   // --- sign-in security ---------------------------------------------------------------------
 
@@ -165,7 +179,8 @@ export class AccountDetailPage {
     }
     const v = this.studentForm.getRawValue();
     this.run(
-      this.accounts.addProfile(account, 'STUDENT', { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase(), curriculum: v.curriculum || null }),
+      this.accounts.addProfile(account, 'STUDENT', { degreeCourseName: v.degreeCourseName, ordering: v.ordering.trim().toUpperCase(), curriculum: v.curriculum || null,
+        externalDegree: externalDegreeOf(this.studentForm.controls.externalDegree) }),
       $localize`Student profile added.`,
       () => {
         this.addingStudent.set(false);

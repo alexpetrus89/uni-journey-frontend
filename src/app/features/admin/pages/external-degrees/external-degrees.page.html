@@ -1,0 +1,54 @@
+<div class="page">
+  <ui-page-header i18n-title i18n-description title="Degrees of other universities" description="Students who enrolled in a master with a bachelor's degree taken elsewhere book exams only once you have verified it." />
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+  }
+
+  @if (degrees.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The degrees couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (current(); as page) {
+    <div class="panel">
+      <p i18n class="muted small">Ask an Italian public university to confirm the degree: you cannot ask the student for its certificate. For a foreign degree, the student brings the statement of its value.</p>
+      <ul class="list list--wrap">
+        @for (degree of page.items; track degree.studentId) {
+          <li>
+            <span class="tile" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+            <span class="what">
+              <strong [id]="'degree-' + degree.studentId">{{ degree.firstName }} {{ degree.lastName }}</strong>
+              <span>{{ degree.title }}</span>
+              <span class="muted small">{{ degree.university }} ({{ degree.country }}) · {{ degree.awardedOn | date: 'longDate' }}@if (degree.grade) { · <ng-container i18n>grade {{ degree.grade }}</ng-container> }</span>
+              <span class="muted small">{{ degree.username }}</span>
+              @if (degree.reasons) { <span i18n class="small">Rejected because: {{ degree.reasons }}</span> }
+            </span>
+            <span class="row-end">
+              <span [class]="status[degree.status].badge">{{ status[degree.status].label }}</span>
+              @if (canDecide(degree) && rejecting() !== degree.studentId) {
+                <button i18n class="btn btn--primary btn--sm" type="button" [disabled]="busy()" (click)="verify(degree)" [attr.aria-describedby]="'degree-' + degree.studentId">Verified</button>
+                <button i18n class="btn btn--sm" type="button" [disabled]="busy()" (click)="openRejection(degree)" [attr.aria-describedby]="'degree-' + degree.studentId">Reject</button>
+              }
+            </span>
+            @if (rejecting() === degree.studentId) {
+              <div class="stack rejection">
+                <div class="field">
+                  <label i18n for="reasons">Reasons, for the student</label>
+                  <textarea id="reasons" rows="3" maxlength="1000" [value]="reasons()" (input)="reasons.set($any($event.target).value)" [attr.aria-invalid]="reasonsMissing()"></textarea>
+                  @if (reasonsMissing()) { <span i18n class="field__error" role="alert">Write the reasons first.</span> }
+                </div>
+                <div class="cluster">
+                  <button i18n class="btn btn--danger btn--sm" type="button" [disabled]="busy()" (click)="reject(degree)">Reject the degree</button>
+                  <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="rejecting.set(null)">Cancel</button>
+                </div>
+              </div>
+            }
+          </li>
+        } @empty {
+          <li><ui-empty-state i18n-title title="No student has declared a degree" /></li>
+        }
+      </ul>
+    </div>
+    <ui-pager [page]="page.page" [links]="page.links" (navigate)="goTo($event)" />
+  } @else {
+    <ui-loading [rows]="6" />
+  }
+</div>

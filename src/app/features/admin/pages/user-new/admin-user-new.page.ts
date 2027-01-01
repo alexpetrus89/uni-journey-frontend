@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, input, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,6 +7,9 @@ import { ApiError } from '../../../../core/models/error/api-error.model';
 import { ADMIN_PANELS, AdminPermission } from '../../../../core/session/admin-access.model';
 import { AdminAccessStore } from '../../../../core/session/admin-access.store';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { PersonalIdFieldsComponent } from '../../../../shared/identity/personal-id-fields.component';
+import { personalIdForm, personalIdOf } from '../../../../shared/identity/personal-id';
+import { checkPostcode, postcodeMessage } from '../../../../shared/postcode';
 import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
@@ -17,7 +20,7 @@ type StaffRole = 'PROFESSOR' | 'ADMIN';
 
 @Component({
   selector: 'app-admin-user-new',
-  imports: [ReactiveFormsModule, PageHeaderComponent, MunicipalityInputComponent],
+  imports: [ReactiveFormsModule, PageHeaderComponent, MunicipalityInputComponent, PersonalIdFieldsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './admin-user-new.page.html',
 })
@@ -37,12 +40,12 @@ export class AdminUserNewPage implements OnInit {
     firstName: ['', [Validators.required, Validators.minLength(2)]],
     lastName: ['', [Validators.required, Validators.minLength(2)]],
     dob: ['', Validators.required],
-    taxCode: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9]{16}$/)]],
+    identity: personalIdForm(inject(NonNullableFormBuilder)),
     phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
     street: ['', Validators.required],
     city: ['', Validators.required],
     country: [this.countriesService.getBrowserRegion() ?? '', Validators.required],
-    zip: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
+    zip: [''],
   });
 
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
@@ -59,6 +62,10 @@ export class AdminUserNewPage implements OnInit {
   protected readonly saving = signal(false);
   protected readonly serverErrors = signal<Record<string, string>>({});
   protected readonly error = signal<string | null>(null);
+
+  constructor() {
+    checkPostcode(this.form.controls.zip, this.form.controls.country, inject(DestroyRef));
+  }
 
   ngOnInit(): void {
     const allowed: StaffRole[] = [
@@ -77,10 +84,11 @@ export class AdminUserNewPage implements OnInit {
     this.permissions.set(next);
   }
 
-  protected invalid(name: keyof typeof this.form.controls): string | null {
+  protected invalid(name: Exclude<keyof typeof this.form.controls, 'identity'>): string | null {
     const server = this.serverErrors()[name];
     if (server) return server;
     const c = this.form.controls[name];
+    if (c.touched && c.hasError('postcode')) return postcodeMessage(this.form.controls.country.value);
     return c.touched && c.invalid ? MESSAGES[name] ?? $localize`Required.` : null;
   }
 
@@ -91,10 +99,10 @@ export class AdminUserNewPage implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
-    const value = this.form.getRawValue();
+    const { identity, ...value } = this.form.getRawValue();
     this.saving.set(true);
     const permissions = value.role === 'ADMIN' ? this.panels.map((p) => p.permission).filter((p) => this.permissions().has(p)) : undefined;
-    this.users.registerStaff({ ...value, taxCode: value.taxCode.toUpperCase(), permissions }).subscribe({
+    this.users.registerStaff({ ...value, zip: value.zip.trim(), taxCode: personalIdOf(identity), permissions }).subscribe({
       next: (res) => {
         this.toast.success($localize`${res.username} created (${res.referenceCode}). We sent them the link to choose the password.`);
         void this.router.navigate(['/user_admin/users', value.role === 'ADMIN' ? 'admins' : 'professors']);
@@ -112,7 +120,5 @@ const MESSAGES: Partial<Record<string, string>> = {
   username: $localize`Enter a valid e-mail address.`,
   firstName: $localize`At least 2 characters.`,
   lastName: $localize`At least 2 characters.`,
-  taxCode: $localize`16 letters or digits.`,
   phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
-  zip: $localize`The postcode has 5 digits.`,
 };

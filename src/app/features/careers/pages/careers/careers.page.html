@@ -48,6 +48,8 @@
       <ui-empty-state i18n-title i18n-text icon="fa-user-graduate" title="No careers yet" text="Your enrollment appears here." />
     }
 
+    <app-external-degree-panel />
+
     @if (canEnroll()) {
       <section class="panel stack enroll" aria-labelledby="enroll-title">
         @if (hasMaster()) {
