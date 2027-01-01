@@ -83,6 +83,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
     {
       title: $localize`System`,
       items: [
+        { label: $localize`University profile`, icon: 'fa-landmark', link: '/user_admin/institution', requires: 'INSTITUTION' },
         { label: $localize`Blocked IPs`, icon: 'fa-shield-halved', link: '/user_admin/blocked-ips', requires: 'BLOCKED_IPS' },
         { label: $localize`Monitoring`, icon: 'fa-chart-line', link: '/user_admin/monitoring', requires: 'MONITORING' },
         { label: $localize`Message broker`, icon: 'fa-tower-broadcast', link: '/user_admin/message-broker', requires: 'MESSAGE_BROKER' },

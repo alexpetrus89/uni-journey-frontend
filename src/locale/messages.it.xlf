@@ -504,26 +504,6 @@
         <target>Da <ph id="0" equiv="PH" disp="policy.minLength"/> a <ph id="1" equiv="PH_1" disp="policy.maxLength"/> caratteri</target>
       </segment>
     </unit>
-    <unit id="8842961993937567054">
-      <notes>
-        <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
-      </notes>
-      <segment>
-        <source><ph id="0" equiv="PH" disp="page"/> · Uni Journey</source>
-        <target><ph id="0" equiv="PH" disp="page"/> · Uni Journey</target>
-      </segment>
-    </unit>
-    <unit id="6431999562173160490">
-      <notes>
-        <note category="location">src/app/core/routing/app-title.strategy.ts:12</note>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:92,93</note>
-        <note category="location">src/app/layout/brand/brand.component.ts:16,17</note>
-      </notes>
-      <segment>
-        <source>Uni Journey</source>
-        <target>Uni Journey</target>
-      </segment>
-    </unit>
     <unit id="8893390761160292681">
       <notes>
         <note category="location">src/app/features/account/account.routes.ts:7</note>
@@ -6852,15 +6832,6 @@
         <target>Chiudi il menu</target>
       </segment>
     </unit>
-    <unit id="2062146125214947029">
-      <notes>
-        <note category="location">src/app/layout/app-shell/app-shell.component.html:93,94</note>
-      </notes>
-      <segment>
-        <source>info@universityapp.com</source>
-        <target>info@universityapp.com</target>
-      </segment>
-    </unit>
     <unit id="1536087519743707362">
       <notes>
         <note category="location">src/app/layout/app-shell/app-shell.component.html:106</note>
@@ -6972,15 +6943,6 @@
       <segment>
         <source>You&apos;re up to date.</source>
         <target>Sei aggiornato.</target>
-      </segment>
-    </unit>
-    <unit id="2995678239127533116">
-      <notes>
-        <note category="location">src/app/layout/brand/brand.component.ts:10,11</note>
-      </notes>
-      <segment>
-        <source>Uni Journey, home</source>
-        <target>Uni Journey, home</target>
       </segment>
     </unit>
     <unit id="8829540234129394429">
@@ -12709,6 +12671,686 @@
       <segment>
         <source>The degree courses of your level where a professor evaluates the requests, without those you already hold a degree in.</source>
         <target>I corsi di laurea del tuo livello in cui un docente valuta le domande, esclusi quelli in cui hai già la laurea.</target>
+      </segment>
+    </unit>
+    <unit id="4538029861896374130">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+        <note category="location">src/app/features/admin/admin.routes.ts:60</note>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:2</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:86</note>
+      </notes>
+      <segment>
+        <source>University profile</source>
+        <target>Profilo dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="8401196145845396562">
+      <notes>
+        <note category="location">src/app/core/session/admin-access.model.ts:39</note>
+      </notes>
+      <segment>
+        <source>Name, logo, contacts, colour and notices</source>
+        <target>Nome, logo, contatti, colore e avvisi</target>
+      </segment>
+    </unit>
+    <unit id="3579415310958964039">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Who the university is: pages, e-mails and certificates show what you write here.</source>
+        <target>I dati dell'ateneo: pagine, e-mail e certificati mostrano ciò che scrivi qui.</target>
+      </segment>
+    </unit>
+    <unit id="6443501240145934209">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:5</note>
+      </notes>
+      <segment>
+        <source>The profile couldn&apos;t be loaded</source>
+        <target>Il profilo non può essere caricato</target>
+      </segment>
+    </unit>
+    <unit id="4550958265168690830">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:10,11</note>
+      </notes>
+      <segment>
+        <source>Logo</source>
+        <target>Logo</target>
+      </segment>
+    </unit>
+    <unit id="7326320849237064944">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Logo of the university</source>
+        <target>Logo dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="1921806776628404091">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:15,16</note>
+      </notes>
+      <segment>
+        <source>No logo: the pages show the booklet of Uni Journey.</source>
+        <target>Nessun logo: le pagine mostrano il libretto di Uni Journey.</target>
+      </segment>
+    </unit>
+    <unit id="1552051735985076182">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:18,19</note>
+      </notes>
+      <segment>
+        <source>Remove the logo</source>
+        <target>Togli il logo</target>
+      </segment>
+    </unit>
+    <unit id="5473461566637852926">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Choose an image</source>
+        <target>Scegli un'immagine</target>
+      </segment>
+    </unit>
+    <unit id="6614592343665220542">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:24,25</note>
+      </notes>
+      <segment>
+        <source>PNG or JPG, up to 256 KB and 1024 pixels wide and high. It is shown on white and is changed at once.</source>
+        <target>PNG o JPG, al massimo 256 KB e 1024 pixel per lato. Compare su sfondo bianco e cambia subito.</target>
+      </segment>
+    </unit>
+    <unit id="8607086534839236430">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:33,34</note>
+      </notes>
+      <segment>
+        <source>Name and appearance</source>
+        <target>Nome e aspetto</target>
+      </segment>
+    </unit>
+    <unit id="8301535046747035390">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:35,36</note>
+      </notes>
+      <segment>
+        <source>Full name</source>
+        <target>Nome completo</target>
+      </segment>
+    </unit>
+    <unit id="7900130847518696406">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:40,41</note>
+      </notes>
+      <segment>
+        <source>Name in English (optional)</source>
+        <target>Nome in inglese (facoltativo)</target>
+      </segment>
+    </unit>
+    <unit id="1863479621756800900">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:42,43</note>
+      </notes>
+      <segment>
+        <source>Without it, the full name is used.</source>
+        <target>Se manca, si usa il nome completo.</target>
+      </segment>
+    </unit>
+    <unit id="2729682662981362859">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:45,46</note>
+      </notes>
+      <segment>
+        <source>Short name</source>
+        <target>Nome breve</target>
+      </segment>
+    </unit>
+    <unit id="7995339921998410822">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:47,48</note>
+      </notes>
+      <segment>
+        <source>At the top of the pages and as the sender of the e-mails.</source>
+        <target>In cima alle pagine e come mittente delle e-mail.</target>
+      </segment>
+    </unit>
+    <unit id="8621747926428260404">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:51,52</note>
+      </notes>
+      <segment>
+        <source>Colour</source>
+        <target>Colore</target>
+      </segment>
+    </unit>
+    <unit id="3477386498489519260">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:53,54</note>
+      </notes>
+      <segment>
+        <source>Buttons, links and headings. The lighter and darker shades are made from it.</source>
+        <target>Pulsanti, collegamenti e titoli. Le tonalità più chiare e più scure si ricavano da questo.</target>
+      </segment>
+    </unit>
+    <unit id="1299791958868549112">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:54,55</note>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:145</note>
+      </notes>
+      <segment>
+        <source>Too light: white text on this colour could not be read. Choose a darker one.</source>
+        <target>Troppo chiaro: il testo bianco su questo colore non si leggerebbe. Scegline uno più scuro.</target>
+      </segment>
+    </unit>
+    <unit id="8527761954313449564">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:57,58</note>
+      </notes>
+      <segment>
+        <source>Language of the e-mails</source>
+        <target>Lingua delle e-mail</target>
+      </segment>
+    </unit>
+    <unit id="2935232983274991580">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:59,60</note>
+      </notes>
+      <segment>
+        <source>Italian</source>
+        <target>Italiano</target>
+      </segment>
+    </unit>
+    <unit id="5866254605255506989">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>English</source>
+        <target>Inglese</target>
+      </segment>
+    </unit>
+    <unit id="4244909159986750105">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:62,63</note>
+      </notes>
+      <segment>
+        <source>Notifications too. Those already sent stay as they are.</source>
+        <target>Vale anche per le notifiche. Quelle già inviate restano come sono.</target>
+      </segment>
+    </unit>
+    <unit id="5945986349492910662">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:65,66</note>
+      </notes>
+      <segment>
+        <source>Contacts</source>
+        <target>Contatti</target>
+      </segment>
+    </unit>
+    <unit id="2041939447608272512">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:67,68</note>
+      </notes>
+      <segment>
+        <source>Address (optional)</source>
+        <target>Indirizzo (facoltativo)</target>
+      </segment>
+    </unit>
+    <unit id="2589579612069639210">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:71,72</note>
+      </notes>
+      <segment>
+        <source>Phone (optional)</source>
+        <target>Telefono (facoltativo)</target>
+      </segment>
+    </unit>
+    <unit id="5134234653722096581">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:76,77</note>
+      </notes>
+      <segment>
+        <source>E-mail of the secretariat (optional)</source>
+        <target>E-mail della segreteria (facoltativa)</target>
+      </segment>
+    </unit>
+    <unit id="8527681455206241026">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:81,82</note>
+      </notes>
+      <segment>
+        <source>Website (optional)</source>
+        <target>Sito web (facoltativo)</target>
+      </segment>
+    </unit>
+    <unit id="4621520469044572752">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.html:90,91</note>
+      </notes>
+      <segment>
+        <source>Save the profile</source>
+        <target>Salva il profilo</target>
+      </segment>
+    </unit>
+    <unit id="5082281811206277812">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:19</note>
+      </notes>
+      <segment>
+        <source>This image can&apos;t be used: only PNG or JPG, up to 256 KB and 1024 pixels wide and high.</source>
+        <target>Questa immagine non si può usare: solo PNG o JPG, al massimo 256 KB e 1024 pixel per lato.</target>
+      </segment>
+    </unit>
+    <unit id="952158588429292040">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:83</note>
+      </notes>
+      <segment>
+        <source>Profile saved. New e-mails and documents use it from now on.</source>
+        <target>Profilo salvato. Da ora lo usano anche le nuove e-mail e i nuovi documenti.</target>
+      </segment>
+    </unit>
+    <unit id="3474176608184800096">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:86</note>
+      </notes>
+      <segment>
+        <source>The profile could not be saved.</source>
+        <target>Il profilo non può essere salvato.</target>
+      </segment>
+    </unit>
+    <unit id="995393513944541957">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:104</note>
+      </notes>
+      <segment>
+        <source>Logo changed.</source>
+        <target>Logo cambiato.</target>
+      </segment>
+    </unit>
+    <unit id="3425610447426621142">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:115</note>
+      </notes>
+      <segment>
+        <source>Logo removed.</source>
+        <target>Logo tolto.</target>
+      </segment>
+    </unit>
+    <unit id="1511975107837930285">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:122</note>
+      </notes>
+      <segment>
+        <source>The logo could not be changed.</source>
+        <target>Il logo non può essere cambiato.</target>
+      </segment>
+    </unit>
+    <unit id="7172313522411815989">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:146</note>
+      </notes>
+      <segment>
+        <source>Digits and spaces, optionally starting with +.</source>
+        <target>Cifre e spazi, con un + iniziale facoltativo.</target>
+      </segment>
+    </unit>
+    <unit id="3632714397292850882">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/institution.page.ts:148</note>
+      </notes>
+      <segment>
+        <source>The address must start with https://.</source>
+        <target>L'indirizzo deve iniziare con https://.</target>
+      </segment>
+    </unit>
+    <unit id="6724113826166102601">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:3,4</note>
+      </notes>
+      <segment>
+        <source>Notices</source>
+        <target>Avvisi</target>
+      </segment>
+    </unit>
+    <unit id="5749679723851720533">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:5,6</note>
+      </notes>
+      <segment>
+        <source>New notice</source>
+        <target>Nuovo avviso</target>
+      </segment>
+    </unit>
+    <unit id="4762044035417551646">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:8,10</note>
+      </notes>
+      <segment>
+        <source>Short messages at the top of every page, for everybody, also before signing in.</source>
+        <target>Brevi messaggi in cima a ogni pagina, per tutti, anche prima dell'accesso.</target>
+      </segment>
+    </unit>
+    <unit id="6599752784987327249">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Kind</source>
+        <target>Tipo</target>
+      </segment>
+    </unit>
+    <unit id="5037437391296624618">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:15,16</note>
+      </notes>
+      <segment>
+        <source>Information</source>
+        <target>Informazione</target>
+      </segment>
+    </unit>
+    <unit id="6896266001805961313">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:20,21</note>
+      </notes>
+      <segment>
+        <source>Text in Italian</source>
+        <target>Testo in italiano</target>
+      </segment>
+    </unit>
+    <unit id="8690914810815635018">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:24,25</note>
+      </notes>
+      <segment>
+        <source>Text in English</source>
+        <target>Testo in inglese</target>
+      </segment>
+    </unit>
+    <unit id="5966683641734813734">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:28,29</note>
+      </notes>
+      <segment>
+        <source>First day</source>
+        <target>Primo giorno</target>
+      </segment>
+    </unit>
+    <unit id="5925857252672034279">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:32,33</note>
+      </notes>
+      <segment>
+        <source>Last day (included)</source>
+        <target>Ultimo giorno (compreso)</target>
+      </segment>
+    </unit>
+    <unit id="7098368341425495117">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:39,40</note>
+      </notes>
+      <segment>
+        <source>Save the notice</source>
+        <target>Salva l'avviso</target>
+      </segment>
+    </unit>
+    <unit id="3284599455649182118">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:48</note>
+      </notes>
+      <segment>
+        <source>The notices couldn&apos;t be loaded</source>
+        <target>Gli avvisi non possono essere caricati</target>
+      </segment>
+    </unit>
+    <unit id="5738371202207420750">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:62</note>
+      </notes>
+      <segment>
+        <source>Change the notice: <ph id="0" equiv="INTERPOLATION" disp="{{ item.notice.english }}"/></source>
+        <target>Modifica l'avviso: <ph id="0" equiv="INTERPOLATION" disp="{{ item.notice.english }}"/></target>
+      </segment>
+    </unit>
+    <unit id="215467226569211023">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:64</note>
+      </notes>
+      <segment>
+        <source>Delete the notice: <ph id="0" equiv="INTERPOLATION" disp="{{ item.notice.english }}"/></source>
+        <target>Elimina l'avviso: <ph id="0" equiv="INTERPOLATION" disp="{{ item.notice.english }}"/></target>
+      </segment>
+    </unit>
+    <unit id="8346024427648424261">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:68</note>
+      </notes>
+      <segment>
+        <source>No notices.</source>
+        <target>Nessun avviso.</target>
+      </segment>
+    </unit>
+    <unit id="6773862303216316951">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:53</note>
+      </notes>
+      <segment>
+        <source>Shown now</source>
+        <target>Visibile ora</target>
+      </segment>
+    </unit>
+    <unit id="1287504912444803185">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:53</note>
+      </notes>
+      <segment>
+        <source>To come</source>
+        <target>In arrivo</target>
+      </segment>
+    </unit>
+    <unit id="2624226064809724288">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:53</note>
+      </notes>
+      <segment>
+        <source>Over</source>
+        <target>Terminato</target>
+      </segment>
+    </unit>
+    <unit id="5631335331852217281">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:82</note>
+      </notes>
+      <segment>
+        <source>Write the text in both languages and choose the two days.</source>
+        <target>Scrivi il testo nelle due lingue e scegli i due giorni.</target>
+      </segment>
+    </unit>
+    <unit id="1453026204612518013">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:86</note>
+      </notes>
+      <segment>
+        <source>The last day comes before the first one.</source>
+        <target>L'ultimo giorno viene prima del primo.</target>
+      </segment>
+    </unit>
+    <unit id="1566739060802423814">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:89</note>
+      </notes>
+      <segment>
+        <source>Notice saved.</source>
+        <target>Avviso salvato.</target>
+      </segment>
+    </unit>
+    <unit id="1780710791361346143">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:94</note>
+      </notes>
+      <segment>
+        <source>Delete this notice?</source>
+        <target>Eliminare questo avviso?</target>
+      </segment>
+    </unit>
+    <unit id="6015596255091015211">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:95</note>
+      </notes>
+      <segment>
+        <source>It disappears from the pages. To stop showing it and keep it here, change its last day instead.</source>
+        <target>Sparisce dalle pagine. Per non mostrarlo più e conservarlo qui, cambia invece il suo ultimo giorno.</target>
+      </segment>
+    </unit>
+    <unit id="1854514085097140820">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:96</note>
+      </notes>
+      <segment>
+        <source>Delete the notice</source>
+        <target>Elimina l'avviso</target>
+      </segment>
+    </unit>
+    <unit id="7835856540894937927">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:99</note>
+      </notes>
+      <segment>
+        <source>Notice deleted.</source>
+        <target>Avviso eliminato.</target>
+      </segment>
+    </unit>
+    <unit id="3130716178323284648">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:115</note>
+      </notes>
+      <segment>
+        <source>The notices could not be changed.</source>
+        <target>Gli avvisi non possono essere modificati.</target>
+      </segment>
+    </unit>
+    <unit id="4711999611595802334">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.ts:116</note>
+      </notes>
+      <segment>
+        <source>There are already 50 notices: delete those that are over.</source>
+        <target>Ci sono già 50 avvisi: elimina quelli terminati.</target>
+      </segment>
+    </unit>
+    <unit id="6802958099754563131">
+      <notes>
+        <note category="location">src/app/layout/brand/brand.component.ts:12,13</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ institution.profile().shortName }}"/>, home</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ institution.profile().shortName }}"/>, pagina iniziale</target>
+      </segment>
+    </unit>
+    <unit id="340084685571297847">
+      <notes>
+        <note category="location">src/app/layout/notices/notices.component.ts:11,12</note>
+      </notes>
+      <segment>
+        <source>Notices from the university</source>
+        <target>Avvisi dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="1887958070383943715">
+      <notes>
+        <note category="location">src/app/layout/notices/notices.component.ts:17,18</note>
+      </notes>
+      <segment>
+        <source>Close the notice</source>
+        <target>Chiudi l'avviso</target>
+      </segment>
+    </unit>
+    <unit id="6914364962936278074">
+      <notes>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:16,17</note>
+        <note category="location">src/app/features/admin/pages/institution/university-notices.component.html:58,59</note>
+      </notes>
+      <segment>
+        <source>Important</source>
+        <target>Importante</target>
+      </segment>
+    </unit>
+    <unit id="1344410514004307720">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:40</note>
+      </notes>
+      <segment>
+        <source>Add notice of the university</source>
+        <target>Aggiungi avviso dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="4544983118748787025">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:49</note>
+      </notes>
+      <segment>
+        <source>Change logo of the university</source>
+        <target>Cambia logo dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="7695849369028147042">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:50</note>
+      </notes>
+      <segment>
+        <source>Change notice of the university</source>
+        <target>Modifica avviso dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="4251158589672515195">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:53</note>
+      </notes>
+      <segment>
+        <source>Delete notice of the university</source>
+        <target>Elimina avviso dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="23369612658339168">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:64</note>
+      </notes>
+      <segment>
+        <source>Remove logo of the university</source>
+        <target>Togli logo dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="8406705985986446642">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:83</note>
+      </notes>
+      <segment>
+        <source>Change profile of the university</source>
+        <target>Modifica profilo dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="1535718144826812704">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:94</note>
+      </notes>
+      <segment>
+        <source>university</source>
+        <target>ateneo</target>
+      </segment>
+    </unit>
+    <unit id="8089028501403948103">
+      <notes>
+        <note category="location">src/app/features/admin/models/audit.model.ts:97</note>
+      </notes>
+      <segment>
+        <source>notice</source>
+        <target>avviso</target>
       </segment>
     </unit>
   </file>

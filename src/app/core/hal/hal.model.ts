@@ -54,7 +54,7 @@ export const Rels = {
   ENROLL: 'enroll',                 // POST
   GRADUATE: 'graduate',             // POST
   REQUEST_CHANGE: 'request-change',     // POST (student, a new request to change degree course)
-  EDIT: 'edit',                         // PUT (a draft)
+  EDIT: 'edit',                         // PUT (a draft, the profile of the university, a notice)
   SUBMIT: 'submit',                     // POST (a draft)
   ATTACH: 'attach',                     // POST, multipart, part `file` (a draft)
   WITHDRAW_REQUEST: 'withdraw-request', // POST (student, a request already submitted)
@@ -76,6 +76,9 @@ export const Rels = {
   PUBLISH: 'publish',               // POST (only when every rule is respected)
   RETIRE: 'retire',                 // PUT (absent on the last curriculum offered)
   OFFER: 'offer',                   // DELETE (ends the withdrawal)
+  CHANGE_LOGO: 'change-logo',       // PUT, the body is the image (admin)
+  REMOVE_LOGO: 'remove-logo',       // DELETE (admin, only when there is one)
+  ADD_NOTICE: 'add-notice',         // POST (admin)
   FIRST: 'first',
   PREV: 'prev',
   NEXT: 'next',

@@ -1,0 +1,97 @@
+<div class="page page--narrow">
+  <ui-page-header i18n-title i18n-description title="University profile" description="Who the university is: pages, e-mails and certificates show what you write here." />
+
+  @if (settings.error()) {
+    <ui-empty-state i18n-title i18n-text icon="fa-plug-circle-exclamation" title="The profile couldn't be loaded" text="Reload the page in a moment." />
+  } @else if (!settings.hasValue()) {
+    <ui-loading [rows]="8" />
+  } @else {
+    <section class="panel stack" aria-labelledby="logo-title">
+      <h2 i18n id="logo-title">Logo</h2>
+      <div class="logo">
+        @if (institution.logoUrl(); as logo) {
+          <img [src]="logo" i18n-alt alt="Logo of the university" />
+        } @else {
+          <span i18n class="muted">No logo: the pages show the booklet of Uni Journey.</span>
+        }
+        @if (canRemoveLogo()) {
+          <button i18n class="btn btn--ghost btn--sm" type="button" [disabled]="busy()" (click)="removeLogo()">Remove the logo</button>
+        }
+      </div>
+      <div class="field">
+        <label i18n for="logo">Choose an image</label>
+        <input id="logo" type="file" accept="image/png,image/jpeg" [disabled]="busy()" aria-describedby="logo-hint" (change)="chooseLogo($event)" />
+        <span i18n class="field__hint" id="logo-hint">PNG or JPG, up to 256 KB and 1024 pixels wide and high. It is shown on white and is changed at once.</span>
+      </div>
+      @if (logoError(); as message) {
+        <div class="alert alert--danger" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+      }
+    </section>
+
+    <section class="panel">
+      <form class="form-grid" [formGroup]="form" (ngSubmit)="save()" novalidate>
+        <h2 i18n class="field--wide">Name and appearance</h2>
+        <div class="field field--wide">
+          <label i18n for="name">Full name</label>
+          <input id="name" formControlName="name" maxlength="120" />
+          @if (invalid('name'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label i18n for="englishName">Name in English (optional)</label>
+          <input id="englishName" formControlName="englishName" maxlength="120" aria-describedby="english-hint" />
+          <span i18n class="field__hint" id="english-hint">Without it, the full name is used.</span>
+        </div>
+        <div class="field">
+          <label i18n for="shortName">Short name</label>
+          <input id="shortName" formControlName="shortName" maxlength="30" aria-describedby="short-hint" />
+          <span i18n class="field__hint" id="short-hint">At the top of the pages and as the sender of the e-mails.</span>
+          @if (invalid('shortName'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label i18n for="color">Colour</label>
+          <input id="color" class="color" type="color" formControlName="color" aria-describedby="color-hint" />
+          <span i18n class="field__hint" id="color-hint">Buttons, links and headings. The lighter and darker shades are made from it.</span>
+          @if (form.controls.color.invalid) { <span i18n class="field__error" role="status">Too light: white text on this colour could not be read. Choose a darker one.</span> }
+        </div>
+        <div class="field">
+          <label i18n for="language">Language of the e-mails</label>
+          <select id="language" formControlName="language" aria-describedby="language-hint">
+            <option i18n value="IT">Italian</option>
+            <option i18n value="EN">English</option>
+          </select>
+          <span i18n class="field__hint" id="language-hint">Notifications too. Those already sent stay as they are.</span>
+        </div>
+
+        <h2 i18n class="field--wide">Contacts</h2>
+        <div class="field field--wide">
+          <label i18n for="address">Address (optional)</label>
+          <input id="address" formControlName="address" maxlength="200" />
+        </div>
+        <div class="field">
+          <label i18n for="phone">Phone (optional)</label>
+          <input id="phone" type="tel" formControlName="phone" maxlength="30" />
+          @if (invalid('phone'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field">
+          <label i18n for="email">E-mail of the secretariat (optional)</label>
+          <input id="email" type="email" formControlName="email" maxlength="120" />
+          @if (invalid('email'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+        <div class="field field--wide">
+          <label i18n for="website">Website (optional)</label>
+          <input id="website" type="url" formControlName="website" maxlength="200" placeholder="https://" />
+          @if (invalid('website'); as e) { <span class="field__error">{{ e }}</span> }
+        </div>
+
+        @if (error(); as message) {
+          <div class="alert alert--danger field--wide" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>{{ message }}</div>
+        }
+        <div class="form-actions">
+          <button i18n class="btn btn--primary" type="submit" [disabled]="busy()">Save the profile</button>
+        </div>
+      </form>
+    </section>
+
+    <app-university-notices />
+  }
+</div>
