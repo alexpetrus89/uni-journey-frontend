@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
+import { ExternalDegreeService } from '../../../careers/services/external-degree.service';
 import { ExaminationAppeal } from '../../models/examination-appeal.model';
 import { ExaminationAppealService } from '../../services/examination-appeal.service';
 import { AppealsAvailableComponent } from './appeals-available.component';
@@ -13,9 +15,10 @@ function appeal(id: number, course: string, extra: Partial<ExaminationAppeal>): 
 }
 
 describe('AppealsAvailableComponent', () => {
-  async function page(appeals: ExaminationAppeal[]): Promise<HTMLElement> {
+  async function page(appeals: ExaminationAppeal[], declaration: { status: string } | null = null): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      providers: [{ provide: ExaminationAppealService, useValue: { getAvailableAppeals: () => of(appeals) } }],
+      providers: [provideRouter([]), { provide: ExternalDegreeService, useValue: { mine: () => of({ declaration }) } },
+        { provide: ExaminationAppealService, useValue: { getAvailableAppeals: () => of(appeals) } }],
     });
     const fixture = TestBed.createComponent(AppealsAvailableComponent);
     await fixture.whenStable();
@@ -35,6 +38,15 @@ describe('AppealsAvailableComponent', () => {
     expect(locked?.textContent).toContain('fisica');
     expect(locked?.textContent).toContain('June 12, 2027');
     expect(locked?.querySelector('button')).toBeNull();
+  });
+
+  it('tells who entered with a degree still to verify why nothing can be booked', async () => {
+    const unverified = await page([appeal(1, 'geometria', {})], { status: 'DECLARED' });
+    expect(unverified.textContent).toContain('once the administration has verified');
+    expect(unverified.textContent).not.toContain('Bookings closed');
+
+    TestBed.resetTestingModule();
+    expect((await page([bookable], { status: 'VERIFIED' })).textContent).not.toContain('once the administration has verified');
   });
 
   it('names the prerequisites still to pass', async () => {

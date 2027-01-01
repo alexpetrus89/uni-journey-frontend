@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnIni
 import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { startWith } from 'rxjs';
+import { merge, startWith } from 'rxjs';
 
 import { API } from '../../../../core/config/api-endpoints';
 import { ApiError } from '../../../../core/models/error/api-error.model';
@@ -10,6 +10,11 @@ import { RegistrationRequest } from '../../../../core/models/registration/regist
 import { oneTimeCode } from '../../../../core/routing/one-time-link';
 import { serverFailed, valueOf } from '../../../../shared/resource';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { ExternalDegreeFieldsComponent } from '../../../../shared/external-degree/external-degree-fields.component';
+import { askFor, asksForDegree, externalDegreeForm, externalDegreeOf } from '../../../../shared/external-degree/external-degree.model';
+import { PersonalIdFieldsComponent } from '../../../../shared/identity/personal-id-fields.component';
+import { personalIdForm, personalIdOf } from '../../../../shared/identity/personal-id';
+import { checkPostcode, postcodeMessage } from '../../../../shared/postcode';
 import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
@@ -20,15 +25,11 @@ import { DegreeLevelPipe, DegreeTitlePipe } from '../../../../shared/pipes/degre
 
 const DEFAULT_ORDERING = 'ORD270';
 
-/** Messages for the client-side checks; the backend's field errors are shown as they come. */
-const PATTERN_MESSAGES: Record<string, string> = {
-  zip: $localize`The postcode has 5 digits.`,
-  phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
-};
+const PHONE_MESSAGE = $localize`Use 7 to 15 digits, optionally starting with +.`;
 
 @Component({
   selector: 'app-registration',
-  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe, MunicipalityInputComponent, CurriculumChoiceComponent],
+  imports: [ReactiveFormsModule, RouterLink, RegistrationStepsComponent, DegreeLevelPipe, DegreeTitlePipe, MunicipalityInputComponent, CurriculumChoiceComponent, PersonalIdFieldsComponent, ExternalDegreeFieldsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './registration.page.html',
   styleUrl: '../../../auth-shared/auth-card.scss',
@@ -53,17 +54,18 @@ export class RegistrationPage implements OnInit {
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
     dob: ['', Validators.required],
-    taxCode: ['', [Validators.required, Validators.minLength(16), Validators.maxLength(16)]],
+    identity: personalIdForm(inject(NonNullableFormBuilder)),
     street: ['', Validators.required],
     city: ['', Validators.required],
     country: [this.countriesService.getBrowserRegion() ?? '', Validators.required],
-    zip: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
+    zip: [''],
     // same rule as PhoneNumber.REGEX in the backend
     phone: ['', [Validators.required, Validators.pattern(/^\+?\d{7,15}$/)]],
     degreeCourse: [''],
     ordering: [DEFAULT_ORDERING],
     curriculum: [''],
     invitationCode: [''],
+    externalDegree: externalDegreeForm(inject(NonNullableFormBuilder)),
   });
 
   private readonly value = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
@@ -90,6 +92,11 @@ export class RegistrationPage implements OnInit {
       this.form.controls.invitationCode.setValidators(professor ? [Validators.required, Validators.maxLength(32)] : []);
       this.form.controls.invitationCode.updateValueAndValidity({ emitEvent: false });
     });
+    checkPostcode(this.form.controls.zip, this.form.controls.country, destroyRef);
+    merge(role.valueChanges, this.form.controls.degreeCourse.valueChanges).pipe(takeUntilDestroyed(destroyRef)).subscribe(() => {
+      const chosen = this.sortedDegreeCourses().find((course) => course.name === this.form.controls.degreeCourse.value);
+      askFor(this.form.controls.externalDegree, role.value === 'STUDENT' && asksForDegree(chosen?.graduationClass));
+    });
     // a server error belongs to the value that caused it
     this.form.valueChanges.pipe(takeUntilDestroyed(destroyRef)).subscribe(() => this.serverErrors.set({}));
   }
@@ -99,17 +106,16 @@ export class RegistrationPage implements OnInit {
     if (invitationCode) this.form.patchValue({ role: 'PROFESSOR', invitationCode });
   }
 
-  protected fieldError(name: keyof typeof this.form.controls): string | null {
+  protected fieldError(name: Exclude<keyof typeof this.form.controls, 'identity' | 'externalDegree'>): string | null {
     const server = this.serverErrors()[name];
     if (server) return server;
     const control = this.form.controls[name];
     if (!control.invalid || !control.touched) return null;
     if (control.hasError('required')) return $localize`Required.`;
     if (control.hasError('email')) return $localize`Enter a valid e-mail address.`;
-    if (control.hasError('minlength') || control.hasError('maxlength')) {
-      return name === 'taxCode' ? $localize`The tax code has 16 characters.` : $localize`Too long.`;
-    }
-    if (control.hasError('pattern')) return PATTERN_MESSAGES[name] ?? $localize`Invalid value.`;
+    if (control.hasError('maxlength')) return $localize`Too long.`;
+    if (control.hasError('postcode')) return postcodeMessage(this.form.controls.country.value);
+    if (control.hasError('pattern')) return PHONE_MESSAGE;
     return $localize`Invalid value.`;
   }
 
@@ -151,7 +157,7 @@ export class RegistrationPage implements OnInit {
       firstName: v.firstName.trim(),
       lastName: v.lastName.trim(),
       dob: v.dob,
-      taxCode: v.taxCode.trim().toUpperCase(),
+      taxCode: personalIdOf(v.identity),
       street: v.street.trim(),
       city: v.city.trim(),
       country: v.country,
@@ -159,7 +165,8 @@ export class RegistrationPage implements OnInit {
       phone: v.phone.trim(),
     };
     return v.role === 'STUDENT'
-      ? { ...common, role: 'STUDENT', degreeCourse: v.degreeCourse.trim() || null, ordering: v.ordering.trim(), curriculum: v.curriculum || null }
+      ? { ...common, role: 'STUDENT', degreeCourse: v.degreeCourse.trim() || null, ordering: v.ordering.trim(), curriculum: v.curriculum || null,
+          externalDegree: externalDegreeOf(this.form.controls.externalDegree) }
       : { ...common, role: 'PROFESSOR', invitationCode: v.invitationCode.trim().toUpperCase() };
   }
 

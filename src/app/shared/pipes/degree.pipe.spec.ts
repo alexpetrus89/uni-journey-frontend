@@ -9,6 +9,7 @@ describe('degree names', () => {
 
   it('names the level', () => {
     expect(degreeLevel('MASTER')).toBe('Master degree');
+    expect(degreeLevel('SINGLE_CYCLE')).toBe('Single-cycle master degree');
     expect(degreeLevel('PHD')).toBe('PHD');
   });
 });

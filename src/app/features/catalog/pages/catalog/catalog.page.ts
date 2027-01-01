@@ -45,6 +45,8 @@ function levelTitle(graduationClass: string): string {
       return $localize`Bachelor degrees`;
     case 'MASTER':
       return $localize`Master degrees`;
+    case 'SINGLE_CYCLE':
+      return $localize`Single-cycle master degrees`;
     default:
       return degreeLevel(graduationClass);
   }

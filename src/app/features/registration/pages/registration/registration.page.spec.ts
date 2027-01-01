@@ -81,6 +81,40 @@ describe('RegistrationPage', () => {
     expect(page.querySelector('form')).toBeNull();
   });
 
+  it('takes a passport and a foreign postcode, and asks for the bachelor of who chooses a master', async () => {
+    const { fixture, http, page } = await render(of([{ name: 'INGEGNERIA MAGISTRALE', graduationClass: 'MASTER' }]));
+    const refresh = async () => { await fixture.whenStable(); fixture.detectChanges(); };
+    const send = async () => { page.querySelector('form')!.dispatchEvent(new Event('submit')); await refresh(); };
+    expect(page.querySelector('#degreeTitle')).toBeNull();
+    set(page, 'degreeCourse', 'INGEGNERIA MAGISTRALE');
+    set(page, 'idKind', 'PASSPORT');
+    fixture.detectChanges();
+    http.expectOne((r) => r.url === '/api/v1/curricula').flush([]);
+    await refresh();
+    const values = {
+      username: 'sanne@example.com', firstName: 'Sanne', lastName: 'de Vries', dob: '2002-05-06', taxCode: 'nx4-k7p2r1', phone: '+31612345678',
+      street: 'Domplein 1', city: 'Utrecht', zip: '3511 AW', country: 'IT',
+    };
+    Object.entries(values).forEach(([id, value]) => set(page, id, value));
+    await send();
+
+    expect(page.textContent).toContain('The postcode has 5 digits.');
+    expect(page.querySelector('#idCountry')!.closest('.field')!.textContent).toContain('Required.');
+    expect(page.querySelector('#degreeTitle')!.closest('.field')!.textContent).toContain('Required.');
+    http.expectNone('/api/v1/registration');
+
+    Object.entries({ country: 'NL', idCountry: 'NL', degreeTitle: 'BSc Informatica', degreeUniversity: 'Universiteit Utrecht', degreeCountry: 'NL', degreeAwardedOn: '2025-07-10' })
+      .forEach(([id, value]) => set(page, id, value));
+    await send();
+
+    const { body } = http.expectOne('/api/v1/registration').request;
+    expect(body).toMatchObject({
+      taxCode: 'PASSPORT NL NX4K7P2R1', zip: '3511 AW',
+      externalDegree: { university: 'Universiteit Utrecht', title: 'BSc Informatica', country: 'NL', awardedOn: '2025-07-10', grade: null },
+    });
+    expect(body).not.toHaveProperty('identity');
+  });
+
   it('opens on the professor form with the code of the invitation link', async () => {
     const { page } = await render(undefined, 'ABCD-EFGH-JKMN');
 

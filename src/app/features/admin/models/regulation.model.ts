@@ -13,6 +13,8 @@ export interface RegulationForm {
   readonly masterFreeChoiceCfu: number;
   readonly bachelorMaxExams: number;
   readonly masterMaxExams: number;
+  readonly singleCycleFreeChoiceCfu: number;
+  readonly singleCycleMaxExams: number;
   readonly internshipRequired: boolean;
   readonly moduleValidityYears: number;
 }

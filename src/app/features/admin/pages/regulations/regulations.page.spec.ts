@@ -11,7 +11,8 @@ const URL = '/api/v1/regulations';
 const href = (path: string) => ({ href: `http://h${URL}${path}` });
 const VALUES = {
   firstSemesterEnd: '01-08', secondSemesterEnd: '06-11', secondYearEntryCfu: 18, thirdYearEntryCfu: 42, yearCfuTolerance: 6,
-  bachelorFreeChoiceCfu: 12, masterFreeChoiceCfu: 8, bachelorMaxExams: 20, masterMaxExams: 12, internshipRequired: true, moduleValidityYears: 1,
+  bachelorFreeChoiceCfu: 12, masterFreeChoiceCfu: 8, bachelorMaxExams: 20, masterMaxExams: 12, singleCycleFreeChoiceCfu: 8, singleCycleMaxExams: 30,
+  internshipRequired: true, moduleValidityYears: 1,
 };
 const CURRENT = { ...VALUES, firstYear: 2000, academicYear: '2000/2001', state: 'IN_FORCE', version: 0 };
 const NEXT = {

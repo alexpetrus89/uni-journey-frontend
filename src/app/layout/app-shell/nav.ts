@@ -67,6 +67,7 @@ export const NAV_BY_ROLE: Readonly<Record<AppRole, readonly NavSection[]>> = {
       title: $localize`Accounts`,
       items: [
         { label: $localize`Students`, icon: 'fa-user-graduate', link: '/user_admin/users/students', requires: 'STUDENTS' },
+        { label: $localize`Degrees of other universities`, icon: 'fa-graduation-cap', link: '/user_admin/external-degrees', requires: 'STUDENTS' },
         { label: $localize`Professors`, icon: 'fa-chalkboard-user', link: '/user_admin/users/professors', requires: 'PROFESSORS' },
         { label: $localize`Administrators`, icon: 'fa-user-shield', link: '/user_admin/users/admins', requires: 'SUPER' },
         { label: $localize`New staff account`, icon: 'fa-user-plus', link: '/user_admin/users/new', requires: ['ACCOUNT_CREATION', 'SUPER'] },

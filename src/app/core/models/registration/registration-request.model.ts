@@ -1,3 +1,5 @@
+import { ExternalDegree } from '../../../shared/external-degree/external-degree.model';
+
 export type RoleType = 'STUDENT' | 'PROFESSOR' | 'ADMIN';
 
 export interface BaseRegistrationRequest {
@@ -5,6 +7,7 @@ export interface BaseRegistrationRequest {
   firstName: string;
   lastName: string;
   dob: string;
+  /** The tax code, or the document of another country (see personal-id.ts). */
   taxCode: string;
   street: string;
   city: string;
@@ -20,6 +23,8 @@ export interface StudentRegistrationRequest extends BaseRegistrationRequest {
   ordering: string;
   /** Name of the curriculum; null when the degree course has none. */
   curriculum: string | null;
+  /** For a master: the bachelor's degree taken elsewhere. */
+  externalDegree: ExternalDegree | null;
 }
 
 /** Il professore si registra solo con il codice monouso ricevuto da un admin. */

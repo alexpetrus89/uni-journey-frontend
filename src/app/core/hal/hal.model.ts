@@ -54,13 +54,13 @@ export const Rels = {
   ENROLL: 'enroll',                 // POST
   GRADUATE: 'graduate',             // POST
   REQUEST_CHANGE: 'request-change',     // POST (student, a new request to change degree course)
-  EDIT: 'edit',                         // PUT (a draft, the profile of the university, a notice)
+  EDIT: 'edit',                         // PUT (a draft, the profile of the university, a notice, a degree declared)
   SUBMIT: 'submit',                     // POST (a draft)
   ATTACH: 'attach',                     // POST, multipart, part `file` (a draft)
   WITHDRAW_REQUEST: 'withdraw-request', // POST (student, a request already submitted)
   CONFIRM: 'confirm',                   // POST (student, moves to the new degree course)
-  APPROVE: 'approve',                   // POST (professor, a request to change degree course)
-  REJECT: 'reject',                     // POST (professor, body {reasons})
+  APPROVE: 'approve',                   // POST (a request to change degree course, a degree declared)
+  REJECT: 'reject',                     // POST (the same, body {reasons})
   UPDATE_PERMISSIONS: 'update-permissions', // PUT (super admin, another admin's panels)
   RESET_SECOND_FACTOR: 'reset-second-factor', // DELETE (super admin, another admin's second factor)
   ASSIGN_PROFESSOR: 'assign-professor',     // PUT (admin, a course or one of its modules)

@@ -33,7 +33,7 @@
         </div>
         <div class="field">
           <label i18n for="zipCode">Postcode</label>
-          <input id="zipCode" formControlName="zipCode" autocomplete="postal-code" inputmode="numeric" maxlength="5"
+          <input id="zipCode" formControlName="zipCode" autocomplete="postal-code" maxlength="10"
                  [attr.aria-invalid]="!!fieldError('zipCode')" [attr.aria-describedby]="fieldError('zipCode') ? 'zip-error' : town.postcodeHint() ? 'zip-hint' : null" />
           @if (fieldError('zipCode'); as e) { <span class="field__error" id="zip-error">{{ e }}</span> }
           @else if (town.postcodeHint(); as hint) { <span class="field__hint" id="zip-hint">{{ hint }}</span> }
@@ -81,7 +81,7 @@
         </header>
         <dl class="facts">
           <div><dt i18n>Date of birth</dt><dd>{{ a.dob | date: 'longDate' }}</dd></div>
-          <div><dt i18n>Tax code</dt><dd class="code">{{ a.taxCode }}</dd></div>
+          <div><dt>{{ a.taxCode | personalIdLabel }}</dt><dd class="code">{{ a.taxCode | personalIdNumber }}</dd></div>
           <div><dt i18n>E-mail (sign-in)</dt><dd>{{ a.username }}</dd></div>
         </dl>
         <p i18n class="muted small">These data identify you and cannot be changed here. If something is wrong, contact the student office.</p>

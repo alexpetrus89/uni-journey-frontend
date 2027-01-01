@@ -56,6 +56,10 @@
             @if (fieldError('ordering'); as e) { <span class="field__error">{{ e }}</span> }
           </div>
           <app-curriculum-choice class="field--wide" [degreeCourse]="form.controls.degreeCourse.value" [control]="form.controls.curriculum" [missing]="form.controls.curriculum.touched" />
+          @if (form.controls.externalDegree.enabled) {
+            <h2 i18n class="field--wide">Your bachelor's degree</h2>
+            <ui-external-degree-fields [form]="form.controls.externalDegree" [serverErrors]="serverErrors()" />
+          }
         } @else {
           <div class="field field--wide">
             <label i18n for="invitationCode">Invitation code</label>
@@ -87,11 +91,7 @@
           <input id="dob" type="date" formControlName="dob" autocomplete="bday" />
           @if (fieldError('dob'); as e) { <span class="field__error">{{ e }}</span> }
         </div>
-        <div class="field">
-          <label i18n for="taxCode">Tax code</label>
-          <input id="taxCode" formControlName="taxCode" maxlength="16" class="code" />
-          @if (fieldError('taxCode'); as e) { <span class="field__error">{{ e }}</span> }
-        </div>
+        <ui-personal-id-fields [form]="form.controls.identity" [serverError]="serverErrors()['taxCode']" />
         <div class="field">
           <label i18n for="phone">Phone</label>
           <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
@@ -112,7 +112,7 @@
         </div>
         <div class="field">
           <label i18n for="zip">Postcode</label>
-          <input id="zip" formControlName="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"
+          <input id="zip" formControlName="zip" autocomplete="postal-code" maxlength="10"
                  [attr.aria-describedby]="town.postcodeHint() ? 'zip-hint' : null" />
           @if (town.postcodeHint(); as hint) { <span class="field__hint" id="zip-hint">{{ hint }}</span> }
           @if (fieldError('zip'); as e) { <span class="field__error">{{ e }}</span> }

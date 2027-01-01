@@ -1,4 +1,5 @@
 import { AppRole } from '../../../core/session/session.model';
+import { ExternalDegree } from '../../../shared/external-degree/external-degree.model';
 
 /** POST /api/v1/me/profiles/student */
 export interface StudentProfileRequest {
@@ -6,6 +7,8 @@ export interface StudentProfileRequest {
   readonly ordering: string;
   /** Name of the curriculum; null when the degree course has none. */
   readonly curriculum: string | null;
+  /** For a master: the bachelor's degree taken elsewhere. */
+  readonly externalDegree: ExternalDegree | null;
 }
 
 /** POST /api/v1/me/profiles/professor */

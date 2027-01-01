@@ -14,10 +14,16 @@ import { LoadingComponent } from '../../../../shared/ui/loading.component';
 import { PageHeaderComponent } from '../../../../shared/ui/page-header.component';
 import { CurriculumChoiceComponent } from '../../../catalog/components/curriculum-choice.component';
 import { CatalogService } from '../../../catalog/services/catalog.service';
+import { ExternalDegreePanelComponent } from '../../components/external-degree-panel.component';
 import { CareerDocumentsComponent } from '../../components/career-documents.component';
 import { Career, careerDocuments, careerProgress, currentCareer } from '../../models/career.model';
 import { Careers, CareersService } from '../../services/careers.service';
 import { DegreeLevelPipe, degreeTitle, DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
+
+/** A single-cycle master counts as one: after a degree, both can be chosen. */
+function isMaster(graduationClass: string | undefined): boolean {
+  return graduationClass === 'MASTER' || graduationClass === 'SINGLE_CYCLE';
+}
 
 /**
  * /user_student/careers: the student's degree courses over time (bachelor, then master), each with
@@ -27,7 +33,7 @@ import { DegreeLevelPipe, degreeTitle, DegreeTitlePipe } from '../../../../share
  */
 @Component({
   selector: 'app-careers',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, PageHeaderComponent, LoadingComponent, EmptyStateComponent, CareerDocumentsComponent, DegreeLevelPipe, DegreeTitlePipe, CurriculumChoiceComponent, ExternalDegreePanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './careers.page.html',
   styleUrl: './careers.page.scss',
@@ -44,7 +50,7 @@ export class CareersPage {
   protected readonly canEnroll = computed(() => hasLink(this.loaded(), Rels.ENROLL));
   /** A master already completed: the enrollment is then in another one, not the step after the bachelor. */
   protected readonly hasMaster = computed(() =>
-    this.items().some((career) => career.status === 'GRADUATED' && career.degreeCourse?.graduationClass === 'MASTER'));
+    this.items().some((career) => career.status === 'GRADUATED' && isMaster(career.degreeCourse?.graduationClass)));
 
   private readonly catalogService = inject(CatalogService);
   private readonly catalog = rxResource({ stream: () => this.catalogService.getCatalog() });
@@ -53,7 +59,7 @@ export class CareersPage {
   protected readonly masters = computed(() => {
     const taken = new Set(this.items().filter((c) => c.status !== 'TRANSFERRED').map((c) => c.degreeCourse?.name));
     return (valueOf(this.catalog) ?? [])
-      .filter((dc) => dc.graduationClass === 'MASTER' && !taken.has(dc.name))
+      .filter((dc) => isMaster(dc.graduationClass) && !taken.has(dc.name))
       .sort((a, b) => a.name.localeCompare(b.name));
   });
 

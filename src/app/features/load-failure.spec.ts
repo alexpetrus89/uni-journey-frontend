@@ -48,11 +48,16 @@ describe('pages whose data cannot be loaded', () => {
     const fixture = TestBed.createComponent(page);
     for (const [name, value] of Object.entries(inputs)) fixture.componentRef.setInput(name, value);
     fixture.detectChanges();
-    http.match((r) => !r.url.includes('client-errors')).forEach((request) => {
+    const answer = () => http.match((r) => !r.url.includes('client-errors')).forEach((request) => {
       const body = ok(request.request.url);
       if (body) request.flush(body);
       else request.flush({ status, title: 'Error' }, { status, statusText: 'Error' });
     });
+    answer();
+    // what the page shows with the answers may have calls of its own
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    answer();
     await settle(fixture);
     return text(fixture);
   }

@@ -1,10 +1,12 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { ApiError } from '../../../../core/models/error/api-error.model';
 import { CountriesService } from '../../../../shared/countries/countries.service';
+import { PersonalIdLabelPipe, PersonalIdNumberPipe } from '../../../../shared/identity/personal-id';
+import { checkPostcode, postcodeMessage } from '../../../../shared/postcode';
 import { MunicipalityInputComponent } from '../../../../shared/municipalities/municipality-input.component';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state.component';
@@ -20,9 +22,8 @@ import { DegreeTitlePipe } from '../../../../shared/pipes/degree.pipe';
 
 type ContactField = keyof ContactDetails;
 
-const MESSAGES: Readonly<Record<ContactField, string>> = {
+const MESSAGES: Readonly<Record<Exclude<ContactField, 'zipCode'>, string>> = {
   street: $localize`Enter the street and number (up to 100 characters).`,
-  zipCode: $localize`The postcode has 5 digits.`,
   city: $localize`Enter the city (up to 50 characters).`,
   country: $localize`Choose a country.`,
   phone: $localize`Use 7 to 15 digits, optionally starting with +.`,
@@ -34,7 +35,7 @@ const MESSAGES: Readonly<Record<ContactField, string>> = {
  */
 @Component({
   selector: 'app-my-account',
-  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe, PasswordPanelComponent, SecondFactorPanelComponent, MunicipalityInputComponent],
+  imports: [ReactiveFormsModule, DatePipe, PageHeaderComponent, LoadingComponent, EmptyStateComponent, DegreeTitlePipe, PasswordPanelComponent, SecondFactorPanelComponent, MunicipalityInputComponent, PersonalIdLabelPipe, PersonalIdNumberPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-account.page.html',
   styleUrl: './my-account.page.scss',
@@ -52,7 +53,7 @@ export class MyAccountPage {
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     street: ['', [Validators.required, Validators.maxLength(100)]],
-    zipCode: ['', [Validators.required, Validators.pattern(/^\d{5}$/)]],
+    zipCode: [''],
     city: ['', [Validators.required, Validators.maxLength(50)]],
     country: ['', Validators.required],
     // spaces are allowed while typing and removed before sending
@@ -78,6 +79,7 @@ export class MyAccountPage {
   });
 
   constructor() {
+    checkPostcode(this.form.controls.zipCode, this.form.controls.country, inject(DestroyRef));
     // fill the form when the account arrives, unless the user is already typing
     effect(() => {
       const account = valueOf(this.account);
@@ -126,7 +128,8 @@ export class MyAccountPage {
     const server = this.serverErrors()[name];
     if (server) return server;
     const c = this.form.controls[name];
-    return c.touched && c.invalid ? MESSAGES[name] : null;
+    if (!c.touched || !c.invalid) return null;
+    return name === 'zipCode' ? postcodeMessage(this.form.controls.country.value) : MESSAGES[name];
   }
 
   protected save(): void {

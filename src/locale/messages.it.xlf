@@ -3495,15 +3495,6 @@
         <target>Almeno 2 caratteri.</target>
       </segment>
     </unit>
-    <unit id="3112949280942747708">
-      <notes>
-        <note category="location">src/app/features/admin/pages/user-new/admin-user-new.page.ts:91</note>
-      </notes>
-      <segment>
-        <source>16 letters or digits.</source>
-        <target>16 lettere o cifre.</target>
-      </segment>
-    </unit>
     <unit id="2448445405887448647">
       <notes>
         <note category="location">src/app/features/careers/components/career-documents.component.ts:18,19</note>
@@ -8738,15 +8729,6 @@
         <target>piano di studi</target>
       </segment>
     </unit>
-    <unit id="4359537746177578956">
-      <notes>
-        <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:22,23</note>
-      </notes>
-      <segment>
-        <source>Tax code <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ a.taxCode }}"/></pc></source>
-        <target>Codice fiscale <pc id="0" equivStart="START_TAG_SPAN" equivEnd="CLOSE_TAG_SPAN" type="other" dispStart="&lt;span class=&quot;code&quot;&gt;" dispEnd="&lt;/span&gt;"><ph id="1" equiv="INTERPOLATION" disp="{{ a.taxCode }}"/></pc></target>
-      </segment>
-    </unit>
     <unit id="15539543903423792">
       <notes>
         <note category="location">src/app/features/admin/pages/account-detail/account-detail.page.html:25</note>
@@ -13797,6 +13779,496 @@
       <segment>
         <source>This is a module of an integrated course. Accept the grade to keep it: the course is recorded in your booklet when you have passed every module in time (the booklet shows by when). Refuse it to take the module again.</source>
         <target>Questo è un modulo di un corso integrato. Accetta il voto per conservarlo: il corso viene registrato nel libretto quando hai superato tutti i moduli in tempo (il libretto indica entro quando). Rifiutalo per ripetere il modulo.</target>
+      </segment>
+    </unit>
+    <unit id="7330414178550661619">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:51</note>
+      </notes>
+      <segment>
+        <source>A master needs a bachelor&apos;s degree: tell us which one you hold.</source>
+        <target>Per una magistrale serve una laurea triennale: indica quale possiedi.</target>
+      </segment>
+    </unit>
+    <unit id="1757020479478011447">
+      <notes>
+        <note category="location">src/app/core/models/error/error-messages.ts:52</note>
+      </notes>
+      <segment>
+        <source>The administration still has to verify the degree you declared.</source>
+        <target>La segreteria deve ancora verificare il titolo che hai dichiarato.</target>
+      </segment>
+    </unit>
+    <unit id="2312220916240687737">
+      <notes>
+        <note category="location">src/app/features/admin/admin.routes.ts:42</note>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:2</note>
+        <note category="location">src/app/layout/app-shell/nav.ts:70</note>
+      </notes>
+      <segment>
+        <source>Degrees of other universities</source>
+        <target>Titoli di altri atenei</target>
+      </segment>
+    </unit>
+    <unit id="7837313731412852312">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:2,4</note>
+      </notes>
+      <segment>
+        <source>Students who enrolled in a master with a bachelor&apos;s degree taken elsewhere book exams only once you have verified it.</source>
+        <target>Chi si è iscritto a una magistrale con una triennale presa altrove prenota gli esami solo dopo la tua verifica.</target>
+      </segment>
+    </unit>
+    <unit id="6558621236476830231">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:9</note>
+      </notes>
+      <segment>
+        <source>The degrees couldn&apos;t be loaded</source>
+        <target>I titoli non possono essere caricati</target>
+      </segment>
+    </unit>
+    <unit id="4564843949764399622">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:12,13</note>
+      </notes>
+      <segment>
+        <source>Ask an Italian public university to confirm the degree: you cannot ask the student for its certificate. For a foreign degree, the student brings the statement of its value.</source>
+        <target>Chiedi la conferma del titolo all'ateneo, se è un'università pubblica italiana: allo studente non si può chiedere il certificato. Per un titolo estero è lo studente a portare l'attestato del suo valore.</target>
+      </segment>
+    </unit>
+    <unit id="8521530179515187801">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:20</note>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:28</note>
+      </notes>
+      <segment>
+        <source>grade <ph id="0" equiv="INTERPOLATION" disp="{{ degree.grade }}"/></source>
+        <target>voto <ph id="0" equiv="INTERPOLATION" disp="{{ degree.grade }}"/></target>
+      </segment>
+    </unit>
+    <unit id="2552230873704862155">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:22,23</note>
+      </notes>
+      <segment>
+        <source>Rejected because: <ph id="0" equiv="INTERPOLATION" disp="{{ degree.reasons }}"/></source>
+        <target>Rifiutato perché: <ph id="0" equiv="INTERPOLATION" disp="{{ degree.reasons }}"/></target>
+      </segment>
+    </unit>
+    <unit id="5014960004929658159">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:27,28</note>
+        <note category="location">src/app/shared/external-degree/external-degree.model.ts:72</note>
+      </notes>
+      <segment>
+        <source>Verified</source>
+        <target>Verificato</target>
+      </segment>
+    </unit>
+    <unit id="7378878529334768232">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:28,29</note>
+      </notes>
+      <segment>
+        <source>Reject</source>
+        <target>Rifiuta</target>
+      </segment>
+    </unit>
+    <unit id="5914076743038359874">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:34,35</note>
+      </notes>
+      <segment>
+        <source>Reasons, for the student</source>
+        <target>Motivi, per lo studente</target>
+      </segment>
+    </unit>
+    <unit id="2376943815318769089">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:39,40</note>
+      </notes>
+      <segment>
+        <source>Reject the degree</source>
+        <target>Rifiuta il titolo</target>
+      </segment>
+    </unit>
+    <unit id="7197301436280559025">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.html:46,47</note>
+      </notes>
+      <segment>
+        <source>No student has declared a degree</source>
+        <target>Nessuno studente ha dichiarato un titolo</target>
+      </segment>
+    </unit>
+    <unit id="341922727311955883">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:52</note>
+      </notes>
+      <segment>
+        <source>Is this degree verified?</source>
+        <target>Il titolo è verificato?</target>
+      </segment>
+    </unit>
+    <unit id="4030689840388851808">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:53</note>
+      </notes>
+      <segment>
+        <source><ph id="0" equiv="PH" disp="degree.firstName"/> <ph id="1" equiv="PH_1" disp="degree.lastName"/> will be able to book exams. It cannot be undone.</source>
+        <target><ph id="0" equiv="PH" disp="degree.firstName"/> <ph id="1" equiv="PH_1" disp="degree.lastName"/> potrà prenotare gli esami. L'operazione non si può annullare.</target>
+      </segment>
+    </unit>
+    <unit id="7788043058957949104">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:54</note>
+      </notes>
+      <segment>
+        <source>The degree is verified</source>
+        <target>Il titolo è verificato</target>
+      </segment>
+    </unit>
+    <unit id="942850589730591128">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:56</note>
+      </notes>
+      <segment>
+        <source>Degree verified. The student is told by e-mail.</source>
+        <target>Titolo verificato. Lo studente riceve un'e-mail.</target>
+      </segment>
+    </unit>
+    <unit id="3914181644170809131">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:69</note>
+      </notes>
+      <segment>
+        <source>Degree rejected. The student reads the reasons by e-mail and can correct it.</source>
+        <target>Titolo rifiutato. Lo studente legge i motivi per e-mail e può correggerlo.</target>
+      </segment>
+    </unit>
+    <unit id="7804998987949905462">
+      <notes>
+        <note category="location">src/app/features/admin/pages/external-degrees/external-degrees.page.ts:89</note>
+      </notes>
+      <segment>
+        <source>The answer could not be saved.</source>
+        <target>La risposta non può essere salvata.</target>
+      </segment>
+    </unit>
+    <unit id="370751755220274677">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:31</note>
+      </notes>
+      <segment>
+        <source>Most exams in a single-cycle master&apos;s degree</source>
+        <target>Massimo di esami in una magistrale a ciclo unico</target>
+      </segment>
+    </unit>
+    <unit id="8974471146048290163">
+      <notes>
+        <note category="location">src/app/features/admin/pages/regulations/regulations.page.ts:34</note>
+      </notes>
+      <segment>
+        <source>Least free-choice CFU in a single-cycle master&apos;s degree</source>
+        <target>Minimo di CFU a scelta in una magistrale a ciclo unico</target>
+      </segment>
+    </unit>
+    <unit id="5614798961698778391">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>Bachelor&apos;s degree of another university</source>
+        <target>Laurea triennale di un altro ateneo</target>
+      </segment>
+    </unit>
+    <unit id="685922025526148171">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:31,32</note>
+      </notes>
+      <segment>
+        <source>The administration is checking it. Meanwhile you follow the lectures, but you can&apos;t book exams: we write to you when it is done.</source>
+        <target>La segreteria la sta verificando. Intanto puoi seguire le lezioni ma non prenotare gli esami: ti scriviamo appena è fatto.</target>
+      </segment>
+    </unit>
+    <unit id="3510064227454951733">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:34</note>
+      </notes>
+      <segment>
+        <source>The administration could not accept it, and you can&apos;t book exams until it does:</source>
+        <target>La segreteria non ha potuto accettarla, e finché non lo fa non puoi prenotare gli esami:</target>
+      </segment>
+    </unit>
+    <unit id="4961712250698661402">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:38,39</note>
+      </notes>
+      <segment>
+        <source>Correct the degree</source>
+        <target>Correggi il titolo</target>
+      </segment>
+    </unit>
+    <unit id="1832700857895576414">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:44,45</note>
+      </notes>
+      <segment>
+        <source>Send it again</source>
+        <target>Invia di nuovo</target>
+      </segment>
+    </unit>
+    <unit id="1064904338018029473">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:49</note>
+      </notes>
+      <segment>
+        <source>Correct it</source>
+        <target>Correggi</target>
+      </segment>
+    </unit>
+    <unit id="8223452233229050548">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:95</note>
+      </notes>
+      <segment>
+        <source>Sent: the administration checks it again.</source>
+        <target>Inviato: la segreteria lo verifica di nuovo.</target>
+      </segment>
+    </unit>
+    <unit id="3498669759008351659">
+      <notes>
+        <note category="location">src/app/features/careers/components/external-degree-panel.component.ts:100</note>
+      </notes>
+      <segment>
+        <source>The degree could not be saved.</source>
+        <target>Il titolo non può essere salvato.</target>
+      </segment>
+    </unit>
+    <unit id="3247625508076183500">
+      <notes>
+        <note category="location">src/app/features/catalog/pages/catalog/catalog.page.ts:49</note>
+      </notes>
+      <segment>
+        <source>Single-cycle master degrees</source>
+        <target>Lauree magistrali a ciclo unico</target>
+      </segment>
+    </unit>
+    <unit id="4162027293561760963">
+      <notes>
+        <note category="location">src/app/features/examinations/pages/appeals-available/appeals-available.component.html:6,7</note>
+      </notes>
+      <segment>
+        <source>You can book once the administration has verified the bachelor&apos;s degree you declared. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/user_student/careers&quot;&gt;" dispEnd="&lt;/a&gt;">See how it stands</pc></source>
+        <target>Potrai prenotare quando la segreteria avrà verificato la laurea triennale che hai dichiarato. <pc id="0" equivStart="START_LINK" equivEnd="CLOSE_LINK" type="link" dispStart="&lt;a routerLink=&quot;/user_student/careers&quot;&gt;" dispEnd="&lt;/a&gt;">Vedi a che punto è</pc></target>
+      </segment>
+    </unit>
+    <unit id="1849338978807104972">
+      <notes>
+        <note category="location">src/app/features/registration/pages/registration/registration.page.html:60,61</note>
+      </notes>
+      <segment>
+        <source>Your bachelor&apos;s degree</source>
+        <target>La tua laurea triennale</target>
+      </segment>
+    </unit>
+    <unit id="4142656671247752233">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:17,18</note>
+      </notes>
+      <segment>
+        <source>The bachelor&apos;s degree was awarded by another university</source>
+        <target>La laurea triennale è stata conseguita in un altro ateneo</target>
+      </segment>
+    </unit>
+    <unit id="2532608290230263071">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:22,23</note>
+      </notes>
+      <segment>
+        <source>A master needs a bachelor&apos;s degree. Write the one you hold: the administration verifies it, and until then you follow the lectures but can&apos;t book exams.</source>
+        <target>Per una magistrale serve una laurea triennale. Indica quella che possiedi: la segreteria la verifica, e fino ad allora puoi seguire le lezioni ma non prenotare gli esami.</target>
+      </segment>
+    </unit>
+    <unit id="3817029591659433113">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>Title of the degree</source>
+        <target>Titolo di studio</target>
+      </segment>
+    </unit>
+    <unit id="436011352384279003">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:29,30</note>
+      </notes>
+      <segment>
+        <source>University that awarded it</source>
+        <target>Ateneo che l'ha rilasciato</target>
+      </segment>
+    </unit>
+    <unit id="6323413755456819543">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:34,35</note>
+      </notes>
+      <segment>
+        <source>Country of that university</source>
+        <target>Paese dell'ateneo</target>
+      </segment>
+    </unit>
+    <unit id="8366506031750013088">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:42,43</note>
+      </notes>
+      <segment>
+        <source>Awarded on</source>
+        <target>Conseguito il</target>
+      </segment>
+    </unit>
+    <unit id="5299312612460210294">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:47,48</note>
+      </notes>
+      <segment>
+        <source>Final grade, if there is one</source>
+        <target>Voto finale, se c'è</target>
+      </segment>
+    </unit>
+    <unit id="5455863902829866312">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:49,50</note>
+      </notes>
+      <segment>
+        <source>As your university writes it: it is not converted.</source>
+        <target>Come lo scrive il tuo ateneo: non viene convertito.</target>
+      </segment>
+    </unit>
+    <unit id="3110990108671733958">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree-fields.component.ts:83</note>
+      </notes>
+      <segment>
+        <source>This day is still to come.</source>
+        <target>Questo giorno deve ancora arrivare.</target>
+      </segment>
+    </unit>
+    <unit id="2828346138108273193">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree.model.ts:71</note>
+      </notes>
+      <segment>
+        <source>To be verified</source>
+        <target>Da verificare</target>
+      </segment>
+    </unit>
+    <unit id="6618459764776186607">
+      <notes>
+        <note category="location">src/app/shared/external-degree/external-degree.model.ts:73</note>
+      </notes>
+      <segment>
+        <source>Not accepted</source>
+        <target>Non accettato</target>
+      </segment>
+    </unit>
+    <unit id="5626600824105278918">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id-fields.component.ts:16,17</note>
+      </notes>
+      <segment>
+        <source>Identified by</source>
+        <target>Documento di riconoscimento</target>
+      </segment>
+    </unit>
+    <unit id="5767594062569796384">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id-fields.component.ts:20,21</note>
+      </notes>
+      <segment>
+        <source>Without an Italian tax code, use a document of your country.</source>
+        <target>Se non hai un codice fiscale italiano, usa un documento del tuo Paese.</target>
+      </segment>
+    </unit>
+    <unit id="5080288383176612857">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id-fields.component.ts:24,25</note>
+      </notes>
+      <segment>
+        <source>Country that issued it</source>
+        <target>Paese che l'ha rilasciato</target>
+      </segment>
+    </unit>
+    <unit id="7879849614372368169">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id-fields.component.ts:69</note>
+      </notes>
+      <segment>
+        <source>Use 4 to 20 letters or digits.</source>
+        <target>Usa da 4 a 20 lettere o cifre.</target>
+      </segment>
+    </unit>
+    <unit id="2838036070917895102">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id.ts:13</note>
+      </notes>
+      <segment>
+        <source>Italian tax code</source>
+        <target>Codice fiscale italiano</target>
+      </segment>
+    </unit>
+    <unit id="4145401886320675784">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id.ts:14</note>
+      </notes>
+      <segment>
+        <source>Passport</source>
+        <target>Passaporto</target>
+      </segment>
+    </unit>
+    <unit id="3683112992493485747">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id.ts:14</note>
+      </notes>
+      <segment>
+        <source>Passport number</source>
+        <target>Numero del passaporto</target>
+      </segment>
+    </unit>
+    <unit id="5929269310327843764">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id.ts:15</note>
+      </notes>
+      <segment>
+        <source>Identity card of another country</source>
+        <target>Carta d'identità di un altro Paese</target>
+      </segment>
+    </unit>
+    <unit id="5172625723835839324">
+      <notes>
+        <note category="location">src/app/shared/identity/personal-id.ts:15</note>
+      </notes>
+      <segment>
+        <source>Identity card number</source>
+        <target>Numero della carta d'identità</target>
+      </segment>
+    </unit>
+    <unit id="8892943552004357441">
+      <notes>
+        <note category="location">src/app/shared/pipes/degree.pipe.ts:18</note>
+      </notes>
+      <segment>
+        <source>Single-cycle master degree</source>
+        <target>Laurea magistrale a ciclo unico</target>
+      </segment>
+    </unit>
+    <unit id="843795171371391755">
+      <notes>
+        <note category="location">src/app/shared/postcode.ts:26</note>
+      </notes>
+      <segment>
+        <source>Use 3 to 10 letters or digits, one digit at least.</source>
+        <target>Usa da 3 a 10 lettere o cifre, con almeno una cifra.</target>
       </segment>
     </unit>
   </file>

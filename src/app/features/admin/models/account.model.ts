@@ -1,4 +1,5 @@
 import { HalResource } from '../../../core/hal/hal.model';
+import { ExternalDegree } from '../../../shared/external-degree/external-degree.model';
 
 /** Profile kinds as written in /accounts/{id}/profiles/{ROLE}. */
 export type ProfileRole = 'STUDENT' | 'PROFESSOR' | 'ADMIN';
@@ -63,6 +64,8 @@ export interface AddStudentProfileRequest {
   readonly ordering: string;
   /** Name of the curriculum; null when the degree course has none. */
   readonly curriculum: string | null;
+  /** For a master: the bachelor's degree taken elsewhere. */
+  readonly externalDegree: ExternalDegree | null;
 }
 
 /** Roles of an account without the ROLE_ prefix (accepts both spellings). */

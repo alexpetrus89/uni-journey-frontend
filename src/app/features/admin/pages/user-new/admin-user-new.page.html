@@ -57,11 +57,7 @@
         <input id="dob" type="date" formControlName="dob" />
         @if (invalid('dob'); as e) { <span class="field__error">{{ e }}</span> }
       </div>
-      <div class="field">
-        <label i18n for="taxCode">Tax code</label>
-        <input id="taxCode" formControlName="taxCode" maxlength="16" class="code" />
-        @if (invalid('taxCode'); as e) { <span class="field__error">{{ e }}</span> }
-      </div>
+      <ui-personal-id-fields [form]="form.controls.identity" [serverError]="serverErrors()['taxCode']" />
       <div class="field">
         <label i18n for="phone">Phone</label>
         <input id="phone" type="tel" formControlName="phone" />
@@ -82,7 +78,7 @@
       </div>
       <div class="field">
         <label i18n for="zip">Postcode</label>
-        <input id="zip" formControlName="zip" inputmode="numeric" maxlength="5"
+        <input id="zip" formControlName="zip" maxlength="10"
                [attr.aria-describedby]="town.postcodeHint() ? 'zip-hint' : null" />
         @if (town.postcodeHint(); as hint) { <span class="field__hint" id="zip-hint">{{ hint }}</span> }
         @if (invalid('zip'); as e) { <span class="field__error">{{ e }}</span> }

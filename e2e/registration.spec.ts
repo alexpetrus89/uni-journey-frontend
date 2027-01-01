@@ -36,6 +36,34 @@ test.describe('registration', () => {
     await expectAccessible(page);
   });
 
+  test('a master can be asked for with a passport and a bachelor of another country', async ({ page }) => {
+    await page.goto('/registration');
+    const run = Date.now().toString().slice(-6);
+    await page.getByLabel('Degree course').selectOption('INGEGNERIA ELETTRONICA MAGISTRALE');
+    await page.getByLabel('Title of the degree').fill('BSc Electrical Engineering');
+    await page.getByLabel('University that awarded it').fill('Technische Universiteit Delft');
+    await page.getByLabel('Country of that university').selectOption('NL');
+    await page.getByLabel('Awarded on').fill('2025-07-10');
+    await page.getByLabel(/^E-mail/).fill(`e2e.master.${run}@example.com`);
+    await page.getByLabel('First name').fill('Femke');
+    await page.getByLabel('Last name').fill('Bakker');
+    await page.getByLabel('Date of birth').fill('2002-05-06');
+    await page.getByLabel('Identified by').selectOption({ label: 'Passport' });
+    await page.getByLabel('Country that issued it').selectOption('NL');
+    await page.getByLabel('Passport number').fill(`NX${run}`);
+    await page.getByLabel('Phone').fill('+31612345678');
+    await page.getByLabel('Street address').fill('Mekelweg 5');
+    await page.getByLabel('Country', { exact: true }).selectOption('NL');
+    await page.getByLabel('City').fill('Delft');
+    await page.getByLabel('Postcode').fill('2628 CD');
+    await expectAccessible(page);
+    const curricula = page.getByRole('radio');
+    if (await curricula.count()) await curricula.first().check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(page.locator('.alert--success')).toContainText('Check your e-mail');
+  });
+
   test('an invitation link opens the professor form and a wrong code is refused at once', async ({ page }) => {
     await page.goto('/registration#invitation=ZZZZ-ZZZZ-ZZZZ');
     await expect(page.getByRole('button', { name: 'Professor' })).toHaveAttribute('aria-pressed', 'true');

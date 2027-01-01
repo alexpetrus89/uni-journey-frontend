@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 
 import { CatalogService } from '../../../catalog/services/catalog.service';
 import { CareersService } from '../../services/careers.service';
+import { ExternalDegreeService } from '../../services/external-degree.service';
 import { CareersPage } from './careers.page';
 
 const career = (register: string, name: string, graduationClass: string, current: boolean) => ({
@@ -22,6 +23,7 @@ describe('CareersPage', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
+        { provide: ExternalDegreeService, useValue: { mine: () => of({ declaration: null }) } },
         { provide: CatalogService, useValue: { getCatalog: () => of(CATALOG) } },
         { provide: CareersService, useValue: { mine: () => of({ items, _links: { enroll: { href: '/api/v1/student/careers' } } }) } },
       ],
