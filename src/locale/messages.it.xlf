@@ -14262,13 +14262,13 @@
         <target>Laurea magistrale a ciclo unico</target>
       </segment>
     </unit>
-    <unit id="1622791929137732411">
+    <unit id="843795171371391755">
       <notes>
         <note category="location">src/app/shared/postcode.ts:26</note>
       </notes>
       <segment>
-        <source>Use 3 to 10 letters or digits.</source>
-        <target>Usa da 3 a 10 lettere o cifre.</target>
+        <source>Use 3 to 10 letters or digits, one digit at least.</source>
+        <target>Usa da 3 a 10 lettere o cifre, con almeno una cifra.</target>
       </segment>
     </unit>
   </file>

@@ -10,7 +10,7 @@ export function isItaly(country: string): boolean {
 }
 
 /** Same rule as Address.POSTCODE_REGEX in the backend: every country writes its own, only the Italian form is known here. */
-const ANY_POSTCODE = /^(?=.{3,10}$)[A-Za-z0-9]+([ -][A-Za-z0-9]+)*$/;
+const ANY_POSTCODE = /^(?=.{3,10}$)(?=.*\d)[A-Za-z0-9]+([ -][A-Za-z0-9]+)*$/;
 
 /** Checks the postcode by the rule of the country chosen, again when the country changes. */
 export function checkPostcode(postcode: FormControl<string>, country: FormControl<string>, destroyRef: DestroyRef): void {
@@ -23,5 +23,5 @@ export function checkPostcode(postcode: FormControl<string>, country: FormContro
 }
 
 export function postcodeMessage(country: string): string {
-  return isItaly(country) ? $localize`The postcode has 5 digits.` : $localize`Use 3 to 10 letters or digits.`;
+  return isItaly(country) ? $localize`The postcode has 5 digits.` : $localize`Use 3 to 10 letters or digits, one digit at least.`;
 }
